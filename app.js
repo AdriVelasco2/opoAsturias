@@ -43,8 +43,9 @@ function stats() {
       answered++;
       if (item.selected === 0) { topic.right++; correct++; continue; }
       topic.wrong++;
-      const key = q.topic+'|'+q.concept;
-      const miss = misses[key] ??= {topic:q.topic, concept:q.concept, count:0, attempts:new Set(), ids:new Set()};
+      const concept = q.reviewConcept || q.concept;
+      const key = q.topic+'|'+concept;
+      const miss = misses[key] ??= {topic:q.topic, concept, count:0, attempts:new Set(), ids:new Set()};
       miss.count++;
       miss.attempts.add(attempt.id);
       miss.ids.add(q.id);
@@ -76,8 +77,8 @@ function syllabus() {
 }
 function studyLinks(id) {
   const links = window.studySources.filter(([topics]) => topics.split(' ').includes(id));
-  return '<h2 class="space">Fuentes de estudio</h2><ul class="points">' +
-    links.map(([, title, url]) => '<li><a href="'+escapeHtml(url)+'" target="_blank" rel="noopener">'+escapeHtml(title)+' ↗</a></li>').join('') + '</ul>';
+  return '<details class="space"><summary>Fuentes de estudio ('+links.length+')</summary><ul class="points">' +
+    links.map(([, title, url]) => '<li><a href="'+escapeHtml(url)+'" target="_blank" rel="noopener">'+escapeHtml(title)+' ↗</a></li>').join('') + '</ul></details>';
 }
 function topicPage(id) {
   const t=byTopic[id];
@@ -108,23 +109,32 @@ function shuffle(items) {
   }
   return result;
 }
+function mixedPool(pool) {
+  const seen = new Set();
+  return shuffle(pool).filter(question => {
+    const key = question.pair || question.id;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
 function start(mode, onlyId) {
   if (mode==='repetir' && state.history.find(x=>x.id===onlyId)?.mode==='simulacro') return start('simulacro');
   if (state.active && !confirm('Ya tienes un test en curso. ¿Quieres sustituirlo por uno nuevo?')) return;
   const general=q=>byTopic[q.topic].block==='General';
   let items=[], label=byTopic[mode]?.title || modes[mode]?.[0] || 'Test de repaso';
   if(mode==='simulacro') {
-    const tech=shuffle(bank.filter(q=>!general(q)));
-    const gen=shuffle(bank.filter(general));
+    const tech=mixedPool(bank.filter(q=>!general(q)));
+    const gen=mixedPool(bank.filter(general));
     if(tech.length<60 || gen.length<10) return;
     items=[...tech.slice(0,50),...gen.slice(0,10),...tech.slice(50,60)];
   } else if(mode==='rapido') {
-    items=shuffle([...shuffle(bank.filter(general)).slice(0,2),...shuffle(bank.filter(q=>!general(q))).slice(0,10)]);
+    items=shuffle([...mixedPool(bank.filter(general)).slice(0,2),...mixedPool(bank.filter(q=>!general(q))).slice(0,10)]);
   } else if(mode==='oficial') {
     items=shuffle(bank.filter(q=>q.source)).slice(0,modes.oficial[1]);
   } else if(mode==='fallos') {
     const keys=new Set(stats().misses.filter(m=>m.attempts.size>=2).map(m=>m.topic+'|'+m.concept));
-    items=shuffle(bank.filter(q=>keys.has(q.topic+'|'+q.concept)));
+    items=shuffle(bank.filter(q=>keys.has(q.topic+'|'+(q.reviewConcept || q.concept))));
   } else if(mode==='repetir') {
     const attempt=state.history.find(x=>x.id===onlyId);
     if (!attempt) return;

@@ -34,3 +34,5 @@ const groups = [
 ];
 window.program = groups.flatMap(([block,label,items]) => items.map(([title,scope],i) => ({id: (block === 'General' ? 'G' : block) + '-' + (i+1), block, label, title, points: scope.split('; '), pdf: null})));
 window.bopa = 'https://www.asturias.es/bopa/2026/12/11/2026-10112.pdf';
+// El documento piloto se asocia a su epígrafe tras construir el índice.
+window.program.find(topic => topic.id === 'III-5').pdf = 'III-5-identidades.pdf';
