@@ -32,7 +32,9 @@ const groups = [
  ['Operación y monitorización TIC','Catálogo y niveles de servicio; incidencias, problemas, peticiones y cambios; métricas, registros, trazas, alertas y análisis de causas'],
  ['Seguridad, ENS y continuidad','Dimensiones de seguridad, riesgos, controles, parches y bastionado; RD 311/2022, guías CCN-STIC, auditoría, incidentes y recuperación']]]
 ];
-window.program = groups.flatMap(([block,label,items]) => items.map(([title,scope],i) => ({id: (block === 'General' ? 'G' : block) + '-' + (i+1), block, label, title, points: scope.split('; '), pdf: null})));
+window.program = groups.flatMap(([block,label,items]) => items.map(([title,scope],i) => {
+  const id = (block === 'General' ? 'G' : block) + '-' + (i+1);
+  const pdf = id === 'III-5' ? 'III-5-identidades.pdf' : `temas/${id}.pdf`;
+  return {id, block, label, title, points: scope.split('; '), pdf};
+}));
 window.bopa = 'https://www.asturias.es/bopa/2026/12/11/2026-10112.pdf';
-// El documento piloto se asocia a su epígrafe tras construir el índice.
-window.program.find(topic => topic.id === 'III-5').pdf = 'III-5-identidades.pdf';

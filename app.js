@@ -77,7 +77,8 @@ function syllabus() {
 }
 function studyLinks(id) {
   const links = window.studySources.filter(([topics]) => topics.split(' ').includes(id));
-  return '<details class="space"><summary>Fuentes de estudio ('+links.length+')</summary><ul class="points">' +
+  return '<details class="space"><summary>Fuentes de estudio ('+links.length+')</summary>'+
+    '<p>Según el Anexo II, se aplica la normativa vigente el día en que se publique en el BOPA la resolución que señale el comienzo de las pruebas.</p><ul class="points">' +
     links.map(([, title, url]) => '<li><a href="'+escapeHtml(url)+'" target="_blank" rel="noopener">'+escapeHtml(title)+' ↗</a></li>').join('') + '</ul></details>';
 }
 function topicPage(id) {
@@ -86,8 +87,10 @@ function topicPage(id) {
   const page=t.block==='General'?14:t.block==='III'?16:15;
   return href('temario','← Temario','back')+header(t.id+' · '+escapeHtml(t.label),escapeHtml(t.title),'Programa de turno libre · Anexo II')+
     '<div class="columns"><section class="card panel"><h2>Puntos clave</h2>'+bullets(t.points)+'<a href="'+window.bopa+'#page='+page+'" target="_blank" rel="noopener">Consultar el programa oficial ↗</a>'+studyLinks(id)+'</section><div class="stack"><section class="card panel"><h2>PDF del tema</h2>'+
-    (t.pdf ? '<a href="'+escapeHtml(t.pdf)+'" download>Descargar PDF</a>' : '<p>Pendiente de incorporar cuando se apruebe el formato del primer tema.</p>')+
-    '</section><section class="card panel"><h2>Test del tema</h2><p>'+count(id)+' preguntas disponibles.</p><button class="button primary" data-start="'+id+'">Empezar test</button></section></div></div>';
+    '<a href="'+escapeHtml(t.pdf)+'" download>Descargar PDF</a>'+
+    '</section><section class="card panel"><h2>Test del tema</h2><p>'+count(id)+' preguntas disponibles.</p><button class="button primary" data-start="'+id+'">Empezar test</button>'+
+    (['II-2','II-3','II-4','II-6'].includes(id) ? '<p><a href="https://www.w3schools.com/quiztest/" target="_blank" rel="noopener">Cuestionarios de práctica en W3Schools ↗</a></p>' : '')+
+    '</section></div></div>';
 }
 const modes = {
  rapido:['Test mixto',12,'Selección de temas generales y específicos.'],
