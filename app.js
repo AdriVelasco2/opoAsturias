@@ -88,13 +88,16 @@ function topicPage(id) {
   return href('temario','← Temario','back')+header(t.id+' · '+escapeHtml(t.label),escapeHtml(t.title),'Programa de turno libre · Anexo II')+
     '<div class="columns"><section class="card panel"><h2>Puntos clave</h2>'+bullets(t.points)+'<a href="'+window.bopa+'#page='+page+'" target="_blank" rel="noopener">Consultar el programa oficial ↗</a>'+studyLinks(id)+'</section><div class="stack"><section class="card panel"><h2>PDF del tema</h2>'+
     '<a href="'+escapeHtml(t.pdf)+'" download>Descargar PDF</a>'+
+    '<p><strong>Revisión de contenido y tests</strong> · <time datetime="'+window.studyReview.date+'">'+window.studyReview.date.split('-').reverse().join('/')+'</time></p>'+
+    '<p>'+escapeHtml(window.studyReview.scope[id])+'</p><p class="source">'+
+    (t.block==='General'||id==='III-7'?'Pendiente de cotejo en la fecha de corte del BOPA.':'Contraste técnico realizado. Las versiones indicadas son referencias de estudio.')+'</p>'+
     '</section><section class="card panel"><h2>Test del tema</h2><p>'+count(id)+' preguntas disponibles.</p><button class="button primary" data-start="'+id+'">Empezar test</button>'+
     (['II-2','II-3','II-4','II-6'].includes(id) ? '<p><a href="https://www.w3schools.com/quiztest/" target="_blank" rel="noopener">Cuestionarios de práctica en W3Schools ↗</a></p>' : '')+
     '</section></div></div>';
 }
 const modes = {
  rapido:['Test mixto',12,'Selección de temas generales y específicos.'],
- oficial:['Adaptadas de examen real',32,'Preguntas adaptadas del TAI de acceso libre con referencia al cuestionario de origen.'],
+  oficial:['Adaptadas de examen real',32,'Preguntas adaptadas del TAI y de Informática de la Junta de Andalucía con referencia al cuestionario de origen.'],
  simulacro:['Simulacro de turno libre',70,'50 específicas, 10 generales y 10 de reserva. Tiempo máximo de 70 minutos.']
 };
 function tests() {
@@ -194,7 +197,9 @@ function result(id) {
       const q=byQuestion[item.id];
       const label=item.selected===null?'En blanco':item.selected===0?'Acierto':'Fallo';
       const source=q.source?'<p class="source"><a href="'+q.source.url+'" target="_blank" rel="noopener">'+q.source.label+' · pregunta '+q.source.number+'</a>' + (q.source.key ? ' · <a href="'+q.source.key+'" target="_blank" rel="noopener">Plantilla definitiva</a>' : '') + '</p>':'<p class="source">'+(q.reference?'<a href="'+escapeHtml(q.reference.url)+'" target="_blank" rel="noopener">Adaptada de banco externo · '+escapeHtml(q.reference.label)+'</a>':'Elaboración propia')+'</p>';
-      return '<details class="card panel correction" '+(item.selected!==0 && !item.reserve?'open':'')+'><summary><span class="chip '+(item.selected===0?'good':item.selected===null?'':'bad')+'">'+label+'</span> '+(i+1)+'. '+escapeHtml(q.prompt)+(item.reserve?' · Reserva':'')+'</summary><p>Tu respuesta · '+(item.selected===null?'En blanco':escapeHtml(q.options[item.selected]))+'</p><p><strong>Respuesta correcta · '+escapeHtml(q.options[0])+'</strong></p><p>'+escapeHtml(q.explanation)+'</p>'+source+'</details>';
+      const page = studyPage(q);
+      const review = '<a target="_blank" rel="noopener" href="'+escapeHtml(byTopic[q.topic].pdf)+'#page='+page+'">Repasar '+q.topic+' · página '+page+' ↗</a>';
+      return '<details class="card panel correction" '+(item.selected!==0 && !item.reserve?'open':'')+'><summary><span class="chip '+(item.selected===0?'good':item.selected===null?'':'bad')+'">'+label+'</span> '+(i+1)+'. '+escapeHtml(q.prompt)+(item.reserve?' · Reserva':'')+'</summary><p>Tu respuesta · '+(item.selected===null?'En blanco':escapeHtml(q.options[item.selected]))+'</p><p><strong>Respuesta correcta · '+escapeHtml(q.options[0])+'</strong></p><p>'+escapeHtml(q.explanation)+'</p>'+review+source+'</details>';
     }).join('')+'</div>';
 }
 function progress() {

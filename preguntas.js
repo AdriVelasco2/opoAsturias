@@ -64,11 +64,12 @@ q('III-7','Dimensiones de seguridad','¿Qué dimensión queda comprometida si se
 q('III-7','Continuidad','¿Qué indica el RPO en un plan de recuperación?','La pérdida de datos tolerable, medida en tiempo','La duración de la investigación forense|El tiempo mínimo de contrato|La latencia del DNS','El RPO marca hasta qué punto anterior en el tiempo deben recuperarse los datos.');
 for (const value of [13,19,23,26,29,35,42,51,58,77]) {
   const binary = n => n.toString(2).padStart(8,'0');
-  q('I-2','Sistemas de numeración','¿Cuál es la representación binaria de '+value+' en ocho bits?',binary(value),[value+1,value-2,value^8].map(binary).join('|'),'Se suman las potencias de dos de las posiciones cuyo bit está activo: '+binary(value)+'.');
+  const weights = [128,64,32,16,8,4,2,1].filter(n=>value & n);
+  q('I-2','Sistemas de numeración','¿Cuál es la representación binaria de '+value+' en ocho bits?',binary(value),[value+1,value-2,value^8].map(binary).join('|'),value+' = '+weights.join(' + ')+'. Al marcar esas posiciones desde 128 hasta 1 se obtiene '+binary(value)+'.');
 }
 for (const prefix of [23,24,25,26,27,28,29,30]) {
   const total = 2 ** (32-prefix);
-  q('III-3','Subredes IPv4','¿Cuántas direcciones de host convencionales admite una subred IPv4 /'+prefix+'?',String(total-2),[total,total-1,total/2-2].join('|'),'Hay '+total+' direcciones totales. Se descuentan las de red y difusión.');
+  q('III-3','Subredes IPv4','¿Cuántas direcciones de host convencionales admite una subred IPv4 /'+prefix+'?',String(total-2),[total,total-1,total/2-2].join('|'),'Quedan 32 − '+prefix+' = '+(32-prefix)+' bits de host. Hay 2 elevado a '+(32-prefix)+' = '+total+' direcciones. Al descontar red y difusión quedan '+(total-2)+'.');
 }
 for (const code of [200,201,204,400,401,404,409,500,503]) {
   const names = {200:'Solicitud correcta con respuesta',201:'Recurso creado',204:'Operación correcta sin contenido',400:'Petición incorrecta',401:'Faltan credenciales válidas',404:'Recurso no encontrado',409:'Conflicto con el estado del recurso',500:'Error interno del servidor',503:'Servicio temporalmente no disponible'};

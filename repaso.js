@@ -157,7 +157,7 @@
         ["Art. 3","auditorías","verificación administrativa mediante auditoría"],
         ["Art. 4","catálogo de derechos ciudadanos","precepto general sobre derechos anterior al de información"],
       ]},
-      {concept: 'Ley 2/1995 · ciudadanía', pairs: [
+      {concept: 'Ley 2/1995 · ciudadanía y delegación', pairs: [
         ["Art. 5","derecho de información","precepto específico sobre información al ciudadano"],
         ["Art. 6","aportación documental al procedimiento","presentación de documentos por la persona interesada"],
         ["Art. 6 bis","sede electrónica autonómica","precepto dedicado a la sede del Principado"],
@@ -336,8 +336,8 @@
     ]],
     ['G-10', [
       {concept: 'Ley 39/2015 · plazos', pairs: [
-        ["10 días naturales","rechazo presunto por falta de acceso electrónico obligatorio","plazo de acceso del artículo 43.2 una vez disponible"],
-        ["10 días desde que se dictó el acto","curso de la notificación según artículo 40.2","plazo para cursar la comunicación del acto dictado"],
+        ["10 días naturales","rechazo por falta de acceso a una notificación electrónica obligatoria o expresamente elegida","plazo desde la puesta a disposición sin acceder al contenido en los casos del artículo 43.2"],
+        ["10 días hábiles","plazo ordinario para cursar la notificación de un acto dictado según el artículo 40.2","cómputo ordinario del plazo para cursar la notificación, conforme a los artículos 30.2 y 40.2"],
         ["24 horas diarias","disponibilidad ordinaria del registro electrónico","franja diaria completa de presentación electrónica"],
         ["Primer instante hábil siguiente","imputación ordinaria al interesado de presentación en día inhábil en plazos hábiles","momento legal ordinario tras presentación en domingo inhábil para cómputo en días hábiles"],
         ["Fecha y hora oficial de la sede","referencia del cómputo en el registro","reloj aplicable frente al del equipo del usuario"],
@@ -756,7 +756,7 @@
         ["aria-describedby","referencia a texto descriptivo adicional","asociar instrucciones externas mediante identificadores"],
         ["aria-invalid","indicación programática de valor inválido","marcar error de validación en tecnología asistiva"],
       ]},
-      {concept: 'Principios WCAG', pairs: [
+      {concept: 'Principios WCAG y diseño universal', pairs: [
         ["Perceptible","disponer de alternativas sensoriales","información distinguible del fondo"],
         ["Operable","navegación por teclado","tiempo suficiente para interactuar"],
         ["Comprensible","comportamiento predecible","ayuda para corregir entradas erróneas"],
@@ -1048,7 +1048,7 @@
         const explanation = term + ' — ' + definition + '. También se asocia con «' + example + '».';
         window.bank.push({
           ...base, id: id + '-concepto',
-          prompt: '¿Qué opción corresponde a «' + definition + '»?',
+          prompt: 'En «' + concept + '», ¿qué opción corresponde a «' + definition + '»?',
           options: [term, ...alternatives.slice(0, 3).map(row => row[0])],
           explanation
         }, {
@@ -1061,6 +1061,15 @@
     });
   }
 })();
+
+for (const [number,topic,concept,prompt,options,explanation] of [
+  [36,'III-1','Procesos Linux','¿Qué orden de Linux proporciona una instantánea amplia de procesos con formato completo?',['ps -ef','df -h','uname -r','pwd'],'ps muestra los procesos. Las opciones -e y -f seleccionan todos y solicitan el formato completo.'],
+  [51,'II-4','Dependencias de Java','¿Qué herramienta gestiona dependencias de un proyecto Java mediante pom.xml?',['Apache Maven','Docker','PostgreSQL','npm'],'Maven utiliza las coordenadas del artefacto y su versión para resolver dependencias.'],
+  [68,'III-3','Modelo OSI','¿En qué capa del modelo OSI se sitúan SMTP y HTTP?',['Aplicación','Red','Transporte','Sesión'],'Ambos definen operaciones de aplicación. El transporte de los datos corresponde a otra capa.']
+]) {
+  const source = {number, label:'Adaptada del IAAP de Andalucía · Informática A2.2012 · 2025',url:'https://www.juntadeandalucia.es/sites/default/files/2025-05/A2.2012_CuestionarioCompleto_0.pdf'};
+  window.bank.push({id:'iaap-and-'+number,topic,concept,prompt,options,explanation,source});
+}
 
 // Preguntas reformuladas de los cuestionarios de acceso libre publicados en OpoTAI.
 for (const [year,number,topic,concept,prompt,right,b,c,d,explanation] of [
