@@ -219,8 +219,8 @@ function result(id) {
       const q=byQuestion[item.id];
       const label=item.selected===null?'En blanco':item.selected===0?'Acierto':'Fallo';
       const source=q.tai?taiCorrection(q,item):q.source?'<p class="source"><a href="'+q.source.url+'" target="_blank" rel="noopener">'+q.source.label+' · pregunta '+q.source.number+'</a>' + (q.source.key ? ' · <a href="'+q.source.key+'" target="_blank" rel="noopener">Plantilla definitiva</a>' : '') + '</p>':'<p class="source">'+(q.reference?'<a href="'+escapeHtml(q.reference.url)+'" target="_blank" rel="noopener">Adaptada de banco externo · '+escapeHtml(q.reference.label)+'</a>':'Elaboración propia')+'</p>';
-      const page = q.tai ? q.tai.page : studyPage(q);
-      const review = '<a target="_blank" rel="noopener" href="'+escapeHtml(byTopic[q.topic].pdf)+(page?'#page='+page:'')+'">Repasar '+q.topic+(page?' · página '+(q.tai?'relacionada ':'')+page:'')+' ↗</a>';
+      const page = studyPage(q);
+      const review = '<a target="_blank" rel="noopener" href="'+escapeHtml(byTopic[q.topic].pdf)+(page?'#page='+page:'')+'">Repasar '+q.topic+(page?' · página '+page:'')+' ↗</a>';
       const text = q.tai ? examText : escapeHtml;
       return '<details class="card panel correction" '+(item.selected!==0 && !item.reserve?'open':'')+'><summary class="tai-text"><span class="chip '+(item.selected===0?'good':item.selected===null?'':'bad')+'">'+label+'</span> '+(i+1)+'. '+text(q.prompt)+(item.reserve?' · Reserva':'')+'</summary>'+taiContext(q,item)+'<p class="tai-text">Tu respuesta · '+(item.selected===null?'En blanco':text(q.options[item.selected]))+'</p><p class="tai-text"><strong>Respuesta correcta · '+text(q.options[0])+'</strong></p><p class="tai-text">'+text(q.explanation)+'</p>'+review+source+'</details>';
     }).join('')+'</div>';

@@ -12,6 +12,8 @@ La selección completa contiene 1.648 preguntas y adaptaciones. Una instalación
 
 Para comprobar la selección y sus referencias, ejecuta `node tai/verificar.cjs`. Los datos editables están en `tai/datos.js`. Las claves conservan las letras del cuadernillo en las transcripciones. El adaptador de `tai.js` convierte la clave al formato de puntuación de la web. Las adaptaciones anteriores se conservan para consultar sesiones históricas.
 
+La teoría ampliada es editable en `edicion/refuerzo-tai.json` y `edicion/refuerzo-propio.json`. Cada nota de cobertura indica qué preguntas desarrolla. Al regenerar los cuadernos, se actualizan automáticamente sus enlaces de repaso en la web. El [inventario del TAI](tai/FUENTES.md) documenta la atribución y las versiones utilizadas.
+
 ## Estructura del proyecto
 
 - programa.js enlaza los 28 temas del Anexo II con sus PDF. III-5 conserva su ruta original y los demás están en la carpeta temas, identificados por su código.

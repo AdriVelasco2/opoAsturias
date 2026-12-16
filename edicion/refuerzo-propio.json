@@ -1,0 +1,87 @@
+{
+  "G-2": [
+    "+Cómo identificar el alcance de una competencia",
+    "El Estatuto articula tres niveles distintos. En las materias del artículo 10 se parte de la competencia exclusiva, cuyo alcance exige leer los límites que diga el propio precepto y los de la Constitución. El artículo 11 atribuye desarrollo legislativo y ejecución en el marco de la legislación básica del Estado. El artículo 12 enumera competencias de ejecución de legislación estatal. En este último caso el Principado gestiona y aplica la materia en los términos previstos por la legislación correspondiente.",
+    "=Al clasificar una medida, identifica primero la materia estatutaria y después la función que se ejerce. Gestionar una ayuda, aprobar una ley y dictar una norma interna de organización son actuaciones diferentes. El título competencial de una no se deduce de quién firma un acto de la otra."
+  ],
+  "G-3": [
+    "+Órgano colegiado y ejecución del acuerdo",
+    "Distingue quién impulsa el expediente, quién adopta la decisión y quién la ejecuta. Una consejería puede preparar y elevar una propuesta dentro de sus funciones, mientras el Consejo de Gobierno adopta el acuerdo cuando la competencia le corresponde. La comunicación y la ejecución subsiguiente se realizan por quienes tengan la atribución pertinente. El ejercicio de una competencia por delegación exige comprobar el alcance de la delegación y su régimen.",
+    "=Un expediente puede incluir una propuesta de la consejería, un acuerdo colegiado y actuaciones posteriores de gestión. Cada documento acredita una fase. Ante una duda sobre la validez de la decisión, primero localiza la norma que atribuye la competencia."
+  ],
+  "G-5": [
+    "+Cruce entre la regla autonómica y la común",
+    "Para estudiar el régimen de un acto del Principado, separa cuatro comprobaciones. Identifica el órgano y su competencia. Determina si el acto termina la vía administrativa. Comprueba qué recurso procede y ante quién se interpone. Sitúa el inicio del plazo y el efecto que cabe esperar. La Ley 2/1995 aporta las particularidades autonómicas y la Ley 39/2015 proporciona el marco común de procedimiento y recursos.",
+    "=Si la resolución se dicta por delegación, antes de elegir recurso comprueba qué órgano se considera autor del acto. La firma material de quien ejerce la delegación no basta para resolver el supuesto."
+  ],
+  "G-6": [
+    "+Naturaleza de la relación y fase del expediente",
+    "En un supuesto de personal distingue el tipo de vínculo, las funciones desempeñadas y la actuación administrativa que se pregunta. Una vacante cubierta temporalmente plantea requisitos y causas de finalización distintos de los de la pérdida de la condición de funcionario de carrera. La tramitación de una posible falta exige identificar la tipificación, la competencia, la sanción y las garantías aplicables a la relación concreta.",
+    "=Una orden interna de cambiar el horario y una sanción por incumplirlo tienen objetos diferentes. Para la segunda, además del deber aplicable, hay que comprobar los hechos, su calificación y el procedimiento que permita defenderse a la persona interesada."
+  ],
+  "G-7": [
+    "+Diferencia entre trato directo y efecto indirecto",
+    "En un proceso de selección puede existir discriminación directa si se aplica un trato desfavorable por razón de sexo en una situación comparable. En la indirecta, una condición aparentemente común puede colocar a las personas de un sexo en desventaja particular. Para esta última deben examinarse la finalidad legítima y la adecuación y necesidad de los medios con que se persigue.",
+    "=Vincula la medida a su ámbito y comprueba su efecto en la práctica. Publicar datos desagregados puede servir para detectar diferencias de acceso. La calificación jurídica de una condición requiere analizar después sus causas, sus resultados y su justificación."
+  ],
+  "I-4": [
+    "+Analítica avanzada junto a los datos",
+    "Machine Learning Services es una característica de SQL Server que permite ajustar o utilizar modelos estadísticos mediante R o Python con los datos del sistema gestor. El motor y el proceso externo de ejecución tienen funciones distintas. T-SQL selecciona y prepara los datos. El entorno del lenguaje ejecuta el cálculo y devuelve el resultado. La característica requiere instalación, configuración y permisos adecuados para la versión y edición desplegadas.",
+    "=Un proceso puede estimar el tiempo de tramitación de nuevas solicitudes a partir de expedientes cerrados. Su evaluación debe separar los datos de entrenamiento de los datos de validación y comprobar el error con respecto a una referencia sencilla. La replicación distribuye datos y un motor de informes presenta resultados. Ninguno de esos dos mecanismos entrena por sí solo un modelo."
+  ],
+  "I-2": [
+    "+Cómo seguir un algoritmo con papel y lápiz",
+    "En una traza conserva una fila por paso y anota primero el estado que existía al evaluar la condición. Separa la condición, el dato que se consume y la modificación del estado. En una pila, registra la cima después de cada inserción y extracción. En un árbol, el preorden visita raíz, izquierda y derecha. El inorden visita izquierda, raíz y derecha. El postorden visita izquierda, derecha y raíz.",
+    "=Para convertir un entero positivo a una base menor por divisiones sucesivas, conserva los restos de cada división. El primer resto es la cifra de unidades. Al acabar, lee los restos en sentido inverso. Entre bases que son potencias de dos puedes comparar grupos de bits de igual peso partiendo de la derecha."
+  ],
+  "II-1": [
+    "+Comprobación de una forma normal mediante cierres",
+    "Un cierre se obtiene ampliando el conjunto inicial con cada atributo determinado por una dependencia cuyo lado izquierdo ya esté incluido. Repite hasta que deje de crecer. Si contiene todos los atributos, tienes una superclave. Comprueba después si sobra alguno. Una clave candidata es una superclave mínima.",
+    "=Sea R(A,B,C,D) con A determina B, B determina C y C determina D. A sola alcanza todos los atributos. La dependencia B determina C puede hacer fallar 3FN porque B no determina A y C no forma parte de una clave candidata. Separa la búsqueda de claves del examen de cada dependencia."
+  ],
+  "II-2": [
+    "+Cómo contar filas en una reunión",
+    "Cada pareja de filas que satisface la condición produce una fila antes de agrupar. Si una clave aparece tres veces a la izquierda y cuatro a la derecha, hay doce parejas para ese valor. LEFT JOIN añade una fila con columnas derechas nulas por cada fila izquierda que carezca de pareja. Al agrupar más tarde, COUNT(*) cuenta también esas filas preservadas y COUNT(columna_derecha) omite las que tengan nulo en esa columna.",
+    "=Para detectar un error en una consulta, anota por separado los efectos de ON, WHERE y HAVING. ON determina las parejas de la reunión. WHERE filtra las filas resultantes antes de formar grupos. HAVING examina el resultado de la agregación."
+  ],
+  "II-3": [
+    "+Traza de una condición con efectos laterales",
+    "Separa el valor producido por cada expresión del estado posterior de la variable. Con i igual a 3, la expresión i++ produce 3 y deja i en 4. La expresión ++i incrementa antes de producir el valor. Cuando el código mezcla aumentos, llamadas o accesos a índices, escribe un paso por operación y verifica qué orden de evaluación garantiza el lenguaje.",
+    "=Para seguir un bucle anidado, distingue el número de vueltas de cada bucle y el número de elementos producidos en cada vuelta. Si un bucle exterior repite 8 veces, uno interior repite 3 y cada vuelta añade dos caracteres, salen 48 caracteres. La fórmula depende de que ambos límites se mantengan constantes."
+  ],
+  "II-4": [
+    "+Visibilidad y despacho en Java",
+    "El tipo estático de la referencia interviene al seleccionar una sobrecarga. Si la operación de instancia se sobrescribe, la clase real determina qué implementación se ejecuta. Un método estático pertenece a la clase y se resuelve según el tipo de referencia usado para acceder a él. El modificador final impide sobrescribir un método de instancia y también puede impedir heredar de una clase.",
+    "=Fuera del paquete, protected permite a una subclase acceder al miembro heredado con las restricciones del lenguaje sobre el objeto receptor. Tener una referencia de tipo base no da a la subclase acceso indiscriminado a todos los objetos de ese tipo. Dentro del paquete rige también el acceso por pertenencia al paquete."
+  ],
+  "II-5": [
+    "+Seguir un intercambio HTTP",
+    "Dibuja los pares de emisor y receptor. Una petición lleva método, destino y cabeceras, y puede llevar cuerpo si su semántica lo admite. La respuesta lleva un código de estado, cabeceras y, cuando procede, una representación. Un proxy puede evaluar, reenviar o representar el intercambio según su función.",
+    "=Un 201 informa de creación y puede identificar el recurso con Location. Un 202 indica que se ha aceptado el trabajo, cuya ejecución puede seguir pendiente. Un 204 expresa éxito sin contenido. Si el servicio está temporalmente indisponible, 503 puede acompañarse de Retry-After."
+  ],
+  "II-7": [
+    "+Elegir una defensa según el punto de interpretación",
+    "Dibuja el recorrido de los datos introducidos en un formulario. La validación en servidor controla que pertenezcan al formato y rango aceptado. La autorización decide si ese usuario puede actuar sobre el objeto. En la base de datos, la parametrización mantiene los valores separados de la estructura de la sentencia. En una plantilla web, la codificación de salida adecuada al contexto evita que el navegador trate el dato como marcado o código.",
+    "=El texto alternativo depende de la función. Una imagen decorativa admite alternativa vacía. Si una imagen constituye el único contenido de un botón, el nombre accesible debe describir la acción. Un gráfico informativo puede necesitar una descripción y una tabla de datos."
+  ],
+  "III-2": [
+    "+Cadena de restauración y cálculo de capacidad",
+    "Un espejo conserva copias equivalentes y una matriz con paridad reserva capacidad para reconstrucción. Con discos de igual tamaño, RAID 5 reserva el equivalente a uno y RAID 6 el equivalente a dos. La capacidad calculada es anterior a pérdidas de formateo, metadatos y diferencias de unidad. La tolerancia describe averías de discos y no determina qué versión de un archivo se puede recuperar.",
+    "=Con copia completa el lunes e incrementales hasta el jueves, la restauración del jueves requiere la completa y la cadena de incrementales. Si cada copia es diferencial respecto al lunes, bastan la completa y la diferencial del jueves. Solo una restauración de prueba acredita que la cadena puede leerse."
+  ],
+  "III-3": [
+    "+Calcular subredes sin deducir la máscara por la clase",
+    "Para una IPv4, convierte la longitud del prefijo en una máscara y aplica AND a la dirección. El resultado tiene los bits de host a cero. La difusión se obtiene fijando todos esos bits a uno. En una subred convencional, las direcciones entre ambos extremos se pueden asignar a hosts. Los enlaces punto a punto /31 y las rutas de host /32 tienen reglas específicas.",
+    "=En 192.0.2.174/27, el último octeto se agrupa en bloques de 32. El bloque que contiene 174 empieza en 160 y acaba en 191. Los hosts convencionales van del 161 al 190. Si el supuesto usa la última dirección asignable como puerta de enlace, será 192.0.2.190."
+  ],
+  "III-4": [
+    "+Separar el resultado de una comprobación del servicio final",
+    "Una consulta DNS confirma qué respuesta devuelve un servidor o caché. Un intento de conexión TCP confirma si se puede completar el establecimiento hacia una dirección y puerto. La comprobación TLS añade nombre, cadena de confianza y vigencia. Una petición de aplicación comprueba el comportamiento restante. Un fallo en una capa puede impedir que se llegue a evaluar la siguiente.",
+    "=Una consulta correcta de A no garantiza que AAAA esté bien publicado. Si el programa resuelve ambos y solo falla por IPv6, compara sus rutas y las reglas aplicables antes de cambiar el registro de IPv4."
+  ],
+  "III-6": [
+    "+De la medida al diagnóstico",
+    "Un indicador de disponibilidad integra la fracción de tiempo o peticiones que satisfacen el objetivo. Un percentil de latencia describe el umbral que alcanzan o no superan una proporción de las observaciones. Una tasa de errores compara fallos con el total pertinente. Antes de correlacionar, usa el mismo servicio, intervalo y población de medidas.",
+    "=En una ventana con 10.000 peticiones y 100 fallos, la tasa es 1 %. Si 90 fallos afectan solo a una sede, la cifra global no refleja el impacto sobre esa sede. Conserva dimensión y volumen al comparar segmentos. Una alerta aporta una pista, que se confirma con los registros y trazas asociados."
+  ]
+}

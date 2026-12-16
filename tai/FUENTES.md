@@ -1,6 +1,6 @@
 # Banco TAI para el Grupo B de Asturias
 
-Selección del 16 de diciembre de 2026. El criterio de encaje es el [Anexo II del BOPA](https://www.asturias.es/bopa/2026/12/11/2026-10112.pdf#page=14). Para cada pregunta se asigna un tema principal. Algunos detalles de producto se han incluido para profundizar en el epígrafe correspondiente. Las referencias a páginas de los apuntes se estiman por coincidencia de términos y pueden remitir a una explicación general.
+Selección del 16 de diciembre de 2026. El criterio de encaje es el Anexo II del BOPA. Para cada pregunta se asigna un tema principal. Algunos detalles de producto sirven para profundizar en el epígrafe correspondiente. La edición de los PDF incorpora un apartado de estudio por materia. Al maquetar, el generador registra la página del párrafo que explica el concepto de cada una de las 1.648 preguntas. [Programa oficial](https://www.asturias.es/bopa/2026/12/11/2026-10112.pdf#page=14)
 
 ## Cómo usarlo
 
@@ -18,6 +18,10 @@ Hay 1.648 preguntas distintas en la selección completa. De ellas, 1.276 procede
 - El TAI no cubre por sí solo el bloque autonómico. G-2, G-3, G-5, G-6 y G-7 conservan su propio banco. La selección de I-4 es escasa. El número de preguntas localizadas no indica el peso de cada tema en Asturias.
 
 ## Datos y conservación
+
+La ampliación de los apuntes desarrolla las reglas, mecanismos y ejemplos necesarios para las preguntas seleccionadas, incluidas las reservas y las adaptaciones. Los datos particulares de cada supuesto se leen en su enunciado al hacer el test. Los PDF reúnen la teoría por materias, con ejemplos autocontenidos y matices de versión. Las preguntas y las plantillas están en la web. En G-2, G-3, G-5, G-6 y G-7 se han añadido ejemplos de razonamiento sobre la normativa asturiana sin asociarlos al TAI.
+
+Las notas de estudio procedentes de OpoTAI se han adaptado, clasificado y corregido en `edicion/refuerzo-tai.json`. Las explicaciones de elaboración propia y los ejemplos complementarios se identifican en el material editable. Véanse la licencia y la versión de origen. [Licencia GPL v3](COPYING.txt) · [OpoTAI © 2026 Eric Valls Gramunt](https://github.com/AcidClawX41/OpoTAI-Entrenador-Oposicion-TAI/tree/7967ff57dacfd5564f7b5157a9891b9e20c78bb4)
 
 Las transcripciones, figuras y notas didácticas de OpoTAI © 2026 Eric Valls Gramunt se utilizan conforme a la [GPL v3](COPYING.txt) del proyecto de origen. Se han seleccionado y reclasificado para Asturias, actualizado referencias y anulaciones, agrupado coincidencias y adaptado el formato. Las explicaciones son didácticas y pueden contener errores. El INAP publica las plantillas. El proyecto es independiente de la Administración.
 

@@ -197,4 +197,8 @@ window.studySources = [
   ["I-1","IETF · Transporte RTP y RTCP","https://www.rfc-editor.org/rfc/rfc3550.html"],
   ["III-4","IETF · Correo cifrado","https://www.rfc-editor.org/rfc/rfc8314.html"],
   ["III-4","IETF · DNS","https://www.rfc-editor.org/rfc/rfc1035.html"],
+  ["G-9","EUR-Lex · Reglamento eIDAS consolidado","https://eur-lex.europa.eu/eli/reg/2014/910/2024-10-18"],
+  ["I-4","Microsoft Learn · SQL Server Machine Learning Services","https://learn.microsoft.com/en-us/sql/machine-learning/sql-server-machine-learning-services"],
+  ["II-4","Oracle · Java Language Specification","https://docs.oracle.com/en/java/javase/26/docs/specs/jls/index.html"],
+  ["G-1 G-4 G-8 G-9 G-10 I-1 I-2 I-3 I-4 II-1 II-2 II-3 II-4 II-5 II-6 II-7 III-1 III-2 III-3 III-4 III-5 III-6 III-7","Ampliación de los apuntes para el banco TAI · procedencia y licencia","tai/FUENTES.md"],
 ];

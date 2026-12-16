@@ -12,9 +12,24 @@ load('datos.js');
 const {program,taiData:data,bank:legacy}=context.window;
 const topics=new Set(program.map(t=>t.id));
 const rows=[...data.questions,...data.archive];
+const notes=JSON.parse(fs.readFileSync(path.join(__dirname,'../edicion/refuerzo-tai.json'),'utf8')).temas;
+const coverage=new Map();
+for (const [topic,sections] of Object.entries(notes)) {
+  for (const section of sections) {
+    for (const note of section.notas) {
+      assert(note.texto.trim(),note.ids.join(', '));
+      for (const id of note.ids) {
+        assert(!coverage.has(id),id);
+        coverage.set(id,topic);
+      }
+    }
+  }
+}
 const ids=new Set(legacy.map(q=>q.id)), refs=new Set();
 for (const q of rows) {
   assert(topics.has(q.topic),q.id);
+  assert.equal(coverage.get(q.id),q.topic,q.id);
+  assert(Number.isInteger(context.window.studyReview.pages[q.id]),q.id);
   assert(!ids.has(q.id),q.id);
   ids.add(q.id);
   assert(/^[ABCD]$/.test(q.answer),q.id);
@@ -30,6 +45,7 @@ for (const q of rows) {
   }
   if (q.page) assert(q.page>=1 && Number.isInteger(q.page));
 }
+assert.equal(coverage.size,rows.length);
 for(const [id,replacement] of Object.entries(data.replaced)) {
   const prior=legacy.find(q=>q.id===id);
   assert(prior && prior.topic===rows.find(q=>q.id===replacement)?.topic,id);

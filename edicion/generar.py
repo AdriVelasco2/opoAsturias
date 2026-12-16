@@ -147,6 +147,28 @@ def expand(s):
             if line[0] in '+!>=%':body(line[1:],line[0])
             else:body(line)
             j+=1
+def refuerzo():
+    """Publica teoría por materia y enlaza cada pregunta al párrafo que la explica."""
+    for subsection in refuerzo_tai.get(key, []):
+        chapter(subsection['titulo'], '')
+        previous = None
+        for nota in subsection['notas']:
+            concept = nota['concepto']
+            if concept != previous:
+                body(concept, '+')
+                previous = concept
+            first, *others = nota['ids']
+            body(nota['texto'], anchor=first)
+            for other in others:
+                alias[other] = first
+    own = refuerzo_propio.get(key, [])
+    for line in own:
+        if line.startswith('+'):
+            chapter(line[1:], '')
+        elif line.startswith('='):
+            body(line[1:], '=')
+        else:
+            body(line)
 def compose(t):
     global phase,number
     number=0;phase='Teoría'
@@ -183,6 +205,8 @@ def compose(t):
             chapter(s,'b'+str(ix))
             if key=='III-5':expand(ix+1)
             for j,p in enumerate(ps):body(p[1:],p[0],f'b{ix}p{j}')
+        if mode=='Teoría':
+            refuerzo()
 def paginate():
     # Minimiza los huecos sin separar títulos ni filas de una tabla.
     N=len(items);cost=[1e20]*N+[0];end=[None]*N
@@ -208,6 +232,8 @@ def render(t):
     pdf=ROOT/('III-5-identidades.pdf' if key=='III-5' else 'temas/'+key+'.pdf')
     c=Canvas(str(pdf),pagesize=A4,invariant=1)
     c.setTitle(key+' · '+t['title']);c.setAuthor('OpoAsturias')
+    if key in refuerzo_tai:
+        c.setSubject('Apuntes de estudio. Ampliación con anotaciones adaptadas de OpoTAI © 2026 Eric Valls Gramunt, GPL-3.0, y desarrollo propio.')
     anchors={}
     for n,page in enumerate(pages,1):
         box(X,811,42,18,pine,5);txt(X+6,798,key,'B',11,'#ffffff')
@@ -232,6 +258,8 @@ def render(t):
     for a,b in alias.items():anchors[a]=anchors[b]
     return anchors,n
 bonus={}
+refuerzo_tai=data(D/'refuerzo-tai.json')['temas']
+refuerzo_propio=data(D/'refuerzo-propio.json')
 for f in D.glob('*.txt'):
     for part in re.split(r'(?m)^@',read(f))[1:]:
         name,*rows=part.strip().splitlines();assert name not in bonus,name
@@ -253,6 +281,10 @@ if not sys.argv[1:]:
         topic,anchor=location.split('/')
         pages[qid]=maps[topic][anchor]
     for topic,anchors in maps.items():
+        for qid, page in anchors.items():
+            if qid.startswith('tai-'):
+                assert qid not in pages,qid
+                pages[qid]=page
         if topic=='III-5':continue
         for g in range(5):
             for i in range(5):
