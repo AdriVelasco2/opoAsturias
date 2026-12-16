@@ -275,3 +275,72 @@ dialog::backdrop{background:#10231f66;backdrop-filter:blur(3px)}
   .test-tabs svg,.tile-icon{display:none}.overview a{padding-inline:13px}
   .sizes{gap:3px}.dashboard-card{padding:14px}.blocks{grid-template-columns:1fr}
 }
+/* Seguimiento de los temas */
+.study-editor,.study-editor label,.attempts a,.study-total,.study-filters,.study-row label,.study-row>a:first-child{display:flex;align-items:center;gap:12px}
+.study-editor{padding:16px 21px;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap}
+.study-editor label{font-size:.92rem;font-weight:600;gap:10px}
+.study-editor select[data-level],.study-row select[data-level]{width:auto;padding:7px 10px;font-size:.86rem}
+.study-row select[data-level]:not(:has(option[value="0"]:checked)),.study-editor select[data-level]:not(:has(option[value="0"]:checked)){background:var(--tint);color:var(--green)}
+.study-row input,.study-editor input{width:20px;height:20px;cursor:pointer}
+.attempts{max-height:360px;overflow:auto;padding:0 6px 6px}
+.attempts a{border-top:1px solid var(--line);margin-top:13px;padding-top:13px;text-decoration:none;color:var(--ink);font-size:.9rem}
+.attempts a>div{flex:1}
+.attempts a:hover strong,.study-row a:hover{text-decoration:underline}
+.attempts small,.attempts strong,.study-row small{display:block}
+.attempts small,.study-row small{font-weight:400;font-size:.79rem}
+.attempts b{text-align:right;white-space:nowrap}
+.attempts svg,.attempts b{color:var(--green)}
+.study-overview{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;padding:24px 28px;gap:28px}
+.study-total{gap:20px}
+.study-total p{font-size:.88rem;color:var(--muted);margin-top:6px}
+.study-ring{flex:none;display:grid;place-items:center;isolation:isolate;position:relative;width:104px;aspect-ratio:1;border-radius:50%;font-size:1.45rem;color:var(--green);background:conic-gradient(var(--green) var(--pct),var(--line) 0)}
+.study-ring:before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--paper);z-index:-1}
+.study-blocks{display:grid;gap:11px;font-size:.86rem}
+.study-blocks progress{display:block;margin:5px 0 0;height:6px}
+.study-blocks>div:nth-child(2) progress::-webkit-progress-value{background:#668ab6}
+.study-blocks>div:nth-child(3) progress::-webkit-progress-value{background:#9476c2}
+.study-blocks>div:nth-child(4) progress::-webkit-progress-value{background:#d3844b}
+.study-filters{margin:15px 0;flex-wrap:wrap}
+.study-filters select{width:auto;max-width:100%}
+.study-filters span{margin-left:auto}
+.study-row{display:grid;grid-template-columns:minmax(0,1fr) 90px 140px 62px 92px;gap:14px;align-items:center;text-align:center;padding:13px 20px;font-size:.9rem}
+.study-row+.study-row{border-top:1px solid var(--line)}
+.study-row>a:first-child,.study-head span:first-child{text-align:left;color:var(--ink);font-weight:600;text-decoration:none}
+.study-row .code{min-width:49px;text-align:center}
+.study-row label{justify-content:center}
+.study-row label span,.history-count span{display:none}
+.study-head{background:var(--rail);font-weight:600;font-size:.84rem}
+@media(max-width:1080px){
+  .study-overview{padding:19px;gap:20px}
+  .study-total{gap:14px}
+  .study-ring{width:82px;font-size:1.12rem}
+  .study-row{grid-template-columns:minmax(0,1fr) 74px 128px 42px 78px;padding-inline:12px;gap:8px}
+}
+@media(max-width:960px){
+  .study-overview{grid-template-columns:1fr}
+  .study-blocks{grid-template-columns:1fr 1fr;gap:14px 22px}
+  .study-editor{padding:15px}
+}
+@media(max-width:740px){
+  .study-row{grid-template-columns:1fr 1fr;gap:11px;padding:15px 16px}
+  .study-head{display:none}
+  .study-row>a:first-child{grid-column:1/-1}
+  .study-row label span,.history-count span{display:inline}
+  .study-row label,.history-count{justify-content:start;text-align:left}
+  .study-row>div{text-align:right}
+  .study-row small{display:inline;margin-left:6px}
+  .study-row>div b:after{content:" aciertos";font-weight:400}
+  .study-filters{gap:8px}
+  .study-filters select{width:100%}
+  .study-filters span{margin:0}
+  .study-editor label{width:100%;flex-wrap:wrap}
+}
+@media(max-width:550px){
+  .study-blocks{grid-template-columns:1fr}
+  .study-total h2{font-size:1.07rem}
+  .study-row>div small{display:block}
+  .study-row{font-size:.84rem}
+  .study-row select[data-level]{padding-inline:6px}
+  .study-editor label{justify-content:space-between;gap:6px;font-size:.85rem}
+  .study-editor label:first-child{justify-content:start;gap:10px}
+}

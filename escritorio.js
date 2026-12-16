@@ -3,7 +3,8 @@ const icons = {
   temario:'M12 6C8 3 5 4 2 4v15c3-1 6-1 10 1 4-2 7-2 10-1V4c-3 0-6-1-10 2v14',
   tests:'M9 5H5v16h14V5h-4M9 3h6v4H9zM8 13l3 3 5-6',
   practico:'M9 7V4h6v3M2 7h20v14H2zM2 12q10 4 20 0M12 13v3',
-  progreso:'M4 20V10m6 10V4m6 16v-7m5 7H2',
+  progreso:'M12 3a9 9 0 1 0 9 9M8 11l4 4 9-10',
+  estadisticas:'M4 20V10m6 10V4m6 16v-7m5 7H2',
   repaso:'M3 4v6h6M3 10a9 9 0 1 1 1 7M12 7v6l3 2',
   metodos:'m1 9 11-5 11 5-11 5zM5 11v6q7 5 14 0v-6m3-1v6',
   outside:'M14 3h7v7m0-7L10 14M9 5H3v16h16v-6',
@@ -113,7 +114,7 @@ function weekCard(days,today) {
     }).join('')}</div>
     <div class="split goal">Objetivo semanal <span><b>${answers}</b> / ${goal} preguntas</span></div>
     <progress aria-label="Objetivo de preguntas respondidas" value="${Math.min(answers,goal)}" max="${goal}"></progress>
-    <a class="text-link" href="#progreso">Ver estadísticas ${icon('arrow',16)}</a>
+    <a class="text-link" href="#estadisticas">Ver estadísticas ${icon('arrow',16)}</a>
   </section>`;
 }
 function dashboard() {
@@ -124,7 +125,7 @@ function dashboard() {
   const active=state.active;
   const due=reviewSchedule().due.size;
   const overview=[
-    ['temario','Temas practicados',Object.values(s.topics).filter(t=>t.right+t.wrong).length+' <small>/ '+program.length+'</small>'],
+    ['temario','Temas estudiados',program.filter(t=>topicStatus(t.id).studied).length+' <small>/ '+program.length+'</small>'],
     ['tests','Tests completados',state.history.length],
     ['target','Aciertos',s.answered?Math.round(s.correct*100/s.answered)+' %':'—'],
     ['fire','Racha actual',streak+' <small>'+(streak===1?'día':'días')+'</small>']
@@ -135,7 +136,7 @@ function dashboard() {
     <div class="actions"><a class="button primary" href="#${active?'sesion':'tests'}">${icon(active?'play':'plus',18)}${active?'Continuar test':'Crear test'}</a>
     <a class="button" href="#temario">${icon('temario',18)}Ver temario</a></div>
   </section>
-  <div class="overview">${overview.map(([symbol,label,value])=>`<a href="#${symbol==='temario'?'temario':'progreso'}" class="card"><span class="tile-icon">${icon(symbol,22)}</span><div><span>${label}</span><strong>${value}</strong></div></a>`).join('')}</div>
+  <div class="overview">${overview.map(([symbol,label,value])=>`<a href="#${symbol==='temario'?'progreso':'estadisticas'}" class="card"><span class="tile-icon">${icon(symbol,22)}</span><div><span>${label}</span><strong>${value}</strong></div></a>`).join('')}</div>
   ${active?`<div class="notice split"><span>${escapeHtml(active.label)} · ${active.items.filter(x=>x.selected!==null).length} de ${active.items.length} respondidas</span>${href('sesion','Continuar →','inline')}</div>`:''}
   ${due?`<div class="notice split"><span>Repaso espaciado · ${due} ${due===1?'pregunta pendiente':'preguntas pendientes'}</span>${href('tests/hoy','Preparar repaso →','inline')}</div>`:''}
   <div class="dashboard">

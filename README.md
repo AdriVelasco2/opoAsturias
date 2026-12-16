@@ -6,6 +6,10 @@ Abre index.html en un navegador o sirve la carpeta con un servidor HTTP estátic
 
 ## Estudio personal
 
+En cada ficha del **Temario** puedes marcar si has estudiado el tema y valorar tus conocimientos del 1 al 5. Ambos datos se guardan por separado en el navegador. El historial incluye los tests individuales y mixtos, con puntuación y corrección de las preguntas de ese tema. Excluye las reservas del simulacro.
+
+**Progreso** muestra el porcentaje de temas marcados como estudiados, el avance de cada bloque y las respuestas por tema. Puedes editar tus valoraciones desde esta vista y filtrar por bloque, estudio, nivel bajo o falta de práctica. **Estadísticas** mantiene el historial de tests completos.
+
 En **Inicio** puedes empezar con 20 preguntas aleatorias de teoría o cambiar la cantidad y el temario. El lápiz de «Mi semana» cambia la meta inicial de 100 respuestas semanales. La racha cuenta días consecutivos con al menos una respuesta computable en un test entregado. El temporizador de estudio es independiente del límite de un test.
 
 En **Tests y simulacros** pulsa «Quitar todos», despliega uno o varios bloques y selecciona los temas. «Guardar grupo de temas» permite reutilizar esa combinación también desde Inicio. Escribe una cantidad en «Otra» o selecciona «Todas». Si pides más de las disponibles, el contador muestra cuántas vas a recibir. El reparto por igual sortea una pregunta de cada tema en cada ronda hasta completar el test. Puedes desactivarlo para sortear sobre el conjunto. Si activas el límite de tiempo, el test se entrega al vencer el plazo aunque hayas salido de la pantalla. El simulacro conserva su formato fijo.
