@@ -1,0 +1,369 @@
+{
+ "id": "III-3",
+ "block": "III",
+ "label": "Sistemas y comunicaciones",
+ "title": "Redes de comunicaciones",
+ "points": [
+  "OSI y TCP/IP",
+  "IPv4, IPv6 y subredes",
+  "LAN, WAN y Wi-Fi",
+  "Ethernet, VLAN, encaminamiento y cableado"
+ ],
+ "tables": [
+  {
+   "concept": "Modelo OSI",
+   "pairs": [
+    [
+     "Física",
+     "transmisión de bits por el medio",
+     "señales eléctricas y ópticas"
+    ],
+    [
+     "Enlace",
+     "conmutación de tramas Ethernet",
+     "direcciones MAC"
+    ],
+    [
+     "Red",
+     "encaminamiento de paquetes IP",
+     "selección de rutas entre subredes"
+    ],
+    [
+     "Transporte",
+     "puertos TCP y UDP",
+     "entrega extremo a extremo con TCP"
+    ],
+    [
+     "Sesión",
+     "organización del diálogo",
+     "control de sesiones y puntos de sincronización"
+    ],
+    [
+     "Presentación",
+     "representación de los datos",
+     "conversión entre formatos y codificaciones"
+    ],
+    [
+     "Aplicación",
+     "servicios DNS y HTTP",
+     "protocolos directamente orientados a aplicaciones"
+    ]
+   ]
+  },
+  {
+   "concept": "Equipos",
+   "pairs": [
+    [
+     "Repetidor",
+     "regeneración de señal física",
+     "extensión de señal sin analizar tramas"
+    ],
+    [
+     "Hub Ethernet",
+     "concentrador multipuerto de capa física",
+     "repetición de señal a los demás puertos sin aprender MAC"
+    ],
+    [
+     "Switch de capa 2",
+     "conmutación por MAC",
+     "aprendizaje de direcciones de origen Ethernet"
+    ],
+    [
+     "Router",
+     "interconexión de redes IP",
+     "selección de siguiente salto por prefijo"
+    ],
+    [
+     "Punto de acceso",
+     "conexión de clientes Wi-Fi a la LAN",
+     "estación base de una WLAN en infraestructura"
+    ]
+   ]
+  },
+  {
+   "concept": "IPv6",
+   "pairs": [
+    [
+     "::1",
+     "bucle local IPv6",
+     "dirección IPv6 de prueba del propio nodo"
+    ],
+    [
+     "::",
+     "dirección no especificada IPv6",
+     "dirección de 128 bits a cero"
+    ],
+    [
+     "fe80::/10",
+     "prefijo de enlace local",
+     "rango link-local unicast IPv6"
+    ],
+    [
+     "ff00::/8",
+     "multidifusión IPv6",
+     "prefijo multicast de IPv6"
+    ],
+    [
+     "2001:db8::/32",
+     "prefijo IPv6 reservado a documentación",
+     "rango de ejemplos IPv6 del RFC 3849"
+    ]
+   ]
+  },
+  {
+   "concept": "Ethernet",
+   "pairs": [
+    [
+     "802.1Q",
+     "etiquetado de VLAN",
+     "identificación de LAN virtual en trama"
+    ],
+    [
+     "802.3",
+     "familia Ethernet cableada",
+     "estándar IEEE de Ethernet"
+    ],
+    [
+     "802.11",
+     "familia Wi-Fi",
+     "estándares IEEE de redes locales inalámbricas"
+    ],
+    [
+     "Puerto de acceso",
+     "conexión típica de terminal en una VLAN sin etiquetar",
+     "puerto de usuario con una VLAN de datos habitual"
+    ],
+    [
+     "Enlace troncal",
+     "transporte de múltiples VLAN",
+     "enlace entre switches con etiquetado de varias VLAN"
+    ]
+   ]
+  },
+  {
+   "concept": "Medios",
+   "pairs": [
+    [
+     "Fibra monomodo",
+     "núcleo óptico reducido de un modo",
+     "medio óptico habitual para grandes distancias"
+    ],
+    [
+     "Fibra multimodo",
+     "varios modos de propagación de luz",
+     "fibra con dispersión modal típica de enlaces cortos"
+    ],
+    [
+     "U/UTP",
+     "pares trenzados sin blindaje",
+     "cable de pares sin pantalla general ni individual"
+    ],
+    [
+     "Panel de parcheo",
+     "terminación pasiva de cableado estructurado",
+     "organización de tomas en armario mediante latiguillos"
+    ],
+    [
+     "Cable coaxial",
+     "conductor central rodeado por blindaje concéntrico",
+     "medio eléctrico de conductores con eje común"
+    ]
+   ]
+  }
+ ],
+ "programa": "Redes de comunicaciones. Medios de transmisión y equipos terminales, de interconexión y de conmutación. Modelos OSI y TCP/IP. Direccionamiento IPv4 e IPv6 y subredes. Redes LAN, WAN e inalámbricas. Ethernet, conmutación, segmentación mediante VLAN y encaminamiento. Cableado y elementos de distribución.",
+ "intro": [
+  [
+   "Modelos OSI y TCP/IP",
+   "El modelo OSI distingue física, enlace, red, transporte, sesión, presentación y aplicación. Sesión organiza el diálogo. Presentación trata representación, codificación y transformaciones. En el modelo TCP/IP habitual de cuatro capas las funciones superiores se agrupan en aplicación, seguidas de transporte, Internet y acceso a red.",
+   "Al enviar datos se añaden cabeceras de transporte y de red y se encapsula el paquete en una trama para el enlace. En el siguiente router se elimina la envoltura de enlace y se construye otra. Las direcciones IP de origen y destino suelen mantenerse salvo mecanismos como traducción. La dirección MAC de destino depende del siguiente salto.",
+   "En una consulta a un servidor remoto, la IP de destino es la del servidor y la MAC inicial de destino suele ser la de la puerta de enlace local. El host determina si el servidor es local comparando prefijos."
+  ],
+  [
+   "Equipos, topologías y alcance",
+   "Una LAN conecta equipos dentro de un entorno local. Una WAN enlaza redes distantes mediante infraestructura de transporte. La topología física describe enlaces y equipos. La lógica describe el movimiento de datos. Una estrella concentra los enlaces en un punto cuyo fallo puede afectar a todos los extremos.",
+   "Un switch aprende la MAC de origen y el puerto de entrada en cada VLAN. Para una MAC conocida reenvía al puerto apropiado. Para destino unicast desconocido difunde por los puertos de esa VLAN que corresponda salvo el de entrada. Un router separa dominios de difusión y elige ruta por coincidencia de prefijo más largo.",
+   "Puerta de enlace",
+   "Siguiente salto usado para destinos sin ruta más específica. Debe ser alcanzable por la interfaz seleccionada.",
+   "Si coinciden una ruta por defecto, otra a 10.0.0.0/8 y una a 10.3.4.0/24, el destino 10.3.4.8 utiliza la /24. Una ruta más específica prevalece antes de comparar métricas entre rutas equivalentes."
+  ],
+  [
+   "Direccionamiento IPv6",
+   "IPv6 utiliza 128 bits representados en ocho grupos hexadecimales. Se omiten ceros iniciales y puede comprimirse una única secuencia de grupos nulos mediante el símbolo ::. La longitud de prefijo identifica los bits de red. Una LAN con autoconfiguración habitual utiliza /64.",
+   "Unicast identifica una interfaz, multicast un conjunto receptor y anycast permite alcanzar una de varias interfaces según el encaminamiento. IPv6 prescinde de broadcast. El descubrimiento de vecinos usa ICMPv6 y permite resolver direcciones de enlace, localizar routers y detectar vecinos. En IPv4 la resolución local utiliza ARP.",
+   "2001:0db8:0000:0000:0000:0000:0000:0007 se abrevia como 2001:db8::7. Dentro de un prefijo /48 caben 65.536 prefijos /64 porque se pueden variar 16 bits adicionales."
+  ],
+  [
+   "Ethernet, VLAN y redes inalámbricas",
+   "Ethernet transporta tramas con direcciones de enlace y comprobación de errores mediante FCS. En enlaces conmutados de dúplex completo no se necesita competir por el medio como en Ethernet compartida clásica. Una VLAN delimita un dominio lógico de difusión sobre la infraestructura física.",
+   "Un puerto de acceso conecta habitualmente un terminal a una VLAN. Un troncal transporta varias con etiquetas 802.1Q y las excepciones configuradas. Para comunicar VLAN se requiere encaminamiento y una política de acceso. En Wi-Fi las estaciones comparten tiempo de radio y el acceso al medio se basa en evitar colisiones.",
+   "SSID",
+   "Nombre de red inalámbrica. Diferentes puntos de acceso pueden anunciar el mismo SSID. La identidad del punto concreto se distingue mediante el BSSID.",
+   "Separar personal e invitados por SSID exige comprobar además su asignación a redes, direccionamiento y reglas de comunicación. El nombre mostrado al usuario no garantiza aislamiento."
+  ],
+  [
+   "Medios y distribución de cableado",
+   "La elección depende de distancia, velocidad, interferencias, entorno y alimentación. El cobre de pares trenzados facilita alimentación PoE para equipos compatibles. La fibra transmite luz y evita interferencias electromagnéticas en el trayecto. Se comprueban transceptores, tipo de fibra y conectores de ambos extremos.",
+   "En cableado estructurado se distingue el enlace permanente del canal completo con latiguillos. Para muchos canales Ethernet de cobre de edificio se proyectan hasta 90 metros de enlace permanente y 100 de canal según categoría y aplicación. El distribuidor conecta tomas mediante paneles y electrónica activa.",
+   "Para una sede con dos plantas se documenta el itinerario toma, cable horizontal, panel, latiguillo, puerto de switch y VLAN. Si una toma falla, esa trazabilidad permite comprobar cada tramo sin reasignar puertos a ciegas."
+  ],
+  [
+   "Cálculo IPv4 y división en subredes",
+   "Se dispone de 192.0.2.0/24 y se necesitan cuatro redes iguales. Dos bits adicionales generan cuatro combinaciones. El nuevo prefijo /26 deja seis bits para host. La máscara es 255.255.255.192 y el salto es 256 menos 192, igual a 64.",
+   "Las redes empiezan en .0, .64, .128 y .192. Sus direcciones de difusión terminan en .63, .127, .191 y .255. Cada bloque tiene 64 direcciones y 62 hosts convencionales al reservar red y difusión. Esta regla admite excepciones como los enlaces punto a punto /31.",
+   "Localización de un equipo",
+   "La dirección 192.0.2.130 está entre .128 y .191. El intervalo asignable es .129 a .190. Una puerta de enlace posible es .129 si está reservada y configurada. El destino .65 pertenece a otra subred y requiere ruta.",
+   "Se verifica mediante AND binario. El último octeto de 130 es 10000010 y el de la máscara es 11000000. La intersección da 10000000, equivalente a 128. Los tres primeros octetos se conservan."
+  ]
+ ],
+ "extras": [
+  [
+   "Transporte orientado a conexión y datagramas",
+   "TCP entrega un flujo de bytes ordenado y utiliza números de secuencia, confirmaciones y retransmisiones. La aplicación debe delimitar sus propios mensajes. UDP conserva el límite de cada datagrama y no incluye garantías de entrega ni orden. Un protocolo de aplicación puede añadir sus propias garantías sobre UDP. Los puertos permiten distinguir servicios dentro del mismo equipo."
+  ],
+  [
+   "Elección del siguiente salto",
+   "El equipo consulta su tabla de rutas. Si el destino está en el enlace local, busca la dirección física del propio destino. Si está en una red remota, necesita la del siguiente router. Entre rutas coincidentes se prefiere la de prefijo más largo. Una ruta por defecto cubre destinos sin entrada más específica."
+  ],
+  [
+   "Abreviación y prefijos",
+   "2001:0db8:0000:0000:0000:0000:0000:0034 se escribe 2001:db8::34. Los ceros iniciales se omiten dentro de cada grupo y solo se puede comprimir una serie de grupos con doble dos puntos. Dividir un prefijo /48 en redes /64 reserva 16 bits para numerarlas, con 65.536 combinaciones posibles."
+  ],
+  [
+   "Cobertura y capacidad inalámbrica",
+   "Un terminal puede recibir una señal intensa y sufrir esperas si muchas estaciones ocupan el mismo canal. Se analiza cobertura, ocupación y número de clientes por punto de acceso. Añadir puntos sin planificar los canales puede aumentar la contención. Al desplazarse entre plantas, el terminal puede cambiar de punto de acceso manteniendo el nombre de red."
+  ],
+  [
+   "Trazado físico de un puesto",
+   "Desde el terminal se sigue el latiguillo hasta la toma, el cable horizontal hasta el panel del armario y otro latiguillo hasta el conmutador. El panel facilita reorganizar conexiones sin modificar el tendido fijo. Se documentan identificador de toma, puerto de panel, puerto de equipo, VLAN y velocidad negociada."
+  ]
+ ],
+ "case": [
+  "Bloques 1 y 2",
+  "192.0.2.0/26 admite de .1 a .62. La red 192.0.2.64/26 admite de .65 a .126. Las difusiones son .63 y .127.",
+  "Bloques 3 y 4",
+  "192.0.2.128/26 admite de .129 a .190. La red 192.0.2.192/26 admite de .193 a .254. Las difusiones son .191 y .255.",
+  "Capacidad total",
+  "4 × 62 = 248 direcciones de host convencionales. Si cada red reserva una para el router, quedan 244 para otros equipos."
+ ],
+ "body": [
+  [
+   "IPv4 desde los bits hasta la ruta",
+   [
+    "+Dividir una dirección",
+    ":IPv4 utiliza 32 bits. El prefijo indica los bits de red contiguos desde la izquierda. Los demás son bits de host. La dirección de red se obtiene con AND entre dirección y máscara. La difusión dirigida convencional conserva el prefijo y pone los bits de host a uno. En una subred ordinaria se reservan ambos extremos. Un /32 identifica una sola dirección y un /31 permite usar las dos en enlaces punto a punto compatibles.",
+    ":Para 172.20.77.146/20 la máscara contiene dos octetos completos y cuatro unos en el tercero, 255.255.240.0. El salto en ese octeto es 16. Los múltiplos que rodean 77 son 64 y 80. La red es 172.20.64.0 y el último valor antes de la siguiente red es 172.20.79.255. Con doce bits de host hay 4.096 direcciones y 4.094 asignables convencionalmente.",
+    "+Direcciones especiales",
+    ":Los intervalos privados son 10.0.0.0/8, 172.16.0.0/12 y 192.168.0.0/16. El segundo termina en 172.31.255.255. La red de bucle local es 127.0.0.0/8. Las direcciones de enlace local IPv4 pertenecen a 169.254.0.0/16. Una dirección de ese tipo en un puesto que debería obtener concesión corporativa orienta a revisar DHCP y enlace. Una ruta 0.0.0.0/0 coincide con cualquier destino y es la menos específica.",
+    "+Máscara variable",
+    ":Hay que dividir 192.0.2.0/24 para oficinas de 100, 50, 25 y 10 equipos, contando la puerta de enlace dentro de las necesidades. Se empieza por la mayor. Para 100 se requieren siete bits porque con seis solo caben 62. Se asigna .0/25, hosts .1 a .126 y difusión .127. Para 50 se asigna .128/26, hosts .129 a .190 y difusión .191.",
+    ":Para 25 sirve .192/27, hosts .193 a .222 y difusión .223. Para 10 sirve .224/28, hosts .225 a .238 y difusión .239. Queda .240/28 completo. Los bloques ocupan 128 + 64 + 32 + 16 = 240 direcciones. Las fronteras se alinean con el tamaño de cada bloque. Asignar .200/27 como si fuera el comienzo de otra red solaparía el bloque que empieza en .192."
+   ]
+  ],
+  [
+   "Seguir una trama entre dos sedes",
+   [
+    "+Enlace local",
+    ":El equipo A, 192.0.2.10/25, quiere comunicarse con B, 192.0.2.40/25. Su tabla indica conexión directa. Si falta la asociación de dirección IPv4 y MAC, ARP solicita en la red local quién posee la IP de B. El propietario responde y A puede dirigir la trama a su MAC. El conmutador aprende direcciones observando los orígenes, mientras el terminal mantiene su caché de vecinos.",
+    "+Otra red",
+    ":Para llegar a 192.0.2.150, A elige su puerta de enlace .1 si no hay ruta más específica. El primer destino de enlace es la MAC del router. El destino IP sigue siendo .150. El router reduce TTL, consulta la tabla y prepara una trama en la red siguiente. Si no existe camino de retorno, la solicitud puede llegar sin que el origen reciba la respuesta.",
+    ":Una ruta conectada 192.0.2.128/26 es más específica que 192.0.2.0/24 y ambas lo son más que la ruta por defecto. Primero se determina el prefijo coincidente más largo entre las rutas instaladas. Para resumir .0/25 y .128/25 se puede anunciar el /24 que comprende ambas si la topología lo permite. Bloques contiguos pero mal alineados no admiten siempre un resumen exacto.",
+    "+Conmutación y difusión",
+    ":Un repetidor regenera señales. Un concentrador clásico comparte el dominio de colisión. Un puente o switch separa segmentos y toma decisiones de enlace. En Ethernet conmutada de dúplex completo no se producen colisiones normales del medio compartido. El dominio de difusión se mantiene dentro de la VLAN. Un router separa esos dominios.",
+    ":Una trama Ethernet incluye MAC de destino y origen, identificación de protocolo o longitud, datos y comprobación FCS. La etiqueta 802.1Q permite transportar varias VLAN por enlaces compartidos. Una trama ordinaria sin etiqueta tiene como referencia habitual 1.518 bytes máximos desde destino hasta FCS con una carga de 1.500. Una etiqueta añade cuatro bytes. El preámbulo y la separación entre tramas no forman parte de ese recuento."
+   ]
+  ],
+  [
+   "IPv6, medios y diseño de acceso",
+   [
+    "+Tipos de entrega",
+    ":IPv6 identifica interfaces con 128 bits. Unicast dirige a una interfaz. Multicast a un grupo y anycast a una de las interfaces que comparten dirección según el encaminamiento. IPv6 no utiliza broadcast. El descubrimiento de vecinos usa mensajes ICMPv6 para resolver direcciones de enlace, localizar routers y comprobar vecinos. En una dirección de enlace local puede ser necesario identificar la interfaz porque el mismo prefijo se repite en enlaces diferentes.",
+    ":Los anuncios de router proporcionan información de prefijo y puerta de enlace. En autoconfiguración sin estado el equipo construye su dirección con la información anunciada y comprueba duplicidad. DHCPv6 puede aportar dirección u otros parámetros según configuración. No debe suponerse que desempeña todas las funciones del DHCP de IPv4. En doble pila cada protocolo tiene rutas y registros de nombre propios.",
+    "+Medios físicos",
+    ":En par trenzado el trenzado ayuda a reducir interferencias. La categoría se relaciona con las prestaciones del canal. En cableado estructurado de cobre para Ethernet son habituales 90 metros de enlace permanente y hasta 100 metros de canal incluidos latiguillos en las aplicaciones previstas. La longitud admisible depende del estándar y de la calidad de instalación. PoE puede suministrar energía a teléfonos y puntos de acceso y requiere dimensionar la potencia total del conmutador.",
+    ":La fibra multimodo se utiliza a menudo en tramos internos. La monomodo permite mayores distancias con transceptores adecuados. Se comprueban tipo de fibra, conector, longitud de onda, presupuesto óptico y velocidad. Un panel de parcheo organiza terminaciones y permite cambios de conexión. Un switch realiza conmutación activa. Un armario puede alojar ambos y equipos de alimentación.",
+    "+Red inalámbrica",
+    ":Un punto de acceso enlaza estaciones con la red de distribución. Las bandas de 2,4, 5 y 6 GHz presentan capacidades y condiciones de uso diferentes. Una banda disponible requiere compatibilidad del equipo y autorización regulatoria. El canal más ancho puede ofrecer mayor tasa física y dejar menos canales independientes. El rendimiento útil depende de distancia, obstáculos, interferencias y estaciones activas. La tasa negociada no equivale al caudal sostenido de aplicación."
+   ]
+  ],
+  [
+   "Diseño de una oficina con varias VLAN",
+   [
+    "+Plan de direccionamiento",
+    ":Una sede necesita separar 45 puestos administrativos, 18 dispositivos de voz y 10 impresoras. Se reserva una dirección de puerta de enlace adicional por grupo. Un /26 ofrece 62 direcciones convencionales. Un /27 ofrece 30 y un /28 ofrece 14. Las tres redes pueden situarse en 10.40.8.0/25 sin solaparse usando tamaños variables.",
+    ":Para datos se usa 10.40.8.0/26, puerta .1, equipos .2 a .62 y difusión .63. Para voz se usa 10.40.8.64/27, puerta .65, equipos .66 a .94 y difusión .95. Para impresoras se usa 10.40.8.96/28, puerta .97, equipos .98 a .110 y difusión .111. Queda .112/28 para crecimiento. El último segmento tiene tres direcciones libres después de asignar sus diez equipos y el router.",
+    "+Separación lógica",
+    ":Los identificadores VLAN pueden ser 10, 20 y 30. Su número no se deduce de la dirección IP. Los puertos de terminal clasifican el tráfico en la VLAN correspondiente. Entre equipos de distribución se transportan varias VLAN mediante un enlace troncal. Cada segmento tiene una interfaz de encaminamiento y un ámbito DHCP coherente. Si se centraliza DHCP, se prevé la retransmisión desde las redes donde no reside el servidor.",
+    "+Camino de un trabajo de impresión",
+    ":El puesto .18 compara su dirección y .100 con máscara /26. La red local da .0 y el destino cae fuera de ella. El puesto dirige la trama a la puerta .1. El router elige .96/28 y entrega en la VLAN de impresión de acuerdo con la política autorizada. Para la respuesta, la impresora .100 usa .97 al comprobar que .18 está fuera de su /28.",
+    ":Si por error la impresora tiene /24, intentará localizar a .18 como vecino del mismo segmento. La petición puede llegar y la respuesta no encontrar camino. El diagnóstico exige revisar ambos extremos. Un equipo con dirección dentro del intervalo correcto puede estar mal configurado por una máscara errónea.",
+    "+Conmutación redundante",
+    ":Dos enlaces físicos paralelos sin un mecanismo de control pueden crear un bucle de nivel de enlace. Los protocolos de árbol de expansión permiten conservar redundancia manteniendo una topología lógica sin ciclos. La agregación de enlaces reúne varios enlaces físicos compatibles en uno lógico. Su capacidad total puede repartirse entre varios flujos y no tiene por qué multiplicar la velocidad de una sola transferencia."
+   ]
+  ],
+  [
+   "Reconocer tecnologías de red",
+   [
+    "+Familia IEEE 802",
+    ":802.3 identifica Ethernet y 802.11 corresponde a redes locales inalámbricas. Wi-Fi 4 se asocia a 802.11n, Wi-Fi 5 a 802.11ac, Wi-Fi 6 a 802.11ax y Wi-Fi 7 a 802.11be. Wi-Fi 6E extiende Wi-Fi 6 a la banda de 6 GHz cuando se permite su uso. No se debe identificar el número de generación con la frecuencia.",
+    "+Del protocolo al nivel",
+    ":HTTP, FTP, SMTP y DNS realizan funciones de aplicación. TCP y UDP proporcionan transporte. IP encamina entre redes. Ethernet y Wi-Fi definen funciones de enlace y físicas. ARP obtiene en IPv4 una dirección de enlace del vecino local. Si el destino es remoto se busca la MAC del siguiente salto. IPv6 utiliza descubrimiento de vecinos en lugar de ARP.",
+    "+Forma de la red",
+    ":En estrella cada terminal tiene un enlace hacia un punto central. Un fallo de una rama puede aislar un solo terminal. Si cae el centro sin redundancia, el impacto alcanza al conjunto. En malla existen rutas alternativas. En un bus se comparte el medio común y en un anillo los enlaces forman un recorrido cerrado. La forma del cableado y la circulación lógica de la información pueden ser distintas."
+   ]
+  ],
+  [
+   "Aplicación al sector público · ENS",
+   [
+    "!Anexo II del RD 311/2022 · Selección de medidas relacionadas con este tema. El apartado de aplicación de cada medida indica los refuerzos exigidos según la categoría o el nivel. La mera descripción de un refuerzo no lo convierte en obligatorio para todos los sistemas.",
+    "+4.1.2 Arquitectura de seguridad [op.pl.2].",
+    "-La seguridad del sistema será objeto de un planteamiento integral detallando, al menos, los siguientes aspectos:",
+    "-– [op.pl.2.1] Documentación de las instalaciones, incluyendo áreas y puntos de acceso.",
+    "-– [op.pl.2.2] Documentación del sistema, incluyendo equipos, redes internas y conexiones al exterior, y puntos de acceso al sistema (puestos de trabajo y consolas de administración).",
+    "-– [op.pl.2.3] Esquema de líneas de defensa, incluyendo puntos de interconexión a otros sistemas o a otras redes (en especial, si se trata de internet o redes públicas en general); cortafuegos, DMZ, etc.; y la utilización de tecnologías diferentes para prevenir vulnerabilidades que pudieran perforar simultáneamente varias líneas de defensa.",
+    "-– [op.pl.2.4] Sistema de identificación y autenticación de usuarios, incluyendo el uso de claves concertadas, contraseñas, tarjetas de identificación, biometría, u otras de naturaleza análoga, y el uso de ficheros o directorios para autenticar al usuario y determinar sus derechos de acceso.",
+    "!Refuerzo R1-Sistema de gestión.",
+    "-[op.pl.2.r1.1] Sistema de gestión, relativo a la planificación, organización y control de los recursos relativos a la seguridad de la información.",
+    "!Refuerzo R2-Sistema de gestión de la seguridad con mejora continua.",
+    "-[op.pl.2.r2.1] Sistema de gestión de la seguridad de la información, con actualización y aprobación periódica.",
+    "!Refuerzo R3-Validación de datos.",
+    "-[op.pl.2.r3.1] Controles técnicos internos, incluyendo la validación de datos de entrada, salida y datos intermedios.",
+    "!Aplicación de la medida.",
+    "-– Categoría BÁSICA: op.pl.2.",
+    "-– Categoría MEDIA: op.pl.2 + R1.",
+    "-– Categoría ALTA: op.pl.2 + R1 + R2 + R3.",
+    "+5.4.1 Perímetro seguro [mp.com.1].",
+    "-– [mp.com.1.1] Se dispondrá de un sistema de protección perimetral que separe la red interna del exterior. Todo el tráfico deberá atravesar dicho sistema.",
+    "-– [mp.com.1.2] Todos los flujos de información a través del perímetro deben estar autorizados previamente.",
+    "-La Instrucción Técnica de Seguridad de Interconexión de Sistemas de Información determinará los requisitos establecidos en el perímetro que han de cumplir todos los componentes del sistema en función de la categoría.",
+    "!Aplicación de la medida.",
+    "-– Categoría BÁSICA: mp.com.1.",
+    "-– Categoría MEDIA: mp.com.1.",
+    "-– Categoría ALTA: mp.com.1.",
+    "+5.4.4 Separación de flujos de información en la red [mp.com.4].",
+    "-La segmentación acota el acceso a la información y, consiguientemente, la propagación de los incidentes de seguridad, que quedan restringidos al entorno donde ocurren.",
+    "-Cuando la transmisión de información por la red se restringe a ciertos segmentos, se acota el acceso a la información y los incidentes de seguridad quedan encapsulados en su segmento.",
+    "-Los flujos de información se separarán en segmentos de forma que:",
+    "-– [mp.com.4.1] El tráfico por la red se segregará para que cada equipo solamente tenga acceso a la información que necesita.",
+    "-– [mp.com.4.2] Si se emplean comunicaciones inalámbricas, será en un segmento separado.",
+    "!Refuerzo R1-Segmentación lógica básica.",
+    "-– [mp.com.4.r1.1] Los segmentos de red se implementarán por medio de redes de área local virtuales (Virtual Local Area Network, VLAN).",
+    "-– [mp.com.4.r1.2] La red que conforma el sistema deberá segregarse en distintas subredes contemplando como mínimo:",
+    "-• Usuarios.",
+    "-• Servicios.",
+    "-• Administración.",
+    "!Refuerzo R2-Segmentación lógica avanzada.",
+    "-– [mp.com.4.r2.1] Los segmentos de red se implementarán por medio de redes privadas virtuales (Virtual Private Network, VPN).",
+    "!Refuerzo R3-Segmentación física.",
+    "-– [mp.com.4.r3.1] Los segmentos de red se implementarán con medios físicos separados.",
+    "!Refuerzo R4-Puntos de interconexión.",
+    "-– [mp.com.4.r4.1] Control de entrada de los usuarios que llegan a cada segmento y control de entrada y salida de la información disponible en cada segmento.",
+    "-– [mp.com.4.r4.2] El punto de interconexión estará particularmente asegurado, mantenido y monitorizado, (como en [mp.com.1]).",
+    "!Aplicación de la medida.",
+    "-– Categoría BÁSICA: no aplica.",
+    "-– Categoría MEDIA: mp.com.4+ [R1o R2 o R3].",
+    "-– Categoría ALTA: mp.com.4+[R2 o R3] + R4."
+   ]
+  ]
+ ]
+}

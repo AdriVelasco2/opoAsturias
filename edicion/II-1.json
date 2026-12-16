@@ -1,0 +1,325 @@
+{
+ "id": "II-1",
+ "block": "II",
+ "label": "Desarrollo de sistemas",
+ "title": "Modelado y diseño de bases de datos",
+ "points": [
+  "Entidades y cardinalidades",
+  "diseño lógico y físico",
+  "modelo relacional, claves, restricciones y normalización"
+ ],
+ "tables": [
+  {
+   "concept": "Modelo conceptual",
+   "pairs": [
+    [
+     "Entidad",
+     "objeto de interés del dominio",
+     "tipo de elemento representado por Cliente"
+    ],
+    [
+     "Atributo",
+     "propiedad de una entidad",
+     "campo fecha de nacimiento de Persona"
+    ],
+    [
+     "Relación entre entidades",
+     "asociación entre tipos de entidad",
+     "vínculo TrabajaEn entre Persona y Oficina"
+    ],
+    [
+     "Cardinalidad máxima",
+     "límite superior de participaciones",
+     "distinción entre uno y muchos"
+    ],
+    [
+     "Participación mínima",
+     "mínimo de asociaciones exigidas",
+     "distinción entre participación opcional y obligatoria"
+    ]
+   ]
+  },
+  {
+   "concept": "Claves",
+   "pairs": [
+    [
+     "Superclave",
+     "conjunto identificador sin exigir minimalidad",
+     "identificador que puede incluir columnas redundantes"
+    ],
+    [
+     "Clave candidata",
+     "superclave mínima",
+     "identificador del que no se puede retirar ningún atributo"
+    ],
+    [
+     "Clave primaria",
+     "candidata elegida como principal",
+     "identificador principal declarado con PRIMARY KEY"
+    ],
+    [
+     "Clave alternativa",
+     "candidata descartada como primaria",
+     "identificador mínimo secundario"
+    ],
+    [
+     "Clave foránea",
+     "referencia a una clave de otra relación o la misma",
+     "mecanismo de integridad referencial"
+    ]
+   ]
+  },
+  {
+   "concept": "Restricciones SQL",
+   "pairs": [
+    [
+     "NOT NULL",
+     "obligatoriedad de dato",
+     "rechazo explícito de ausencias en una columna"
+    ],
+    [
+     "UNIQUE",
+     "unicidad sin designar clave principal",
+     "evitar duplicados de correos informados"
+    ],
+    [
+     "CHECK",
+     "condición lógica local",
+     "exigir un importe positivo mediante predicado"
+    ],
+    [
+     "ON DELETE CASCADE",
+     "borrado propagado",
+     "eliminar hijos al borrar padre"
+    ],
+    [
+     "ON DELETE SET NULL",
+     "anulación de referencia al eliminar padre",
+     "conservar hijos sin asociación tras borrado"
+    ]
+   ]
+  },
+  {
+   "concept": "Normalización",
+   "pairs": [
+    [
+     "Primera forma normal",
+     "atomicidad en dominios elegidos",
+     "eliminación de grupos repetitivos"
+    ],
+    [
+     "Segunda forma normal",
+     "eliminación de dependencias parciales de no primos",
+     "dependencia completa de no primos respecto de cada clave candidata"
+    ],
+    [
+     "Tercera forma normal",
+     "para cada dependencia no trivial de atributo único, determinante superclave o destino primo",
+     "eliminación clásica de dependencias transitivas de no primos vía no clave"
+    ],
+    [
+     "Boyce-Codd",
+     "todo determinante no trivial es superclave",
+     "exigencia más estricta que tercera forma para determinantes"
+    ],
+    [
+     "Descomposición sin pérdida",
+     "recuperación exacta mediante reunión natural",
+     "recomposición sin tuplas espurias"
+    ]
+   ]
+  },
+  {
+   "concept": "Diseño",
+   "pairs": [
+    [
+     "Diseño conceptual",
+     "modelo de negocio independiente del gestor",
+     "diagrama inicial de entidades"
+    ],
+    [
+     "Diseño lógico",
+     "traducción a esquemas relacionales",
+     "definir tablas y claves sin decidir almacenamiento"
+    ],
+    [
+     "Diseño físico",
+     "selección de índices y almacenamiento",
+     "particionado físico para mejorar acceso"
+    ],
+    [
+     "Tabla puente",
+     "resolución relacional de muchos a muchos",
+     "tabla de matriculaciones entre alumnos y cursos"
+    ],
+    [
+     "Entidad débil",
+     "dependencia identificativa del propietario",
+     "línea numerada dentro de un pedido"
+    ]
+   ]
+  }
+ ],
+ "programa": "Modelado de datos, metodologías y reglas. Entidades, atributos, relaciones y cardinalidades. Diseño lógico y físico de bases de datos. Modelo relacional, claves, restricciones, integridad referencial y normalización.",
+ "intro": [
+  [
+   "Modelado de datos",
+   "El diseño comienza con reglas del dominio que deben mantenerse aunque cambie la aplicación. En una oficina, cada expediente pertenece a una unidad y cada unidad puede gestionar varios expedientes. El modelo conceptual representa los objetos y sus asociaciones antes de elegir tablas o tipos de almacenamiento.",
+   "Para cada extremo se anotan mínimo y máximo. Una oficina puede tener de cero a muchos expedientes. Cada expediente tiene exactamente una oficina. En una relación de uno a muchos la clave foránea suele ir en el lado muchos. Si la participación es obligatoria, se impide que esa referencia quede vacía.",
+   "Si un expediente cambia de unidad y hay que conocer el historial, un único campo con la oficina actual pierde información. Se crea una entidad Asignación con expediente, oficina e intervalo de vigencia."
+  ],
+  [
+   "El modelo relacional",
+   "Una relación se representa como una tabla. Una tupla corresponde a una fila y un atributo a una columna con un dominio de valores. El grado cuenta atributos y la cardinalidad de la relación cuenta tuplas. El orden de presentación de las filas requiere una ordenación explícita de la consulta.",
+   "Una clave candidata identifica de modo único sin atributos sobrantes. Puede ser compuesta. Si se introduce un identificador artificial, siguen siendo necesarias las restricciones de unicidad que expresan reglas del negocio. La referencia externa puede apuntar a la misma tabla, como en una jerarquía de unidades.",
+   "Dependencia funcional",
+   "X determina Y cuando dos filas que coinciden en X siempre coinciden en Y. La dependencia procede de la regla del dominio, no de una muestra pequeña.",
+   "En una oficina los expedientes se numeran cada año. La pareja año y número se repite en otras oficinas. Una clave natural adecuada puede ser la terna oficina, año y número."
+  ],
+  [
+   "Integridad y restricciones",
+   "La integridad de entidad exige que la clave primaria sea única y sus componentes no sean nulos. La integridad referencial exige que una referencia informada encuentre una clave válida en destino. La integridad de dominio limita tipo, formato y valores admisibles.",
+   "Al borrar un padre se puede impedir la operación, propagar el borrado o anular la referencia si es opcional. Se elige según el ciclo de vida de los datos. Una restricción CHECK admite en SQL el resultado desconocido. Para exigir un importe positivo y presente se combina NOT NULL con CHECK (importe > 0).",
+   "Si una oficina deja de funcionar, borrar en cascada sus expedientes puede destruir información que debe conservarse. Marcarla como inactiva y bloquear nuevas asignaciones mantiene la historia."
+  ],
+  [
+   "Normalización y anomalías",
+   "Considérese Matrícula(alumno, curso, nombreAlumno, nombreCurso, profesor, despacho, nota). La clave es alumno y curso. El nombre del alumno depende de una parte de la clave y los datos del curso de la otra. Repetirlos dificulta las altas y puede dejar versiones contradictorias tras una modificación.",
+   "Se crean Alumno, Curso y Matrícula. La nota depende de la pareja completa. Si cada curso tiene un profesor y el despacho depende solo de este, se separa Profesor con su despacho para evitar la dependencia transitiva. Se comprueba que las reuniones reconstruyan los datos y que se puedan mantener las dependencias.",
+   "Anomalía de borrado",
+   "Al borrar la única matrícula de un curso se perderían también los datos del curso si solo existieran en la tabla inicial.",
+   "Tras descomponer, un alumno puede existir sin matricularse y puede corregirse el nombre de un curso una sola vez. La nota sigue asociada al par alumno y curso."
+  ],
+  [
+   "Del esquema a la implementación",
+   "En una relación uno a uno puede colocarse una clave foránea única en la entidad dependiente. Para muchos a muchos se crea una relación intermedia que conserva los atributos del vínculo. Una entidad débil necesita la clave de su propietaria y un discriminante propio.",
+   "El diseño físico considera cardinalidad esperada, distribución, consultas, coste de escritura y mantenimiento. Un índice compuesto en oficina y fecha facilita búsquedas por oficina e intervalo temporal. El orden de columnas importa. La desnormalización requiere medir el beneficio y controlar la consistencia de las copias.",
+   "Un catálogo de estados y una referencia desde Expediente evitan descripciones repetidas. Si el catálogo es estable y mínimo también puede convenir una restricción de dominio. El diseño elegido debe permitir los cambios previstos."
+  ],
+  [
+   "Archivo de actuaciones",
+   "Un expediente tiene varias actuaciones. Cada actuación la firma un técnico. Un técnico puede intervenir en muchos expedientes. Se necesita conservar fecha, orden, autor y texto. El número de actuación solo es único dentro del expediente.",
+   "Se definen Expediente(id, oficina, alta), Técnico(id, nombre) y Actuación(expediente, número, técnico, fecha, texto). La pareja expediente y número identifica la actuación. Las referencias a expediente y técnico son obligatorias. Se exige número positivo y se conserva la identidad histórica del autor.",
+   "Validación del modelo",
+   "Se insertan dos actuaciones número 1 para expedientes distintos y se aceptan. Repetir la primera pareja debe fallar. Un técnico inexistente debe producir error referencial. El índice por técnico y fecha se evalúa con la búsqueda de actividad mensual.",
+   "El modelo conserva la relación de muchos a muchos a través de cada actuación. Un técnico puede intervenir varias veces en el mismo expediente porque la clave incluye el número de la actuación."
+  ]
+ ],
+ "extras": [
+  [
+   "Del enunciado al diagrama",
+   "Se extraen primero los objetos que tienen identidad propia y después los hechos que los vinculan. Para cada relación se leen ambos sentidos. Una oficina puede tener cero o muchos expedientes y cada expediente corresponde a una oficina. La participación opcional de la oficina permite registrarla antes de recibir su primer expediente."
+  ],
+  [
+   "Transformar relaciones en tablas",
+   "En una relación 1 a N, la clave de la entidad del lado uno se coloca como referencia en el lado muchos. En una 1 a 1 se puede exigir unicidad sobre esa referencia. En una N a M se introduce una tabla intermedia que conserva las dos referencias y los atributos de la asociación, como la fecha de adscripción."
+  ],
+  [
+   "Efectos de borrar una fila padre",
+   "Restringir el borrado evita eliminar una oficina que conserva expedientes. La acción en cascada elimina filas relacionadas y debe corresponder al ciclo de vida real de los datos. Establecer nulo conserva la fila hija sin vínculo, lo cual requiere una columna que admita ese valor. La política se decide antes de cargar información."
+  ],
+  [
+   "Una descomposición que pierde información",
+   "Se registran envíos (A, libro, norte) y (B, libro, sur). Si se guardan por separado (oficina, producto) y (producto, zona), al unir por producto aparecerán también A con sur y B con norte. Esas dos combinaciones son falsas. Conservar un identificador de envío en ambas proyecciones permite reconstruir la asociación correcta."
+  ],
+  [
+   "Comprobar el diseño físico",
+   "La consulta más frecuente pide expedientes de una oficina en un intervalo de fechas. Un índice compuesto por oficina y fecha puede localizar primero la oficina y recorrer después el intervalo. Una consulta solo por fecha podría aprovecharlo peor. Se compara el plan de ejecución con datos representativos y se mide también el coste de las altas."
+  ]
+ ],
+ "case": [
+  "Expediente 8, acto 1",
+  "Se acepta si existen tanto el expediente 8 como el técnico indicado y se cumplen las demás restricciones.",
+  "Expediente 8, acto 2",
+  "Puede repetir técnico. Declarar única la pareja de expediente y técnico impediría registrar esta intervención legítima.",
+  "Expediente 9, acto 1",
+  "La numeración se reinicia para el 9. Sustituir la clave compuesta por una artificial obliga a conservar la unicidad original."
+ ],
+ "body": [
+  [
+   "Del requisito al modelo conceptual",
+   [
+    "+Objetos, hechos y reglas",
+    ":Un ayuntamiento quiere registrar quién ocupa cada puesto, desde qué fecha y con qué porcentaje de dedicación. Persona y Puesto tienen identidad propia. Dedicación y fecha de inicio dependen de la asignación y pertenecen a la relación. Si una persona vuelve a ocupar el mismo puesto, la pareja de identificadores se repite. Para conservar historia se añade fecha de inicio o un identificador de asignación, junto a restricciones que eviten duplicados de negocio.",
+    ":La cardinalidad se lee en ambas direcciones. Una persona puede tener cero o varias asignaciones a lo largo de su vida laboral. Cada asignación tiene exactamente una persona y un puesto. El requisito de una sola ocupación simultánea afecta a intervalos. Declarar único el puesto impediría reutilizarlo incluso cuando la ocupación ya hubiera terminado. El modelo conceptual debe distinguir máximo simultáneo de máximo histórico.",
+    "+Dependencia de identificación",
+    ":Un edificio se identifica por su código y cada sala por un número local al edificio. La clave de Sala es (edificio, número). El número es un discriminante parcial. La sala es una entidad débil respecto de esa identificación. Si se introduce un identificador artificial global, se mantiene una restricción única sobre edificio y número para conservar la regla original.",
+    ":En una relación recursiva, la misma entidad aparece con funciones distintas. Empleado puede depender de otro Empleado. El campo supervisor referencia la clave de la misma tabla y admite nulo para quien no tiene superior. La clave foránea garantiza existencia, pero no evita que dos empleados figuren como superiores mutuos. La regla de ausencia de ciclos requiere validación adicional.",
+    "+Relaciones de más de dos participantes",
+    ":Un proveedor suministra un producto a una sede. La cantidad depende de la combinación de los tres. Conservar por separado qué proveedor trabaja con qué producto y qué productos conoce cada sede puede crear suministros inexistentes. La relación ternaria conserva la asociación exacta. Si se repiten entregas de la misma combinación, se incorpora la entidad Entrega con fecha e identificador.",
+    "+Especialización",
+    ":En un registro de personas físicas y jurídicas puede haber una entidad común con datos de identificación y contacto, junto a subtipos con atributos propios. Una especialización total exige pertenecer a algún subtipo. Una disjunta impide pertenecer a más de uno. Ambas condiciones son independientes. Una tabla por subtipo puede compartir clave primaria con la entidad general mediante una clave foránea. La existencia del padre no obliga por sí sola a crear una fila hija."
+   ]
+  ],
+  [
+   "Relaciones, dependencias y normalización",
+   [
+    "+Vocabulario relacional",
+    ":Una relación matemática es un conjunto de tuplas sobre atributos con dominios definidos. El grado cuenta atributos y la cardinalidad cuenta tuplas. En un diagrama entidad-relación se usa también cardinalidad para la multiplicidad entre entidades. La semántica de SQL admite duplicados en resultados salvo que se eliminen. Un orden aparente de almacenamiento carece de garantía sin ORDER BY.",
+    ":Una dependencia X determina Y significa que, para cualquier estado válido, dos filas iguales en X tienen que coincidir en Y. Una muestra sin duplicados no demuestra una dependencia. Se necesita una regla de negocio. La clausura de X se obtiene añadiendo atributos determinados por los que ya se conocen hasta que no se pueda añadir ninguno.",
+    "+Encontrar claves candidatas",
+    ":En R(A, B, C, D) con A determina B y B determina C, ni A ni D se deducen de otros atributos. Toda clave debe contenerlos. La clausura de AD contiene inicialmente A y D. Se añade B mediante A y después C mediante B. AD determina todo y quitar cualquiera de sus componentes deja de hacerlo. Es una clave candidata. ABD es superclave pero contiene una parte redundante.",
+    "+De segunda a tercera forma normal",
+    ":En R, B depende de una parte de AD. Se separa una relación con A, B y C y otra con A y D. La primera conserva una dependencia transitiva desde A a C a través de B. Se descompone en AB y BC. En la unión de AB con BC, B es clave de BC y la coincidencia recupera un C sin multiplicar indebidamente las filas. Las dependencias iniciales pueden comprobarse localmente en las nuevas tablas.",
+    "+Tercera forma normal y Boyce-Codd",
+    ":En Docencia(alumno, materia, docente) cada pareja alumno y materia determina docente y cada docente imparte una sola materia. Las claves candidatas son (alumno, materia) y (alumno, docente). Todos los atributos son primos porque pertenecen a alguna clave candidata. La dependencia docente determina materia cumple tercera forma normal por el atributo derecho primo. Incumple Boyce-Codd porque docente no es superclave.",
+    ":Separar DocenteMateria y AlumnoDocente permite una reunión sin pérdida por la dependencia del docente. Sin embargo, para comprobar que un alumno no tiene dos docentes para la misma materia puede hacer falta consultar ambas tablas. Una buena descomposición evalúa por separado la reconstrucción sin pérdida y la conservación de dependencias."
+   ]
+  ],
+  [
+   "Del esquema lógico a las restricciones",
+   [
+    "+Caso de reservas",
+    ":Una reserva contiene sala, fecha, inicio, fin y solicitante. Se exige que inicio y fin estén informados y que fin sea posterior al inicio. CHECK (fin > inicio) no sustituye a NOT NULL porque una expresión desconocida puede superar el CHECK. Una clave foránea a Sala debe incluir los dos componentes si se conserva la clave compuesta original.",
+    ":Si se manejan intervalos contiguos se adopta el convenio de incluir el inicio y excluir el final. Dos intervalos se solapan si inicioA < finB y comienzoB < finA. Así, de 9 a 10 y de 10 a 11 pueden coexistir. Hacer único el instante inicial no impediría otra reserva de 9:30 a 10:30. Para proteger la regla ante peticiones simultáneas se necesita una restricción especializada del gestor o un mecanismo transaccional que serialice la decisión.",
+    "+Acceso y conservación",
+    ":Una consulta por sala e intervalo de fechas sugiere un índice compuesto por edificio, sala y fecha. Otra consulta por solicitante requiere un patrón distinto. Crear todos los índices imaginables aumenta coste de escritura y mantenimiento. Se compara el plan previsto con las filas realmente leídas. Una tabla pequeña puede leerse más rápido de forma secuencial.",
+    ":En el borrado se distinguen datos auxiliares y evidencias históricas. Eliminar una sala no debería borrar automáticamente reservas que justifican un gasto. Se puede cerrar su vigencia y restringir nuevas reservas. Las tablas de detalle estrictamente subordinadas a un borrador pueden admitir eliminación en cascada. La política se aplica de forma coherente entre interfaz, API y base de datos.",
+    "+Pruebas de integridad",
+    ":Un conjunto mínimo incluye una alta válida, repetición de clave, referencia inexistente, fecha límite, ausencia de un dato obligatorio y dos intentos concurrentes. Para comprobar un rechazo se verifica además que no hayan quedado filas dependientes ni cambios parciales. Tras migrar se reconcilian recuentos por oficina y periodo, sumas de control de importes y referencias huérfanas. La igualdad del número total de filas es necesaria en una migración uno a uno pero no garantiza correspondencia."
+   ]
+  ],
+  [
+   "Diseño completo de una gestión de cursos",
+   [
+    "+Requisitos y granularidad",
+    ":La Administración organiza cursos. Cada curso tiene un código, una denominación y horas previstas. Puede repetirse varias veces al año con distinto horario y capacidad. Una edición pertenece a un curso. Una persona puede solicitar varias ediciones y repetir un curso en años distintos. Hay que registrar solicitudes aunque finalmente no haya plaza. Una edición consta de sesiones y se debe poder acreditar asistencia individual.",
+    ":Si se diseña una única tabla Curso con fecha y capacidad, habrá que repetir la denominación por cada convocatoria. Si se guarda una columna «asistentes» con varios identificadores, será difícil mantener referencias y consultar una persona concreta. El hecho central no es el curso en abstracto. Es la solicitud de una persona para una edición.",
+    "+Esquema lógico",
+    "!Curso(codigo, titulo, horas)~Edicion(idEdicion, codigoCurso, inicio, capacidad)~Persona(idPersona, nombre)~Solicitud(idEdicion, idPersona, instante, estado)~Sesion(idEdicion, numero, inicio, duracion)~Asistencia(idEdicion, numero, idPersona, minutos)",
+    ":Las tres primeras relaciones usan como clave su primer atributo. Solicitud identifica una fila por edición y persona si solo se permite una solicitud vigente e histórica por pareja. Sesion utiliza la pareja edición y número local. Asistencia necesita la terna edición, número y persona. Los minutos registrados dependen de la terna completa. Si se admiten múltiples entradas por sesión, se añade un identificador de tramo y se redefine la granularidad.",
+    "+Dos referencias compuestas en una fila",
+    ":Asistencia referencia a Sesion mediante edición y número y a Solicitud mediante edición y persona. Una referencia simple a Persona no demostraría que estuviera inscrita. Una referencia solo al número de sesión sería ambigua. Compartir la columna de edición en ambas claves impide vincular una solicitud de la edición 2 con una sesión de la edición 1.",
+    ":Se comprueba que la solicitud estuviera admitida en la fecha de la sesión. Esta condición afecta a otra fila y al tiempo. Si se necesita auditar cambios, se mantiene un historial con estado anterior, estado nuevo, momento y responsable. Guardar solo el último estado impediría saber si una baja fue anterior o posterior a la asistencia.",
+    "+Reglas de negocio y diseño físico",
+    ":La capacidad debe ser positiva. El número de admitidos no puede superar esa capacidad. La primera regla es local y admite CHECK. La segunda compara varias filas y exige evitar que dos transacciones admitan a la vez al último candidato. Una estrategia es coordinar las altas a través de la fila de edición y volver a evaluar el cupo dentro de la misma transacción.",
+    ":La clave de Solicitud comienza por edición y sirve para obtener su lista. Para el historial de una persona se estudia otro índice con persona como primera columna. La lista de espera necesita filtrar por edición y estado y ordenar por instante con un desempate estable. Para evaluar el coste se consideran las consultas predominantes y el número de modificaciones de estado."
+   ]
+  ],
+  [
+   "Verificar la transformación del modelo",
+   [
+    "+Cardinalidad mínima",
+    ":Una edición recién creada sin solicitudes debe aparecer en el catálogo. Se conserva aunque todavía no se haya registrado ninguna relación con Persona. Una clave foránea obligatoria desde Solicitud a Edicion exige que toda solicitud tenga edición, pero no obliga a que toda edición tenga solicitudes. Una consulta que use una unión interna para contar inscritos perdería la edición vacía. Para retenerla se parte de Edicion y se usa una unión externa.",
+    "+Dependencias multivaluadas independientes",
+    ":Si una persona domina dos idiomas y dispone de tres certificados independientes, registrar todas las combinaciones produciría seis filas. Añadir un idioma obligaría a insertar tres combinaciones. Se separan PersonaIdioma y PersonaCertificado. Esta separación solo resulta válida si ambos conjuntos son independientes. Si cada certificado acredita un idioma concreto la relación entre ambos es parte de la información y debe conservarse.",
+    "+Claves naturales y sustitutas",
+    ":Un código de curso impuesto por el catálogo puede ser estable e identificar directamente un curso. Un número artificial facilita referencias cuando un código externo es largo, varía o se reutiliza por organismo. Introducir un id artificial no elimina la necesidad de impedir dos cursos con el mismo código cuando esa sea una regla. Se declara como clave alternativa el conjunto exacto sobre el que se exige unicidad.",
+    "+Migración desde una hoja de cálculo",
+    ":Una hoja de 240 filas representa una fila por solicitud, pero una persona puede aparecer cuatro veces. Se depuran catálogos y se asignan las claves correspondientes. Los recuentos de Curso y Persona deben compararse con valores distintos validados, no con 240. Si se rechazan 3 filas incompletas y 2 duplicados exactos sin solapamiento entre ambas categorías, se migran 235 solicitudes. Cada fila de origen conserva su resultado.",
+    ":Como comprobación final se vuelve a construir una vista equivalente a la hoja. Se cotejan persona, edición y estado de cada solicitud admitida, además de recuentos por estado. Dos solicitudes intercambiadas de persona podrían mantener todos los totales y seguir siendo un error. Por eso se verifica también la correspondencia fila a fila."
+   ]
+  ],
+  [
+   "Representar atributos y relaciones",
+   [
+    "+Tipos de atributo",
+    ":El nombre completo puede descomponerse en nombre y apellidos. Es un atributo compuesto si esas partes interesan por separado. Un número de teléfono puede ser multivaluado cuando una misma persona conserva varios. Se transforma en una relación con la persona, el número y, si procede, el tipo de uso. Una fecha de nacimiento se almacena como dato base. La edad a una fecha de referencia es un atributo derivado.",
+    ":Guardar la edad actual sin indicar cuándo se calculó produce obsolescencia. En una convocatoria puede importar la edad al finalizar el plazo de presentación. En ese caso se necesitan fecha de nacimiento y fecha de corte. El cálculo resta años y descuenta uno si todavía no se había cumplido el aniversario, aplicando el criterio correspondiente a fechas especiales.",
+    "+Diagrama y transformación",
+    ":En notación clásica de Chen la entidad se representa mediante rectángulo, la relación mediante rombo y el atributo mediante óvalo. El atributo derivado puede dibujarse con borde discontinuo y el multivaluado con óvalo doble. En notación de pata de gallo se leen los extremos para identificar la multiplicidad. Las convenciones cambian de una notación a otra. Un rombo en un diagrama de clases UML tiene otro significado.",
+    ":Una relación de grado seis tiene seis atributos. Si contiene doce tuplas, su cardinalidad es doce. Añadir una fila cambia la cardinalidad sin alterar el grado. Añadir una columna modifica el grado. En una relación de negocio entre Persona y Puesto se usa la palabra cardinalidad para expresar cuántas asociaciones son posibles. La pregunta debe interpretarse según el nivel del modelo."
+   ]
+  ]
+ ]
+}

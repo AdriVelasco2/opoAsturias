@@ -1,0 +1,103 @@
+@G-1/1
++El artículo 9 y las distintas funciones de la igualdad
+El artículo 1.1 enuncia la igualdad entre los valores superiores del ordenamiento. El artículo 9.2 dirige un mandato de transformación a los poderes públicos. Les pide promover condiciones reales de libertad e igualdad, remover obstáculos y facilitar la participación. El artículo 14 permite plantear una lesión concreta de la igualdad ante la ley o una discriminación. Una medida de accesibilidad ilustra la dimensión material. La diferencia de trato entre dos solicitantes comparables obliga a examinar si existe justificación objetiva y razonable.
+|Principio del artículo 9.3|Qué protege|Distinción
+|Legalidad y jerarquía|Sujeción a las normas y respeto del rango.|Entre Estado y comunidad autónoma puede discutirse quién tiene la competencia, incluso si ambas normas son leyes.
+|Publicidad y seguridad jurídica|Conocimiento de las reglas y previsibilidad de sus consecuencias.|La publicación de una disposición general cumple una función distinta de la notificación de un acto individual.
+|Irretroactividad garantizada|Disposiciones sancionadoras desfavorables o restrictivas de derechos individuales.|El precepto no contiene una prohibición universal de toda retroactividad.
+|Responsabilidad e interdicción de la arbitrariedad|Consecuencias por la actuación pública y prohibición de decisiones caprichosas.|La discrecionalidad permite elegir dentro de la ley y exige justificar los criterios utilizados.
+@G-1/2
++Libertades próximas con garantías diferentes
+|Derecho|Condición constitucional|Límite o excepción
+|Libertad personal · 17|La detención preventiva dura el tiempo estrictamente necesario para esclarecer los hechos.|En el régimen ordinario, libertad o puesta a disposición judicial dentro de 72 horas. El máximo no autoriza a agotar el plazo.
+|Domicilio · 18.2|Entrada o registro con consentimiento del titular o resolución judicial.|El delito flagrante constituye la excepción expresamente prevista.
+|Información · 20|La comunicación de información se refiere a hechos y exige veracidad. Las opiniones corresponden a la libertad de expresión.|Se prohíbe la censura previa. El secuestro de publicaciones requiere resolución judicial.
+|Reunión · 21|Pacífica y sin armas. En lugares de tránsito público y manifestaciones se requiere comunicación previa.|La prohibición exige razones fundadas de alteración del orden público con peligro para personas o bienes.
+|Asociación · 22|La inscripción cumple fines de publicidad.|La suspensión o disolución requiere resolución judicial motivada. Se prohíben las secretas y paramilitares.
+@G-1/3
++Escala de protección del artículo 53
+|Ubicación|Garantía|Ejemplo
+|Capítulo II, arts. 14–38|Vinculación de los poderes públicos y regulación por ley respetando el contenido esencial.|La propiedad del art. 33 pertenece a la sección segunda. Puede recibir tutela judicial sin abrir por sí sola el amparo.
+|Art. 14 y arts. 15–29|Tutela preferente y sumaria ante tribunales ordinarios y, en su caso, amparo constitucional.|El art. 14 se sitúa antes de la sección primera. La objeción de conciencia del art. 30.2 recibe expresamente amparo.
+|Capítulo III, arts. 39–52|Informan legislación, práctica judicial y actuación pública. Su alegación se rige por las leyes de desarrollo.|La protección de la salud del art. 43 pertenece a este grupo.
+@G-1/5
++Reparto territorial y técnicas del artículo 150
+Una ley marco permite a las comunidades dictar normas legislativas propias dentro de principios, bases y directrices estatales. La transferencia o delegación del apartado 2 requiere ley orgánica y se refiere a facultades estatales susceptibles de traslado por su naturaleza. La armonización permite fijar principios comunes incluso en materias autonómicas cuando el interés general lo exige. La necesidad debe apreciarse por mayoría absoluta de cada Cámara.
+El control de constitucionalidad de disposiciones autonómicas con fuerza de ley corresponde al Tribunal Constitucional. El control de administración autónoma y reglamentos corresponde a la jurisdicción contencioso-administrativa. El Tribunal de Cuentas realiza el económico y presupuestario. El Gobierno, previo dictamen del Consejo de Estado, controla el ejercicio de funciones delegadas del artículo 150.2.
+%Cómo identificar la vía de control|Objeto~Una disposición autonómica tiene fuerza de ley.|Criterio~Se discute su adecuación a la Constitución.|Control~Corresponde al Tribunal Constitucional, según el art. 153.a.
+@G-2/1
++Territorio, ciudadanía y lengua
+El Estatuto delimita el territorio mediante los concejos comprendidos dentro de los límites de la provincia de Asturias. La parroquia rural aparece como forma tradicional de convivencia y asentamiento. Su reconocimiento legal y la organización de concejos limítrofes en comarcas plantean cuestiones distintas de la alteración del límite provincial.
+La condición política se vincula a la nacionalidad española y a la vecindad administrativa. Nacer en Asturias y mantener allí la vecindad administrativa son hechos diferentes. Para la residencia en el extranjero hay que examinar la última vecindad, la acreditación consular y las condiciones previstas para descendientes. El artículo 4 protege el bable y fomenta su uso, difusión y enseñanza con respeto a las variantes locales y a la voluntariedad del aprendizaje.
+@G-2/4
++Clasificar por materia y por potestad
+|Precepto|Margen de actuación|Ejemplos que lo delimitan
+|Art. 10|Competencia exclusiva en los términos del Estatuto y de la Constitución.|Urbanismo y vivienda. En obras públicas se exige que no sean de interés general del Estado ni afecten a otra comunidad.
+|Art. 11|Desarrollo legislativo y ejecución en el marco de las bases estatales.|Sanidad e higiene, ordenación farmacéutica, montes y espacios naturales protegidos.
+|Art. 12|Ejecución de la legislación estatal en los términos establecidos por esta.|Asociaciones y ferias internacionales. En prestaciones sociales deben respetarse las reservas estatales expresas.
+Una obra promovida en Asturias puede extenderse a otra comunidad. Al cambiar el ámbito territorial desaparece uno de los requisitos del artículo 10.1.4. Antes de concluir qué Administración actúa hay que identificar la materia específica y el alcance geográfico. El presupuesto o la sede de la empresa adjudicataria no resuelven el reparto competencial.
+%Encuadre de una actuación sanitaria|Materia~Sanidad e higiene, artículo 11.2.|Marco~El Estado establece las bases.|Facultades~El Principado desarrolla legislativamente y ejecuta.
+@G-2/5
++Responsabilidad política y sustitución
+|Mecanismo|Iniciativa y votación|Efecto
+|Confianza|Presidente, previa deliberación del Consejo, sobre programa o declaración de política general. Mayoría simple.|La denegación obliga a presentar la dimisión ante la Junta y abre el proceso de elección.
+|Censura|Al menos el 15 % de miembros de la Junta. Debe incluir candidato y exige mayoría absoluta.|Es constructiva porque incorpora una alternativa de gobierno. Deben transcurrir cinco días antes de votar y en los dos primeros caben alternativas.
+Con 45 miembros, el 15 % son 6,75. La iniciativa exigiría al menos siete firmas y la mayoría absoluta serían 23 votos. Se redondea hacia arriba el mínimo de proponentes porque seis personas representarían menos del porcentaje exigido. Si fracasa, la limitación de un año se proyecta sobre sus firmantes dentro de la misma legislatura.
+@G-3/1
++Elección, nombramiento y posesión en la Ley 6/1984
+>Constitución de la Junta|Propuesta|Votación|Nombramiento|Posesión
+|Momento|Sujeto y actuación|Regla temporal o mayoría
+|Convocatoria|El presidente de la Cámara convoca el Pleno.|Dentro de los diez días siguientes al término de la sesión constitutiva.
+|Candidatura|Al menos cinco miembros proponen ante la Mesa a un miembro de la Junta.|Antelación de 24 horas. Los candidatos exponen sus programas en una misma sesión.
+|Primera votación|La Junta elige y aprueba el programa.|Mayoría absoluta del conjunto de miembros.
+|Segunda votación|Pasan los dos más votados y gana quien obtenga más votos.|48 horas después. Si hay empate, la nueva votación debe esperar al menos otras 48 horas.
+|Nombramiento|El presidente de la Junta comunica la elección al Rey. Se formaliza por real decreto.|Publicación en los boletines estatal y autonómico. Posesión dentro de los cinco días siguientes a la publicación.
+El artículo 4 computa dos meses desde la constitución de la Junta. Agotado ese tiempo sin elección, queda disuelta y el presidente en funciones convoca elecciones. La nueva Cámara completa el periodo que restaba a la anterior. La fecha de la primera votación carece de efecto sobre el inicio de ese plazo.
+%Dos actos distintos en el acceso al cargo|Elección~La Junta elige entre sus miembros.|Nombramiento~El Rey nombra mediante real decreto.|Ejercicio~Toma de posesión en los cinco días siguientes a la publicación.
+@G-3/2
++Órganos y unidades según la Ley 8/1991
+|Nivel|Elementos|Criterio de identificación
+|Dirección política|Consejo de Gobierno, Presidente y Consejeros como órganos superiores.|El consejero participa en el órgano colegiado y dirige su propio departamento.
+|Órganos centrales|Secretaría General Técnica, direcciones generales e Intervención General. Cabe crear viceconsejerías.|Sus titulares son altos cargos. El número de viceconsejerías no puede superar al de consejerías.
+|Organización interna|Servicios y unidades en que se estructuran conforme a los artículos 11 y 12.|Una unidad de trabajo puede preparar expedientes sin adquirir por ello la atribución para resolver.
+La creación, modificación o supresión de consejerías se establece mediante decreto del Presidente. La organización de un sector homogéneo y la coordinación de direcciones generales dependientes son funciones propias de una viceconsejería. La Secretaría General Técnica depende directamente del titular y desempeña funciones de asesoramiento y apoyo común.
+@G-3/5
++Ausencia, imposibilidad transitoria y cese
+El artículo 14 atiende a ausencia temporal o enfermedad sin incapacidad. El artículo 8 exige para la imposibilidad física o material transitoria un acuerdo por cuatro quintos del número legal de consejeros. El interino asume desde la publicación del acuerdo, que se comunica motivadamente al presidente de la Junta dentro de 48 horas. La intervención parlamentaria posterior y la rehabilitación se estudian en los artículos 8 y 9. El cese, en cambio, requiere identificar una de las causas del artículo 11 y aplicar el régimen de continuidad del 12.
+@G-4/1
++Capacidad, legitimación y representación
+|Cuestión jurídica|Regla|Consecuencia
+|Capacidad de obrar · 3|Comprende personas físicas y jurídicas en los términos civiles, determinados menores y, si la ley lo declara, entidades sin personalidad.|Se examina si el sujeto puede actuar ante la Administración.
+|Interesado · 4|Quien promueve como titular de derechos o intereses legítimos, quien pueda ver afectados sus derechos y quien ostente intereses legítimos afectados y comparezca a tiempo.|Para este último grupo la personación debe producirse antes de la resolución definitiva.
+|Representación · 5|Debe acreditarse para solicitar, declarar responsablemente, comunicar, recurrir, desistir o renunciar. En mera tramitación se presume.|La insuficiencia se puede subsanar en diez días o en plazo superior cuando las circunstancias lo requieran.
+|Poder inscrito · 6|Puede abarcar todas las administraciones, una concreta o trámites específicos.|Validez máxima de cinco años desde inscripción. Cada prórroga tiene su propio máximo de cinco años.
+@G-4/3
++Instrucción y plazos que se parecen
+|Actuación|Plazo ordinario|Matiz decisivo
+|Prueba · 77|Entre 10 y 30 días.|A petición del interesado cabe periodo extraordinario de hasta 10 días cuando el instructor lo considere necesario.
+|Informes · 80|10 días salvo regla o circunstancias que determinen otro plazo.|En defecto de disposición expresa son facultativos y no vinculantes. Solicitud obligatoria y fuerza vinculante son cuestiones independientes.
+|Audiencia · 82|Entre 10 y 15 días.|Puede omitirse si no se tienen en cuenta hechos, alegaciones ni pruebas distintos de los aportados por el interesado.
+|Información pública · 83|Mínimo de 20 días.|Comparecer por sí solo no otorga condición de interesado. Quien formula alegaciones tiene derecho a respuesta razonada.
+@G-4/5
++Vías de impugnación y efecto del tiempo
+|Recurso|Acto y órgano|Interposición y resolución
+|Alzada · 121–122|Actos recurribles que no agotan vía. Resuelve el superior jerárquico. Cabe presentarla también ante el autor.|Un mes si es expreso. Si es presunto, desde el día siguiente a los efectos del silencio, sin ese límite mensual. Máximo para resolver y notificar, tres meses.
+|Reposición · 123–124|Potestativa ante el mismo órgano que dictó el acto que pone fin a la vía.|Un mes si es expreso y régimen abierto para el presunto. Un mes para resolver y notificar. No cabe repetir reposición contra su resolución.
+|Extraordinario de revisión · 125–126|Acto firme en vía administrativa y causa tasada. Conoce el órgano que dictó el acto.|Cuatro años desde notificación por error de hecho resultante de documentos del expediente. Otras causas, tres meses desde conocimiento de documentos o firmeza de sentencia. Resolución en tres meses.
+La desestimación presunta de la alzada admite la excepción del artículo 24.1 al recurrir determinadas desestimaciones por silencio de solicitudes. Hay que comprobar las materias exceptuadas. Interponer un recurso tampoco suspende por regla general la ejecución. El artículo 117 regula cuándo se puede acordar la suspensión y el efecto de que transcurra un mes sin dictar y notificar resolución expresa sobre ella.
+%Recurso ordinario ante una resolución expresa que no agota la vía|Notificación~El cómputo arranca al día siguiente.|Alzada~Plazo de un mes. Se dirige al superior jerárquico.|Resolución~Máximo de tres meses para dictar y notificar. Agota la vía administrativa.
+@G-5/3
++Qué elemento de la competencia cambia
+|Técnica|Qué se desplaza|Qué conserva el órgano de origen
+|Delegación · 15 y 16|El ejercicio dentro del ámbito delegado.|La titularidad. El acto se entiende dictado por el delegante.
+|Avocación · 17|El conocimiento de un asunto concreto pasa al órgano que avoca en los supuestos permitidos.|No se altera con carácter general la distribución futura de asuntos.
+|Encomienda · 18|Actividades materiales o técnicas.|La competencia y los actos jurídicos que dan soporte a la actividad encomendada.
+|Firma · 19|La operación de firmar por otro órgano.|La decisión y su atribución. No equivale a delegar el ejercicio de la competencia.
+@G-5/4
++Leer una resolución por delegación
+La resolución del delegante y la revocación se publican en el BOPA. Si el órgano destinatario no depende jerárquicamente, se exige informe previo favorable del titular de la consejería de dependencia o, en su defecto, autorización del Consejo de Gobierno. Para organismos o entidades vinculadas o dependientes se exige aprobación previa del órgano máximo de dirección. El artículo 16.1 incluye además autorización del titular de la consejería para delegar competencias de los titulares de viceconsejerías, secretarías generales técnicas y direcciones generales.
+Ante la firma deben constar la fórmula de delegación o abreviatura, la fecha de la resolución habilitante y la del boletín que la publicó. Para escoger recurso se parte del órgano al que se imputa jurídicamente la decisión. La competencia ya delegada solo puede volver a delegarse con autorización expresa por ley del Principado.
+%Delegación de A en B|Habilitación~A conserva la titularidad y publica la delegación.|Ejercicio~B resuelve dentro del ámbito delegado y lo indica.|Imputación~El acto se considera dictado por A al determinar la vía de recurso.
+@G-5/5
++Nulidad y lesividad en el artículo 25
+El órgano autor revisa de oficio las disposiciones y actos nulos. Para un acto favorable anulable, la declaración de lesividad sigue otra distribución. Como regla corresponde al titular de la consejería respectiva. Cuando por la materia la competencia corresponde al Consejo de Gobierno o a una Comisión Delegada, la declaración se adopta por acuerdo del Consejo. En organismos o entes con personalidad propia corresponde al titular de la consejería de adscripción. Declarar la lesividad prepara la impugnación judicial y por sí mismo no anula el acto.

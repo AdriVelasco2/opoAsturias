@@ -1,0 +1,325 @@
+{
+ "id": "I-2",
+ "block": "I",
+ "label": "Tecnología básica",
+ "title": "Representación, estructuras y algoritmos",
+ "points": [
+  "Binario y caracteres",
+  "vectores, registros, listas, pilas y colas",
+  "organización de ficheros",
+  "búsqueda y ordenación",
+  "CSV y JSON"
+ ],
+ "tables": [
+  {
+   "concept": "Estructuras",
+   "pairs": [
+    [
+     "Pila",
+     "orden LIFO",
+     "deshacer la operación más reciente"
+    ],
+    [
+     "Cola FIFO",
+     "primero en entrar y salir",
+     "atención estricta por orden de llegada"
+    ],
+    [
+     "Vector",
+     "secuencia indexada de acceso directo",
+     "arreglo de posiciones consecutivas"
+    ],
+    [
+     "Registro",
+     "agrupación de campos heterogéneos",
+     "ficha con nombre, fecha y saldo"
+    ],
+    [
+     "Lista enlazada",
+     "nodos conectados por referencias",
+     "recorrido siguiendo punteros al siguiente"
+    ]
+   ]
+  },
+  {
+   "concept": "Algoritmos",
+   "pairs": [
+    [
+     "Búsqueda binaria",
+     "reducción a la mitad en colección ordenada",
+     "comparación con elemento central para descartar media tabla"
+    ],
+    [
+     "Búsqueda lineal",
+     "exploración sucesiva sin requisito de orden",
+     "recorrido desde el inicio hasta encontrar coincidencia"
+    ],
+    [
+     "Burbuja",
+     "pasadas con intercambios adyacentes",
+     "desplazamiento repetido del mayor al extremo por comparaciones vecinas"
+    ],
+    [
+     "Inserción",
+     "ampliación de prefijo ordenado insertando un elemento",
+     "ordenación análoga a colocar cartas en la mano"
+    ],
+    [
+     "Selección directa",
+     "elección sucesiva del mínimo restante",
+     "intercambio del menor pendiente con la primera posición libre"
+    ]
+   ]
+  },
+  {
+   "concept": "Codificación",
+   "pairs": [
+    [
+     "Bit",
+     "unidad binaria elemental",
+     "una elección entre cero y uno"
+    ],
+    [
+     "Octeto",
+     "agrupación de ocho bits",
+     "unidad de 256 patrones binarios"
+    ],
+    [
+     "ASCII original",
+     "repertorio de 128 códigos",
+     "codificación histórica de siete bits"
+    ],
+    [
+     "UTF-8",
+     "codificación Unicode de uno a cuatro octetos por valor escalar",
+     "compatibilidad binaria con ASCII para sus primeros 128 valores"
+    ],
+    [
+     "Hexadecimal",
+     "base dieciséis",
+     "cuatro bits por dígito"
+    ]
+   ]
+  },
+  {
+   "concept": "Ficheros",
+   "pairs": [
+    [
+     "CSV",
+     "campos separados por comas",
+     "registros tabulares delimitados"
+    ],
+    [
+     "Objeto JSON",
+     "pares nombre y valor entre llaves",
+     "estructura JSON con claves textuales"
+    ],
+    [
+     "Array JSON",
+     "secuencia ordenada entre corchetes",
+     "colección JSON indexada por posición"
+    ],
+    [
+     "Índice de fichero",
+     "estructura auxiliar de localización",
+     "correspondencia entre claves y ubicaciones"
+    ],
+    [
+     "Acceso secuencial",
+     "lectura en orden físico o lógico sucesivo",
+     "avance registro a registro"
+    ]
+   ]
+  },
+  {
+   "concept": "Complejidad habitual",
+   "pairs": [
+    [
+     "O(1)",
+     "acceso directo a vector por índice",
+     "consulta de la cima de una pila convencional"
+    ],
+    [
+     "O(log n)",
+     "búsqueda binaria en vector ordenado en peor caso",
+     "bucle que divide repetidamente n entre dos"
+    ],
+    [
+     "O(n)",
+     "recorrido completo simple",
+     "suma de todos los elementos de una lista"
+    ],
+    [
+     "O(n log n)",
+     "ordenación estándar por mezcla en peor caso",
+     "logaritmo de niveles con trabajo lineal en cada nivel"
+    ],
+    [
+     "O(n²)",
+     "dos recorridos completos anidados de n elementos",
+     "selección directa clásica en comparaciones"
+    ]
+   ]
+  }
+ ],
+ "programa": "Representación de la información, estructuras de datos y algoritmos. Representación binaria y codificación de caracteres. Tipos y estructuras de datos: vectores, registros, listas, pilas y colas. Organización de ficheros. Algoritmos básicos de búsqueda y ordenación. Formatos CSV y JSON.",
+ "intro": [
+  [
+   "Tipos y estructuras de datos",
+   "Un tipo define qué valores son válidos y qué operaciones pueden aplicarse. Un entero representa cantidades discretas, un booleano condiciones y una cadena secuencias de caracteres. Un identificador con ceros iniciales suele almacenarse como texto. Para importes se usa decimal exacto o unidades mínimas enteras con una regla explícita de redondeo.",
+   "Un vector permite acceso por índice en tiempo constante. Insertar al principio puede desplazar todos los elementos. Una lista enlazada necesita recorrer enlaces para llegar a una posición, pero insertar junto a un nodo conocido puede ser constante. Una pila y una cola describen reglas de acceso y pueden implementarse con distintas estructuras.",
+   "Al recibir A, B y C, una pila extrae C, B y A. Una cola ordinaria extrae A, B y C. Una cola de prioridad puede adelantar casos urgentes y necesita una regla para empates."
+  ],
+  [
+   "Búsqueda y ordenación",
+   "La búsqueda lineal examina sucesivamente elementos y funciona sin ordenar. En una colección ordenada con acceso directo, la binaria compara con el centro y descarta la mitad incompatible. Deben usarse el mismo orden y criterio de comparación que al preparar los datos.",
+   "En inserción se conserva un prefijo ordenado y se desplazan valores mayores. En selección se busca el mínimo restante. Burbuja intercambia vecinos. La mezcla divide, ordena y fusiona dos listas manteniendo dos cursores. Una ordenación estable conserva el orden previo entre claves equivalentes.",
+   "Invariante",
+   "Condición que se mantiene al repetir un bucle. En búsqueda binaria, si el valor existe permanece dentro del intervalo candidato hasta localizarlo.",
+   "En [3, 5, 8, 12, 19, 21, 30] se busca 19. El centro es 12. Se continúa con [19, 21, 30]. Como 21 es mayor, queda 19. Tres comparaciones sustituyen a las cinco del recorrido lineal."
+  ],
+  [
+   "Binario y codificación de caracteres",
+   "El valor de cada posición binaria es una potencia de dos. De derecha a izquierda se suman 1, 2, 4, 8 y así sucesivamente donde aparece un uno. Con n bits sin signo se representan de 0 a 2 elevado a n menos uno. En complemento a dos, el bit superior tiene peso negativo.",
+   "Unicode asigna puntos de código. UTF-8 los representa con secuencias de uno a cuatro bytes por valor escalar. Un carácter percibido puede combinar varios puntos de código. Por ello, longitud visible, número de puntos de código y bytes ocupados pueden diferir. El prefijo KiB indica 1.024 bytes y kB indica 1.000.",
+   "El patrón 11110110 es F6 hexadecimal. Sin signo vale 246. Con signo en complemento a dos de ocho bits vale 246 menos 256, es decir, −10. El patrón se conserva y cambia la interpretación."
+  ],
+  [
+   "Organización de ficheros, CSV y JSON",
+   "Un fichero secuencial favorece recorridos completos. Un índice permite localizar registros sin recorrer todo el fichero a costa de espacio y mantenimiento. En registros de longitud fija puede calcularse la posición a partir del tamaño y del índice. Con longitud variable hay que conocer separadores o posiciones.",
+   "Al importar CSV se acuerdan codificación, cabecera, separador, tratamiento de comillas y decimales. Una coma dentro de un campo entrecomillado forma parte del valor. Una comilla interna se duplica. JSON admite objetos, arrays, cadenas, números, booleanos y null. Las claves van entre comillas dobles y no se admiten comentarios ni coma final en JSON estándar.",
+   "Ausencia de valor",
+   "Un campo ausente, una cadena vacía y null son estados distintos. El contrato de intercambio debe establecer su significado.",
+   "La fila 007,\"Ruiz, Ana\",3 tiene tres campos. Un corte literal por comas produciría cuatro fragmentos. En JSON puede conservarse el identificador como cadena mediante {\"id\":\"007\",\"nombre\":\"Ruiz, Ana\",\"citas\":3}."
+  ],
+  [
+   "Tiempo, espacio y elección del método",
+   "La notación O expresa una cota asintótica de crecimiento. En la tabla se usan las cotas ajustadas habituales de los algoritmos indicados. Hay que declarar qué mide n, si interesa el peor caso o el promedio y qué operación se cuenta. Dos recorridos consecutivos de n elementos siguen creciendo linealmente.",
+   "Dos bucles completos anidados sobre n elementos realizan n por n iteraciones. Si el segundo recorre solo lo que queda, la suma es n por (n menos uno) dividido entre dos y sigue siendo cuadrática. Ordenar antes de una única búsqueda puede costar más que recorrer, pero para miles de consultas se amortiza.",
+   "Con 1.024 valores ordenados, una búsqueda binaria convencional necesita como máximo once comparaciones de claves. Duplicar los datos añade aproximadamente una comparación. El peor recorrido lineal pasa de 1.024 a 2.048."
+  ],
+  [
+   "Importación de turnos de atención",
+   "Llegan dos ficheros de oficinas distintas con identificador de oficina, número local, fecha, nombre y prioridad. El número local puede repetirse entre oficinas. El orden de llegada debe conservarse al empatar la prioridad.",
+   "Se interpreta cada fichero con un lector CSV y una codificación declarada. Se mantiene el número como cadena y se construye una clave compuesta por oficina y número. Se validan formato de fecha, rango de prioridad, campos obligatorios y duplicados. Se conserva la posición original como desempate.",
+   "Tratamiento del lote",
+   "Se ordena por prioridad con algoritmo estable o se añade una secuencia creciente como clave secundaria. Se exporta un array JSON porque el orden es significativo. Cada registro rechazado conserva número de fila y causa, evitando repetir datos personales en los registros técnicos.",
+   "Si llegan 120 filas, 4 son inválidas y otras 3 repiten claves ya admitidas, se exportan 113. Se comprueba que las 120 quedan clasificadas y que una segunda carga no genera altas duplicadas."
+  ]
+ ],
+ "extras": [
+  [
+   "Coste de modificar una colección",
+   "En un vector compacto, insertar al principio obliga a mover los elementos posteriores. En una lista enlazada basta cambiar enlaces si ya se conoce el nodo anterior, pero llegar a ese nodo puede exigir recorrer toda la lista. Una cola circular reutiliza posiciones mediante índices que vuelven al principio al alcanzar el final del espacio reservado."
+  ],
+  [
+   "Traza de una búsqueda binaria",
+   "Para localizar 18 en [3, 7, 11, 14, 18, 22, 30], el valor central es 14. Se descartan los cuatro primeros. El centro de [18, 22, 30] es 22 y se conserva la mitad izquierda. Al comparar con 18 termina la búsqueda. Si los límites se cruzan sin igualdad, el elemento está ausente."
+  ],
+  [
+   "Enteros con signo",
+   "Con ocho bits sin signo se representan valores de 0 a 255. En complemento a dos el intervalo es de −128 a 127. Para obtener −5 se parte de 00000101, se invierten los bits y se suma uno. El resultado 11111011 vale 251 si se interpreta sin signo. El patrón solo adquiere significado al conocer la representación."
+  ],
+  [
+   "Campos vacíos y tipos",
+   "En CSV, la fila 007,\"López, Ana\", contiene tres campos, el último vacío. Separar directamente por comas rompe el segundo campo. En JSON la clave \"id\" puede tener como valor la cadena \"007\". El valor null expresa ausencia explícita y difiere tanto de la cadena vacía como de omitir por completo la propiedad."
+  ],
+  [
+   "Estabilidad y memoria auxiliar",
+   "Ordenar por oficina después de ordenar por fecha mantiene el orden cronológico dentro de cada oficina si la segunda ordenación es estable. La ordenación por mezcla conserva la estabilidad al escoger primero el elemento izquierdo en empate. Una implementación sobre vectores suele necesitar memoria adicional proporcional al tamaño de la entrada."
+  ]
+ ],
+ "case": [
+  "A y B, turno 007",
+  "Las claves (A, 007) y (B, 007) son distintas. El número local por sí solo provocaría un falso duplicado.",
+  "Prioridades 2, 1, 2",
+  "Si 1 es más urgente, los registros segundo, primero y tercero forman el orden final. El empate conserva la llegada.",
+  "Reconciliación",
+  "Las 116 filas válidas se dividen en 113 nuevas y tres repetidas. Las cuatro inválidas se guardan aparte para subsanar."
+ ],
+ "body": [
+  [
+   "Representar números y texto",
+   [
+    "+Conversión por pesos y divisiones",
+    ":Para pasar 173 a binario se descompone en 128 + 32 + 8 + 4 + 1. Al escribir desde el peso 128 hasta el 1 resulta 10101101. Agrupar de cuatro en cuatro desde la derecha produce 1010 y 1101, equivalentes a A y D. En hexadecimal AD vale 10 × 16 + 13. En octal se agrupa de tres en tres, añadiendo un cero a la izquierda si hace falta. 010 101 101 equivale a 255 en base ocho.",
+    ":La alternativa consiste en dividir por dos y guardar restos. Para 13, los cocientes sucesivos son 6, 3, 1 y 0. Los restos en ese orden son 1, 0, 1 y 1. Leídos del último al primero dan 1101. Los ceros añadidos a la izquierda no cambian un valor sin signo. Al ampliar un entero con signo en complemento a dos se replica el bit de signo.",
+    "+Acarreo y desbordamiento",
+    ":En ocho bits, 01111111 + 00000001 produce 10000000. Interpretado sin signo es 128. Con signo se intentaba superar 127 y el patrón representa −128. Hay desbordamiento con signo aunque no haya acarreo de salida. En 11111111 + 00000001 el resultado de ocho bits es cero con acarreo. Sin signo se ha excedido 255. Con signo se ha sumado −1 y 1 correctamente.",
+    ":Con n bits hay 2 elevado a n patrones. En complemento a dos el bit superior pesa menos 2 elevado a n−1. Los demás mantienen pesos positivos. El mínimo no tiene opuesto positivo representable con esa misma anchura. En equipos que almacenan primero el byte de menor peso, el entero hexadecimal 1234 ocupa en orden de direcciones 34 y 12. Cambia el orden de bytes, no el orden de los bits dentro de cada byte.",
+    "+Fracciones y precisión",
+    ":Los pesos tras el punto binario son 1/2, 1/4, 1/8 y así sucesivamente. El valor 0,625 es 0,101 en binario. Para obtenerlo se multiplica la fracción por dos, se anota la parte entera y se continúa con la fracción restante. Otros valores como 0,1 decimal necesitan una expansión binaria infinita. Al redondear a una precisión fija pueden acumularse diferencias.",
+    ":Un formato de coma flotante separa signo, exponente y fracción. En precisión simple IEEE 754 ocupan 1, 8 y 23 bits. Para valores normales el exponente almacenado usa sesgo 127. Así, 5,5 = 101,1 en binario = 1,011 × 2 elevado a 2. El exponente almacenado es 129. Para cantidades monetarias se fija una escala decimal y una regla explícita de redondeo.",
+    "+Caracteres y bytes",
+    ":Unicode asigna a ñ el punto U+00F1. UTF-8 lo codifica con los bytes C3 B1. Un texto «año» presenta tres letras y ocupa cuatro bytes en UTF-8 sin marca inicial. La ñ también puede componerse de n más una tilde combinante. Dos cadenas que se ven iguales pueden diferir al comparar bytes. Antes de buscar duplicados se acuerda una normalización y se preserva el original cuando tenga valor documental."
+   ]
+  ],
+  [
+   "Decidir cómo guardar y recuperar datos",
+   [
+    "+Direcciones y enlaces",
+    ":Un vector de enteros de cuatro bytes comienza en la dirección 1000 y usa índices desde cero. El elemento 7 empieza en 1000 + 7 × 4 = 1028. El acceso directo es constante porque el desplazamiento se calcula sin leer los anteriores. Insertar en la posición 2 de un vector compacto de diez elementos exige desplazar ocho. Si falta capacidad puede ser necesario reservar espacio y copiar.",
+    ":En una lista simplemente enlazada cada nodo guarda dato y enlace al siguiente. Para introducir X entre A y B se enlaza primero X con B y después A con X. Si se sobrescribe el único enlace a B antes de conservarlo se pierde la referencia al resto. Una lista doble añade el enlace al anterior y permite recorrer en ambos sentidos a costa de más memoria y actualizaciones.",
+    "+Pila, cola y prioridad",
+    ":Una pila recibe A, B y C. Extraer devuelve C. Insertar D y volver a extraer devuelve D. Quedan A y B con B en la cima. La pila de llamadas conserva el punto de retorno y variables locales de cada invocación. En una cola FIFO, con las mismas entradas y dos extracciones, salen A y B y quedan C y D. Una cola de prioridad ordena por criterio de servicio y puede utilizar la secuencia de llegada como desempate.",
+    ":En una cola circular de capacidad cinco con posiciones 0 a 4, el siguiente índice es (actual + 1) módulo 5. Desde 4 se vuelve a 0. Si cabeza y cola coinciden puede haber ambigüedad entre lleno y vacío. Mantener un contador permite usar las cinco celdas. Reservar una celda como separación simplifica el criterio pero deja capacidad útil para cuatro.",
+    "+Organización de archivos",
+    ":Un archivo secuencial favorece recorridos completos y procesos por lotes. Para registros de tamaño fijo de 80 bytes tras una cabecera de 32, el décimo registro, contado desde uno, empieza en el desplazamiento 32 + 9 × 80 = 752. Si las filas son variables se necesita recorrer separadores o mantener un índice con la posición de cada registro.",
+    ":Un índice ordenado facilita consultas por intervalo. Una tabla de dispersión transforma una clave en una posición. Puede haber colisiones entre claves diferentes. Con encadenamiento se conserva una colección por posición. Con direccionamiento abierto se prueban otras posiciones según una secuencia. El coste medio de búsqueda puede acercarse al constante si la distribución y la ocupación son adecuadas. En el peor caso hay que examinar muchas entradas."
+   ]
+  ],
+  [
+   "Ordenación, búsqueda e intercambio",
+   [
+    "+Tres recorridos del mismo vector",
+    ":Partimos de [5, 2, 4, 1]. En burbuja se comparan vecinos. El 5 se intercambia sucesivamente con 2, 4 y 1 y termina al final. Queda [2, 4, 1, 5]. En la segunda pasada el 4 pasa detrás del 1. La tercera produce [1, 2, 4, 5]. Una implementación que detecte una pasada sin cambios puede detenerse anticipadamente.",
+    ":En selección se localiza el mínimo de la zona pendiente y se permuta con el primero. El 1 ocupa la primera posición y el 5 pasa al final. El vector ya queda ordenado, aunque la versión ordinaria continúa haciendo comparaciones. Para cuatro elementos son 3 + 2 + 1 = 6 comparaciones. Para n se obtiene n(n−1)/2.",
+    ":En inserción se mantiene un prefijo ordenado. El 2 se inserta delante del 5. Después el 4 desplaza al 5 y queda entre 2 y 5. Por último el 1 obliga a desplazar tres posiciones. Si los elementos vienen casi ordenados se hacen pocos desplazamientos. Mover únicamente los estrictamente mayores conserva el orden inicial de los iguales.",
+    "+Dividir el problema",
+    ":La ordenación por mezcla separa el vector en mitades hasta llegar a secuencias elementales. Se obtienen [2, 5] y [1, 4]. Al comparar las cabeceras se toma primero 1, luego 2, después 4 y finalmente 5. Cada nivel recorre en conjunto n elementos y hay un número logarítmico de niveles. La ordenación rápida particiona alrededor de un pivote. Particiones muy desiguales repetidas pueden elevar el coste a cuadrático.",
+    ":Buscar en una colección sin ordenar puede exigir inspeccionarla completa. Para una sola búsqueda quizá no compense ordenar. Para miles de búsquedas con pocos cambios, construir un índice o mantener orden puede ahorrar trabajo. En búsqueda binaria con intervalos cerrados se inicia izquierda en cero y derecha en n−1. Tras comparar, el nuevo límite excluye el centro descartado. Mantenerlo puede causar un bucle cuando quedan dos posiciones.",
+    "+Contrato de intercambio",
+    ":Una fila CSV con el texto Oficina \"Norte\" en un campo entrecomillado representa cada comilla interior duplicándola. Un salto de línea dentro de comillas puede formar parte del campo. Por tanto, número de líneas físicas y número de registros pueden diferir. Se acuerdan separador, cabecera, codificación, formato de fecha y convención de nulos.",
+    ":Un objeto JSON asocia nombres con valores y un array conserva el orden. Se admiten cadenas, números, booleanos, null, objetos y arrays. Las claves son cadenas entre comillas dobles. No se admiten comentarios ni comas finales en JSON estándar. Se evitan nombres repetidos porque su interpretación varía entre lectores. Una fecha se transmite habitualmente como cadena cuyo formato debe validar la aplicación."
+   ]
+  ],
+  [
+   "Trazas de algoritmos y límites",
+   [
+    "+Búsqueda con duplicados",
+    ":La colección [2, 4, 4, 4, 7, 9] está ordenada. Encontrar cualquier 4 se resuelve en la primera comparación si el centro es la posición 2. Para contar repeticiones interesa el primer índice con valor al menos 4 y el primero con valor mayor que 4. La diferencia es el número de coincidencias. Se puede localizar cada frontera con búsqueda binaria.",
+    "!def limite(v, x, superior=False):~    inicio, fin = 0, len(v)~    while inicio < fin:~        centro = (inicio + fin) // 2~        if v[centro] < x or (superior and v[centro] == x):~            inicio = centro + 1~        else:~            fin = centro~    return inicio",
+    ":La región candidata incluye inicio y excluye fin. Al buscar la frontera inferior de 4, el centro inicial es 3. Como el valor es igual al objetivo, fin pasa a 3. Con centro 1 vuelve a ocurrir y fin pasa a 1. En cero se encuentra 2, se sube inicio a 1 y termina. La frontera superior resulta 4. El intervalo [1,4) contiene tres elementos. Para una lista vacía se devuelve cero sin leer ninguna posición.",
+    "+Estabilidad observable",
+    ":Sean los registros (B,1), (A,2), (B,3), (A,4). El número identifica el orden de entrada. Al ordenar solo por letra de forma estable se obtiene (A,2), (A,4), (B,1), (B,3). Si se elimina la columna de secuencia durante la importación y la siguiente operación reorganiza registros sin conservar orden, ya no se puede reconstruir el desempate. Guardar la secuencia como dato resuelve ese problema.",
+    "+Elegir método según el tamaño",
+    ":Con 1.024 claves, una búsqueda lineal fallida examina las 1.024. Una búsqueda binaria ordinaria que conserve el centro redondeado hacia abajo puede necesitar hasta 11 iteraciones. Duplicar el tamaño eleva el máximo de la segunda aproximadamente una iteración. El coste de ordenar antes de una única consulta sigue siendo relevante. El análisis debe incluir preparación, actualizaciones, memoria y número previsto de búsquedas."
+   ]
+  ],
+  [
+   "Tamaño real de los datos",
+   [
+    "+Unidades y capacidad",
+    ":Un byte equivale a ocho bits en los cálculos habituales de sistemas. Los prefijos decimales usan potencias de 1.000 y los binarios potencias de 1.024. Un disco anunciado con 1 TB tiene 1.000.000.000.000 bytes. Al dividir por 1.073.741.824 resulta aproximadamente 931,32 GiB antes de particionado y estructuras de almacenamiento. Esta diferencia de unidades existe aunque el disco esté vacío.",
+    ":Para identificar 1.000 estados se necesitan diez bits porque 512 son insuficientes y 1.024 bastan. Se desaprovechan 24 patrones si se utilizan todos los estados. Si se añade un estado especial desconocido aún cabe. Si se pretende reservar una codificación por cada decimal de tres cifras, cada dígito requiere cuatro bits en decimal codificado en binario y se utilizan doce bits.",
+    "+Representación lógica y física",
+    ":Un fichero contiene 10.000 registros fijos de 100 bytes. Sin cabecera ni relleno ocupa un millón de bytes. Si se almacenan en bloques de 4.096 sin dividir registros, caben 40 por bloque y sobran 96 bytes. Se requieren 250 bloques, equivalentes a 1.024.000 bytes. Si se permitiera continuar un registro en el bloque siguiente serían necesarios 245 bloques redondeando al entero superior.",
+    "+Secuencia de bytes y texto",
+    ":Para leer una cadena se identifica la codificación de origen. Interpretar los dos bytes UTF-8 de una letra acentuada como caracteres independientes de otra codificación produce texto dañado incluso si el archivo sigue intacto. Para recuperarlo se conserva el original, se prueba una lectura coherente con su procedencia y se contrasta una muestra conocida. Si se han sustituido bytes por un carácter de reemplazo y luego se sobrescribe el original, puede perderse información.",
+    ":Una cadena JSON que contenga comillas o salto de línea utiliza secuencias de escape. Si se transmite dentro de un campo CSV, el nivel exterior sigue las reglas de comillas de CSV. El orden de interpretación consiste en delimitar primero el registro de transporte y después interpretar su contenido con el lector correspondiente. Sustituciones globales de comillas pueden destruir ambos niveles."
+   ]
+  ],
+  [
+   "Bases y operadores en diferentes lenguajes",
+   [
+    "+Validación antes de convertir",
+    ":En base b los dígitos permitidos representan valores entre cero y b menos uno. En hexadecimal A equivale a 10, B a 11, C a 12, D a 13, E a 14 y F a 15. ACCEDA es válido como número hexadecimal aunque se lea como palabra. Una sola G invalidaría la representación. El prefijo 0x de varios lenguajes señala la base y no forma parte de los dígitos.",
+    "+Interpretación de literales",
+    ":El mismo valor decimal 26 se escribe en Java como 26, 0x1A en hexadecimal, 032 en octal y 0b11010 en binario. En Python 3 el prefijo octal es 0o. Una referencia administrativa como 032 se conserva como texto si los ceros distinguen el código. Los prefijos del lenguaje no se trasladan a JSON, que no admite literales hexadecimales ni ceros iniciales arbitrarios en números.",
+    "+Operaciones bit a bit",
+    ":AND conserva un uno si ambos operandos lo tienen en esa posición. OR basta con uno de ellos. XOR exige que difieran. Con 1010 y 0110, AND produce 0010, OR produce 1110 y XOR produce 1100. Desplazar a la izquierda un bit duplica un entero no negativo si el resultado cabe. En una anchura fija se pueden perder bits altos.",
+    ":Para construir una máscara de red /26 se concatenan veintiséis unos y seis ceros. El último octeto es 11000000, equivalente a 192. En un valor de ocho bits, aplicar AND con 00001111 extrae los cuatro bits bajos. Se aprovecha la misma propiedad para interpretar campos empaquetados en ficheros binarios."
+   ]
+  ]
+ ]
+}

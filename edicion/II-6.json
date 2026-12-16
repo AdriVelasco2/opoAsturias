@@ -1,0 +1,323 @@
+{
+ "id": "II-6",
+ "block": "II",
+ "label": "Desarrollo de sistemas",
+ "title": "Aplicaciones web",
+ "points": [
+  "Cliente y servidor",
+  "desarrollo multiplataforma y multidispositivo",
+  "HTML, XML, navegadores y lenguajes web"
+ ],
+ "tables": [
+  {
+   "concept": "HTML",
+   "pairs": [
+    [
+     "nav",
+     "bloque de navegación",
+     "conjunto principal de enlaces de navegación"
+    ],
+    [
+     "main",
+     "contenido dominante de la página",
+     "región principal del documento"
+    ],
+    [
+     "article",
+     "contenido independiente reutilizable",
+     "entrada de blog autónoma"
+    ],
+    [
+     "aside",
+     "contenido relacionado tangencialmente",
+     "nota lateral complementaria"
+    ],
+    [
+     "footer",
+     "pie de una sección",
+     "información de cierre de un artículo"
+    ]
+   ]
+  },
+  {
+   "concept": "Formulario HTML",
+   "pairs": [
+    [
+     "action",
+     "URL de envío",
+     "destino del formulario"
+    ],
+    [
+     "method",
+     "método de envío",
+     "elección entre GET y POST"
+    ],
+    [
+     "name",
+     "nombre de parámetro enviado",
+     "clave del par nombre-valor del control"
+    ],
+    [
+     "required",
+     "obligatoriedad de entrada",
+     "validación nativa de presencia de valor"
+    ],
+    [
+     "placeholder",
+     "pista provisional de entrada",
+     "ejemplo que desaparece al escribir"
+    ]
+   ]
+  },
+  {
+   "concept": "CSS",
+   "pairs": [
+    [
+     "Selector .aviso",
+     "elementos con clase aviso",
+     "selección por class igual a aviso"
+    ],
+    [
+     "Selector #aviso",
+     "elemento con identificador aviso",
+     "selección por id igual a aviso"
+    ],
+    [
+     "@media",
+     "regla condicionada al medio",
+     "adaptación mediante consulta de ancho"
+    ],
+    [
+     "display flex",
+     "disposición flexible unidimensional",
+     "alineación mediante eje principal y transversal flexible"
+    ],
+    [
+     "display grid",
+     "cuadrícula bidimensional",
+     "distribución explícita en filas y columnas"
+    ]
+   ]
+  },
+  {
+   "concept": "JavaScript",
+   "pairs": [
+    [
+     "querySelector",
+     "primer elemento que coincide con selector CSS",
+     "búsqueda de una sola coincidencia DOM por selector"
+    ],
+    [
+     "addEventListener",
+     "registrar manejador de eventos",
+     "suscribirse a click en un elemento"
+    ],
+    [
+     "fetch",
+     "realizar petición HTTP asíncrona",
+     "obtener promesa de Response"
+    ],
+    [
+     "JSON.parse",
+     "convertir texto JSON en valor JavaScript",
+     "deserializar una cadena JSON"
+    ],
+    [
+     "JSON.stringify",
+     "serializar valor compatible a JSON",
+     "obtener texto JSON de objeto"
+    ]
+   ]
+  },
+  {
+   "concept": "XML",
+   "pairs": [
+    [
+     "Elemento raíz",
+     "único elemento exterior",
+     "contenedor superior del documento"
+    ],
+    [
+     "Atributo XML",
+     "dato entre comillas en etiqueta de apertura",
+     "par nombre y valor dentro de etiqueta inicial"
+    ],
+    [
+     "Espacio de nombres",
+     "evitar conflictos de vocabularios XML",
+     "asociar prefijo a URI mediante xmlns"
+    ],
+    [
+     "XSD",
+     "esquema XML con tipos",
+     "definición de estructura y restricciones XML Schema"
+    ],
+    [
+     "XSLT",
+     "transformación de documentos XML",
+     "generar HTML mediante plantillas XML"
+    ]
+   ]
+  }
+ ],
+ "programa": "Aplicaciones web. Desarrollo web front-end y en servidor, multiplataforma y multidispositivo. Lenguajes: HTML, XML y sus derivaciones. Navegadores y lenguajes de programación web.",
+ "intro": [
+  [
+   "Aplicaciones web y navegadores",
+   "Al navegar a una URL el cliente localiza el servidor, solicita recursos y procesa la respuesta. El navegador analiza HTML para construir el árbol DOM y CSS para calcular estilos. Después determina posiciones, pinta y compone la imagen. JavaScript puede modificar nodos y desencadenar nuevos cálculos.",
+   "El servidor puede generar HTML completo, entregar datos a una interfaz ejecutada en el cliente o combinar ambos enfoques. La navegación básica, los enlaces y los formularios deben conservar una estructura comprensible. Los elementos semánticos ayudan a localizar regiones mediante tecnologías de apoyo.",
+   "Una pantalla de sede puede contener nav para los trámites, main con el formulario y aside con instrucciones complementarias. El encabezado principal describe la tarea. Los títulos interiores reflejan la jerarquía."
+  ],
+  [
+   "Formularios y servidor",
+   "El atributo id identifica un elemento en el documento. El atributo name identifica el campo enviado en formularios convencionales. Una etiqueta se asocia mediante for e id. Los controles deshabilitados normalmente quedan fuera del envío. Los de solo lectura admitidos conservan su valor en el envío.",
+   "GET incorpora los datos de consulta a la URL y se utiliza para recuperar información. POST transporta habitualmente los datos en el cuerpo. Para adjuntos se usa multipart/form-data. En todos los casos se validan los valores en servidor y se usa HTTPS para protegerlos durante el transporte.",
+   "Validación nativa",
+   "El navegador puede comprobar tipo de campo, patrón, obligatoriedad o rango antes del envío. Estas comprobaciones ayudan a corregir errores de introducción.",
+   "Un campo con id igual a oficina y sin name puede tener etiqueta correcta pero no enviar el valor esperado. Se cotejan la estructura HTML, los parámetros enviados y el contrato que procesa el servidor."
+  ],
+  [
+   "CSS y presentación adaptable",
+   "La cascada determina qué declaración prevalece según origen, importancia, capas, especificidad y orden cuando corresponda. Ciertas propiedades se heredan. El modelo de caja distingue contenido, relleno, borde y margen. Con border-box el ancho declarado incluye relleno y borde.",
+   "Una interfaz adaptable permite que el ancho disponible determine la disposición. Se definen tamaños flexibles, imágenes ajustables y puntos de cambio basados en el contenido. Se prueba con teclado, ampliación de texto, pantalla táctil y distintas orientaciones. Las consultas de medios también permiten preparar la impresión.",
+   "Una caja de 300 píxeles con relleno de 10 por lado y borde de 2 por lado ocupa 324 con content-box, sin márgenes. Con border-box ocupa 300 y quedan 276 para el contenido."
+  ],
+  [
+   "JavaScript y eventos",
+   "JavaScript añade comportamiento a la interfaz. Un evento puede pasar por captura, destino y propagación ascendente. Un manejador delegado en el contenedor permite atender acciones de elementos creados posteriormente. El documento y los datos recibidos son representaciones distintas del estado.",
+   "Una promesa representa un resultado futuro. await permite esperar dentro de una función asíncrona sin bloquear todo el hilo mientras se resuelve la operación. fetch puede devolver una respuesta HTTP de error con la promesa resuelta. Hay que comprobar el estado y capturar por separado fallos de red o de análisis.",
+   "Origen",
+   "Combinación de esquema, host y puerto. La política de mismo origen limita interacciones entre sitios. CORS permite al servidor habilitar lecturas desde otros orígenes bajo ciertas condiciones.",
+   "Al cambiar dos veces de oficina puede llegar en último lugar la respuesta de la primera selección. Se cancela la petición obsoleta o se compara su identificador antes de modificar el DOM."
+  ],
+  [
+   "XML, HTML y transformación",
+   "XML representa datos estructurados mediante elementos y atributos. Un documento bien formado exige una raíz, anidamiento correcto, coincidencia de mayúsculas y atributos entrecomillados. Un documento válido cumple además las restricciones del esquema considerado. HTML tiene vocabulario y reglas de análisis específicos para documentos web.",
+   "Un espacio de nombres identifica un vocabulario mediante URI. El prefijo se elige localmente. XPath permite seleccionar nodos y XSLT transformar el árbol. XHTML expresa HTML mediante sintaxis XML. SVG representa gráficos vectoriales y puede integrarse en páginas web.",
+   "El fragmento <cita><dia>12</dia></cita> está bien formado. Si el esquema exige un atributo oficina obligatorio, falla la validación. La fase de negocio debe comprobar además que el día esté disponible."
+  ],
+  [
+   "Portal multidispositivo",
+   "Una oficina quiere mostrar convocatorias desde un XML de intercambio. El portal debe admitir navegación sin ratón, búsqueda por texto y acceso desde móvil. Se valida el XML en servidor y se traduce a una estructura de presentación con campos permitidos.",
+   "El servidor entrega títulos y enlaces navegables con HTML semántico. Un formulario GET conserva filtros compartibles. CSS distribuye las tarjetas según espacio. JavaScript puede actualizar la lista sin recarga manteniendo URL, foco y mensaje de resultados sincronizados.",
+   "Verificación",
+   "Se ensaya una convocatoria sin plazo informado, una fecha inválida, títulos largos y ausencia de resultados. La página debe conservar filtros al volver atrás y ofrecer recuperación si falla la petición. Se revisan orden de lectura, ampliación y uso desde navegadores distintos.",
+   "Un contenido bien formado llega a la lista con identificador estable y texto legible. Un registro inválido queda trazado para corrección sin bloquear los resultados ya verificados."
+  ]
+ ],
+ "extras": [
+  [
+   "Del HTML a la pantalla",
+   "El navegador construye el árbol DOM a partir del documento y procesa las reglas CSS. Calcula estilos, disposición geométrica y pintura. Un cambio en el tamaño de letra puede obligar a recalcular líneas y alturas. El servidor puede entregar HTML inicial ya completo y dejar al cliente las interacciones que requieran actualizar parte de la vista."
+  ],
+  [
+   "Redirección tras un envío",
+   "Después de aceptar una solicitud mediante POST, el servidor puede responder 303 See Other con la ubicación del justificante. El navegador lo recupera mediante GET. Si se actualiza esa página se vuelve a consultar el justificante. La aplicación sigue necesitando un mecanismo para reconocer envíos repetidos antes de que llegue la primera respuesta."
+  ],
+  [
+   "Cascada y especificidad",
+   "Entre declaraciones normales del mismo origen y capa, un selector de identificador tiene más peso que uno de clase. A igualdad de especificidad y proximidad de ámbito prevalece la declaración posterior. Con box-sizing de tipo border-box, el ancho declarado incluye relleno y borde. Los márgenes exteriores se calculan aparte."
+  ],
+  [
+   "Errores de peticiones asíncronas",
+   "fetch puede resolver su promesa cuando el servidor responde 404 o 500. El programa comprueba response.ok antes de interpretar el contenido. Un error de red puede rechazar la promesa y un cuerpo que no sea JSON válido puede fallar en la conversión posterior. Cada fallo requiere restaurar el estado de la interfaz y ofrecer una salida comprensible."
+  ],
+  [
+   "Derivaciones y vocabularios",
+   "XHTML aplica las reglas sintácticas de XML al vocabulario de hipertexto. SVG describe gráficos vectoriales y MathML representa expresiones matemáticas. Un espacio de nombres permite distinguir elementos con el mismo nombre local. En XML importa la combinación de nombre local y URI del espacio, aunque cambie el prefijo elegido por el autor."
+  ]
+ ],
+ "case": [
+  "Dato de origen",
+  "Una fecha como 2027-02-29 es imposible. La comprobación de calendario evita publicar un plazo inexistente.",
+  "Presentación",
+  "El elemento time puede mostrar «1 de marzo de 2027» y conservar 2027-03-01 como valor interpretable por la máquina.",
+  "Navegación",
+  "Al regresar de la ficha se recuperan búsqueda y posición. La URL permite repetir la consulta desde otro dispositivo."
+ ],
+ "body": [
+  [
+   "Una página desde la petición hasta la interacción",
+   [
+    "+Cliente, servidor y representación",
+    ":Al abrir una dirección se interpreta el esquema, host, puerto y ruta. La consulta puede contener filtros. Un fragmento tras la almohadilla se interpreta en el cliente y no forma parte del destino enviado al servidor. El navegador obtiene la respuesta, interpreta HTML y solicita recursos referenciados. Cada recurso tiene su propio estado, política de caché y tiempo de entrega.",
+    ":En renderizado de servidor, la respuesta puede incluir la lista completa de convocatorias. En renderizado de cliente se descarga lógica que solicita datos y construye la vista. En una solución híbrida se entrega HTML ya representado y se asocian después comportamientos interactivos. Es necesario evitar inconsistencias entre los datos usados al construir la primera vista y los de la actualización.",
+    "+Documento y árbol",
+    "!<main>~  <h1>Convocatorias</h1>~  <form action=\"/buscar\" method=\"get\">~    <label for=\"q\">Texto de búsqueda</label>~    <input id=\"q\" name=\"texto\" type=\"search\">~    <button type=\"submit\">Buscar</button>~  </form>~</main>",
+    ":Si se introduce beca, se forma una consulta con texto=beca. El identificador q sirve para la asociación local y para localizar el nodo. El servidor recibe el nombre texto. La etiqueta proporciona un nombre accesible. Un botón de tipo submit usa el mecanismo nativo del formulario, incluido el envío por teclado cuando corresponda.",
+    ":El DOM representa el documento actual en memoria. Una modificación posterior de la página puede aparecer en el inspector de elementos y faltar en el código HTML recibido inicialmente. Para diagnosticar un valor ausente se comparan respuesta original, árbol actual y datos de la petición que actualiza la pantalla."
+   ]
+  ],
+  [
+   "Diseño adaptable y programación del navegador",
+   [
+    "+Caja y distribución",
+    ":Con ancho de contenido 300 px, relleno de 12 px por lado y borde de 2 px por lado, una caja content-box mide 328 px antes de añadir márgenes. Con border-box y ancho declarado de 300 px quedan 272 para contenido. Si se añade margen exterior de 10 por lado, el espacio horizontal ocupado en el segundo caso es de 320 px.",
+    ":Flexbox distribuye elementos en un eje principal y permite ajustar el transversal. Grid define filas y columnas y facilita alinear varias filas entre sí. Las unidades rem se refieren al tamaño de letra raíz. Las consultas de medios pueden adaptar el diseño a la anchura disponible. El orden visual no debe introducir una secuencia distinta de la necesaria para comprender y operar la página.",
+    "+Eventos y carga",
+    ":Durante la captura un evento recorre los antecesores hacia el objetivo. Después se procesa en el objetivo y, si admite propagación ascendente, vuelve por sus ancestros. target identifica el origen y currentTarget el elemento cuyo manejador se ejecuta. La delegación aprovecha esta propagación para gestionar elementos añadidos posteriormente. Prevenir la acción predeterminada y detener la propagación son decisiones independientes.",
+    ":Un script clásico sin atributos puede bloquear el análisis al descargarse y ejecutarse. defer permite continuar el análisis y ejecutar después en orden de documento antes de DOMContentLoaded. async ejecuta cuando el script está disponible sin garantizar el orden relativo entre scripts independientes. Los módulos tienen un comportamiento diferido de forma predeterminada.",
+    "+Respuesta asíncrona",
+    "!async function cargar() {~    const r = await fetch('/convocatorias');~    if (!r.ok) throw new Error('Respuesta ' + r.status);~    const datos = await r.json();~    if (!Array.isArray(datos)) throw new Error('Formato inesperado');~    return datos;~}",
+    ":El llamador gestiona espera, error y fin de carga. Si se solicitan dos búsquedas sucesivas puede llegar primero la segunda. Se asocia cada consulta con una versión y se representa únicamente la vigente, o se cancela la anterior. Para insertar texto procedente de los resultados se utiliza textContent si no se necesita interpretar marcado."
+   ]
+  ],
+  [
+   "XML, transformación y compatibilidad",
+   [
+    "+Documento de intercambio",
+    "!<convocatorias xmlns=\"urn:ejemplo:ofertas\">~  <oferta id=\"007\">~    <titulo>Datos &amp; sistemas</titulo>~    <plazas>3</plazas>~  </oferta>~</convocatorias>",
+    ":Un documento bien formado tiene un único elemento raíz, etiquetas correctamente anidadas, atributos entrecomillados y coincidencia de mayúsculas. El carácter de unión se representa mediante una entidad. Un nombre local sin prefijo puede pertenecer al espacio predeterminado. Ese espacio predeterminado no se aplica automáticamente a los atributos sin prefijo. El valor 007 puede preservarse como identificador textual.",
+    "+Validar y transformar",
+    ":Un esquema XSD puede exigir una o más ofertas, un identificador obligatorio y un número entero positivo de plazas. Un documento con plazas negativas puede estar bien formado y ser inválido frente al esquema. Una regla que compara las plazas con el crédito disponible depende de datos de negocio y requiere otra comprobación.",
+    ":XPath selecciona nodos. Al consultar el ejemplo se asocia un prefijo elegido por la aplicación a urn:ejemplo:ofertas. La expresión /o:convocatorias/o:oferta/o:titulo utiliza ese prefijo. Una hoja XSLT define plantillas que transforman el árbol en otra representación, como una lista HTML. El documento original, el esquema y la plantilla desempeñan tres funciones diferentes.",
+    "+Origen y almacenamiento local",
+    ":El origen web combina esquema, host y puerto efectivo. Dos rutas de un origen pueden compartir almacenamiento local. Cambiar de HTTP a HTTPS cambia el origen. Las reglas CORS permiten que un navegador lea ciertas respuestas de otro origen cuando el servidor lo autoriza. El servidor sigue siendo responsable de identificar al usuario y autorizar cada operación.",
+    ":localStorage persiste normalmente entre sesiones. sessionStorage se limita al contexto de la pestaña y al origen. Las cookies pueden acompañar las peticiones según su ámbito y atributos. IndexedDB permite trabajar con datos estructurados de forma asíncrona. Para un expediente administrativo se conserva el estado autoritativo en el servidor y se evita dejar datos personales innecesarios en equipos compartidos.",
+    "+Compatibilidad",
+    ":Se prueba el recorrido con pantalla estrecha, texto ampliado, conexión lenta, teclado, pantalla táctil y motores de navegador distintos. Para adjuntos interesa comprobar tamaño, cancelación, pérdida de red y reanudación. Una aplicación instalable puede utilizar un service worker para gestionar recursos en caché. Los datos sin confirmar deben distinguirse de un justificante de registro emitido por el servidor."
+   ]
+  ],
+  [
+   "Construir una búsqueda que funcione en varios dispositivos",
+   [
+    "+Primera respuesta útil",
+    ":El formulario del apartado anterior debe poder enviar por sí solo el texto de consulta a /buscar. El servidor normaliza el texto, impone límites de longitud y aplica filtros de acceso. Devuelve una página con el mismo formulario, resultados y enlaces de paginación. Cada resultado se presenta como un enlace real a una dirección estable. La interacción no depende de que se haya terminado de cargar un módulo de JavaScript.",
+    "+Estilos de la lista",
+    "!.resultados {~    display: grid;~    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));~    gap: 1rem;~    padding: 0;~}~.resultados a { overflow-wrap: anywhere; }~.resultados a:focus-visible { outline: 3px solid #184ba4; }",
+    ":La cuadrícula crea tantas columnas como caben. La base deseada es 18 rem, limitada por el ancho disponible cuando el espacio es menor. El máximo flexible reparte el resto. Si la fuente raíz mide 16 píxeles, 18 rem equivalen a 288. Dos columnas mínimas y una separación de 16 precisan 592 píxeles de contenido. Un contenedor de 570 pasa a una columna aunque la pantalla del dispositivo sea más ancha.",
+    "+Construir la lista en el navegador",
+    "!function representar(datos, lista) {~    const fragmento = document.createDocumentFragment();~    for (const fila of datos) {~        const item = document.createElement('li');~        const enlace = document.createElement('a');~        enlace.textContent = fila.titulo;~        enlace.href = '/ficha/' + encodeURIComponent(fila.id);~        item.append(enlace);~        fragmento.append(item);~    }~    lista.replaceChildren(fragmento);~}",
+    ":El servidor ha validado los identificadores y la ruta está fijada por el programa. El título se incorpora como texto. La operación reúne nuevos nodos antes de sustituir la lista. Si la carga falla, conviene conservar la vista anterior e informar del fallo. Si devuelve cero filas, se indica que no hay resultados para ese filtro y se ofrece retirar restricciones.",
+    "+Historia y foco",
+    ":Actualizar la lista sin recarga puede dejar la barra de direcciones apuntando a una búsqueda anterior. Se decide si cada búsqueda confirmada crea una entrada en el historial o reemplaza la actual. Al volver atrás deben recuperarse filtros y resultados correspondientes. La escritura en un campo no debe desplazar el foco en cada pulsación. Se anuncia el nuevo número de resultados cuando se completa la actualización."
+   ]
+  ],
+  [
+   "Procesamiento en servidor y documentos derivados",
+   [
+    "+Separación de responsabilidades",
+    ":La ruta determina el manejador. Este extrae los parámetros y rechaza valores de página no permitidos. El servicio aplica reglas de visibilidad y consulta el repositorio. La respuesta se representa como HTML para navegación o JSON para un cliente que actualiza la lista. La autorización se aplica a ambos formatos. Filtrar solo en la plantilla dejaría accesible información que el usuario no debería recibir en el JSON.",
+    ":Una página con datos de cada ciudadano no debe almacenarse y reutilizarse como si fuese el catálogo público. Se diferencia contenido estático versionado de información personal de sesión. Una respuesta con Cache-Control no-store indica que no se almacene. no-cache permite conservarla y exige validarla antes de reutilizarla. Una etiqueta de entidad puede evitar retransmitir una respuesta que sigue vigente.",
+    "+Parámetros, codificación y caracteres",
+    ":El texto «Áreas y empleo» contiene una vocal acentuada y espacios. La interfaz, el servidor y el origen de datos deben compartir una codificación coherente. En una consulta codificada como formulario el espacio puede representarse con el signo más. Un signo más literal requiere su propia codificación. Se utilizan bibliotecas de construcción de URL y se evita codificar dos veces el mismo dato.",
+    "+Vocabularios XML",
+    ":Un catálogo XML puede reutilizarse para generar HTML y un canal de novedades. La selección de nodos se separa de la presentación. Una plantilla puede ordenar ofertas por fecha, seleccionar solo las abiertas y generar un enlace por identificador. Se comprueba qué sucede cuando un atributo opcional falta o el espacio de nombres cambia. Un documento válido respecto de una versión del esquema no tiene por qué cumplir otra posterior.",
+    ":HTML servido como text/html utiliza reglas de análisis propias que permiten recuperar ciertos errores. Un documento XHTML tratado como XML debe respetar el buen formado. El tipo de contenido recibido influye en la interpretación. SVG describe imágenes vectoriales que se escalan sin representar cada píxel en origen. MathML permite expresar matemáticas con estructura. Una imagen que contenga una fórmula requiere una alternativa comprensible cuando se use en lugar del marcado.",
+    "+Distribución y mantenimiento",
+    ":La caché de una aplicación puede conservar una interfaz antigua que consulte una API nueva. Se versionan recursos estáticos y se mantiene compatibilidad durante el despliegue. Antes de retirar una versión se comprueban navegación, recuperación después de desconexión y carga de datos ya guardados. Se valida en distintos tamaños y también con preferencias de texto, contraste y reducción de movimiento del sistema."
+   ]
+  ],
+  [
+   "Eventos, marcado y navegación",
+   [
+    "+Entrada del puntero",
+    ":mouseover se genera al entrar el puntero en un elemento y se propaga. El atributo HTML correspondiente es onmouseover. Al pasar a un descendiente se pueden observar nuevos eventos. mouseenter no se propaga de la misma manera. Para una acción importante se proporciona también una vía de teclado y una interacción que funcione en una pantalla táctil.",
+    "+Declaración de documento y elemento raíz",
+    ":En HTML actual se utiliza <!doctype html> al comienzo del documento, antes del elemento html. La declaración facilita que el navegador aplique el modo estándar. Un documento XML bien formado solo tiene un elemento raíz. El fragmento <raiz><hijo/></raiz> cumple la condición. Dos elementos hermanos sin envolvente no forman por sí solos un documento XML completo.",
+    "+Herramientas del navegador",
+    ":En la vista de elementos se comprueban árbol y estilos calculados. En la vista de red se distinguen método, código de respuesta, encabezados, tiempos y contenido recibido. La consola permite identificar errores de ejecución y el depurador permite detener un manejador. Si la respuesta trae resultados y el árbol permanece vacío, se estudia la transformación de los datos y la ejecución del código cliente."
+   ]
+  ]
+ ]
+}

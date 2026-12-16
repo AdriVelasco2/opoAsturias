@@ -1,0 +1,524 @@
+{
+ "id": "G-9",
+ "block": "General",
+ "label": "Parte general",
+ "title": "Acceso electrónico a la Administración",
+ "points": [
+  "Sedes y puntos de acceso",
+  "identificación y autenticación",
+  "infraestructuras y servicios comunes"
+ ],
+ "tables": [
+  {
+   "concept": "Servicios comunes",
+   "pairs": [
+    [
+     "Cl@ve",
+     "autenticación electrónica compartida",
+     "acceso mediante Cl@ve Móvil"
+    ],
+    [
+     "DIR3",
+     "directorio común de unidades orgánicas",
+     "identificación codificada de oficinas administrativas"
+    ],
+    [
+     "SIA",
+     "inventario de procedimientos y servicios",
+     "catalogación de trámites administrativos"
+    ],
+    [
+     "SIR",
+     "intercambio de asientos registrales",
+     "transmisión entre registros conectados"
+    ],
+    [
+     "@firma",
+     "validación común de certificados y firmas",
+     "plataforma de comprobación de firmas electrónicas"
+    ]
+   ]
+  },
+  {
+   "concept": "Canales",
+   "pairs": [
+    [
+     "Sede electrónica",
+     "dirección electrónica pública de actuación con garantías",
+     "espacio formal de trámites bajo responsabilidad del titular"
+    ],
+    [
+     "Portal de internet",
+     "punto web general de información de una administración",
+     "acceso informativo que puede enlazar a la sede"
+    ],
+    [
+     "Carpeta Ciudadana",
+     "consulta personal agregada de expedientes",
+     "espacio individual de relación con varias administraciones"
+    ],
+    [
+     "Oficina de asistencia en materia de registros",
+     "ayuda presencial para registro electrónico",
+     "digitalización presencial de solicitudes en papel"
+    ],
+    [
+     "DEHú",
+     "dirección habilitada única para notificaciones",
+     "acceso centralizado a notificaciones electrónicas"
+    ]
+   ]
+  },
+  {
+   "concept": "Identidad",
+   "pairs": [
+    [
+     "Identificación",
+     "declarar quién se es",
+     "presentar un identificador de usuario"
+    ],
+    [
+     "Autenticación",
+     "comprobar la identidad declarada",
+     "validar credenciales de acceso"
+    ],
+    [
+     "Autorización",
+     "decidir operaciones permitidas",
+     "comprobar si se puede consultar un expediente ajeno"
+    ],
+    [
+     "Firma electrónica",
+     "manifestar voluntad de suscribir una solicitud",
+     "vincular datos firmados con su firmante"
+    ],
+    [
+     "Sello de tiempo",
+     "acreditar existencia de datos en un instante",
+     "asociar evidencia temporal a un documento"
+    ]
+   ]
+  },
+  {
+   "concept": "Certificados",
+   "pairs": [
+    [
+     "Clave privada",
+     "secreto de creación de firma asimétrica",
+     "material que debe mantener bajo control el firmante"
+    ],
+    [
+     "Clave pública",
+     "verificación de firma asimétrica",
+     "componente que puede compartir el firmante"
+    ],
+    [
+     "Certificado electrónico",
+     "vinculación certificada entre identidad y clave pública",
+     "credencial emitida con periodo de validez y emisor"
+    ],
+    [
+     "Revocación",
+     "invalidación anticipada del certificado",
+     "retirada antes de la fecha de expiración"
+    ],
+    [
+     "Caducidad",
+     "fin del periodo de validez previsto",
+     "superación de la fecha final del certificado"
+    ]
+   ]
+  },
+  {
+   "concept": "Actuación electrónica",
+   "pairs": [
+    [
+     "Apoderamiento",
+     "conferir representación a otra persona",
+     "habilitar a un tercero para actuar en nombre propio del poderdante"
+    ],
+    [
+     "CSV de verificación",
+     "cotejo mediante código seguro",
+     "cadena impresa para contrastar autenticidad en sede"
+    ],
+    [
+     "Sello electrónico",
+     "identificación criptográfica de una persona jurídica",
+     "garantía de origen institucional mediante sello"
+    ],
+    [
+     "Actuación automatizada",
+     "trámite íntegramente electrónico sin intervención directa de empleado público",
+     "acto administrativo generado automáticamente con órganos responsables definidos"
+    ],
+    [
+     "Punto de Acceso General",
+     "entrada general a servicios de una administración",
+     "portal general que concentra acceso a trámites y sedes"
+    ]
+   ]
+  }
+ ],
+ "programa": "Instrumentos para el acceso electrónico a las Administraciones públicas: sedes electrónicas, canales y puntos de acceso, identificación y autenticación. Infraestructuras y servicios comunes en materia de administración electrónica",
+ "intro": [
+  [
+   "Servicios comunes de acceso electrónico",
+   "La Administración reutiliza infraestructuras para identificar personas, validar firmas y distribuir documentos. Se distingue el servicio que ve el ciudadano del intercambio interno entre unidades. Al seleccionar un componente se atiende a su función y a qué organismo sigue siendo responsable del procedimiento.",
+   "La plataforma de intermediación permite consultar datos en poder de otras administraciones en las condiciones legalmente previstas. La Red SARA proporciona conectividad entre administraciones. DIR3 identifica unidades y oficinas. SIA identifica procedimientos y servicios. SIR permite intercambiar asientos de registro.",
+   "Para remitir una solicitud se elige el trámite en el catálogo, se identifica la unidad destinataria y se conserva la referencia registral. Confundir el código del procedimiento con el del órgano provoca errores de enrutamiento."
+  ],
+  [
+   "Portales, sedes y asistencia",
+   "La Ley 40/2015 diferencia el portal de internet, como entrada a la información y servicios, de la sede electrónica, dirección bajo titularidad pública con responsabilidades sobre integridad, veracidad y actualización. El RD 203/2021 desarrolla puntos de acceso, sedes asociadas, canales y espacios personalizados.",
+   "La sede identifica a su titular y responsables, facilita mecanismos de verificación, sistemas admitidos, acceso al registro y datos oficiales necesarios para operar. La comunicación se protege según la actuación. Entre los canales de asistencia figuran oficinas, portales y atención telefónica, con alcance determinado por cada servicio.",
+   "Sede asociada",
+   "Mantiene vinculación con la sede de referencia y sirve para organizar prestaciones concretas con las garantías exigibles a una sede.",
+   "Un anuncio en el portal facilita orientación. Para presentar una solicitud se sigue el enlace al servicio habilitado y se conserva su justificante. Ver la página informativa no crea un asiento de entrada."
+  ],
+  [
+   "Identidad y voluntad",
+   "La Ley 39/2015 permite identificación mediante certificados cualificados de firma o sello y otros sistemas admitidos con garantías. Como regla general basta acreditar identidad. Para formular solicitudes, presentar declaraciones responsables o comunicaciones, recurrir, desistir o renunciar se exige firma en los términos legales.",
+   "El sistema de firma debe acreditar autenticidad de la voluntad y consentimiento, integridad e inalterabilidad del documento. Los sistemas de identificación pueden valer como firma si lo prevé expresamente la normativa y se cumplen las garantías. La Administración verifica identidad y, si hay representante, su poder.",
+   "Una persona entra con Cl@ve para consultar el estado de un expediente. Si después interpone un recurso hay que aplicar los requisitos de firma de esa actuación. La consulta y el recurso generan evidencias diferentes."
+  ],
+  [
+   "Certificados y confianza",
+   "Una firma asimétrica se genera con la clave privada y se verifica usando la pública. El certificado vincula la clave pública con el titular. Para validar se comprueban cadena de confianza, uso autorizado, periodo de vigencia, estado de revocación y correspondencia con los datos firmados.",
+   "La firma avanzada reúne condiciones de identificación, vínculo único, control y detección de alteraciones. La cualificada añade certificado cualificado y dispositivo cualificado de creación y tiene efecto equivalente al de la manuscrita. El sello de una entidad acredita origen e integridad. El sello temporal aporta evidencia sobre existencia en el tiempo.",
+   "Validación histórica",
+   "La validez al firmar y el estado actual del certificado pueden diferir. Conservar evidencia fiable del momento y del estado entonces permite comprobaciones posteriores.",
+   "El certificado del portal protege la relación con el sitio. El certificado del firmante se utiliza para suscribir el documento. Una conexión cifrada no expresa por sí sola la voluntad de solicitar una ayuda."
+  ],
+  [
+   "Representación y actuación administrativa",
+   "Una persona puede actuar mediante representante. El poder se comprueba por medios válidos, incluida consulta al registro electrónico de apoderamientos. La habilitación a un funcionario para asistir en identificación o firma requiere los presupuestos legales, identificación del ciudadano y consentimiento expreso del que quede constancia.",
+   "Una actuación administrativa automatizada se realiza íntegramente por medios electrónicos sin intervención directa de empleado público en cada acto. Se determinan los órganos de definición, supervisión, control y, en su caso, auditoría y el responsable ante impugnaciones. Para firmar pueden emplearse sello electrónico o código seguro en los términos previstos.",
+   "Una copia con código seguro permite recuperar y cotejar el documento en la sede correspondiente. El código de verificación y el número de registro cumplen finalidades distintas."
+  ],
+  [
+   "Solicitud presentada por representante",
+   "Una asociación presenta una subvención a través de su representante. La asociación está obligada a relacionarse electrónicamente. El portal ofrece información, la sede permite actuar y el servicio solicita autenticación del representante.",
+   "Se comprueba que el apoderamiento comprende esa solicitud y sigue vigente. La persona firma la petición, se valida la evidencia y se registra. Se identifican trámite y oficina y se facilita recibo con fecha, número y documentación incorporada.",
+   "Incidencia de representación",
+   "Si la acreditación resulta insuficiente se activa la subsanación correspondiente sin borrar el intento inicial. Se conservan el asiento, el requerimiento y la respuesta. Un cambio de representante exige comprobar de nuevo sus facultades.",
+   "La tramitación posterior utiliza el expediente individual. Para notificar se emplea el medio legalmente previsto, se controla el acceso por quien corresponda y se separa el aviso auxiliar de la constancia de notificación."
+  ]
+ ],
+ "extras": [
+  [
+   "Recorrido de una petición",
+   "En el catálogo se identifica el procedimiento mediante SIA. El directorio DIR3 identifica unidades y oficinas. Cl@ve facilita el acceso y una plataforma de validación puede comprobar la firma presentada. Si procede un intercambio registral, SIR conecta los registros. Cada componente resuelve una necesidad distinta y tiene un identificador propio."
+  ],
+  [
+   "Garantías de una sede",
+   "Al acceder se comprueban la dirección oficial y la identificación de su titular. La sede facilita información sobre los servicios, sistemas de identificación y firma admitidos, fecha y hora oficiales y medios de verificación. Si una incidencia impide presentar un escrito, se conserva evidencia de la indisponibilidad y se consulta la posible ampliación publicada."
+  ],
+  [
+   "Firma asistida",
+   "Cuando una persona no obligada carece de medios electrónicos, puede recibir asistencia en los términos del artículo 12 de la Ley 39/2015. Para que firme un funcionario habilitado se necesita identificar a la persona ante él, obtener su consentimiento expreso y dejar constancia. El sistema registra tanto al interesado como a quien presta asistencia."
+  ],
+  [
+   "Qué demuestra la verificación",
+   "Supóngase que la persona firma un documento y se corrige después una sola cifra del importe. La firma original deja de validar el contenido modificado. Para conservar evidencias se guardan las dos versiones, se identifica cuál produjo efectos y se firma la rectificación que corresponda. Imprimir el nombre del firmante en una copia no permite por sí solo esa comprobación."
+  ],
+  [
+   "Tipos de poderes inscritos",
+   "El artículo 6 de la Ley 39/2015 permite un poder general ante cualquier Administración, un poder para cualquier actuación ante una Administración u organismo concreto y otro limitado a trámites determinados. El otorgamiento apud acta puede realizarse por comparecencia electrónica en sede o personalmente en una oficina de asistencia en materia de registros."
+  ]
+ ],
+ "case": [
+  "Quién actúa",
+  "Se identifica a la persona física que realiza el trámite y se consigna a la asociación como interesada.",
+  "Con qué facultades",
+  "Se distingue un poder general de uno limitado al procedimiento. Se comprueba su vigencia en la fecha de presentación.",
+  "Qué se presentó",
+  "La firma se vincula al contenido remitido. El recibo permite probar fecha, hora, número de entrada y anexos aportados."
+ ],
+ "body": [
+  [
+   "Cadena de confianza de una solicitud",
+   [
+    "+Descubrimiento del servicio",
+    ":Un buscador puede conducir a una ficha informativa del portal. El Punto de Acceso General reúne el acceso a servicios y procedimientos. La sede identifica al titular y ofrece garantías para actuaciones electrónicas. Una carpeta ciudadana permite consultar información personal y seguimiento. Antes de aportar documentos se comprueba dónde se realiza formalmente el trámite y qué justificante se obtiene.",
+    "+Identidad, capacidad y representación",
+    ":El sistema autentica a la persona que controla una credencial. A continuación debe determinar si actúa por sí o en representación de otra. Un certificado personal vigente no prueba por sí mismo el poder de la persona respecto de una empresa concreta. La comprobación de facultades debe abarcar trámite y fecha. Para el acceso de personal público se comprueban además puesto, función y ámbito autorizado.",
+    "+Intermediación de datos",
+    ":Supóngase que un órgano necesita confirmar un requisito para una ayuda. El servicio de intermediación permite obtener un dato del organismo que lo conserva. La unidad solicitante necesita poder justificar su consulta y vincularla al procedimiento. Se distingue una respuesta negativa de un fallo técnico del servicio. Solo la primera informa sobre el requisito. El segundo exige recuperación o una vía alternativa para completar la instrucción.",
+    "+Valor de la evidencia",
+    ":El certificado de sede permite identificar el sitio. El sello de una entidad respalda el origen de una actuación. Un sello de tiempo vincula datos a un instante. El recibo determina la presentación. Para una controversia sobre un anexo se necesita además vincular el justificante con el contenido concreto enviado. Un registro de inicio de sesión por sí solo resulta insuficiente."
+   ]
+  ],
+  [
+   "Ley 39/2015 · Identificación y firma",
+   [
+    "!Lectura del articulado seleccionado · 9-12. Se incluyen los artículos intercalados en los intervalos. Se omiten notas editoriales y enlaces.",
+    "+Artículo 9. Sistemas de identificación de los interesados en el procedimiento.",
+    "-1. Las Administraciones Públicas están obligadas a verificar la identidad de los interesados en el procedimiento administrativo, mediante la comprobación de su nombre y apellidos o denominación o razón social, según corresponda, que consten en el Documento Nacional de Identidad o documento identificativo equivalente.",
+    "-2. Los interesados podrán identificarse electrónicamente ante las Administraciones Públicas a través de los sistemas siguientes:",
+    "-a) Sistemas basados en certificados electrónicos cualificados de firma electrónica expedidos por prestadores incluidos en la ‘‘Lista de confianza de prestadores de servicios de certificación’’.",
+    "-b) Sistemas basados en certificados electrónicos cualificados de sello electrónico expedidos por prestadores incluidos en la ‘‘Lista de confianza de prestadores de servicios de certificación’’.",
+    "-c) Cualquier otro sistema que las Administraciones públicas consideren válido en los términos y condiciones que se establezca, siempre que cuenten con un registro previo como usuario que permita garantizar su identidad y previa comunicación a la Secretaría General de Administración Digital del Ministerio de Asuntos Económicos y Transformación Digital. Esta comunicación vendrá acompañada de una declaración responsable de que se cumple con todos los requisitos establecidos en la normativa vigente. De forma previa a la eficacia jurídica del sistema, habrán de transcurrir dos meses desde dicha comunicación, durante los cuales el órgano estatal competente por motivos de seguridad pública podrá acudir a la vía jurisdiccional, previo informe vinculante de la Secretaría de Estado de Seguridad, que deberá emitir en el plazo de diez días desde su solicitud.",
+    "-Las Administraciones Públicas deberán garantizar que la utilización de uno de los sistemas previstos en las letras a) y b) sea posible para todo procedimiento, aun cuando se admita para ese mismo procedimiento alguno de los previstos en la letra c).",
+    "-3. En relación con los sistemas de identificación previstos en la letra c) del apartado anterior, se establece la obligatoriedad de que los recursos técnicos necesarios para la recogida, almacenamiento, tratamiento y gestión de dichos sistemas se encuentren situados en territorio de la Unión Europea, y en caso de tratarse de categorías especiales de datos a los que se refiere el artículo 9 del Reglamento (UE) 2016/679, del Parlamento Europeo y del Consejo, de 27 de abril de 2016, relativo a la protección de las personas físicas en lo que respecta al tratamiento de datos personales y a la libre circulación de estos datos y por el que se deroga la Directiva 95/46/CE, en territorio español. En cualquier caso, los datos se encontrarán disponibles para su acceso por parte de las autoridades judiciales y administrativas competentes.",
+    "-Los datos a que se refiere el párrafo anterior no podrán ser objeto de transferencia a un tercer país u organización internacional, con excepción de los que hayan sido objeto de una decisión de adecuación de la Comisión Europea o cuando así lo exija el cumplimiento de las obligaciones internacionales asumidas por el Reino de España.",
+    "-4. En todo caso, la aceptación de alguno de estos sistemas por la Administración General del Estado servirá para acreditar frente a todas las Administraciones Públicas, salvo prueba en contrario, la identificación electrónica de los interesados en el procedimiento administrativo.",
+    "+Artículo 10. Sistemas de firma admitidos por las Administraciones Públicas.",
+    "-1. Los interesados podrán firmar a través de cualquier medio que permita acreditar la autenticidad de la expresión de su voluntad y consentimiento, así como la integridad e inalterabilidad del documento.",
+    "-2. En el caso de que los interesados optaran por relacionarse con las Administraciones Públicas a través de medios electrónicos, se considerarán válidos a efectos de firma:",
+    "-a) Sistemas de firma electrónica cualificada y avanzada basados en certificados electrónicos cualificados de firma electrónica expedidos por prestadores incluidos en la ‘‘Lista de confianza de prestadores de servicios de certificación’’.",
+    "-b) Sistemas de sello electrónico cualificado y de sello electrónico avanzado basados en certificados electrónicos cualificados de sello electrónico expedidos por prestador incluido en la ‘‘Lista de confianza de prestadores de servicios de certificación’’.",
+    "-c) Cualquier otro sistema que las Administraciones públicas consideren válido en los términos y condiciones que se establezca, siempre que cuenten con un registro previo como usuario que permita garantizar su identidad y previa comunicación a la Secretaría General de Administración Digital del Ministerio de Asuntos Económicos y Transformación Digital. Esta comunicación vendrá acompañada de una declaración responsable de que se cumple con todos los requisitos establecidos en la normativa vigente. De forma previa a la eficacia jurídica del sistema, habrán de transcurrir dos meses desde dicha comunicación, durante los cuales el órgano estatal competente por motivos de seguridad pública podrá acudir a la vía jurisdiccional, previo informe vinculante de la Secretaría de Estado de Seguridad, que deberá emitir en el plazo de diez días desde su solicitud.",
+    "-Las Administraciones Públicas deberán garantizar que la utilización de uno de los sistemas previstos en las letras a) y b) sea posible para todos los procedimientos en todos sus trámites, aun cuando adicionalmente se permita alguno de los previstos al amparo de lo dispuesto en la letra c).",
+    "-3. En relación con los sistemas de firma previstos en la letra c) del apartado anterior, se establece la obligatoriedad de que los recursos técnicos necesarios para la recogida, almacenamiento, tratamiento y gestión de dichos sistemas se encuentren situados en territorio de la Unión Europea, y en caso de tratarse de categorías especiales de datos a los que se refiere el artículo 9 del Reglamento (UE) 2016/679, del Parlamento Europeo y del Consejo, de 27 de abril de 2016, en territorio español. En cualquier caso, los datos se encontrarán disponibles para su acceso por parte de las autoridades judiciales y administrativas competentes.",
+    "-Los datos a que se refiere el párrafo anterior no podrán ser objeto de transferencia a un tercer país u organización internacional, con excepción de los que hayan sido objeto de una decisión de adecuación de la Comisión Europea o cuando así lo exija el cumplimiento de las obligaciones internacionales asumidas por el Reino de España.",
+    "-4. Cuando así lo disponga expresamente la normativa reguladora aplicable, las Administraciones Públicas podrán admitir los sistemas de identificación contemplados en esta Ley como sistema de firma cuando permitan acreditar la autenticidad de la expresión de la voluntad y consentimiento de los interesados.",
+    "-5. Cuando los interesados utilicen un sistema de firma de los previstos en este artículo, su identidad se entenderá ya acreditada mediante el propio acto de la firma.",
+    "+Artículo 11. Uso de medios de identificación y firma en el procedimiento administrativo.",
+    "-1. Con carácter general, para realizar cualquier actuación prevista en el procedimiento administrativo, será suficiente con que los interesados acrediten previamente su identidad a través de cualquiera de los medios de identificación previstos en esta Ley.",
+    "-2. Las Administraciones Públicas sólo requerirán a los interesados el uso obligatorio de firma para:",
+    "-a) Formular solicitudes.",
+    "-b) Presentar declaraciones responsables o comunicaciones.",
+    "-c) Interponer recursos.",
+    "-d) Desistir de acciones.",
+    "-e) Renunciar a derechos.",
+    "+Artículo 12. Asistencia en el uso de medios electrónicos a los interesados.",
+    "-1. Las Administraciones Públicas deberán garantizar que los interesados pueden relacionarse con la Administración a través de medios electrónicos, para lo que pondrán a su disposición los canales de acceso que sean necesarios así como los sistemas y aplicaciones que en cada caso se determinen.",
+    "-2. Las Administraciones Públicas asistirán en el uso de medios electrónicos a los interesados no incluidos en los apartados 2 y 3 del artículo 14 que así lo soliciten, especialmente en lo referente a la identificación y firma electrónica, presentación de solicitudes a través del registro electrónico general y obtención de copias auténticas.",
+    "-Asimismo, si alguno de estos interesados no dispone de los medios electrónicos necesarios, su identificación o firma electrónica en el procedimiento administrativo podrá ser válidamente realizada por un funcionario público mediante el uso del sistema de firma electrónica del que esté dotado para ello. En este caso, será necesario que el interesado que carezca de los medios electrónicos necesarios se identifique ante el funcionario y preste su consentimiento expreso para esta actuación, de lo que deberá quedar constancia para los casos de discrepancia o litigio.",
+    "-3. La Administración General del Estado, las Comunidades Autónomas y las Entidades Locales mantendrán actualizado un registro, u otro sistema equivalente, donde constarán los funcionarios habilitados para la identificación o firma regulada en este artículo. Estos registros o sistemas deberán ser plenamente interoperables y estar interconectados con los de las restantes Administraciones Públicas, a los efectos de comprobar la validez de las citadas habilitaciones.",
+    "-En este registro o sistema equivalente, al menos, constarán los funcionarios que presten servicios en las oficinas de asistencia en materia de registros."
+   ]
+  ],
+  [
+   "RD 203/2021 · Servicios electrónicos",
+   [
+    "!Lectura del articulado seleccionado · 2-5  /  7-13  /  15-22  /  26-32  /  60-62. Se incluyen los artículos intercalados en los intervalos. Se omiten notas editoriales y enlaces.",
+    "+Artículo 2. Principios generales.",
+    "-El sector público deberá respetar los siguientes principios en sus actuaciones y relaciones electrónicas:",
+    "-a) Los principios de neutralidad tecnológica y de adaptabilidad al progreso de las tecnologías y sistemas de comunicaciones electrónicas, para garantizar tanto la independencia en la elección de las alternativas tecnológicas necesarias para relacionarse con las Administraciones Públicas por parte de las personas interesadas y por el propio sector público, como la libertad para desarrollar e implantar los avances tecnológicos en un ámbito de libre mercado. A estos efectos, el sector público utilizará estándares abiertos, así como, en su caso y de forma complementaria, estándares que sean de uso generalizado.",
+    "-Las herramientas y dispositivos que deban utilizarse para la comunicación por medios electrónicos, así como sus características técnicas, serán no discriminatorios, estarán disponibles de forma general y serán compatibles con los productos informáticos de uso general.",
+    "-b) El principio de accesibilidad, entendido como el conjunto de principios y técnicas que se deben respetar al diseñar, construir, mantener y actualizar los servicios electrónicos para garantizar la igualdad y la no discriminación en el acceso de las personas usuarias, en particular de las personas con discapacidad y de las personas mayores.",
+    "-c) El principio de facilidad de uso, que determina que el diseño de los servicios electrónicos esté centrado en las personas usuarias, de forma que se minimice el grado de conocimiento necesario para el uso del servicio.",
+    "-d) El principio de interoperabilidad, entendido como la capacidad de los sistemas de información y, por ende, de los procedimientos a los que éstos dan soporte, de compartir datos y posibilitar el intercambio de información entre ellos.",
+    "-e) El principio de proporcionalidad, en cuya virtud sólo se exigirán las garantías y medidas de seguridad adecuadas a la naturaleza y circunstancias de los distintos trámites y actuaciones electrónicos.",
+    "-f) El principio de personalización y proactividad, entendido como la capacidad de las Administraciones Públicas para que, partiendo del conocimiento adquirido del usuario final del servicio, proporcione servicios precumplimentados y se anticipe a las posibles necesidades de los mismos.",
+    "+Artículo 3. Derecho y obligación de relacionarse electrónicamente con las Administraciones Públicas.",
+    "-1. Estarán obligados a relacionarse a través de medios electrónicos con las Administraciones Públicas para la realización de cualquier trámite de un procedimiento administrativo, al menos, los sujetos a los que se refiere el artículo 14.2 de la Ley 39/2015, de 1 de octubre.",
+    "-2. Las personas físicas no obligadas a relacionarse a través de medios electrónicos con las Administraciones Públicas podrán ejercitar su derecho a relacionarse electrónicamente con la Administración Pública de que se trate al inicio del procedimiento y, a tal efecto, lo comunicarán al órgano competente para la tramitación del mismo de forma que este pueda tener constancia de dicha decisión. La voluntad de relacionarse electrónicamente o, en su caso, de dejar de hacerlo cuando ya se había optado anteriormente por ello, podrá realizarse en una fase posterior del procedimiento, si bien deberá comunicarse a dicho órgano de forma que quede constancia de la misma. En ambos casos, los efectos de la comunicación se producirán a partir del quinto día hábil siguiente a aquel en que el órgano competente para tramitar el procedimiento haya tenido constancia de la misma.",
+    "-3. De acuerdo con lo previsto en el apartado 3 del artículo 14 de la Ley 39/2015, de 1 de octubre, la obligatoriedad de relacionarse electrónicamente podrá establecerse reglamentariamente por las Administraciones Públicas para determinados procedimientos y para ciertos colectivos de personas físicas que, por razón de su capacidad económica, técnica, dedicación profesional u otros motivos, quede acreditado que tienen acceso y disponibilidad de los medios electrónicos necesarios.",
+    "-A tal efecto, en el ámbito estatal la mencionada obligatoriedad de relacionarse por medios electrónicos con sus órganos, organismos y entidades de derecho público podrá ser establecida por real decreto acordado en Consejo de Ministros o por orden de la persona titular del Departamento competente respecto de los procedimientos de que se trate que afecten al ámbito competencial de uno o varios Ministerios cuya regulación no requiera de norma con rango de real decreto. Asimismo, se publicará en el Punto de Acceso General electrónico (PAGe) de la Administración General del Estado y en la sede electrónica o sede asociada que corresponda.",
+    "+Artículo 4. Canales de asistencia para el acceso a los servicios electrónicos.",
+    "-Las Administraciones Públicas prestarán la asistencia necesaria para facilitar el acceso de las personas interesadas a los servicios electrónicos proporcionados en su ámbito competencial a través de alguno o algunos de los siguientes canales:",
+    "-a) Presencial, a través de las oficinas de asistencia que se determinen.",
+    "-b) Portales de internet y sedes electrónicas.",
+    "-c) Redes sociales.",
+    "-d) Telefónico.",
+    "-e) Correo electrónico.",
+    "-f) Cualquier otro canal que pueda establecerse de acuerdo con lo previsto en el artículo 12 de la Ley 39/2015, de 1 de octubre.",
+    "+Artículo 5. Portales de internet de las Administraciones Públicas.",
+    "-1. De acuerdo con lo previsto en el artículo 39 de la Ley 40/2015, de 1 de octubre, se entiende por portal de internet el punto de acceso electrónico cuya titularidad corresponda a una Administración Pública, organismo público o entidad de derecho público que permite el acceso a través de internet a la información y, en su caso, a la sede electrónica o sede electrónica asociada correspondiente.",
+    "-2. Cada Administración podrá determinar los contenidos y canales mínimos de atención a las personas interesadas y de difusión y prestación de servicios que deban tener sus portales, así como criterios obligatorios de imagen institucional. En cualquier caso, deberán tenerse en cuenta los contenidos, formatos y funcionalidades que en la normativa de reutilización, accesibilidad y transparencia se establezcan como obligatorios para los sitios web.",
+    "-3. Los portales de internet dispondrán de sistemas que permitan el establecimiento de medidas de seguridad de acuerdo con lo establecido en Real Decreto 3/2010, de 8 de enero, por el que se regula el Esquema Nacional de Seguridad en el ámbito de la Administración Electrónica.",
+    "+Artículo 7. Punto de Acceso General electrónico.",
+    "-1. Las Administraciones Públicas contarán con un Punto de Acceso General electrónico (PAGe).",
+    "-2. El PAGe de cada Administración Pública facilitará el acceso a los servicios, trámites e información de los órganos, organismos públicos y entidades vinculados o dependientes de la Administración Pública correspondiente.",
+    "-3. El PAGe dispondrá de una sede electrónica, a través de la cual se podrá acceder a todas las sedes electrónicas y sedes asociadas de la Administración Pública correspondiente.",
+    "-Además, esta sede podrá incluir un área personalizada a través de la cual cada interesado, mediante procedimientos seguros que garanticen la integridad y confidencialidad de sus datos personales, podrá acceder a su información, al seguimiento de los trámites administrativos que le afecten y a las notificaciones y comunicaciones en el ámbito de la Administración Pública competente.",
+    "-4. El PAGe de la Administración General del Estado y su sede electrónica serán gestionados por el Ministerio de Política Territorial y Función Pública en colaboración con la Secretaría General de Administración Digital del Ministerio de Asuntos Económicos y Transformación Digital.",
+    "-En dicha sede electrónica está alojada la Dirección Electrónica Habilitada única a la que se refiere el artículo 43 de la Ley 39/2015, de 1 de octubre.",
+    "-El PAGe de la Administración General del Estado, a través de su sede, permitirá la comprobación de la autenticidad e integridad de los documentos facilitados por el sector público estatal a través del Código Seguro de Verificación o de cualquier otro sistema de firma o sello basado en certificado electrónico cualificado que se haya utilizado en su generación. También permitirá, en su caso, su recuperación.",
+    "-5. El PAGe de la Administración General del Estado podrá interoperar con portales web oficiales de la Unión Europea.",
+    "+Artículo 8. Carpeta Ciudadana del sector público estatal.",
+    "-1. La Carpeta Ciudadana es el área personalizada de las personas interesadas a que se refiere el artículo 7.3 en su relación con el sector público estatal. Además del interesado podrán acceder a la Carpeta Ciudadana:",
+    "-a) Sus representantes legales.",
+    "-b) Quien ostente un poder general previsto en el artículo 6.4.a) de la Ley 39/2015, de 1 de octubre, otorgado por el interesado e inscrito en el Registro Electrónico de Apoderamientos.",
+    "-2. La Carpeta Ciudadana será accesible a través de la sede electrónica del PAGe de la Administración General del Estado y podrá ofrecer, entre otras, las funcionalidades siguientes para el interesado o sus representantes:",
+    "-a) Permitir el seguimiento del estado de tramitación de los procedimientos en que sea interesado, de acuerdo con lo previsto en el artículo 53.1.a) de la Ley 39/ 2015, de 1 de octubre.",
+    "-b) Permitir el acceso a sus comunicaciones y notificaciones.",
+    "-c) Conocer qué datos suyos obran en poder del sector público estatal, sin perjuicio de las limitaciones que establezca la normativa vigente.",
+    "-d) Facilitar la obtención de certificaciones administrativas exigidas por la normativa correspondiente.",
+    "-3. El interesado accederá a la Carpeta Ciudadana mediante los sistemas de identificación a los que se refiere el artículo 9.2 de la Ley 39/2015, de 1 de octubre.",
+    "-4. El interesado deberá asegurar el buen uso de los sistemas de identificación y velar por que el acceso a su carpeta Ciudadana solo se haga por sí mismo o por tercero autorizado.",
+    "+Artículo 9. Sedes electrónicas de las Administraciones Públicas.",
+    "-1. De acuerdo con lo previsto en el artículo 38 de la Ley 40/2015, de 1 de octubre, una sede electrónica es aquella dirección electrónica disponible para la ciudadanía por medio de redes de telecomunicaciones. Mediante dicha sede electrónica se realizarán todas las actuaciones y trámites referidos a procedimientos o a servicios que requieran la identificación de la Administración Pública y, en su caso, la identificación o firma electrónica de las personas interesadas.",
+    "-2. La titularidad de la sede electrónica corresponde a una Administración Pública, o bien a uno o varios organismos públicos o entidades de derecho público en el ámbito de sus competencias.",
+    "+Artículo 10. Creación y supresión de las sedes electrónicas y sedes electrónicas asociadas.",
+    "-1. Se podrán crear una o varias sedes electrónicas asociadas a una sede electrónica atendiendo a razones técnicas y organizativas. La sede electrónica asociada tendrá consideración de sede electrónica a todos los efectos.",
+    "-2. El acto o resolución de creación o supresión de una sede electrónica o sede electrónica asociada será publicado en el boletín oficial que corresponda en función de cuál sea la Administración Pública titular de la sede o sede asociada y también en el directorio del Punto de Acceso General Electrónico que corresponda. En el caso de las entidades locales, el boletín oficial será el de la provincia al que pertenezca la entidad.",
+    "-El acto o resolución de creación determinará, al menos:",
+    "-a) El ámbito de aplicación de la sede electrónica o sede electrónica asociada.",
+    "-b) La identificación de la dirección electrónica de referencia de la sede electrónica o sede electrónica asociada que se cree, así como de las direcciones electrónicas de las sedes electrónicas que desde el momento de la creación ya sean asociadas de aquella. Las sedes electrónicas asociadas con posterioridad a la publicación del instrumento de creación se referenciarán en la mencionada dirección electrónica.",
+    "-c) La identificación de su titular.",
+    "-d) La identificación del órgano u órganos encargados de la gestión y de los servicios puestos a disposición en la misma.",
+    "-3. En el ámbito estatal, tanto la creación o supresión de una sede electrónica asociada a la sede electrónica del PAGe de la Administración General del Estado como la creación o supresión de sedes electrónicas o sedes electrónicas asociadas de los organismos públicos y entidades de derecho público vinculados o dependientes se hará mediante orden de la persona titular del Departamento competente o por resolución de la persona titular de la Presidencia o de la Dirección del organismo o entidad de derecho público competente, con el informe previo favorable del Ministerio de Política Territorial y Función Pública y del Ministerio de Asuntos Económicos y Transformación Digital.",
+    "-4. Para obtener los informes previos favorables a que se refiere el apartado anterior, la propuesta de creación de la nueva sede electrónica o, en su caso, sede electrónica asociada se tendrá que justificar, en términos de eficiencia en la asignación y utilización de recursos públicos. A tal efecto, el órgano promotor de la creación de la sede electrónica remitirá una memoria justificativa y económica en que se explicite el volumen de trámites que está previsto gestionar a través de la misma, los efectos presupuestarios y económicos de su establecimiento, su incidencia en la reducción del tiempo de resolución de los procedimientos y de cargas administrativas para las personas interesadas y cualquier otra razón de interés general que justifique su creación.",
+    "+Artículo 11. Contenido y servicios de las sedes electrónicas y sedes asociadas.",
+    "-1. Toda sede electrónica o sede electrónica asociada dispondrá del siguiente contenido mínimo a disposición de las personas interesadas:",
+    "-a) La identificación de la sede electrónica o sede electrónica asociada, así como del órgano u organismo titular de la misma y los órganos competentes para la gestión de la información, servicios, procedimientos y trámites puestos a disposición en ella.",
+    "-b) La identificación del acto o disposición de creación y el acceso al mismo, directamente o mediante enlace a su publicación en el Boletín Oficial correspondiente.",
+    "-c) La información necesaria para la correcta utilización de la sede electrónica, incluyendo su mapa o información equivalente, con especificación de la estructura de navegación y las distintas secciones disponibles, así como la relativa a propiedad intelectual, protección de datos personales y accesibilidad.",
+    "-d) La relación de sistemas de identificación y firma electrónica que sean admitidos o utilizados en la misma.",
+    "-e) La normativa reguladora del Registro al que se acceda a través de la sede electrónica.",
+    "-f) La fecha y hora oficial, así como el calendario de días inhábiles a efectos del cómputo de plazos aplicable a la Administración en que se integre el órgano, organismo público o entidad de derecho público vinculado o dependiente que sea titular de la sede electrónica o sede electrónica asociada.",
+    "-g) Información acerca de cualquier incidencia técnica que acontezca e imposibilite el funcionamiento ordinario del sistema o aplicación que corresponda, así como de la ampliación del plazo no vencido que, en su caso, haya acordado el órgano competente debido a dicha circunstancia.",
+    "-h) Relación actualizada de los servicios, procedimientos y trámites disponibles",
+    "-i) Relación actualizada de las actuaciones administrativas automatizadas vinculadas a los servicios, procedimientos y trámites descritos en la letra anterior. Cada una se acompañará de la descripción de su diseño y funcionamiento, los mecanismos de rendición de cuentas y transparencia, así como los datos utilizados en su configuración y aprendizaje.",
+    "-2. Las sedes electrónicas y sedes electrónicas asociadas dispondrán, al menos, de los siguientes servicios a disposición de las personas interesadas:",
+    "-a) Un acceso a los servicios y trámites disponibles en la sede electrónica o sede electrónica asociada, con indicación de los plazos máximos de duración de los procedimientos, excluyendo las posibles ampliaciones o suspensiones que en su caso, pudiera acordar el órgano competente.",
+    "-b) Un enlace para la formulación de sugerencias y quejas ante los órganos que en cada caso resulten competentes.",
+    "-c) Los mecanismos de comunicación y procedimiento de reclamación establecidos al respecto de los requisitos de accesibilidad de los sitios web y aplicaciones móviles del sector público.",
+    "-d) Un sistema de verificación de los certificados de la sede electrónica.",
+    "-e) Un sistema de verificación de los sellos electrónicos de los órganos, organismos públicos o entidades de derecho público que abarque la sede electrónica o sede electrónica asociada.",
+    "-f) Un servicio de comprobación de la autenticidad e integridad de los documentos emitidos por los órganos, organismos públicos o entidades de derecho público comprendidos en el ámbito de la sede electrónica, que hayan sido firmados por cualquiera de los sistemas de firma conformes a la Ley 40/2015, 1 de octubre, y para los cuales se haya generado un código seguro de verificación.",
+    "-g) Un acceso a los modelos, y sistemas de presentación masiva, de uso voluntario, que permitan a las personas interesadas presentar simultáneamente varias solicitudes en la forma que establezca, en su caso, cada Administración, organismo público o entidad de derecho público titular de la sede electrónica o sede electrónica asociada.",
+    "-h) El acceso a los modelos normalizados de presentación de solicitudes que establezca, en su caso, cada Administración u organismo público o entidad de derecho público titular de la sede electrónica o sede electrónica asociada.",
+    "-i) Un servicio de consulta del directorio geográfico de oficinas de asistencia en materia de registros, que permita al interesado identificar la más próxima a su dirección de consulta.",
+    "-3. De acuerdo con lo previsto en el artículo 66.1 de la Ley 39/2015, de 1 de octubre, las Administraciones Públicas deberán mantener y actualizar en la sede electrónica correspondiente un listado con los códigos de identificación vigentes de sus órganos, centros o unidades administrativas.",
+    "+Artículo 12. Responsabilidad sobre la sede electrónica o sede electrónica asociada.",
+    "-1. El titular de la sede electrónica y, en su caso, de la sede electrónica asociada, será responsable de la integridad, veracidad y actualización de la información y los servicios de su competencia a los que pueda accederse a través de la misma.",
+    "-2. En caso de que la sede electrónica o sede electrónica asociada contenga un enlace o vínculo a otra sede o sede asociada, será el titular de esta última el responsable de la integridad, veracidad y actualización de la información o procedimientos que figuren en la misma, sin perjuicio de la debida diligencia del titular de la primera respecto de la incorporación de los contenidos en la misma.",
+    "-3. En caso de que una sede electrónica o sede electrónica asociada contenga procedimientos, servicios o ambos, cuya competencia corresponda a otro órgano administrativo, organismo público o entidad de derecho público vinculado o dependiente, sea de la misma o de diferente Administración, el titular de la competencia será responsable de la integridad, veracidad y actualización de lo relativo a dichos procedimientos, servicios o ambos sin perjuicio de la debida diligencia del titular de la sede electrónica o sede electrónica asociada respecto de la incorporación de los contenidos en la misma.",
+    "+Artículo 13. Actuación administrativa automatizada.",
+    "-1. La tramitación electrónica de una actuación administrativa podrá llevarse a cabo, entre otras formas, de manera automatizada de acuerdo con lo previsto en el artículo 41 de la Ley 40/2015, de 1 de octubre.",
+    "-2. En el ámbito estatal la determinación de una actuación administrativa como automatizada se autorizará por resolución del titular del órgano administrativo competente por razón de la materia o del órgano ejecutivo competente del organismo o entidad de derecho público, según corresponda, y se publicará en la sede electrónica o sede electrónica asociada. La resolución expresará los recursos que procedan contra la actuación, el órgano administrativo o judicial, en su caso, ante el que hubieran de presentarse y plazo para interponerlos, sin perjuicio de que las personas interesadas puedan ejercitar cualquier otro que estimen oportuno y establecerá medidas adecuadas para salvaguardar los derechos y libertades y los intereses legítimos de las personas interesadas.",
+    "-3. En el ámbito de las Entidades Locales, en caso de actuación administrativa automatizada se estará a lo dispuesto en la disposición adicional octava del Real Decreto 128/2018, de 16 de marzo, por el que se regula el régimen jurídico de los funcionarios de Administración Local con habilitación de carácter nacional.",
+    "+Artículo 15. Sistemas de identificación, firma y verificación.",
+    "-1. Las Administraciones Públicas admitirán, en sus relaciones por medios electrónicos, sistemas de firma electrónica que sean conformes a lo establecido en la normativa vigente sobre firma electrónica y resulten adecuados para garantizar la identificación de las personas interesadas y, en su caso, la autenticidad e integridad de los documentos electrónicos.",
+    "-2. Las Administraciones Públicas podrán utilizar los siguientes sistemas para su identificación electrónica y para garantizar el origen e integridad de los documentos electrónicos:",
+    "-a) Sistemas de identificación de las sedes electrónicas y sedes electrónicas asociadas.",
+    "-b) Sello electrónico basado en un certificado electrónico cualificado y que reúna los requisitos exigidos por la legislación de firma electrónica.",
+    "-c) Sistemas de firma electrónica para la actuación administrativa automatizada.",
+    "-d) Firma electrónica del personal al servicio de las Administraciones Públicas.",
+    "-e) Intercambio electrónico de datos en entornos cerrados de comunicación, conforme a lo específicamente acordado entre las partes.",
+    "-3. Las personas interesadas podrán utilizar los siguientes sistemas de identificación y firma en sus relaciones electrónicas con las Administraciones Públicas:",
+    "-a) De acuerdo con lo previsto en el artículo 9.2 de la Ley 39/2015, de 1 de octubre, los interesados podrán identificarse electrónicamente ante las Administraciones Públicas a través de los sistemas descritos en las letras a), b) y c) de dicho artículo. En este último supuesto los sistemas deberán ser autorizados previamente por la Secretaría General de Administración Digital del Ministerio de Asuntos Económicos y Transformación Digital, que solo podrá ser denegada por motivos de seguridad pública, previo informe vinculante de la Secretaría de Estado de Seguridad del Ministerio del Interior.",
+    "-b) Asimismo, se considerarán válidos a efectos de firma electrónica ante las Administraciones Públicas los sistemas previstos en las letras a), b) y c) del artículo 10.2 de la Ley 39/2015, de 1 de octubre.",
+    "-c) De acuerdo con lo previsto en el artículo 10.4 de la Ley 39/2015, de 1 de octubre, cuando así lo disponga expresamente la normativa reguladora aplicable, las Administraciones Públicas podrán admitir los sistemas de identificación previstos en dicha ley como sistema de firma cuando permitan acreditar la autenticidad de la expresión de la voluntad y consentimiento de los interesados.",
+    "-4. La Administración no será responsable de la utilización por terceras personas de los medios de identificación personal y firma electrónica del interesado, salvo que concurran los requisitos establecidos en el artículo 32 de la Ley 40/2015, de 1 de octubre, para la exigencia de responsabilidad patrimonial.",
+    "+Artículo 16. Plataformas de verificación de certificados electrónicos y de otros sistemas de identificación.",
+    "-1. La Administración General del Estado dispondrá de una plataforma para la verificación de la vigencia y del contenido de los certificados cualificados admitidos en el sector público. El sistema deberá permitir que tal verificación se pueda llevar a cabo de forma libre y gratuita, para el sector público.",
+    "-La Secretaría General de Administración Digital será el órgano responsable de esta plataforma, que estará disponible para todo el sector público previa formalización del correspondiente instrumento de adhesión.",
+    "-2. Esta plataforma dispondrá de una declaración de prácticas de validación en la que se detallarán las obligaciones que se comprometen a cumplir tanto la plataforma como las personas usuarias de la misma en relación con los servicios de verificación. Esta declaración estará disponible al público por vía electrónica y con carácter gratuito.",
+    "-3. Los prestadores cualificados de servicios de confianza deberán facilitar a esta plataforma el acceso electrónico y gratuito para la verificación de la vigencia de los certificados electrónicos emitidos por aquellos en virtud de su cualificación de acuerdo con la legislación aplicable en materia de servicios electrónicos de confianza.",
+    "+Artículo 17. Política de firma electrónica y de certificados en el ámbito estatal.",
+    "-1. La política de firma electrónica y de certificados en el ámbito estatal, está constituida por las directrices y normas técnicas aplicables a la utilización de certificados y firma electrónica.",
+    "-2. Sin perjuicio de las obligaciones de los prestadores de servicios de confianza previstas en la Ley 6/2020, de 11 de noviembre, reguladora de determinados aspectos de los servicios electrónicos de confianza y resto de normativa vigente, la política de firma electrónica y certificados deberá contener en todo caso:",
+    "-a) La definición de su ámbito de aplicación.",
+    "-b) Los requisitos de las firmas electrónicas presentadas ante los órganos de la Administración General del Estado y de sus organismos públicos y entidades de derecho público vinculados o dependientes.",
+    "-c) Las especificaciones técnicas y operativas para la definición y prestación de los servicios de confianza asociados a las nuevas formas de identificación y autenticación de la Administración General del Estado y de sus organismos públicos y entidades vinculados o dependientes recogidas en este Reglamento.",
+    "-3. La política de firma electrónica y certificados en el ámbito estatal será aprobada por Resolución de la persona titular de la Secretaría de Estado de Digitalización e Inteligencia Artificial y se publicará en el «Boletín Oficial del Estado» y en la sede electrónica del PAGe de la Administración General del Estado.",
+    "+Artículo 18. Identificación de las sedes electrónicas y de las sedes electrónicas asociadas.",
+    "-1. De acuerdo con lo previsto en el artículo 38 de la Ley 40/2015, de 1 de octubre, las sedes electrónicas y sedes electrónicas asociadas utilizarán, para identificarse y garantizar una comunicación segura con las mismas, certificados cualificados de autenticación de sitio web o medio equivalente. Dichos certificados electrónicos se ajustarán a lo señalado en el Real Decreto 4/2010, de 8 de enero, por el que se regula el Esquema Nacional de Interoperabilidad, y la normativa vigente en materia de identidad y firma electrónica.",
+    "-2. En el ámbito estatal las sedes electrónicas y sedes electrónicas asociadas se identificarán mediante certificados cualificados de autenticación de sitio web.",
+    "-Con carácter adicional y para su identificación inmediata, los ciudadanos y ciudadanas dispondrán de la información general obligatoria que debe constar en las mismas de acuerdo con lo establecido en este Reglamento. Las direcciones electrónicas que tengan la condición de sede electrónica o sede electrónica asociada deberán hacerlo constar de forma visible e inequívoca. Para facilitar su identificación, seguirán las disposiciones generales que se establezcan para la imagen institucional de la Administración General del Estado y su dirección electrónica incluirá el nombre de dominio «.gob.es».",
+    "+Artículo 19. Identificación mediante sello electrónico basado en certificado electrónico cualificado que reúna los requisitos exigidos por la legislación de firma electrónica.",
+    "-1. De acuerdo con lo previsto en el artículo 40 de la Ley 40/2015, de 1 de octubre, las Administraciones Públicas podrán identificarse mediante el uso de un sello electrónico basado en un certificado electrónico cualificado que reúna los requisitos exigidos por la legislación de firma electrónica. Estos certificados electrónicos incluirán el número de identificación fiscal y la denominación correspondiente, así como, en su caso, la identidad de la persona titular en el caso de los sellos electrónicos de órganos administrativos.",
+    "-2. La relación de sellos electrónicos utilizados por cada Administración Pública, incluyendo las características de los certificados electrónicos y los prestadores que los expiden, deberá ser pública y accesible por medios electrónicos, publicándose en la sede electrónica o sede asociada o en el portal de internet correspondiente. Además, cada Administración Pública adoptará las medidas adecuadas para facilitar la verificación de sus sellos electrónicos.",
+    "-3. En el ámbito estatal, la creación de sellos electrónicos se realizará mediante resolución de la persona titular de la Subsecretaría del Ministerio o de la persona titular de la Presidencia o de la Dirección del organismo público o entidad de derecho público vinculado o dependiente, que se publicará en la sede electrónica o sede electrónica asociada correspondiente. En dicha resolución deberá constar:",
+    "-a) El órgano, organismo público o entidad de derecho público vinculado o dependiente titular del sello, que será el responsable de su utilización, con indicación de su Ministerio de adscripción, vinculación o dependencia.",
+    "-b) Características técnicas generales del sistema de firma y certificado aplicable.",
+    "-c) Servicio de validación para la verificación del certificado.",
+    "-d) Actuaciones y procedimientos en los que podrá ser utilizado.",
+    "-4. Los certificados de sello electrónico en el ámbito estatal tendrán, al menos, los siguientes contenidos:",
+    "-a) Descripción del tipo de certificado, con la denominación «sello electrónico».",
+    "-b) Nombre del suscriptor.",
+    "-c) Número de identificación fiscal del suscriptor.",
+    "+Artículo 20. Sistemas de firma electrónica para la actuación administrativa automatizada.",
+    "-1. De acuerdo con lo previsto en el artículo 42 de la Ley 40/2015, de 1 de octubre, en la tramitación administrativa automatizada de los procedimientos, cada Administración Pública podrá determinar los supuestos de utilización de los siguientes sistemas de firma electrónica:",
+    "-a) Sello electrónico de Administración Pública, órgano, organismo público o entidad de derecho público, a que se refiere el artículo 19 de este Reglamento, basado en certificado electrónico cualificado que reúna los requisitos exigidos por la legislación de firma electrónica.",
+    "-b) Código seguro de verificación vinculado a la Administración Pública, órgano, organismo público o entidad de derecho público, en los términos y condiciones establecidos, permitiéndose en todo caso la comprobación de la integridad del documento mediante el acceso a la sede electrónica correspondiente.",
+    "-2. Cada Administración determinará los medios admitidos para la firma electrónica en las entidades de derecho privado vinculadas o dependientes cuando estas tramiten procedimientos de forma automatizada en el ejercicio de potestades administrativas.",
+    "+Artículo 21. Sistemas de firma basados en código seguro de verificación para la actuación administrativa automatizada.",
+    "-1. De acuerdo con lo previsto en el artículo 42.b) de la Ley 40/2015, de 1 de octubre, las Administraciones Públicas podrán utilizar sistemas de código seguro de verificación de documentos en el desarrollo de actuaciones automatizadas.",
+    "-Dicho código vinculará al órgano, organismo público o entidad de derecho público y, en su caso, a la persona firmante del documento, permitiéndose en todo caso la comprobación de la integridad del documento en la sede electrónica o sede electrónica asociada correspondiente mediante un procedimiento de verificación directo y gratuito para las personas interesadas.",
+    "-2. El sistema de código seguro de verificación deberá garantizar, en todo caso:",
+    "-a) El origen e integridad de los documentos mediante el acceso a la sede electrónica o sede electrónica asociada correspondiente.",
+    "-b) El carácter único del código generado para cada documento.",
+    "-c) Su vinculación con el documento generado y, en su caso, con el firmante. El código seguro de verificación y la dirección electrónica de acceso a la sede electrónica o sede electrónica asociada deberán integrarse preferentemente en todas las páginas del documento firmado con dicho código. Cualquier modificación del documento generado dará lugar a un nuevo documento con un código seguro de verificación diferente.",
+    "-d) La posibilidad de verificar el documento en la sede electrónica o sede electrónica asociada, como mínimo, por el tiempo que se establezca en la resolución que autorice la utilización de este procedimiento. Una vez que el documento deje de estar disponible en la sede electrónica o sede electrónica asociada, su disponibilidad por otros cauces se regirá por lo dispuesto en la estrategia de conservación implantada por cada Administración Pública a través de su política de gestión documental.",
+    "-e) Un acceso restringido al documento a quien disponga del código seguro de verificación, sin perjuicio de las garantías adicionales que se puedan establecer.",
+    "-3. En las comunicaciones de documentos electrónicos a otros órganos, organismos o entidades y cuando así lo determinen las partes implicadas, la interoperabilidad se garantizará mediante la superposición al código seguro de verificación de un sello electrónico de los previstos en el artículo 42 de la Ley 40/2015, de 1 de octubre, como mecanismo de verificación automática del origen e integridad de los documentos electrónicos en los términos que establezca la Norma Técnica de Interoperabilidad de Documento Electrónico.",
+    "-4. En el ámbito estatal, la utilización de este sistema requerirá resolución de la persona titular de la Subsecretaría del Ministerio o de la persona titular de la Presidencia o de la Dirección del organismo público o entidad de derecho público vinculado o dependiente, previo informe del Centro Criptológico Nacional y de la Secretaría General de Administración Digital.",
+    "-La orden o resolución de creación deberá incluir:",
+    "-a) Actuaciones a las que es de aplicación el sistema.",
+    "-b) Órganos responsables de la aplicación del sistema.",
+    "-c) Disposiciones que resultan de aplicación a la actuación.",
+    "-d) Sede electrónica o sede electrónica asociada a la que pueden acceder las personas interesadas para la verificación del contenido de la actuación o documento.",
+    "-e) Plazo de disponibilidad para la verificación en la sede electrónica o sede electrónica asociada del código seguro de verificación aplicado a un documento. Este plazo será al menos de cinco años, salvo que en la normativa especial por razón de la materia se prevea un plazo superior. Transcurrido este tiempo, será necesario solicitarlo al órgano de la Administración Pública, organismo público o entidad de derecho público que emitió el documento. En este caso, cuando utilice medios electrónicos, la certificación de la verificación se realizará mediante firma electrónica del titular del órgano competente o del empleado o empleada público que tenga atribuida la actuación por aquel órgano.",
+    "+Artículo 22. Sistemas de firma electrónica del personal al servicio de las Administraciones Públicas.",
+    "-1. De acuerdo con lo previsto en el artículo 43 de la Ley 40/2015, de 1 de octubre, sin perjuicio de lo previsto en los artículos 18, 19 y 20 de este Reglamento, la actuación de una Administración Pública, organismo público o entidad de derecho público, cuando utilice medios electrónicos, se realizará mediante firma electrónica del titular del órgano competente o del empleado o empleada público a través del que se ejerza la competencia.",
+    "-2. Cada Administración Pública determinará los sistemas de firma electrónica que debe utilizar su personal. Estos sistemas podrán identificar de forma conjunta al titular del puesto de trabajo o cargo y a la Administración u órgano en la que presta sus servicios.",
+    "-3. Los certificados electrónicos de empleado público serán cualificados y se ajustarán a lo señalado en el Esquema Nacional de Interoperabilidad y la legislación vigente en materia de identidad y firma electrónica.",
+    "-4. Cada Administración determinará los medios admitidos para la firma electrónica en las entidades de derecho privado vinculadas o dependientes de esta cuando tramiten procedimientos en el ejercicio de potestades administrativas.",
+    "+Artículo 26. Sistemas de identificación de las personas interesadas en el procedimiento.",
+    "-1. De acuerdo con lo previsto en la Ley 39/2015, de 1 de octubre, los interesados podrán identificarse electrónicamente ante las Administraciones Públicas a través de cualquier sistema que cuente con un registro previo como usuario que permita garantizar su identidad.",
+    "-2. En particular, de acuerdo con lo previsto en el artículo 9.2 de la Ley 39/2015, de 1 de octubre, serán admitidos los siguientes sistemas de identificación electrónica:",
+    "-a) Sistemas basados en certificados electrónicos cualificados de firma electrónica expedidos por prestadores incluidos en la «Lista de confianza de prestadores cualificados de servicios de confianza».",
+    "-b) Sistemas basados en certificados electrónicos cualificados de sello electrónico expedidos por prestadores incluidos en la «Lista de confianza de prestadores cualificados de servicios de confianza».",
+    "-c) Sistemas de clave concertada y cualquier otro sistema que las Administraciones Públicas consideren válido, en los términos y condiciones que se establezca, siempre que cuenten con un registro previo como usuario que permita garantizar su identidad, previa autorización por parte de la Secretaría General de Administración Digital del Ministerio de Asuntos Económicos y Transformación Digital, que solo podrá ser denegada por motivos de seguridad pública, previo informe vinculante de la Secretaría de Estado de Seguridad del Ministerio del Interior.",
+    "-Las Administraciones Públicas deberán garantizar que la utilización de uno de los sistemas previstos en las letras a) y b) sea posible para todo procedimiento, aun cuando se admita para ese mismo procedimiento alguno de los previstos en la letra c).",
+    "+Artículo 27. Atributos mínimos de los certificados electrónicos cuando se utilizan para la identificación de las personas interesadas ante las Administraciones Públicas.",
+    "-1. Los sistemas basados en certificados cualificados de firma electrónica admitidos por las Administraciones Públicas para la identificación electrónica de persona física a que se refiere el artículo 9.2.a) de la Ley 39/2015, de 1 de octubre, emitidos al amparo de la Ley 6/2020, de 11 de noviembre, deberán contener como atributos, al menos, su nombre y apellidos y su número de Documento Nacional de Identidad, Número de Identificación de Extranjero, Número de Identificación Consular Central o Número de Identificación Fiscal que conste como tal de manera inequívoca. La comprobación de la identidad y otras circunstancias de los solicitantes del certificado se realizará de conformidad con lo previsto en el artículo 7 de la Ley 6/2020, de 11 de noviembre.",
+    "-2. Los certificados electrónicos cualificados de representante de persona jurídica deberán contener, como mínimo, la denominación y el Número de Identificación Fiscal de la persona jurídica y el nombre y apellidos y número de Documento Nacional de Identidad, o Número de Identificación de Extranjero o Número de Identificación Fiscal de la persona que actúa como representante.",
+    "-3. Los sistemas basados en certificados cualificados de sello electrónico admitidos por las Administraciones Públicas para la identificación electrónica de persona jurídica a que se refiere el artículo 9.2.b) de la Ley 39/2015, de 1 de octubre, emitidos al amparo de la Ley 6/2020, de 11 de noviembre, deberán contener, como mínimo, su denominación y su Número de Identificación Fiscal.",
+    "+Artículo 28. Sistemas de clave concertada y otros sistemas de identificación de las personas interesadas.",
+    "-1. Los sistemas de clave concertada o cualquier otro sistema que las Administraciones Públicas consideren válidos, admitidos para la identificación electrónica de persona física de conformidad con el artículo 9.2.c) de la Ley 39/2015, de 1 de octubre, deberán ajustarse a lo previsto en el Esquema Nacional de Seguridad y contener, como mínimo, el nombre y apellidos y el número de Documento Nacional de Identidad, Número de Identificación de Extranjero, Número de Identificación Consular Central o Número de Identificación Fiscal y, para los casos en que así se establezca en la definición del sistema, el número de pasaporte.",
+    "-2. Los sistemas de identificación a que se refiere el apartado anterior deberán ser autorizados previamente por la Secretaría General de Administración Digital del Ministerio de Asuntos Económicos y Transformación Digital, que solo podrá ser denegada por motivos de seguridad pública, previo informe vinculante de la Secretaría de Estado de Seguridad del Ministerio del Interior.",
+    "-3. En el ámbito estatal, la creación de los nuevos sistemas de identificación será aprobada por orden de la persona titular del Ministerio o, en su caso, resolución de la persona titular de la Presidencia o de la Dirección del organismo público o entidad de derecho público vinculado o dependiente por razón del ámbito material en que se vaya a utilizar, previa autorización de la Secretaría General de Administración Digital a que se refiere el apartado anterior.",
+    "-Cuando el nuevo sistema se refiera a la totalidad de la Administración General del Estado se requerirá Acuerdo del Consejo de Ministros a propuesta de la persona titular del Ministerio de Asuntos Económicos y Transformación Digital. En este caso, este sistema deberá estar accesible a través de la Plataforma común del Sector Público Administrativo Estatal para la identificación, autenticación y firma electrónica mediante el uso de claves concertadas.",
+    "+Artículo 29. Sistemas de firma electrónica de las personas interesadas admitidos por las Administraciones Públicas y régimen de uso.",
+    "-1. De acuerdo con lo previsto en el artículo 10.2 de la Ley 39/2015, de 1 de octubre, en el caso de que los interesados optaran por relacionarse con las Administraciones Públicas a través de medios electrónicos, se considerarán válidos a efectos de firma:",
+    "-a) Sistemas de firma electrónica reconocida o cualificada y avanzada basados en certificados electrónicos cualificados de firma electrónica expedidos por prestadores incluidos en la «Lista de confianza de prestadores cualificados de servicios de confianza».",
+    "-b) Sistemas de sello electrónico cualificado y de sello electrónico avanzado basados en certificados electrónicos cualificados de sello electrónico incluidos en la «Lista de confianza de prestadores cualificados de servicios de confianza».",
+    "-c) Cualquier otro sistema que las Administraciones Públicas consideren válido, en los términos y condiciones que se establezca, siempre que cuente con un registro previo como usuario que permita garantizar su identidad.",
+    "-Las Administraciones Públicas deberán garantizar que la utilización de uno de los sistemas previstos en las letras a) y b) sea posible para todos los procedimientos en todos sus trámites, aun cuando adicionalmente se permita alguno de los previstos al amparo de lo dispuesto en la letra c).",
+    "-2. El uso de la firma electrónica no excluye la obligación de incluir en el documento o comunicación electrónica los datos de identificación del interesado y, en su caso, del representante o la representante, que sean necesarios de acuerdo con la legislación que le sea aplicable.",
+    "-3. Los sistemas de firma electrónica que usen las personas interesadas permitirán que las Administraciones Públicas puedan verificar los datos consignados de la firma, de manera que se pueda vincular su identidad con el acto de firma.",
+    "-4. Los sistemas de firma electrónica previstos en la letra c) del apartado 1 deberán contar con la previa autorización de la Secretaría General de Administración Digital del Ministerio de Asuntos Económicos y Transformación Digital, que solo podrá ser denegada por motivos de seguridad pública, previo informe vinculante de la Secretaría de Estado de Seguridad del Ministerio del Interior. Asimismo, deberán cumplir con lo previsto en el Real Decreto 3/2010, de 8 de enero.",
+    "-5. De acuerdo con lo previsto en el artículo 10.4 de la Ley 39/2015, de 1 de octubre, cuando así lo disponga expresamente la normativa reguladora aplicable, las Administraciones Públicas podrán admitir los sistemas de identificación previstos en dicha ley como sistema de firma cuando permitan acreditar la autenticidad de la expresión de la voluntad y consentimiento de las personas interesadas.",
+    "+Artículo 30. Identificación o firma electrónica de las personas interesadas mediante personal funcionario público habilitado.",
+    "-1. De acuerdo con lo previsto en el segundo párrafo del artículo 12.2 de la Ley 39/2015 de 1 de octubre, si algún interesado no incluido en los apartados 2 y 3 del artículo 14 de la ley no dispusiera de los medios electrónicos necesarios para su identificación o firma electrónica en el procedimiento administrativo, estas podrán ser válidamente realizadas por personal funcionario público habilitado mediante el uso del sistema de firma electrónica del que esté dotado para ello. En este caso, será necesario que el interesado se identifique ante el funcionario o funcionaria y preste su consentimiento expreso para esta actuación, de lo que deberá quedar constancia por escrito para los casos de discrepancia o litigio.",
+    "-El funcionario habilitado entregará al interesado toda la documentación acreditativa del trámite realizado, así como una copia del documento de consentimiento expreso cumplimentado y firmado, cuyo formulario estará disponible en el Punto de Acceso General Electrónico de la respectiva Administración",
+    "-2. En el ámbito estatal la identificación y firma electrónica del interesado conforme al procedimiento descrito en el apartado anterior se realizará necesariamente por un funcionario público inscrito a tal efecto en el Registro de Funcionarios Habilitados de la Administración General del Estado.",
+    "-La identificación o firma electrónica en el procedimiento por personal funcionario público habilitado sólo será válida para los trámites y actuaciones que haya determinado con carácter previo cada ministerio, organismo público o entidad de derecho público vinculado o dependiente y en los términos que se especifiquen mediante orden conjunta de la persona titular del Ministerio de Política Territorial y Función Pública y de la persona titular del Ministerio de Asuntos Económicos y Transformación Digital. En el PAGe de la Administración General del Estado y en las sedes electrónicas asociadas de cada ministerio o en la sede electrónica o sede asociada del organismo público o entidad de derecho público en su ámbito de competencia, se mantendrá una relación pública, permanentemente actualizada, de dichos trámites y actuaciones.",
+    "+Artículo 31. Registro de Funcionarios Habilitados de la Administración General del Estado.",
+    "-1. Se crea el Registro de Funcionarios Habilitados en el ámbito de la Administración General del Estado y sus organismos públicos y entidades de derecho público vinculados o dependientes, en el que constarán inscritos:",
+    "-a) El personal funcionario habilitado para la identificación y firma electrónica de las personas interesadas en aquellos trámites y procedimientos que se determinen por el ministerio, organismo o entidad competente para su tramitación.",
+    "-b) El personal funcionario habilitado para la expedición de copias auténticas. Esta habilitación será conferida por los órganos a los que corresponda la emisión de los documentos originales, su custodia, el archivo de documentos o que en sus normas de competencia así se haya previsto.",
+    "-c) El personal funcionario habilitado que presta servicio en las oficinas de asistencia en materia de registros de la Administración General del Estado, que estará habilitados para la identificación y firma electrónica de las personas interesadas en aquellos trámites y procedimientos que se determinen y para la expedición de copias auténticas electrónicas de cualquier documento que estas presenten para que se remita desde la Oficina a la unidad competente para su incorporación a un expediente administrativo.",
+    "-2. El Registro de Funcionarios Habilitados será gestionado por la Secretaría de Estado de Política Territorial y Función Pública del Ministerio de Política Territorial y Función Pública, en colaboración con la Secretaría General de Administración Digital del Ministerio de Asuntos Económicos y Transformación Digital. Este Registro será interoperable con los sistemas equivalentes que ya existan en el ámbito de la Administración General del Estado y sus organismos públicos y entidades de derecho público vinculados o dependientes.",
+    "-3. Este Registro deberá ser plenamente interoperable con los registros u otros sistemas equivalentes que se creen por las comunidades autónomas y las entidades locales a los efectos de comprobar la validez de las citadas habilitaciones.",
+    "-4. Mediante orden conjunta de la persona titular del Ministerio de Política Territorial y Función Pública y de la persona titular del Ministerio de Asuntos Económicos y Transformación Digital se regulará el funcionamiento del Registro de Funcionarios Habilitados",
+    "+Artículo 32. Acreditación en la actuación por medio de representante.",
+    "-1. De acuerdo con lo previsto en el artículo 5 de la Ley 39/2015, de 1 de octubre, las personas interesadas con capacidad de obrar podrán actuar ante las Administraciones Públicas por medio de representante, bien sea una persona física con capacidad de obrar bien sea una persona jurídica cuando así esté previsto en sus Estatutos.",
+    "-2. Los representantes de las personas interesadas obligadas a relacionarse electrónicamente con las Administraciones Públicas están obligados a relacionarse electrónicamente en el ejercicio de dicha representación, de acuerdo con el artículo 14.2 de la Ley 39/2015, de 1 de octubre.",
+    "-3. La representación puede acreditarse mediante cualquier medio válido en Derecho que deje constancia fidedigna de su existencia, entre otros:",
+    "-a) Mediante apoderamiento apud acta efectuado por comparecencia personal en las oficinas de asistencia en materia de registros o comparecencia electrónica en la correspondiente sede electrónica o sede electrónica asociada.",
+    "-b) Mediante acreditación de su inscripción en el registro electrónico de apoderamientos de la Administración Pública competente o en sus registros particulares de apoderamientos.",
+    "-c) Mediante un certificado electrónico cualificado de representante.",
+    "-d) Mediante documento público cuya matriz conste en un archivo notarial o de una inscripción practicada en un registro mercantil.",
+    "-4. En el caso de actuaciones en nombre de persona jurídica, la capacidad de representación podrá acreditarse también mediante certificado electrónico cualificado de representante, entendiéndose en tal caso que el poder de representación abarca cualquier actuación ante cualquier Administración Pública.",
+    "-5. Asimismo, de acuerdo con lo previsto en el artículo 5.7 de la Ley 39/2015, de 1 de octubre, las Administraciones Públicas podrán habilitar con carácter general o específico a personas físicas o jurídicas autorizadas para la realización de determinadas transacciones por medios electrónicos en representación de las personas interesadas. En la sede electrónica o sede electrónica asociada de cada una de las Administraciones Públicas se publicarán los trámites electrónicos que podrán realizarse con esta representación.",
+    "+Artículo 60. Sistema de interconexión de Registros.",
+    "-1. Las aplicaciones o sistemas de información para el tratamiento del Registro Electrónico General de cada Administración, así como del registro electrónico de cada organismo público o entidad de derecho público vinculado o dependiente, deberán ser interoperables.",
+    "-2. Las interconexiones entre Registros de las Administraciones Públicas deberán realizarse a través del Sistema de Interconexión de Registros (SIR) gestionado por el Ministerio de Asuntos Económicos y Transformación Digital en colaboración con el Ministerio de Política Territorial y Función Pública de acuerdo con lo previsto en el Esquema Nacional de Interoperabilidad y en la correspondiente Norma Técnica.",
+    "-3. En el ámbito de la Administración General del Estado y sus organismos públicos y entidades de derecho público vinculados o dependientes las aplicaciones o sistemas de información para el tratamiento del Registro Electrónico General de la Administración General del Estado, así como del registro electrónico de cada organismo público o entidad de derecho público vinculado o dependiente, deberán permitir la interoperabilidad con los sistemas de gestión de expedientes de las unidades de tramitación correspondientes.",
+    "+Artículo 61. Transmisiones de datos.",
+    "-1. Las transmisiones de datos a las que se refiere el artículo 155 de la Ley 40/2015, de 1 de octubre, realizadas a través de redes corporativas de las Administraciones Públicas para el envío de documentos elaborados por cualquier Administración, mediante consulta a las plataformas de intermediación de datos u otros sistemas electrónicos habilitados al efecto, tienen la consideración de certificados administrativos necesarios para el procedimiento o actuación administrativa.",
+    "-2. Cuando las personas interesadas no aporten datos y/o documentos que ya obren en poder de las Administraciones Públicas, de conformidad con lo establecido en la Ley 39/2015, de 1 de octubre, se seguirán las siguientes reglas:",
+    "-a) Si el órgano administrativo encargado de la tramitación del procedimiento, puede acceder electrónicamente a los datos, documentos o certificados necesarios mediante consulta a las plataformas de intermediación de datos u otros sistemas electrónicos habilitados al efecto, los incorporará al procedimiento administrativo correspondiente. Quedará constancia en los ficheros del órgano, organismo público o entidad de derecho público cedente del acceso a los datos o documentos efectuado por el órgano u organismo cesionario.",
+    "-b) Excepcionalmente, en caso de que no se pueda realizar el acceso electrónico a los datos mediante la consulta a que se refiere la letra anterior, se podrá solicitar por otros medios habilitados al efecto y se conservará la documentación acreditativa de la circunstancia que imposibilitó dicho acceso electrónico, incorporándola al expediente.",
+    "-3. Toda transmisión de datos se efectuará a solicitud del órgano o entidad tramitadora en la que se identificarán los datos requeridos y sus titulares, así como la finalidad para la que se requieren. Además, si en la petición de datos interviene un empleado o empleada público se incluirá la identificación de este en la petición.",
+    "-4. El órgano, organismo público o entidad de derecho público cesionario será responsable del correcto acceso electrónico a los datos cuya titularidad corresponda a otro órgano, organismo público o entidad de derecho público, así como de su utilización, en particular, cuando los datos a los que se accede tengan un régimen de especial protección. Asimismo, cuando para dicho acceso se requiera el consentimiento del interesado, el cesionario será responsable del requerimiento de dicho consentimiento.",
+    "-5. La cesión de datos dentro de una actuación administrativa podrá llevarse a cabo, entre otras formas, de manera automatizada, entendiéndose por tal la consulta realizada íntegramente a través de medios telemáticos en la que no haya intervenido de forma directa un empleado o empleada público.",
+    "-6. Las transmisiones de datos que se realicen en virtud del artículo 14 del Reglamento (UE) n.º 2018/1724 del Parlamento Europeo y del Consejo, de 2 de octubre de 2018, relativo a la creación de una pasarela digital única de acceso a información, procedimientos y servicios de asistencia y resolución de problemas y por el que se modifica el Reglamento (UE) n.º 1024/2012 no requerirán previsualización de los datos por parte del usuario o usuaria solicitante para proceder a su uso por parte del órgano o entidad tramitadora.",
+    "+Artículo 62. Plataformas de intermediación de datos.",
+    "-1. Las plataformas de intermediación de datos dejarán constancia de la fecha y hora en que se produjo la transmisión, así como del procedimiento administrativo, trámite o actuación al que se refiere la consulta. Las plataformas de intermediación, o sistema electrónico equivalente, existentes en el sector público deberán ser interoperables con la Plataforma de Intermediación de la Administración General del Estado y sus organismos públicos y entidades de derecho público vinculados o dependientes y entre ellas.",
+    "-La adhesión a las plataformas de intermediación de datos requerirá que se garantice el cumplimiento de las condiciones de seguridad exigidas por los cedentes de la información para el tratamiento de datos por parte de la plataforma encargada del tratamiento de dichos datos y de los cesionarios de los mismos.",
+    "-2. En el ámbito estatal, se dispondrá de la Plataforma de Intermediación de Administración General del Estado y sus organismos públicos y entidades de derecho público vinculados o dependientes a que se refiere la Ley 39/2015, de 1 de octubre. Dicha Plataforma será gestionada la Secretaría General de Administración Digital y actuará como un punto a través del cual cualquier órgano, organismo público o entidad de derecho público podrá consultar los datos o documentos asociados al procedimiento de que se trate, con independencia de que la presentación de los citados datos o documentos tenga carácter preceptivo o facultativo en el procedimiento de que se trate.",
+    "-3. La Plataforma de Intermediación de la Administración General del Estado actuará como punto de conexión con el sistema técnico regulado por el Reglamento (UE) n.º 2018/1724 del Parlamento Europeo y del Consejo, de 2 de octubre de 2018, para el intercambio automático de datos o documentos a nivel europeo."
+   ]
+  ]
+ ]
+}

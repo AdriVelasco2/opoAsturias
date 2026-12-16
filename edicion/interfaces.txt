@@ -1,0 +1,54 @@
+@II-6/1
++El documento que recibe el navegador
+>HTML recibido|Árbol DOM|Estilos|Geometría|Pintado
+El analizador de HTML construye nodos e incorpora reglas de recuperación ante errores. Puede insertar un elemento como tbody aunque el texto recibido no lo contenga. El DOM es la representación en memoria que puede modificar JavaScript. Al aplicar CSS se determinan estilos, se calculan tamaños y posiciones y se pintan las capas. Cambiar una anchura puede requerir recalcular el diseño. Cambiar solo el color puede evitar esa fase.
+|Estrategia|Dónde se produce el contenido|Compromiso
+|Renderizado en servidor|El servidor entrega HTML con datos de la petición.|Puede ofrecer contenido útil antes de cargar scripts. Cada navegación puede implicar una respuesta documental.
+|Renderizado en cliente|El navegador obtiene datos y construye la vista con JavaScript.|Permite actualizaciones parciales. Debe resolver estados de carga, errores, historial y foco.
+|Generación estática|El documento se crea antes de recibir la petición.|Facilita distribución y caché. Los cambios requieren regeneración o actualización posterior.
+@II-6/2
++Qué se envía al servidor
+En un formulario, name determina el nombre del dato enviado e id identifica un elemento en el documento. Una etiqueta con for apunta al id del control. Un control deshabilitado normalmente no se incluye en el envío. Un campo de texto de solo lectura con nombre sí puede enviarse. Una casilla sin marcar no produce una pareja nombre-valor. Para subir ficheros con un formulario convencional se utiliza POST y multipart/form-data.
+@II-6/3
++Cascada y modelo de caja
+Entre reglas del mismo origen, importancia y capa se compara la especificidad. Un identificador aporta a la primera columna, clases, atributos y pseudoclases a la segunda, tipos y pseudoelementos a la tercera. Así, #panel p aporta (1,0,1) y .panel .texto p aporta (0,2,1). Gana la primera al comparar de izquierda a derecha. En igualdad de las demás condiciones y proximidad de ámbito decide el orden de aparición. :where() aporta especificidad cero.
+Con width de 300 px, relleno lateral de 12 px y borde de 2 px por lado, content-box ocupa 328 px antes del margen. Con border-box el ancho exterior del borde es 300 px y el contenido queda en 272 px. Flexbox distribuye elementos en un eje principal por línea. Grid coordina filas y columnas. Una consulta de medios puede cambiar el número de columnas sin duplicar el contenido.
+@II-6/4
++Orden de ejecución y propagación
+!console.log("A");~setTimeout(() => console.log("B"), 0);~Promise.resolve().then(() => console.log("C"));~console.log("D");
+En un navegador, al ejecutar este script sin otras tareas relevantes se observa A, D, C, B. La ejecución síncrona termina antes de vaciar las microtareas de promesas. El temporizador programa otra tarea. Un retardo cero no lo convierte en una llamada inmediata.
+Durante la propagación hay captura, destino y, para eventos que lo permiten, burbujeo. target conserva el destino original en el mismo árbol y currentTarget señala el elemento cuyo manejador se ejecuta. preventDefault intenta cancelar la acción predeterminada de un evento cancelable. stopPropagation frena el recorrido entre nodos. Son decisiones distintas.
+%Orden del ejemplo con una promesa y un temporizador|Pila del script~Se imprimen A y D. Se registran las otras dos operaciones.|Microtarea~La reacción a la promesa ya resuelta imprime C.|Otra tarea~Cuando se atiende el temporizador, se imprime B.
+@II-6/5
++Familia XML
+|Tecnología|Función|Distinción
+|XML y espacios de nombres|Estructura mediante elementos y atributos. El prefijo se asocia a un identificador de espacio.|Dos prefijos pueden designar el mismo espacio. XML distingue mayúsculas y requiere anidación correcta.
+|DTD y XSD|Definen restricciones de estructura. XSD permite tipos y facetas.|Un documento bien formado puede incumplir el esquema, por ejemplo por una fecha imposible.
+|XPath y XSLT|XPath selecciona valores o nodos. XSLT aplica reglas de transformación.|Una selección puede ser parte de una transformación sin ser por sí sola el documento de salida.
+|SVG y XHTML|Vocabularios para gráficos vectoriales y expresión de HTML mediante XML.|Las reglas de procesamiento dependen del tipo de documento servido.
+@II-7/1
++Principios, criterios y conformidad
+|Principio WCAG|Barrera|Decisión de diseño
+|Perceptible|Una gráfica comunica diferencias solo mediante colores.|Etiquetar series y proporcionar datos equivalentes. El texto alternativo depende de la función en contexto.
+|Operable|Una lista se despliega solo al pasar el ratón.|Asegurar recorrido por teclado, foco perceptible y salida sin quedar atrapado.
+|Comprensible|Cambiar una opción envía la solicitud inesperadamente.|Anticipar cambios y permitir identificar y corregir errores.
+|Robusto|Un selector personalizado no expone qué es ni si está abierto.|Usar controles nativos o comunicar nombre, función, estado y valor a las tecnologías de apoyo.
+Los niveles de conformidad son acumulativos. AA exige satisfacer los criterios aplicables de A y AA. La conformidad se evalúa sobre páginas completas y procesos completos. La versión de WCAG empleada como referencia técnica y la norma jurídica aplicable deben identificarse por separado.
+@II-7/2
++Nombre, instrucción y error
+!<label for="ref">Referencia del expediente</label>~<input id="ref" name="exp" aria-describedby="ayuda error" aria-invalid="true">~<p id="ayuda">Escribe ocho cifras, incluidos los ceros iniciales.</p>~<p id="error">Faltan dos cifras en la referencia.</p>
+El nombre accesible procede de la etiqueta. La descripción agrupa la instrucción y el motivo del rechazo. aria-invalid comunica el estado, pero no ejecuta la validación. Al corregirse, se actualizan estado, mensaje y asociaciones. Un marcador de posición desaparece al escribir y resulta insuficiente como única identificación permanente.
+%Ciclo de corrección de un campo|Identificación~La etiqueta permanece visible y está asociada al campo.|Error~Se indica el motivo y se conecta el mensaje con el control.|Corrección~El usuario conserva el resto de datos y se actualiza el estado accesible.
+@II-7/3
++Interpretar los umbrales de contraste
+La relación se calcula como (L clara + 0,05) / (L oscura + 0,05) con luminancias relativas linealizadas. Para 0,80 y 0,14 resulta 0,85/0,19 ≈ 4,474. El resultado queda por debajo de 4,5 aunque al redondear a una cifra aparezca 4,5. En WCAG 2.2 AA, el criterio 1.4.3 pide 4,5 a 1 para texto ordinario y 3 a 1 para texto grande, con excepciones. El límite de texto grande es 18 puntos o 14 en negrita, o equivalente. Para componentes gráficos e interfaz se analiza aparte el criterio 1.4.11.
+@II-7/4
++Controles independientes en un trámite
+|Control|Decisión que toma|Ejemplo
+|Validación sintáctica|Si la representación se puede interpretar según el contrato.|La referencia tiene la longitud y el alfabeto permitidos.
+|Validación de negocio|Si el dato es admisible en la fase actual.|El expediente acepta nuevas aportaciones y el plazo sigue abierto.
+|Autorización|Si el sujeto puede realizar la acción sobre ese objeto concreto.|El servicio comprueba titularidad o representación para esa aportación.
+|Minimización|Qué datos se devuelven y se registran.|El justificante muestra los campos necesarios y evita copias completas en registros de diagnóstico.
+@II-7/5
++Medidas de usabilidad
+La eficacia se puede medir como proporción de trámites completados correctamente. La eficiencia relaciona resultado con tiempo, esfuerzo o recursos. La satisfacción recoge la valoración del usuario. Si se reduce el tiempo medio calculándolo solo entre quienes terminan, el abandono de los participantes que encontraban más dificultades puede crear una mejora aparente. Conviene conservar tasa de finalización, abandonos por paso y distribución de tiempos para cada grupo observado.

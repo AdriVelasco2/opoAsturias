@@ -1,0 +1,488 @@
+{
+ "id": "G-2",
+ "block": "General",
+ "label": "Parte general",
+ "title": "Estatuto de Autonomía de Asturias",
+ "points": [
+  "Disposiciones preliminares",
+  "competencias",
+  "instituciones autonómicas"
+ ],
+ "tables": [
+  {
+   "concept": "Estatuto · territorio y símbolos",
+   "pairs": [
+    [
+     "Concejo",
+     "denominación asturiana del municipio",
+     "unidad municipal de organización territorial"
+    ],
+    [
+     "Parroquia rural",
+     "forma tradicional de convivencia reconocida",
+     "entidad parroquial de población rural"
+    ],
+    [
+     "Comarca",
+     "agrupación territorial de concejos limítrofes",
+     "ámbito supramunicipal de organización comarcal"
+    ],
+    [
+     "Oviedo",
+     "sede estatutaria ordinaria de instituciones",
+     "ciudad a la que remite el artículo 5"
+    ],
+    [
+     "Cruz de la Victoria",
+     "símbolo de la bandera asturiana",
+     "figura amarilla sobre fondo azul"
+    ]
+   ]
+  },
+  {
+   "concept": "Estatuto · instituciones",
+   "pairs": [
+    [
+     "Junta General",
+     "aprobación del presupuesto autonómico",
+     "control parlamentario del Consejo de Gobierno"
+    ],
+    [
+     "Presidente del Principado",
+     "suprema representación autonómica",
+     "dirección del Consejo de Gobierno"
+    ],
+    [
+     "Consejo de Gobierno",
+     "órgano colegiado de gobierno",
+     "responsabilidad política solidaria ante la Junta"
+    ],
+    [
+     "Rey",
+     "nombramiento del presidente autonómico elegido",
+     "autoridad en cuyo nombre se promulgan leyes asturianas"
+    ],
+    [
+     "Presidente de la Junta",
+     "dirección de la cámara autonómica",
+     "presidencia de la Mesa parlamentaria"
+    ]
+   ]
+  },
+  {
+   "concept": "Estatuto · funciones",
+   "pairs": [
+    [
+     "Potestad legislativa",
+     "aprobación de una ley autonómica",
+     "innovación normativa mediante ley parlamentaria"
+    ],
+    [
+     "Potestad reglamentaria",
+     "desarrollo de una ley mediante reglamento",
+     "aprobación de disposiciones generales subordinadas a la ley"
+    ],
+    [
+     "Función presupuestaria",
+     "autorización parlamentaria de gastos anuales",
+     "aprobación de las previsiones de ingresos del ejercicio"
+    ],
+    [
+     "Control parlamentario",
+     "pregunta a un consejero en la cámara",
+     "fiscalización política del ejecutivo por diputados"
+    ],
+    [
+     "Función ejecutiva",
+     "aplicación administrativa de una norma",
+     "gestión ordinaria de servicios transferidos"
+    ]
+   ]
+  },
+  {
+   "concept": "Estatuto · competencias",
+   "pairs": [
+    [
+     "Urbanismo",
+     "planeamiento urbano",
+     "ordenación del suelo edificable"
+    ],
+    [
+     "Turismo",
+     "promoción de destinos asturianos",
+     "ordenación de la actividad turística regional"
+    ],
+    [
+     "Artesanía",
+     "fomento de los oficios artesanos",
+     "ordenación del sector artesano"
+    ],
+    [
+     "Asistencia social",
+     "atención social a colectivos vulnerables",
+     "programas de apoyo ante exclusión social"
+    ],
+    [
+     "Deporte",
+     "promoción de la práctica deportiva",
+     "ordenación de actividades deportivas autonómicas"
+    ]
+   ]
+  },
+  {
+   "concept": "Estatuto · conceptos",
+   "pairs": [
+    [
+     "Autonomía política",
+     "autogobierno dentro de la Constitución",
+     "capacidad de legislar en materias asumidas"
+    ],
+    [
+     "Inviolabilidad parlamentaria",
+     "protección por opiniones en el ejercicio parlamentario",
+     "protección de votos emitidos como diputado"
+    ],
+    [
+     "Sufragio directo",
+     "elección de representantes sin compromisarios intermedios",
+     "voto del elector directamente a las candidaturas"
+    ],
+    [
+     "Representación proporcional",
+     "reparto de escaños atendiendo al peso electoral",
+     "conversión proporcional de votos en representantes"
+    ],
+    [
+     "Legislatura",
+     "periodo ordinario de cuatro años de la Junta",
+     "mandato parlamentario entre elecciones y fin de la cámara"
+    ]
+   ]
+  }
+ ],
+ "programa": "El Estatuto de Autonomía del Principado de Asturias: título preliminar, de las competencias del Principado de Asturias (título I), de los órganos institucionales del Principado de Asturias (título II).",
+ "intro": [
+  [
+   "Identidad y territorio de Asturias",
+   "La Ley Orgánica 7/1981 contiene la norma institucional básica del Principado. Los primeros artículos identifican la comunidad histórica, su denominación y el territorio de los municipios comprendidos en los límites de la provincia de Asturias. La organización política adopta la forma de Principado.",
+   "La bandera es azul con la Cruz de la Victoria en amarillo. El artículo 4 prevé protección del bable y fomento de su uso, enseñanza y difusión respetando modalidades locales y voluntariedad del aprendizaje. El artículo 5 establece Oviedo como sede institucional y permite que una ley ubique organismos, servicios o dependencias en otro lugar.",
+   "La condición política de asturiano se vincula a nacionalidad española y vecindad administrativa. El Estatuto contempla a residentes en el extranjero con última vecindad en Asturias que la acrediten, así como a sus descendientes españoles inscritos que lo soliciten en los términos legales."
+  ],
+  [
+   "Instituciones de autogobierno",
+   "El título II articula Junta General, Consejo de Gobierno y Presidente. La Junta representa al pueblo asturiano, legisla, aprueba presupuestos y controla al gobierno. El Presidente representa al Principado y dirige el Consejo. El Consejo desempeña colegiadamente funciones ejecutivas, administrativas y reglamentarias.",
+   "La Junta se reúne en Pleno y comisiones. Elige a su presidente y Mesa. La Diputación Permanente asegura continuidad en los periodos previstos. La autonomía parlamentaria permite a la Cámara organizar su funcionamiento mediante su Reglamento. Las prerrogativas parlamentarias protegen el ejercicio de la representación.",
+   "Responsabilidad solidaria",
+   "El Consejo responde políticamente como conjunto ante la Junta. Cada miembro responde además directamente por su gestión.",
+   "El Gobierno prepara el proyecto presupuestario. El debate, las enmiendas en los términos aplicables y la aprobación corresponden a la Junta. Ejecutar el gasto vuelve a situarnos en el ámbito ejecutivo."
+  ],
+  [
+   "La Junta y la producción normativa",
+   "El artículo 25 establece un mandato ordinario de cuatro años mediante sufragio universal, libre, igual, directo y secreto y representación proporcional. La ley electoral autonómica, aprobada y reformada por mayoría absoluta, fija el número de miembros dentro de la horquilla estatutaria de 35 a 45.",
+   "La Junta puede delegar potestad legislativa en el Consejo de Gobierno conforme al artículo 24 bis. La delegación debe delimitar la materia y el plazo. Quedan fuera el presupuesto y las normas que exigen mayorías cualificadas. La norma resultante es un decreto legislativo. El reglamento ejecutivo permanece subordinado a la ley.",
+   "Una ley de bases sirve para elaborar un texto articulado. Una ley ordinaria de delegación permite refundir varios textos. Antes de clasificar un decreto hay que determinar si existe delegación legislativa y qué alcance se le dio."
+  ],
+  [
+   "Competencias del Principado",
+   "El título I asigna facultades de diferente intensidad. El artículo 10 recoge competencias exclusivas dentro del marco constitucional. Incluye la organización de las instituciones propias, urbanismo, turismo, artesanía, asistencia social y promoción del deporte. El alcance concreto depende de los límites materiales y territoriales de cada apartado.",
+   "En el artículo 11 el Principado desarrolla legislativamente y ejecuta la legislación básica estatal. Son ejemplos sanidad e higiene, montes y ordenación farmacéutica. El artículo 12 atribuye ejecución de legislación estatal en materias como asociaciones y ferias internacionales. El Estatuto también regula enseñanza, convenios y ampliación competencial.",
+   "Bases estatales",
+   "Reglas comunes de una materia que condicionan el margen autonómico para regular sus particularidades.",
+   "Una norma regional sobre ordenación farmacéutica se contrasta con las bases estatales. Ante una actuación ejecutiva en ferias internacionales se identifica la legislación estatal que debe aplicar la Administración asturiana."
+  ],
+  [
+   "Elección y control político",
+   "La Junta elige al Presidente entre sus miembros. La primera votación exige mayoría absoluta. En las siguientes basta mayoría simple y entre convocatorias median al menos 48 horas. Si pasan dos meses desde la constitución de la Cámara sin elección, se disuelve y se convocan elecciones. El nombramiento corresponde al Rey.",
+   "La confianza la plantea el Presidente tras deliberación del Consejo sobre su programa o una declaración de política general y requiere mayoría simple. La censura nace de la Junta, incorpora un candidato y exige mayoría absoluta. Si prospera, el candidato queda investido de la confianza de la Cámara.",
+   "En una cámara de 45 miembros, la mayoría absoluta requiere 23 votos aunque falten diputados. Con 21 a favor, 19 en contra y cinco abstenciones se supera la mayoría simple, pero se queda por debajo de la absoluta."
+  ],
+  [
+   "Aplicación institucional",
+   "El Principado proyecta ayudas al sector artesano, un portal para tramitarlas y una partida de gasto. Conviene distinguir el título competencial, la norma que establece las condiciones, la aprobación del presupuesto y la gestión de solicitudes.",
+   "El artículo 10 proporciona el encaje material de la artesanía. La Junta interviene si se necesita una ley y para aprobar el presupuesto. El Consejo y la consejería competente desarrollan las actuaciones que les correspondan. Una unidad técnica implementa las reglas en el portal sin asumir la decisión política ni alterar los requisitos.",
+   "Comprobación de competencia",
+   "Si una entidad local colabora en la recogida de solicitudes, el instrumento de colaboración debe precisar funciones y responsabilidades. La proximidad al ciudadano no determina por sí sola el órgano que resuelve.",
+   "Para justificar el expediente se separan cuatro datos. Materia estatutaria, potestad ejercida, órgano competente e instrumento utilizado. El portal conserva la referencia a la resolución y a su autor."
+  ]
+ ],
+ "extras": [
+  [
+   "Asturianía fuera del territorio",
+   "El artículo 8 permite a las comunidades asturianas asentadas fuera de Asturias pedir reconocimiento para colaborar en la vida social y cultural de la región. Esta figura colectiva no concede derechos políticos. Un centro asturiano en el extranjero puede solicitarla con independencia de que cada socio cumpla o no los requisitos individuales del artículo 7."
+  ],
+  [
+   "Funciones propias de la Junta",
+   "Además de elegir al presidente del Principado, la Cámara designa a los senadores autonómicos con representación proporcional. Aprueba su presupuesto y el estatuto de su personal. Para aprobar o reformar su Reglamento necesita mayoría absoluta. Los integrantes de la Mesa no pueden formar parte del Consejo de Gobierno ni presidirlo."
+  ],
+  [
+   "Sesiones y continuidad de la Cámara",
+   "Hay dos periodos ordinarios, de septiembre a diciembre y de febrero a junio. Pueden solicitar sesión extraordinaria el Consejo, la Diputación Permanente o una cuarta parte de los diputados. Se limita al orden del día de la convocatoria. La Diputación Permanente garantiza continuidad entre reuniones y al expirar el mandato."
+  ],
+  [
+   "Cómo clasificar una medida",
+   "El urbanismo y la ordenación del territorio figuran en el artículo 10. En la protección del medio ambiente hay legislación básica estatal y margen autonómico de desarrollo y protección adicional. En materia laboral la legislación corresponde al Estado y el Principado asume ejecución en los términos estatutarios. La palabra «competencia» exige precisar siempre qué potestad se ejerce."
+  ],
+  [
+   "Control jurídico y control político",
+   "La pérdida del apoyo de la Junta se resuelve mediante mecanismos parlamentarios. Para la responsabilidad penal de los miembros del ejecutivo, el artículo 35 bis distingue el lugar de los hechos. Si se producen en Asturias conoce el Tribunal Superior de Justicia del Principado. Fuera del territorio corresponde a la Sala de lo Penal del Tribunal Supremo."
+  ]
+ ],
+ "case": [
+  "Competencia",
+  "La artesanía encaja en el art. 10.1. La herramienta tecnológica es el medio elegido para gestionar las ayudas.",
+  "Crédito",
+  "La ley presupuestaria habilita el gasto dentro de sus límites. La mera consignación no convierte al solicitante en beneficiario.",
+  "Concesión",
+  "La resolución individual debe poder vincularse a una solicitud, un órgano competente, unos requisitos y un crédito disponible."
+ ],
+ "body": [
+  [
+   "Del título competencial a la decisión",
+   [
+    "+Tres peldaños y varios regímenes específicos",
+    ":El artículo 10 comienza por las instituciones propias. El 11 permite desarrollar y ejecutar las bases estatales. El 12 parte de la ejecución de la legislación estatal. Antes de cerrar la clasificación se recorren los artículos posteriores, que contienen previsiones específicas. Por ejemplo, la enseñanza y los medios audiovisuales requieren examinar sus propias cláusulas estatutarias. Una plataforma escolar no cambia de materia por utilizar internet.",
+    "+Control de una ley autonómica",
+    ":Conviene reconstruir el itinerario en orden. La iniciativa puede proceder de miembros de la Junta o del Consejo. En las materias exclusivas hay vías municipal y popular reguladas por ley autonómica. Después de la aprobación parlamentaria corresponde al Presidente promulgar en nombre del Rey y ordenar la publicación. Para la entrada en vigor se toma como referencia la publicación autonómica. La aparición posterior en el boletín estatal cumple una función diferente.",
+    "+Delegación legislativa",
+    ":El artículo 24 bis permite que la Junta habilite al Consejo para dictar normas con rango de ley dentro de límites precisos. La ley de bases sirve para construir un texto articulado. Una ley ordinaria de autorización permite refundir varios textos. La delegación se delimita por materia y plazo y se agota al ejercerse. Aquí cambia la capacidad de producir una norma con rango legal. En una delegación administrativa se encarga el ejercicio de competencias para adoptar actos.",
+    "+Cuatro funciones institucionales",
+    ":La Junta realiza el control político. La Sindicatura de Cuentas depende directamente de la Junta y examina por delegación la Cuenta General. El Consejo Consultivo es el órgano superior de consulta. Cuando una consejería pide un dictamen, la responsabilidad de resolver sigue en el órgano competente. El Tribunal Superior de Justicia culmina la organización judicial en el territorio en los términos legales. No pertenece al ejecutivo autonómico."
+   ]
+  ],
+  [
+   "Estatuto de Autonomía para Asturias",
+   [
+    "!Lectura del articulado seleccionado · 1-35. Se incluyen los artículos intercalados en los intervalos. Se omiten notas editoriales y enlaces.",
+    "+Artículo 1.",
+    "-Uno. Asturias se constituye en Comunidad Autónoma de acuerdo con la Constitución y el presente Estatuto que es su norma institucional básica.",
+    "-Dos. La Comunidad Autónoma, comunidad histórica constituida en el ejercicio del derecho al autogobierno amparado por la Constitución, se denomina Principado de Asturias.",
+    "+Artículo 2.",
+    "-El territorio del Principado de Asturias es el de los concejos comprendidos dentro de los límites actuales de la provincia de Asturias, para cuya modificación se estará a lo dispuesto en el artículo 56 de este Estatuto.",
+    "+Artículo 3.",
+    "-Uno. La bandera del Principado de Asturias es la tradicional con la Cruz de la Victoria en amarillo sobre fondo azul.",
+    "-Dos. El Principado de Asturias tiene escudo propio y establecerá su himno por Ley del Principado.",
+    "+Artículo 4.",
+    "-1. El bable gozará de protección. Se promoverá su uso, su difusión en los medios de comunicación y su enseñanza, respetando en todo caso las variantes locales y la voluntariedad en su aprendizaje.",
+    "-2. Una ley del Principado regulará la protección, uso y promoción del bable.",
+    "+Artículo 5.",
+    "-La sede de las instituciones del principado de Asturias es la ciudad de Oviedo, sin perjuicio de que por Ley del Principado se establezca alguno de sus organismos, servicios o dependencias en otro lugar del territorio.",
+    "+Artículo 6.",
+    "-Uno. El Principado de Asturias se organiza territorialmente en municipios, que recibirán la denominación tradicional de Concejos y en Comarcas.",
+    "-Dos. Se reconocerá personalidad jurídica a la parroquia rural como forma tradicional de convivencia y asentamiento de la población asturiana.",
+    "-Tres. Podrán crearse Áreas Metropolitanas.",
+    "+Artículo 7.",
+    "-Uno. A los efectos del presente Estatuto gozan de la condición política de asturianos los ciudadanos españoles que, de acuerdo con las leyes generales del Estado, tengan vecindad administrativa en cualesquiera de los Concejos de Asturias.",
+    "-Dos. Como asturianos, gozan de los derechos políticos definidos en este Estatuto los ciudadanos españoles residentes en el extranjero que hayan tenido la última vecindad administrativa en Asturias y acrediten esta condición en el correspondiente Consulado de España. Gozarán también de estos derechos, si así lo solicitan, sus descendientes inscritos como españoles en la forma que determine la ley del Estado.",
+    "+Artículo 8.",
+    "-Las comunidades asturianas asentadas fuera de Asturias podrán solicitar como tales, el reconocimiento de su asturianía, entendida como el derecho a colaborar y compartir la vida social y cultural de Asturias. Una ley del Principado de Asturias regulará, sin perjuicio de las competencias del Estado, el alcance y contenido de dicho reconocimiento, que en ningún caso implicará la concesión de derechos políticos.",
+    "-El Principado de Asturias podrá solicitar del Estado que para facilitar lo dispuesto anteriormente, celebre los oportunos Tratados o Convenios Internacionales con los Estados donde existan dichas comunidades.",
+    "+Artículo 9.",
+    "-Uno. Los derechos y deberes fundamentales de los asturianos, son los establecidos en la Constitución.",
+    "-Dos. Las instituciones de la Comunidad Autónoma de Asturias, dentro del marco de sus competencias, velarán especialmente por:",
+    "-a) Garantizar el adecuado ejercicio de los derechos y deberes fundamentales de cuantos residen en el territorio del Principado.",
+    "-b) Impulsar una política tendente a la mejora de las condiciones de vida y trabajo.",
+    "-c) Adoptar aquellas medidas que tiendan a fomentar el incremento del empleo y la estabilidad económica.",
+    "-d) Procurar la adopción de medidas dirigidas a promover las condiciones y a remover los obstáculos, para que la libertad y la igualdad del individuo y de los grupos en que se integra, sean efectivas y reales.",
+    "-e) Facilitar la participación de todos los ciudadanos en la vida política, económica, cultural y social de Asturias.",
+    "+Artículo 10.",
+    "-1. El Principado de Asturias tiene la competencia exclusiva en las materias que a continuación se señalan:",
+    "-1. Organización, régimen y funcionamiento de sus instituciones de autogobierno.",
+    "-2. Alteración de los términos y denominaciones de los concejos comprendidos en su territorio, así como la creación de organizaciones de ámbito inferior y superior a los mismos, en los términos establecidos en el artículo 6 de este Estatuto.",
+    "-3. Ordenación del territorio y del litoral, urbanismo y vivienda.",
+    "-4. Obras públicas que no tengan la calificación legal de interés general del Estado ni afecten a otra Comunidad Autónoma.",
+    "-5. Los ferrocarriles, carreteras y caminos cuyo itinerario se desarrolle íntegramente en el territorio de la Comunidad Autónoma, y en los mismos términos el transporte terrestre, fluvial, por cable o tubería.",
+    "-6. El transporte marítimo exclusivamente entre puertos o puntos de la Comunidad Autónoma sin conexión con puertos o puntos de otros ámbitos territoriales.",
+    "-7. Centros de contratación y terminales de carga en materia de transportes.",
+    "-8. Establecimiento de bolsas de valores y establecimiento y regulación de centros de contratación de mercaderías, conforme a la legislación mercantil.",
+    "-9. Puertos de refugio, puertos, aeropuertos y helipuertos que no sean de interés general del Estado.",
+    "-10. Agricultura, ganadería e industria agroalimentaria, de acuerdo con la ordenación general de la economía.",
+    "-11. Tratamiento especial de las zonas de montaña.",
+    "-12. Proyectos, construcción y explotación de los aprovechamientos hidráulicos, incluidos los hidroeléctricos, canales y regadíos de interés para la Región. Aguas minerales y termales. Aguas subterráneas cuando discurran íntegramente por el ámbito territorial de la Comunidad Autónoma.",
+    "-Ordenación y concesión de recursos y aprovechamientos hidráulicos cuando las aguas discurran íntegramente por el ámbito territorial de la Comunidad Autónoma.",
+    "-13. Pesca en aguas interiores, fluviales y lacustres, marisqueo, acuicultura, alguicultura, así como el desarrollo de cualquier otra forma de cultivo industrial. Caza. Protección de los ecosistemas en los que se desarrollan dichas actividades.",
+    "-14. Comercio interior, sin perjuicio de la política general de precios, de la libre circulación de bienes en el territorio del Estado y de la legislación sobre defensa de la competencia. Ferias y mercados interiores. Denominación de origen, en colaboración con el Estado.",
+    "-15. Planificación de la actividad económica y fomento del desarrollo económico de la Comunidad Autónoma dentro de los objetivos marcados por la política económica general. Creación y gestión de un sector público de la Comunidad Autónoma.",
+    "-16. Artesanía.",
+    "-17. Museos, archivos, bibliotecas, hemerotecas, servicios de Bellas Artes y demás centros de depósito cultural o colecciones de naturaleza análoga y conservatorios de música de interés del Principado de Asturias, que no sean de titularidad estatal.",
+    "-18. Patrimonio cultural, histórico, arqueológico, incluida la arqueología industrial, monumental, arquitectónico, científico y artístico de interés para el Principado de Asturias.",
+    "-19. Investigación, sin perjuicio de lo dispuesto en el artículo 149.1.15.ª de la Constitución. Academias con domicilio social en el Principado de Asturias.",
+    "-20. Cultura, con especial atención a la promoción de sus manifestaciones autóctonas y a la enseñanza de la cultura asturiana, todo ello sin perjuicio de lo dispuesto en el artículo 149.2 de la Constitución.",
+    "-21. Fomento y protección del bable en sus diversas variantes que, como modalidades lingüísticas, se utilizan en el territorio del Principado de Asturias.",
+    "-22. Turismo.",
+    "-23. Deporte y ocio.",
+    "-24. Asistencia y bienestar social. Desarrollo comunitario. Actuaciones de reinserción social.",
+    "-25. Protección y tutela de menores, sin perjuicio de lo dispuesto en el artículo 149.1.6.ª y 8.ª de la Constitución.",
+    "-26. Casinos, juegos y apuestas con exclusión de las apuestas mutuas deportivo-benéficas.",
+    "-27. Cooperativas y entidades asimilables, mutuas no integradas en el sistema de Seguridad Social, sin perjuicio de lo dispuesto en el artículo 149.1.6. a de la Constitución.",
+    "-28. Espectáculos públicos.",
+    "-29. Estadísticas para los fines de la Comunidad Autónoma, en coordinación con la general del Estado y con la de las demás Comunidades Autónomas.",
+    "-30. Fundaciones que desarrollen principalmente sus actividades en el Principado de Asturias.",
+    "-31. Industria, sin perjuicio de lo que determinen las disposiciones del Estado en el ejercicio de sus competencias por razones de seguridad, sanitarias o de interés militar y las relacionadas con las industrias que estén sujetas a la legislación de minas, hidrocarburos y energía nuclear. El ejercicio de la competencia se realizará de acuerdo con las bases y la ordenación de la actividad económica general y la política monetaria del Estado, en los términos de lo dispuesto en los artículos 38, 131 y 149.1.11. ª y 13. ª de la Constitución.",
+    "-32. Instalaciones de producción, distribución y transporte de cualesquiera energías y fluidos energéticos, cuando su transporte no salga de Asturias o su aprovechamiento no afecte a otra Comunidad Autónoma. Todo ello sin perjuicio de lo establecido en los números 22 y 25 del apartado 1 del artículo 149 de la Constitución.",
+    "-33. Procedimiento administrativo derivado de las especialidades del derecho sustantivo y de la organización propia de la Comunidad Autónoma.",
+    "-34. Publicidad, sin perjuicio de las normas dictadas por el Estado para sectores y medios específicos, de acuerdo con el artículo 149.1.1.ª ,6.ª y 8.ª de la Constitución.",
+    "-35. Servicio meteorológico de la Comunidad Autónoma.",
+    "-36. Cajas de Ahorro e instituciones de crédito cooperativo público y territorial, en el marco de la ordenación general de la economía y de acuerdo con las disposiciones que en uso de sus facultades dicte el Estado.",
+    "-2. En el ejercicio de estas competencias corresponderá al Principado de Asturias la potestad legislativa, la potestad reglamentaria y la función ejecutiva, que ejercerá respetando, en todo caso, lo dispuesto en la Constitución.",
+    "+Artículo 11.",
+    "-En el marco de la legislación básica del Estado y, en su caso, en los términos que la misma establezca, corresponde al Principado de Asturias el desarrollo legislativo y la ejecución en las siguientes materias:",
+    "-1. Montes, aprovechamientos y servicios forestales, vías pecuarias, pastos y espacios naturales protegidos.",
+    "-2. Sanidad e higiene.",
+    "-3. Coordinación hospitalaria en general, incluida la de la Seguridad Social.",
+    "-4. Ordenación farmacéutica.",
+    "-5. Protección del medio ambiente, incluidos los vertidos industriales y contaminantes en ríos, lagos y aguas interiores y normas adicionales de protección del medio ambiente.",
+    "-6. Régimen minero y energético.",
+    "-7. Ordenación del sector pesquero.",
+    "-8. Defensa del consumidor y del usuario, de acuerdo con las bases y la ordenación de la actividad económica general y la política monetaria del Estado, las bases y la coordinación general de la sanidad, en los términos de lo dispuesto en los artículos 38, 131 y en los números 11, 13 y 16 del apartado 1 del artículo 149 de la Constitución.",
+    "-9. Corporaciones de Derecho público representativas de intereses económicos y profesionales. Ejercicio de las profesiones tituladas.",
+    "-10. Régimen local.",
+    "-11. Sistema de consultas populares en el ámbito del Principado de Asturias, de conformidad con lo que disponga la Ley a que se refiere el artículo 92.3 de la Constitución y demás leyes del Estado, correspondiendo a éste la autorización de su convocatoria.",
+    "+Artículo 12.",
+    "-Corresponde al Principado de Asturias la ejecución de la legislación del Estado, en los términos que en la misma se establezca, sobre las siguientes materias:",
+    "-1. Ejecución, dentro de su ámbito territorial, de los tratados internacionales en lo que afectan a las materias propias de las competencias del Principado de Asturias.",
+    "-2. Asociaciones.",
+    "-3. Ferias internacionales.",
+    "-4. Gestión de las prestaciones y servicios sociales del sistema de Seguridad Social. INSERSO. La determinación de las prestaciones del sistema, los requisitos para establecer las condiciones del beneficiario y la financiación se efectuará de acuerdo con las normas establecidas por el Estado en el ejercicio de sus competencias de conformidad con lo dispuesto en el número 17 del apartado 1 del artículo 149 de la Constitución.",
+    "-5. Museos, archivos, bibliotecas, hemerotecas y colecciones de naturaleza análoga de titularidad estatal cuya gestión no se reserve la Administración del Estado. Los términos de la gestión serán fijados mediante convenios.",
+    "-6. Pesas y medidas. Contraste de metales.",
+    "-7. Planes establecidos por el Estado para la implantación o reestructuración de sectores económicos.",
+    "-8. Productos farmacéuticos.",
+    "-9. Propiedad intelectual e industrial.",
+    "-10. Laboral. De conformidad con el número 7 del apartado 1 del artículo 149 de la Constitución, corresponde al Estado la competencia sobre la legislación laboral y la alta inspección. Quedan reservadas al Estado todas las competencias en materia de migraciones interiores y exteriores, fondos de ámbito nacional y de empleo sin perjuicio de lo que establezcan las normas del Estado sobre estas materias.",
+    "-11. Protección civil. Salvamento marítimo.",
+    "-12. Puertos, aeropuertos y helipuertos de interés general cuando el Estado no se reserve su gestión directa.",
+    "-13. Gestión de la asistencia sanitaria de la Seguridad Social, de acuerdo con lo previsto en el número 17 del apartado 1 del artículo 149 de la Constitución, reservándose el Estado la alta inspección conducente al cumplimiento de la función a que se refiere este precepto.",
+    "-14. Crédito, banca y seguros, de acuerdo con las previsiones de las reglas 6, 11 y 13 del apartado 1 del artículo 149 de la Constitución.",
+    "-15. Transporte de mercancías y viajeros que tengan su origen y destino en el territorio del Principado de Asturias, sin perjuicio de la ejecución directa que se reserve el Estado.",
+    "+Artículo 13.",
+    "-De conformidad con las leyes del Estado, el Consejo de Gobierno nombrará a los notarios y registradores de la propiedad y mercantiles, así como a los corredores de comercio y participará en la fijación de las demarcaciones correspondientes.",
+    "+Artículo 14.",
+    "-1. La Junta General del Principado de Asturias podrá ejercer la iniciativa legislativa prevista en el artículo 87.2 de la Constitución para la aprobación por el Estado de las leyes previstas en el artículo 150.1 y 2 de la Constitución.",
+    "-2. En cualquier caso, el Principado de Asturias podrá asumir las demás competencias que la legislación del Estado reserve a las Comunidades Autónomas.",
+    "+Artículo 15.",
+    "-1. Todas las competencias mencionadas en los artículos anteriores y en los demás del presente Estatuto se entenderán referidas al territorio del Principado de Asturias.",
+    "-2. En el ejercicio de sus competencias, el Principado de Asturias gozará de las potestades y privilegios propios de la Administración del Estado, entre los que se comprenden:",
+    "-a) La presunción de legitimidad y la ejecutoriedad de sus actos, así como los poderes de ejecución forzosa y revisión en vía administrativa.",
+    "-b) La potestad de expropiación, incluida la declaración de urgente ocupación de los bienes afectados y el ejercicio de las restantes competencias de la legislación expropiatoria atribuidas a la Administración del Estado cuando se trate de materias de competencia de la Comunidad Autónoma.",
+    "-c) La potestad de sanción dentro de los límites que establezca el ordenamiento jurídico.",
+    "-d) La facultad de utilización del procedimiento de apremio.",
+    "-e) La inembargabilidad de sus bienes y derechos, así como los privilegios de prelación, preferencia y demás, reconocidos a la Hacienda pública para el cobro de sus créditos, sin perjuicio de los que correspondan en esta materia a la Hacienda del Estado y en igualdad de derechos con las demás Comunidades Autónomas.",
+    "-f) La exención de toda obligación de garantía o caución ante cualquier organismo administrativo o Tribunal jurisdiccional.",
+    "-No se admitirán interdictos contra las actuaciones del Principado en materias de su competencia, realizadas de acuerdo con el procedimiento legal.",
+    "-3. En el ejercicio de la competencia prevista en el artículo 10.1.1 del presente Estatuto y de acuerdo con la legislación del Estado, corresponde a la Comunidad Autónoma, entre otras materias, el establecimiento del régimen estatutario de sus funcionarios, el régimen jurídico-administrativo derivado de las competencias asumidas, la regulación de los bienes de dominio público y patrimoniales cuya titularidad corresponda a la Comunidad Autónoma, así como las servidumbres públicas en materia de su competencia y la regulación de los contratos y concesiones administrativas en el ámbito del Principado de Asturias.",
+    "+Artículo 16.",
+    "-El Principado de Asturias impulsará la conservación y compilación del derecho consuetudinario asturiano.",
+    "+Artículo 17.",
+    "-1. En materia de medios audiovisuales de comunicación social del Estado, el Principado de Asturias ejercerá todas las potestades y competencias que le correspondan, en los términos y casos establecidos en la legislación básica del Estado.",
+    "-2. Igualmente le corresponde, en el marco de las normas básicas del Estado, el desarrollo legislativo y la ejecución del régimen de prensa y, en general, de todos los medios de comunicación social.",
+    "-3. En los términos establecidos en los párrafos anteriores de este artículo, la Comunidad Autónoma podrá regular, crear y mantener su propia televisión, radio y prensa y, en general, todos los medios de comunicación social para el cumplimiento de sus fines.",
+    "+Artículo 18.",
+    "-1. Corresponde a la Comunidad Autónoma la competencia de desarrollo legislativo y ejecución de la enseñanza en toda su extensión, niveles y grados, modalidades y especialidades, de acuerdo con lo dispuesto en el artículo 27 de la Constitución y leyes orgánicas que, conforme al apartado 1 del artículo 81 de la misma, lo desarrollen, y sin perjuicio de las facultades que atribuye al Estado el número 30 del apartado 1 del artículo 149 y de la alta inspección para su cumplimiento y garantía.",
+    "-2. Para garantizar una prestación homogénea y eficaz del servicio público de la educación que permita corregir las desigualdades o desequilibrios que puedan producirse, la Comunidad Autónoma facilitará a la Administración del Estado la información que ésta le solicite sobre el funcionamiento del sistema educativo en sus aspectos cualitativos y cuantitativos y colaborará con la Administración del Estado en las actuaciones de seguimiento y evaluación del sistema educativo nacional.",
+    "-3. En el ejercicio de estas competencias, la Comunidad Autónoma fomentará la investigación, especialmente la referida a materias o aspectos peculiares del Principado de Asturias, y a la creación de centros universitarios en la Comunidad Autónoma.",
+    "+Artículo 19.",
+    "-Uno. En los términos y número que establezca la legislación general del Estado, el Principado de Asturias propondrá las personas que hayan de formar parte de los órganos de administración de aquellas Empresas públicas de titularidad estatal implantadas en Asturias que dicha legislación determine.",
+    "-Dos. El Principado de Asturias podrá elaborar y remitir al Gobierno cualesquiera informes, estudios o propuestas relativos a la gestión de dichas Empresas o a su incidencia en la socioeconomía de la Comunidad Autónoma. Dichos informes, estudios o propuestas darán lugar a resolución motivada del Gobierno o de los organismos o Entidades titulares de la participación de las Empresas.",
+    "+Artículo 20.",
+    "-1. Corresponde a la Comunidad Autónoma del Principado de Asturias la vigilancia y protección de los edificios e instalaciones de la propia Comunidad y la coordinación de las policías locales asturianas, sin perjuicio de su dependencia de las autoridades municipales.",
+    "-2. Para el ejercicio de la competencia prevista en el apartado anterior, la Comunidad Autónoma podrá convenir con el Estado la adscripción de unidades del Cuerpo Nacional de Policía en los términos y para el ejercicio de las funciones previstas en la Ley Orgánica referida en el artículo 149.1.29.ª de la Constitución.",
+    "+Artículo 21.",
+    "-Uno. El Principado de Asturias podrá celebrar convenios con otras Comunidades Autónomas para la gestión y prestación de servicios propios de la exclusiva competencia de las mismas. La celebración de los citados convenios, antes de su entrada en vigor, deberá ser comunicada a las Cortes Generales. Si las Cortes Generales, o algunas de las Cámaras, manifestaran reparos en el plazo de treinta días a partir de la recepción de la comunicación, el convenio deberá seguir el trámite previsto en el párrafo siguiente. Si transcurrido dicho plazo no se hubiesen manifestado reparos al convenio, entrará en vigor.",
+    "-Dos. La Comunidad Autónoma podrá establecer también acuerdos de cooperación con otras Comunidades Autónomas, previa autorización de las Cortes Generales.",
+    "+Artículo 22.",
+    "-Los órganos institucionales del Principado de Asturias son la Junta General, el Consejo de Gobierno y el Presidente.",
+    "+Artículo 23.",
+    "-Uno. La Junta General del Principado de Asturias representa al pueblo asturiano, ejerce la potestad legislativa, aprueba los presupuestos, orienta y controla la acción del Consejo de Gobierno y ejerce las restantes competencias que le confiere la Constitución, este Estatuto y demás normas del ordenamiento jurídico.",
+    "-Dos. La Junta General es inviolable.",
+    "+Artículo 24.",
+    "-Compete también a la Junta General:",
+    "-Uno. Elegir de entre sus miembros al Presidente del Principado de Asturias.",
+    "-Dos. Designar los Senadores a que se refiere el artículo sesenta y nueve coma cinco, de la Constitución, con arreglo a lo que establezca una ley de la Junta, que asegurará, en todo caso, la adecuada representación proporcional.",
+    "-Tres. Ejercitar la iniciativa legislativa según lo dispuesto en la Constitución.",
+    "-Cuatro. Fijar las previsiones de índole política, social y económica que, de acuerdo con el artículo ciento treinta y uno coma dos, de la Constitución, haya de suministrar el principado de Asturias al Gobierno para la elaboración de los proyectos de planificación.",
+    "-Cinco. Ejercer las competencias atribuidas por el artículo 10.1.2, al Principado de Asturias en lo relativo a la alteración de los términos y denominaciones de los Concejos, así como las facultades en relación a la creación de organizaciones territoriales en los términos establecidos en dicho artículo.",
+    "-Seis. Regular la delegación de competencias administrativas del Principado en uno o varios municipios o en las organizaciones territoriales a que se hace referencia en el artículo sexto.",
+    "-Siete. Autorizar al Consejo de Gobierno la prestación del consentimiento para obligarse en los convenios y acuerdos del Principado de Asturias con otras Comunidades Autónomas, así como supervisar su ejecución. El Consejo de Gobierno dará cuenta a la Junta General del resto de los convenios y acuerdos que obliguen al Principado.",
+    "-Ocho. Establecer tributos. Autorizar el recurso al crédito.",
+    "-Nueve. Aprobar el programa del Consejo de Gobierno y exigir su responsabilidad política en la forma que determine una Ley de la Junta.",
+    "-Diez. Examinar y aprobar la Cuenta General del Principado, sin perjuicio de lo dispuesto en los artículos 35 ter y 55 de este Estatuto.",
+    "-Once. Interponer recursos de inconstitucionalidad y personarse ante el Tribunal Constitucional en los supuestos y términos previstos en la Constitución y en la Ley Orgánica del Tribunal Constitucional.",
+    "-Doce. Recibir la información que ha de remitirle el Consejo de Gobierno sobre tratados y convenios internacionales en cuanto se refieran a materias de particular interés para el Principado de Asturias, emitiendo su parecer sobre los mismos.",
+    "+Artículo 24 bis.",
+    "-1. La Junta General podrá delegar en el Consejo de Gobierno la potestad de dictar normas con rango de ley.",
+    "-2. Las disposiciones del Consejo de Gobierno que contengan legislación delegada recibirán el título de Decretos legislativos.",
+    "-3. No podrá delegarse la aprobación de la Ley de Presupuestos ni la de normas con rango de ley para las que este Estatuto, las leyes o el Reglamento de la Junta General requieran mayorías cualificadas.",
+    "-4. La delegación legislativa habrá de otorgarse al Consejo de Gobierno de forma expresa para materia concreta y con fijación del plazo para su ejercicio. La delegación se agota por el uso que de ella haga el Consejo de Gobierno mediante la publicación de la norma correspondiente. No podrá entenderse concedida de modo implícito o por tiempo indeterminado. Tampoco podrá permitir la subdelegación a autoridades distintas del propio Consejo de Gobierno.",
+    "-5. La delegación legislativa deberá otorgarse mediante una ley de bases cuando su objeto sea la formación de textos articulados o por una ley ordinaria cuando se trate de refundir varios textos legales en uno solo.",
+    "-6. Las leyes de bases delimitarán con precisión el objeto y alcance de la delegación legislativa y los principios y criterios que han de seguirse en su ejercicio. Las leyes de bases no podrán en ningún caso autorizar su propia modificación ni facultar para dictar normas con carácter retroactivo.",
+    "-7. La autorización para refundir textos legales determinará el ámbito normativo a que se refiere el contenido de la delegación, especificando si se circunscribe a la mera formulación de un texto único o si se incluye la de regularizar, aclarar y armonizar los textos legales que han de ser refundidos.",
+    "-8. Cuando una proposición de ley o una enmienda fuere contraria a la delegación legislativa en vigor, el Consejo de Gobierno está facultado para oponerse a su tramitación. En tal supuesto, podrá presentarse una proposición de ley para la derogación total o parcial de la ley de delegación.",
+    "-9. Sin perjuicio del control jurisdiccional, el Reglamento de la Junta General y las leyes de delegación podrán establecer fórmulas adicionales de control.",
+    "+Artículo 25.",
+    "-1. La Junta General es elegida por un período de cuatro años mediante sufragio universal, libre, igual, directo y secreto, con aplicación de un sistema de representación proporcional.",
+    "-2. Por ley del Principado, cuya aprobación y reforma requiere el voto de la mayoría absoluta de la Junta General, se fijará el número de miembros, entre 35 y 45, sus causas de inelegibilidad e incompatibilidad y las demás circunstancias del procedimiento electoral.",
+    "-3. El Presidente del Principado, previa deliberación del Consejo de Gobierno y bajo su exclusiva responsabilidad, podrá acordar la disolución de la Cámara, con anticipación al término natural de la legislatura.",
+    "-La disolución se acordará por Decreto, en el que se convocarán a su vez elecciones, conteniéndose en el mismo cuantos requisitos exija la legislación electoral aplicable.",
+    "-El Presidente no podrá acordar la disolución de la Cámara durante el primer período de sesiones de la legislatura, cuando reste menos de un año para su terminación, ni cuando se encuentre en tramitación una moción de censura. Tampoco podrá acordar la disolución antes de que transcurra el plazo de un año desde la última disolución por este procedimiento.",
+    "-En ningún supuesto podrá el Presidente disolver la Cámara cuando se encuentre convocado un proceso electoral estatal.",
+    "-En todo caso, la nueva Cámara que resulte de la convocatoria electoral tendrá un mandato limitado por el término natural de la legislatura originaria.",
+    "-4. Las elecciones serán convocadas por el Presidente del Principado en los términos previstos en la Ley de Régimen Electoral General, de manera que se celebren el cuarto domingo de mayo de cada cuatro años, sin perjuicio de lo que dispongan las Cortes Generales, con el fin exclusivo de coordinar el calendario de las diversas consultas electorales.",
+    "-5. La Junta General electa será convocada por el Presidente del Principado cesante, dentro de los quince días siguientes a la celebración de las elecciones.",
+    "+Artículo 26.",
+    "-Los miembros de la Junta General del Principado:",
+    "-Uno. No están vinculados por mandato imperativo.",
+    "-Dos. Gozarán, aún después de haber cesado en su mandato de inviolabilidad por las opiniones manifestadas en actos parlamentarios y por los votos emitidos en el ejercicio de su cargo. Durante su mandato no podrán ser detenidos ni retenidos por los actos delictivos cometidos en el territorio de Asturias, sino en caso de flagrante delito, correspondiendo decidir en todo caso sobre su inculpación, prisión, procesamiento y juicio al Tribunal Superior de Justicia de la Comunidad Autónoma. Fuera de dicho territorio la responsabilidad penal será exigible, en los mismos términos, ante la Sala de lo Penal del Tribunal Supremo.",
+    "-Tres. Tienen derecho a formular preguntas, interpelaciones y mociones en los términos en que el Reglamento determine. También les asiste el derecho a obtener de las autoridades de la Comunidad Autónoma la información precisa para el desarrollo de sus funciones.",
+    "-Cuatro. Por el ejercicio de su cargo representativo, los Diputados de la Junta General percibirán retribuciones. Las modalidades de las asignaciones serán fijadas de acuerdo con lo que prevea el Reglamento de la Cámara.",
+    "+Artículo 27.",
+    "-Uno. La Junta General se reunirá anualmente en dos períodos de sesiones, comprendidos entre septiembre y diciembre el primero, y entre febrero y junio el segundo.",
+    "-Dos. A petición del Consejo de Gobierno, de la Diputación Permanente o de la cuarta parte de los miembros de la Junta, ésta podrá reunirse en sesión extraordinaria, que se clausurará al agotar el orden del día determinado para el que fue convocada.",
+    "-Tres. Las sesiones plenarias de la Junta son públicas, salvo en los casos previstos en el Reglamento.",
+    "-Cuatro. Para la deliberación y adopción de acuerdos, la Junta ha de estar reunida reglamentariamente y con asistencia de la mayoría de sus miembros. Los acuerdos se adoptan por mayoría de los presentes si el Estatuto, las Leyes o el Reglamento no exigen otras mayorías más cualificadas.",
+    "-Cinco. El voto es personal y no delegable.",
+    "+Artículo 28.",
+    "-Uno. La Junta General aprueba su Presupuesto y el estatuto de su personal, y establece su propio Reglamento, en el que se contendrá, además, el estatuto de sus miembros. La aprobación del Reglamento y su reforma precisarán el voto favorable de la mayoría absoluta.",
+    "-Dos. La Junta, en su primera sesión, elige su Presidente y demás componentes de la Mesa, que no podrán ser en ningún caso miembros del Consejo de Gobierno ni Presidente del mismo.",
+    "+Artículo 29.",
+    "-Uno. La Junta General del Principado funciona en Pleno y en Comisiones.",
+    "-Dos. Las Comisiones son permanentes y, en su caso, especiales o de investigación.",
+    "-Tres. Mientras la Junta General del Principado no esté reunida o cuando hubiere expirado su mandato, habrá una Diputación Permanente, cuyo procedimiento de elección, composición y funciones regulará el Reglamento.",
+    "+Artículo 30.",
+    "-Los componentes de la Junta se constituyen en Grupos, cuyas condiciones de formación, organización y funciones fijará el Reglamento. Todo miembro de la Cámara deberá estar adscrito a un Grupo y se garantizará la presencia de cada uno de éstos en las Comisiones y Diputación Permanente en proporción a su importancia numérica.",
+    "+Artículo 31.",
+    "-1. La iniciativa para el ejercicio de la potestad legislativa reconocida en el artículo 23 de este Estatuto corresponde a los miembros de la Junta General y al Consejo de Gobierno. Por ley del Principado se regulará la iniciativa de los Ayuntamientos y la iniciativa popular para las materias que sean competencia exclusiva de la Comunidad Autónoma.",
+    "-2. Las leyes aprobadas por la Junta General serán promulgadas, en nombre del Rey, por el Presidente del Principado, que dispondrá su publicación en el \"Boletín Oficial del Principado de Asturias\", en el plazo de quince días desde su aprobación, y en el \"Boletín Oficial del Estado\". Los Reglamentos serán publicados por orden del Presidente del Principado, dentro del mismo plazo, en el \"Boletín Oficial del Principado de Asturias\".",
+    "+Artículo 32.",
+    "-Uno. El Presidente del Principado de Asturias será elegido por la Junta General de entre sus miembros y nombrado por el Rey.",
+    "-La elección se hará por mayoría absoluta de los miembros de la Junta en primera convocatoria, y por mayoría simple en las posteriores, debiendo mediar entre cada convocatoria al menos cuarenta y ocho horas.",
+    "-Si transcurrido el plazo de dos meses a partir de la constitución de la Junta ningún candidato hubiera sido elegido, la Junta General electa quedará disuelta, procediéndose a la convocatoria de nuevas elecciones. El mandato de la nueva Junta durará en todo caso hasta la fecha en que debiera concluir el de la primera.",
+    "-Dos. El Presidente del Principado de Asturias es el del Consejo de Gobierno, cuya actividad dirige, coordina la administración de la Comunidad Autónoma, designa y separa a los consejeros y ostenta la suprema representación del Principado y la ordinaria del Estado en Asturias.",
+    "-Tres. El Presidente del Principado de Asturias responde políticamente ante la Junta General.",
+    "-Cuatro. Una ley del Principado, aprobada por el voto favorable de la mayoría absoluta, determinará el estatuto personal, el procedimiento de elección y cese y las atribuciones del Presidente.",
+    "+Artículo 33.",
+    "-Uno. El Consejo de Gobierno es el órgano colegiado que dirige la política de la Comunidad Autónoma y al que corresponden las funciones ejecutiva y administrativa y el ejercicio de la potestad reglamentaria.",
+    "-Dos. Por ley del Principado, aprobada por mayoría absoluta, se regularán las atribuciones del Consejo de Gobierno, así como el Estatuto, forma de nombramiento y cese de sus componentes.",
+    "-Tres. Una ley de la Junta regulará al régimen de publicación de las normas y publicidad de las disposiciones y actos emanados del Consejo de Gobierno y de la Administración del Principado de Asturias.",
+    "-Cuatro. El Consejo de Gobierno será informado de los convenios y tratados internacionales que puedan afectar a materias de su específico interés.",
+    "+Artículo 34.",
+    "-Uno. El Consejo de Gobierno responde políticamente ante la Junta General de forma solidaria, sin perjuicio de la responsabilidad directa de cada uno de sus miembros por su gestión.",
+    "-Dos. Una ley de la Junta, aprobada por el voto favorable de la mayoría de sus miembros, regulará la responsabilidad establecida en el número anterior y, en general, las relaciones entre dicha Junta y el Consejo.",
+    "+Artículo 35.",
+    "-Uno. El Presidente del Consejo de Gobierno previa deliberación del mismo puede plantear ante la Junta General la cuestión de confianza sobre su programa o sobre una declaración de política general en el marco de las competencias que se atribuyen al Principado en este Estatuto. La confianza se entenderá otorgada cuando vote a favor de la misma la mayoría simple de los miembros de la Junta.",
+    "-Dos. La Junta General puede exigir la responsabilidad política del Consejo de Gobierno mediante la adopción por mayoría absoluta de la moción de censura. Esta habrá de ser propuesta al menos por un quince por ciento de los miembros de la Junta y habrá de incluir un candidato a Presidente del Principado de Asturias. La moción de censura no podrá ser votada hasta que transcurran cinco días desde su presentación. En los dos primeros días de dicho plazo podrán presentarse mociones alternativas. Si la moción de censura no fuese aprobada por la Junta General, sus signatarios no podrán presentar otras mientras no transcurra un año desde aquélla dentro de la misma legislatura.",
+    "-Tres. Si la Junta General negara su confianza, el Presidente del Principado presentará su dimisión ante la misma, cuyo Presidente convocará en el plazo máximo de quince días la sesión plenaria para la elección de nuevo Presidente del Principado de acuerdo con el procedimiento del artículo treinta y dos coma uno sin que en ningún caso suponga la disolución de la Junta General.",
+    "-Cuatro. Si la Junta General adoptara una moción de censura, el Presidente del Principado presentará su dimisión ante la misma y el candidato incluido en aquélla se entenderá investido de la confianza de la Junta. El Rey le nombrará Presidente del Principado.",
+    "-Cinco. El Presidente del Principado no podrá plantear la cuestión de confianza mientras esté en trámite una moción de censura.",
+    "-Seis. El Consejo de Gobierno cesante continuará en sus funciones hasta la toma de posesión del nuevo Consejo.",
+    "+Artículo 35 bis.",
+    "-1. La responsabilidad penal del Presidente del Principado y de los miembros del Consejo de Gobierno será exigible ante el Tribunal Superior de Justicia del Principado de Asturias por los actos cometidos en el territorio del Principado. Fuera de éste, la responsabilidad penal será exigible ante la Sala de lo Penal del Tribunal Supremo.",
+    "-2. Ante los mismos Tribunales respectivamente será exigible la responsabilidad civil en que dichas personas hubieren incurrido con ocasión del ejercicio de sus cargos.",
+    "+Artículo 35 ter.",
+    "-1. Se crea la Sindicatura de Cuentas del Principado de Asturias. Por ley del Principado se regulará su composición y funciones.",
+    "-2. Dependerá directamente de la Junta General del Principado y ejercerá sus funciones por delegación de ella en el examen y comprobación de la Cuenta General del Principado.",
+    "+Artículo 35 quater.",
+    "-Se crea el Consejo Consultivo del Principado de Asturias como superior órgano de consulta de la Comunidad Autónoma. Por ley del Principado se regularán su composición y competencias."
+   ]
+  ]
+ ]
+}

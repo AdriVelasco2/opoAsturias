@@ -1,0 +1,37 @@
+@III-7/1
++De la dimensión a la categoría
+La dimensión identifica qué propiedad se perdería. El nivel mide el perjuicio que tendría perderla para la organización, las personas o el servicio. La categoría se establece para el sistema en conjunto. Cuando varias informaciones y servicios dependen del mismo sistema, se toma en cada dimensión el mayor nivel exigido. Una sola dimensión alta basta para que la categoría sea ALTA. En ausencia de nivel alto, al menos uno medio determina MEDIA. Si todos son bajos corresponde BÁSICA.
+|Pérdida observada|Dimensión principal|Qué la distingue
+|El servicio no responde durante el periodo comprometido.|Disponibilidad|Que los documentos sigan intactos no elimina la interrupción.
+|Se cambia el importe de una resolución sin autorización.|Integridad|Los datos pueden seguir siendo legibles, pero su exactitud ha quedado comprometida.
+|Una persona consulta datos que no debe conocer.|Confidencialidad|Puede ocurrir sin cambiar el contenido ni interrumpir el servicio.
+|Se atribuye una resolución a un emisor distinto del real.|Autenticidad|Se cuestiona la identidad o procedencia declarada.
+|No se puede determinar quién realizó una operación.|Trazabilidad|Falta la evidencia que vincula hechos y sujetos a lo largo del tiempo.
+El anexo II contiene medidas cuya aplicación depende de la categoría y otras que dependen de dimensiones concretas. Si disponibilidad es ALTA y autenticidad es MEDIA, la categoría global es ALTA. Para una medida regida por autenticidad como mp.eq.2 se consulta la columna MEDIA de esa dimensión. La tabla de categoría global no sustituye a la regla particular.
+%Un sistema con disponibilidad alta y autenticidad media|Dimensiones~El perjuicio se clasifica por separado para cada propiedad.|Categoría~El mayor nivel determina la categoría ALTA del sistema.|Medida concreta~Para mp.eq.2 se aplica autenticidad MEDIA y se consulta su refuerzo por ese nivel.
+@III-7/2
++Responsabilidades del artículo 13
+|Responsable|Decisión principal|Objeto de la decisión
+|Información|Determina requisitos de la información tratada.|Necesidades de protección del dato durante su ciclo de vida.
+|Servicio|Determina requisitos de los servicios prestados.|Condiciones de prestación y perjuicios de la interrupción o degradación.
+|Seguridad|Determina decisiones de seguridad, supervisa la implantación e informa.|Satisfacción de los requisitos de información y servicios.
+|Sistema|Desarrolla cómo implementar la seguridad y supervisa la operación diaria.|Implantación técnica y administración, con posible delegación bajo su responsabilidad.
+La regla separa seguridad y sistema sin dependencia jerárquica. La excepción por ausencia justificada de recursos exige medidas compensatorias. Una externalización puede cambiar quién ejecuta las tareas técnicas sin trasladar automáticamente todas las decisiones de la organización.
+@III-7/3
++Propiedades de los mecanismos criptográficos
+|Mecanismo|Información necesaria|Garantía y límite
+|Resumen criptográfico|Función y datos de entrada.|Permite cotejar contenido contra una referencia fiable. Si la referencia también se altera, el cotejo aislado pierde valor.
+|Código de autenticación de mensaje|Secreto compartido, como en HMAC.|Integridad y autenticidad entre quienes poseen la clave. Los verificadores que la conocen también pueden producir códigos.
+|Firma digital|Clave privada de firma y pública de verificación.|Vincula datos con una clave y requiere una asociación fiable con su titular. La firma por sí sola no oculta el contenido.
+|Cifrado autenticado|Clave, parámetros de uso y etiqueta de autenticación.|Protege confidencialidad e integridad en sus condiciones de uso. La gestión de claves es parte de la garantía.
++Riesgo inherente y residual
+Una amenaza es una causa potencial de incidente. Una vulnerabilidad es una debilidad que permite su materialización. El impacto se mide en consecuencias y la probabilidad en posibilidad de ocurrencia durante el periodo considerado. El riesgo inherente se valora antes de los controles examinados y el residual después. Una medida preventiva puede reducir probabilidad y una de recuperación acortar impacto. El riesgo restante requiere una decisión de aceptación o tratamiento.
+@III-7/4
++Conformidad, auditoría y plazo
+El artículo 38 permite a sistemas de categoría BÁSICA declarar conformidad mediante autoevaluación y someterse voluntariamente a auditoría de certificación. MEDIA y ALTA precisan auditoría de certificación. La auditoría de seguridad del artículo 31 puede servir también a los fines de certificación. Es importante distinguir el informe de evaluación de la declaración o certificación que se publica.
+La periodicidad ordinaria es al menos cada dos años. Una modificación sustancial que pueda repercutir en las medidas requeridas exige auditoría extraordinaria y reinicia el cómputo de los dos años. La extensión de tres meses está vinculada a impedimentos de fuerza mayor no imputables a la entidad titular. No constituye una ampliación ordinaria del calendario.
+@III-7/5
++Continuidad y recuperación
+>Impacto|Prioridades|Alternativas|Restauración|Validación
+El análisis de impacto en el negocio identifica servicios críticos, dependencias y cómo crece el daño con el tiempo. El tiempo máximo tolerable marca el límite a partir del cual el perjuicio resulta inaceptable. El objetivo de recuperación debe dejar margen para validar y reanudar la actividad. El objetivo de punto de recuperación indica qué antigüedad de los datos recuperados puede aceptarse.
+Una prueba de mesa contrasta decisiones y responsabilidades. Una restauración técnica acredita que una copia puede recuperarse. Una prueba funcional comprueba que las personas autorizadas pueden utilizar datos coherentes y completar una operación de extremo a extremo. La fecha de la última copia y la de la última restauración satisfactoria responden a preguntas diferentes.

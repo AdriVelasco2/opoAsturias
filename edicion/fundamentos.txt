@@ -1,0 +1,78 @@
+@I-2/3
++Valor posicional y unidades
+Un numeral en base b representa la suma de cada dígito multiplicado por una potencia de b. A la izquierda de la coma las posiciones pesan 1, b, b² y así sucesivamente hacia la izquierda. A la derecha pesan 1/b, 1/b², etc. Por eso 101,011 en binario vale 4 + 1 + 1/4 + 1/8 = 5,375. Para convertir una fracción decimal se multiplica sucesivamente por la base y se leen las partes enteras en el orden en que salen.
+El entero 173 da restos 1, 0, 1, 1, 0, 1, 0, 1 al dividir sucesivamente entre dos. Leyéndolos al revés resulta 10101101. Agrupar desde la derecha de cuatro en cuatro da 1010 1101, es decir, AD hexadecimal. Agrupar de tres en tres da 010 101 101, equivalente a 255 octal. Se añaden ceros por la izquierda para completar el grupo de un entero sin signo.
+|Unidad|Equivalencia|Uso en cálculos
+|Bit y octeto|Un octeto reúne 8 bits. Cada grupo de 4 bits equivale a una cifra hexadecimal.|Con n bits existen 2ⁿ patrones. Con n bits sin signo el máximo es 2ⁿ − 1 porque el cero ocupa un patrón.
+|kB, MB, GB|10³, 10⁶, 10⁹ bytes|Un disco de 500 GB ofrece 500 000 000 000 bytes antes de descontar estructuras.
+|KiB, MiB, GiB|2¹⁰, 2²⁰, 2³⁰ bytes|Dividir esos mismos bytes por 1 073 741 824 da unos 465,66 GiB. La diferencia procede de la unidad.
++Cuatro lecturas del mismo octeto
+|Representación|Cómo se obtiene −5 con 8 bits|Rango y ceros
+|Sin signo|No hay negativos. 11111011 vale 251.|0 a 255. Un cero.
+|Signo y magnitud|10000101. El primer bit indica el signo y los otros siete representan 5.|−127 a 127. 00000000 y 10000000 son ceros.
+|Complemento a uno|11111010. Se invierten los bits de 00000101.|−127 a 127. El cero negativo tiene todos los bits a uno.
+|Complemento a dos|11111011. Se suma uno al complemento a uno.|−128 a 127. Un cero. El primer bit pesa −128.
+En complemento a dos de n bits el intervalo es [−2ⁿ⁻¹, 2ⁿ⁻¹ − 1]. Para ampliar −5 a 16 bits se replica el signo, 11111111 11111011. Rellenar con ceros produciría 251. El mínimo negativo carece de opuesto positivo representable en el mismo ancho.
++Coma flotante y precisión
+En IEEE 754 un valor binario normal se interpreta como (−1) elevado al signo, multiplicado por 1.f en binario y por dos elevado al exponente almacenado menos su sesgo. El primer 1 se deduce. El exponente determina la escala y la fracción determina cuántos dígitos significativos se conservan.
+|Formato|Signo, exponente y fracción|Sesgo y precisión normal
+|binary32|1 + 8 + 23 bits|Sesgo 127. Hay 24 bits significativos contando el implícito.
+|binary64|1 + 11 + 52 bits|Sesgo 1023. Hay 53 bits significativos contando el implícito.
+Para codificar −6,5 se escribe −110,1 en binario, es decir, −1,101 × 2². En simple precisión el signo es 1, el exponente vale 129 (10000001) y la fracción empieza por 101 seguida de veinte ceros. El patrón hexadecimal es C0D00000. Un exponente de ceros distingue ceros y subnormales según la fracción. Uno de unos indica infinito si la fracción es cero o NaN si es distinta de cero.
+Una fracción decimal como 0,1 necesita una expansión binaria infinita. Redondear el resultado presentado oculta diferencias que pueden reaparecer al comparar o acumular. En importes se elige una representación decimal o unidades enteras mínimas y se fija la política de redondeo.
++Del carácter a los bytes
+|Repertorio o formato|Unidad y tamaño|Cómo identificarlo
+|ASCII|7 bits, 128 códigos|Incluye controles y letras latinas básicas. La ñ queda fuera.
+|ISO 8859-1|Un octeto por código|La ñ es F1. El euro se incorporó a ISO 8859-15, no a Latin-1.
+|UTF-8|De 1 a 4 octetos por valor escalar|Coincide con ASCII en 0–127. La ñ se escribe C3 B1. El orden de bytes de la máquina es irrelevante.
+|UTF-16|Una o dos unidades de 16 bits|Los valores suplementarios usan un par de sustitutos. Hay variantes BE y LE.
+|UTF-32|Una unidad de 32 bits por valor escalar|El tamaño fijo por valor escalar no implica tamaño fijo por símbolo percibido.
+Unicode asigna puntos de código. Un **grafema** puede reunir varios puntos de código. Por ejemplo, la é precompuesta U+00E9 y la letra e seguida de U+0301 parecen iguales y ocupan respectivamente dos y tres bytes en UTF-8. La normalización NFC puede darles la misma representación. Es preciso especificar si un límite mide bytes, unidades de código o grafemas.
+En big endian el entero de dos bytes 0x1234 se guarda como 12 34 y en little endian como 34 12. Una marca inicial U+FEFF se codifica FE FF en UTF-16BE y FF FE en UTF-16LE. En UTF-8 la firma EF BB BF es opcional en algunos formatos y carece de función de orden. Para JSON interoperable transmitido en red el emisor debe omitirla.
+%Cómo se reparte el patrón de −6,5 en binary32|Signo · 1 bit~1 indica negativo.|Exponente · 8 bits~10000001 vale 129. Restar el sesgo 127 da 2.|Fracción · 23 bits~101 y veinte ceros. El 1 implícito da 1,101 en binario.|Valor~−1,625 × 4 = −6,5 en decimal.
+@I-2/1
++El contrato de una estructura y su implementación
+Un tipo abstracto describe qué operaciones se admiten y qué efecto tienen. Una implementación determina cómo se almacenan los valores y cuánto cuesta cada operación. Una cola se puede representar con enlaces o mediante un vector circular. El orden de salida será idéntico si ambas respetan FIFO.
+|Estructura|Acceso y modificación|Condición que cambia el coste
+|Vector contiguo|Para elementos de tamaño s e índices desde cero, dirección = base + i × s. Acceder por índice cuesta O(1).|Insertar al principio desplaza n elementos. Al ampliar un vector dinámico puede ser necesario copiarlo entero.
+|Registro|Sus campos pueden tener tipos distintos. Se seleccionan por nombre y se pueden localizar por desplazamientos conocidos.|La alineación puede introducir relleno. El tamaño físico puede superar la suma de sus campos.
+|Lista simple|Cada nodo conserva un valor y la referencia al siguiente. Hallar el elemento i cuesta O(n) en el peor caso.|Insertar tras un nodo conocido cuesta O(1). Para eliminar un nodo normalmente hay que conocer el anterior.
+|Lista doble|Cada nodo enlaza al anterior y al siguiente. Permite recorrer en ambos sentidos.|Se elimina un nodo conocido en tiempo constante, a cambio de más referencias y más actualizaciones.
+|Pila|LIFO, último en entrar y primero en salir. Push apila, pop retira y peek consulta la cima.|Con enlaces por la cabeza las tres operaciones son O(1). La pila de llamadas conserva el punto de retorno.
+|Cola|FIFO, primero en entrar y primero en salir. Enqueue añade al final y dequeue retira del frente.|Con ambos extremos accesibles cuesta O(1). Desplazar todo un vector después de cada salida costaría O(n).
+Una **bicola** admite inserciones y extracciones por ambos extremos. Una cola de prioridad atiende según una clave y necesita una regla para empates. Con un montículo binario consultar el extremo cuesta O(1) e insertar o retirar la raíz O(log n). Una lista circular enlaza el último nodo con el primero. En un vector circular se recupera el principio con el resto de la división por la capacidad.
+En una cola circular de cinco celdas, con frente en 3 y tres elementos, los índices ocupados son 3, 4 y 0. La siguiente inserción va en (3 + 3) mod 5 = 1. Guardar la cantidad permite distinguir vacío y lleno incluso si los índices coinciden.
+@I-2/2
++Comparaciones, estabilidad y memoria auxiliar
+La **estabilidad** conserva el orden de entrada de elementos con igual clave. En [2A, 2B, 1C], selección clásica intercambia el mínimo con el primero y deja [1C, 2B, 2A]. Queda ordenado por número pero se invierten A y B. La ordenación por inserción conserva su orden si solo desplaza claves estrictamente mayores.
+|Método habitual sobre vector|Tiempo medio y peor|Estabilidad y memoria adicional
+|Burbuja con parada|O(n²) y O(n²). Mejor O(n) si una pasada no intercambia.|Estable si se intercambian solo vecinos invertidos. O(1).
+|Inserción|O(n²) y O(n²). Mejor O(n) en entrada ordenada.|Estable en su forma usual. O(1). Se amplía un prefijo ordenado.
+|Selección por intercambio|O(n²) en ambos. Hace n(n − 1)/2 comparaciones aun con orden previo.|Inestable en general. O(1). Realiza como máximo n − 1 intercambios útiles.
+|Quicksort|O(n log n) medio con pivotes adecuados, O(n²) si las particiones se desequilibran sistemáticamente.|Normalmente inestable. La pila recursiva habitual consume O(log n) de media y puede llegar a O(n).
+|Mergesort|O(n log n) en ambos en la versión clásica.|Estable si al empatar se toma primero el lado izquierdo. La mezcla de vectores suele gastar O(n).
+|Heapsort|O(n log n) en ambos. Construir el montículo desde abajo cuesta O(n).|Inestable. La restauración iterativa del montículo usa O(1) auxiliar.
+Para localizar un valor en un millón de posiciones ordenadas, veinte consultas al elemento central bastan en la búsqueda binaria habitual porque 2²⁰ = 1 048 576. El cálculo cuenta posiciones examinadas. En una lista enlazada recorrer hasta cada centro puede acumular tiempo lineal aunque el número de comparaciones siga siendo logarítmico.
+@I-2/4
++Organización lógica y coste de lectura
+El **factor de bloqueo** es el número de registros completos que caben en un bloque. Sin cabeceras ni fragmentación entre bloques, se redondea hacia abajo el cociente entre tamaño del bloque y longitud del registro. Con 4096 bytes y registros de 150 bytes caben 27 y sobran 46 bytes. Para 1000 registros hacen falta 38 bloques porque 37 solo albergan 999.
+|Organización|Cómo localiza un registro|Comportamiento
+|Secuencial|Avanza en el orden físico o lógico de los registros.|Adecuada para recorrer lotes. Se puede anexar al final si no hay que mantener orden por clave.
+|Relativa|Con longitud fija calcula el desplazamiento del registro por su número.|Sin cabecera, el registro de índice 12 y tamaño 150 empieza en el byte 1800 si se numeran desde cero.
+|Dispersión|Una función asigna la clave a una cubeta. Dos claves distintas pueden colisionar.|El encadenamiento y el sondeo resuelven colisiones. El acceso esperado puede ser constante y el peor lineal. No conserva el orden de claves.
+|ISAM|Un índice guía a un área ordenada. Las inserciones pueden ocupar zonas de desbordamiento.|Facilita recorrido y búsqueda. Cadenas largas de desbordamiento pueden requerir reorganización.
+|Árbol B+|Las claves interiores guían la búsqueda y las hojas enlazadas contienen entradas de datos o referencias.|Las divisiones mantienen el equilibrio. Tras localizar el primer elemento de un rango se recorren hojas consecutivas.
++Los mismos datos en dos formatos
+!id,unidad,observacion~"007","Oviedo, centro","Revisar ""alta"""~
+!{"id":"007","unidad":"Oviedo, centro","observacion":"Revisar \"alta\""}
+El primer registro CSV contiene tres campos. Las comillas dobles externas protegen la coma y dos comillas interiores representan una literal. Un campo entrecomillado puede abarcar varias líneas físicas. El separador regional de punto y coma es otra convención que debe pactarse. Para preservar 007 se importa la columna como texto. Las comillas de CSV por sí solas no impiden que una hoja interprete una celda como fórmula.
+JSON admite objetos, matrices, cadenas, números, booleanos y null. Una clave ausente y una clave presente con valor null expresan situaciones distintas. Se usan comillas dobles, punto decimal y literales en minúscula. No se admiten ceros iniciales en enteros de varias cifras, NaN, comentarios ni comas finales. Las claves de un objeto deberían ser únicas para que distintos lectores interpreten igual el documento. Una fecha requiere una convención acordada.
+|Formato|Estructura|Qué exige el intercambio
+|CSV|Filas y columnas, sin tipos nativos.|Delimitador, cabecera, codificación, interpretación de vacíos y tipos de columna.
+|JSON|Objetos y listas anidadas con tipos básicos.|Contrato de nombres, tipos y campos obligatorios. Un esquema puede añadir restricciones.
+|XML|Elementos, atributos y texto en árbol.|Buena formación y, si se exige, validación contra un esquema como XSD.
+@I-2/5
++Cota, caso y operación amortizada
+O(g) expresa una cota superior asintótica, Ω(g) una inferior y Θ(g) un orden ajustado. Estas notaciones se aplican a una función de coste que previamente se define para el mejor caso, el peor, el promedio u otro supuesto. Decir que una búsqueda es O(n) no identifica por sí mismo el caso analizado.
+Si un vector duplica su capacidad al llenarse, las copias al crecer siguen la serie 1 + 2 + 4 + 8 + … El trabajo total de n inserciones al final es lineal y el coste amortizado por inserción es constante. Una inserción concreta puede costar O(n). La amortización reparte trabajo entre operaciones sucesivas sin exigir una distribución aleatoria de entradas.
+Cuando los datos exceden la memoria disponible se pueden ordenar fragmentos en RAM, escribir secuencias ya ordenadas y mezclarlas por bloques. En **ordenación externa** pesa especialmente el número de pasadas sobre el almacenamiento. El algoritmo más rápido para un vector pequeño puede perder su ventaja si multiplica las lecturas externas.

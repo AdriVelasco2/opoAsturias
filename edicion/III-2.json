@@ -1,0 +1,366 @@
+{
+ "id": "III-2",
+ "block": "III",
+ "label": "Sistemas y comunicaciones",
+ "title": "Datos, almacenamiento, virtualización y nube",
+ "points": [
+  "Administración de bases de datos e índices",
+  "almacenamiento",
+  "copias y restauración",
+  "máquinas virtuales, contenedores y modelos de nube"
+ ],
+ "tables": [
+  {
+   "concept": "Bases de datos",
+   "pairs": [
+    [
+     "Índice",
+     "estructura auxiliar para acelerar búsquedas",
+     "mejora potencial de lectura con coste de escritura"
+    ],
+    [
+     "Vista",
+     "consulta almacenada como tabla lógica",
+     "proyección virtual de datos"
+    ],
+    [
+     "Rol",
+     "agrupación de privilegios",
+     "perfil de permisos asignable"
+    ],
+    [
+     "Transacción",
+     "unidad de trabajo atómica",
+     "conjunto de operaciones confirmado o revertido en bloque"
+    ],
+    [
+     "Plan de ejecución",
+     "estrategia elegida por optimizador",
+     "secuencia prevista de accesos y uniones"
+    ]
+   ]
+  },
+  {
+   "concept": "Copias",
+   "pairs": [
+    [
+     "Completa",
+     "todos los datos seleccionados en cada ejecución",
+     "base íntegra de una cadena de copias"
+    ],
+    [
+     "Incremental",
+     "cambios desde la última copia de la cadena",
+     "restauración clásica con base y todos los incrementos"
+    ],
+    [
+     "Diferencial",
+     "cambios acumulados desde la última completa",
+     "recuperación clásica con completa y último diferencial"
+    ],
+    [
+     "Instantánea",
+     "estado puntual del volumen",
+     "snapshot del almacenamiento"
+    ],
+    [
+     "Prueba de restauración",
+     "verificación real de recuperabilidad",
+     "reconstrucción controlada para comprobar la copia"
+    ]
+   ]
+  },
+  {
+   "concept": "Almacenamiento",
+   "pairs": [
+    [
+     "DAS",
+     "almacenamiento conectado directamente al servidor",
+     "disco local conectado al anfitrión"
+    ],
+    [
+     "NAS",
+     "servicio de archivos en red",
+     "carpetas centralizadas por SMB o NFS"
+    ],
+    [
+     "SAN",
+     "red especializada de almacenamiento por bloques",
+     "infraestructura de acceso a LUN por red"
+    ],
+    [
+     "RAID 1",
+     "espejo de discos",
+     "duplicación simétrica clásica en dos discos"
+    ],
+    [
+     "RAID 0",
+     "distribución en bandas sin redundancia",
+     "striping puro"
+    ]
+   ]
+  },
+  {
+   "concept": "Virtualización",
+   "pairs": [
+    [
+     "Hipervisor",
+     "gestión de máquinas virtuales",
+     "capa que reparte hardware virtual"
+    ],
+    [
+     "Máquina virtual",
+     "sistema invitado con núcleo propio",
+     "equipo virtual con SO completo"
+    ],
+    [
+     "Contenedor",
+     "proceso aislado que comparte núcleo anfitrión en Linux convencional",
+     "instancia ejecutable de imagen de contenedor"
+    ],
+    [
+     "Imagen de contenedor",
+     "plantilla de capas para crear contenedores",
+     "artefacto versionado en registro de contenedores"
+    ],
+    [
+     "VDI",
+     "infraestructura de escritorios virtuales",
+     "puestos de escritorio alojados centralmente"
+    ]
+   ]
+  },
+  {
+   "concept": "Nube",
+   "pairs": [
+    [
+     "IaaS",
+     "infraestructura con SO administrado por cliente",
+     "alquiler de máquinas virtuales básicas"
+    ],
+    [
+     "PaaS",
+     "plataforma administrada para desplegar código",
+     "entorno de ejecución gestionado por proveedor para aplicaciones propias"
+    ],
+    [
+     "SaaS",
+     "software terminado consumido como servicio",
+     "correo web gestionado para usuarios finales"
+    ],
+    [
+     "Nube privada",
+     "infraestructura exclusiva de una organización",
+     "uso exclusivo aunque se aloje externamente"
+    ],
+    [
+     "Nube híbrida",
+     "integración de nubes diferenciadas",
+     "combinación coordinada de nube privada y pública"
+    ]
+   ]
+  }
+ ],
+ "programa": "Bases de datos, almacenamiento, virtualización y nube. Administración básica de bases de datos: usuarios, permisos, índices, integridad y rendimiento. Almacenamiento local, en red y virtualizado. Copias de seguridad y pruebas de restauración. Virtualización de servidores, aplicaciones y puestos de trabajo. Contenedores y microservicios. Modelos IaaS, PaaS y SaaS; nubes públicas, privadas e híbridas.",
+ "intro": [
+  [
+   "Administración de bases de datos",
+   "El gestor separa identidades, roles y privilegios sobre objetos. Una aplicación de consulta puede recibir lectura sobre vistas específicas. Las cuentas de mantenimiento se separan de las cuentas de operación. La revisión de permisos incluye concesiones indirectas, privilegios predeterminados y propietarios.",
+   "El rendimiento se estudia con una consulta representativa, distribución de datos y plan de ejecución. Se comparan filas estimadas y reales, coste de accesos y esperas por bloqueo. Un índice selectivo reduce lecturas, pero ocupa espacio y encarece escrituras. La integridad declarativa protege reglas incluso ante accesos por clientes diferentes.",
+   "Un listado filtra por oficina y ordena por fecha. Se evalúa un índice compuesto con oficina primero y fecha después. Se mide el tiempo del listado y el coste de insertar nuevos registros antes de mantenerlo."
+  ],
+  [
+   "Copias y restauración",
+   "Una copia lógica exporta estructuras y datos interpretables por el gestor. Una física conserva archivos o bloques y necesita coherencia según el producto. Las copias en caliente requieren mecanismos que permitan reconstruir un estado consistente. Un conjunto de archivos copiados en momentos distintos puede no ser recuperable.",
+   "La estrategia 3-2-1 mantiene tres copias totales en dos tipos de soporte y una fuera de la ubicación principal. Se controlan acceso, cifrado, retención y disponibilidad de las claves. Una prueba restaura en entorno separado, verifica consistencia, permisos y operaciones reales y mide duración.",
+   "Punto de recuperación",
+   "El RPO limita la pérdida de datos tolerable en tiempo. El RTO expresa el plazo objetivo de restablecimiento. La frecuencia y la velocidad de recuperación atienden objetivos distintos.",
+   "Con completa el domingo e incrementales diarios hasta el miércoles se necesitan la base y los tres incrementales. Con diferenciales diarios basta la base y la diferencial del miércoles. La comparación presupone cadenas clásicas válidas."
+  ],
+  [
+   "Almacenamiento y tolerancia a fallos",
+   "El almacenamiento de bloques expone dispositivos al anfitrión, que puede crear un sistema de archivos. El de archivos ofrece rutas compartidas y gestiona la estructura en el servidor. El de objetos direcciona contenido mediante claves y metadatos. La virtualización agrupa recursos físicos y presenta volúmenes lógicos.",
+   "Con discos de igual capacidad S, RAID 5 ofrece aproximadamente (n−1) por S y tolera un disco. RAID 6 ofrece (n−2) por S y tolera dos. RAID 10 distribuye entre espejos y puede tolerar varios fallos si no se pierden ambos miembros de un mismo par. Se excluyen reservas y sobrecargas.",
+   "Cuatro discos de 2 TB proporcionan unos 6 TB en RAID 5 y 4 TB en RAID 6. El borrado lógico se replica en el conjunto. Para recuperar una versión anterior se necesita una protección independiente."
+  ],
+  [
+   "Virtualización y microservicios",
+   "Un hipervisor de tipo 1 controla directamente el hardware. El de tipo 2 funciona sobre un sistema anfitrión convencional. Cada máquina virtual posee un sistema invitado. La virtualización de aplicaciones separa la entrega de la aplicación de la instalación tradicional. En VDI el escritorio se ejecuta en infraestructura central.",
+   "Un contenedor reúne aplicación y dependencias con aislamiento suministrado por el entorno. En Linux convencional comparte el núcleo anfitrión. La persistencia debe quedar en recursos adecuados al ciclo de vida de los datos. Los microservicios separan capacidades desplegables y requieren contratos, observabilidad y gestión de fallos parciales.",
+   "Orquestación",
+   "Mantiene un estado deseado de instancias, distribuye cargas y coordina despliegues. Un orquestador puede recrear una instancia perdida sin recuperar automáticamente sus datos.",
+   "Si se sustituye el contenedor que procesa solicitudes, los expedientes deben continuar en almacenamiento persistente. Se ensaya la recreación y se comprueba que una tarea repetida no genere expedientes nuevos."
+  ],
+  [
+   "Servicios y despliegues de nube",
+   "La nube combina autoservicio, acceso por red, recursos compartidos, elasticidad y medición. En IaaS el consumidor administra el sistema operativo de sus máquinas y las aplicaciones. En PaaS se centra en el código y los datos. En SaaS utiliza una aplicación gestionada y configura cuentas, accesos y opciones disponibles.",
+   "Una nube pública se ofrece para uso abierto a distintos clientes. La privada se dedica a una organización. Una nube comunitaria atiende necesidades comunes de varias entidades. La híbrida integra infraestructuras diferenciadas que conservan identidad. La opción depende de control, compatibilidad, datos, continuidad y reversibilidad.",
+   "Contratar correo como servicio simplifica el mantenimiento de servidores, pero sigue siendo necesario revisar destinatarios, permisos, retención y exportación. La distribución concreta de tareas debe figurar en las condiciones del servicio."
+  ],
+  [
+   "Recuperación de un gestor documental",
+   "Una completa válida terminó a las 23:00. Hay incrementales a la 01:00, 03:00, 05:00, 07:00, 09:00 y 11:00. El volumen falla a las 11:20. Los objetivos son RPO de dos horas y RTO de cuatro horas. Se supone que cada hora identifica el punto consistente de la copia.",
+   "Si toda la cadena es válida, se restaura hasta las 11:00 con veinte minutos de pérdida potencial. Si la copia de las 11:00 falla y no hay registros adicionales, el último punto recuperable son las 09:00. Se pierden dos horas y veinte minutos y se incumple el RPO.",
+   "Secuencia de recuperación",
+   "Se declara la incidencia, se preservan evidencias y se prepara infraestructura aislada. Se recupera la base seguida de cada incremental válido en orden. Se comprueban referencias, apertura de documentos, permisos y generación de un expediente de prueba antes de autorizar la reapertura.",
+   "Si el objetivo se cuenta desde la interrupción, el servicio debe estar disponible a las 15:20. Una copia recuperada a las 15:00 con validación terminada a las 15:35 incumple el RTO si hasta entonces no se presta servicio."
+  ]
+ ],
+ "extras": [
+  [
+   "Localizar el cuello de botella",
+   "Si una consulta tarda más, se compara volumen de filas, plan elegido, estadísticas y esperas por bloqueo. Un recorrido completo puede ser adecuado si se necesita casi toda la tabla. Antes de crear otro índice se comprueba si existe uno equivalente y se considera el espacio adicional y el coste de mantenerlo en altas, cambios y bajas."
+  ],
+  [
+   "Recuperación a un instante",
+   "Una copia base consistente y una secuencia continua del registro de transacciones permiten reconstruir estados posteriores en gestores compatibles. Ante una operación incorrecta interesa recuperar justo antes de ella y reconciliar después las operaciones válidas. Este método requiere conservar los registros necesarios desde la copia de partida y probar el proceso periódicamente."
+  ],
+  [
+   "Capacidad útil",
+   "Cuatro discos iguales de 2 TB ofrecen 8 TB brutos. En RAID 5 el equivalente a un disco se dedica a paridad y quedan 6 TB teóricos. En RAID 6 se reservan dos y quedan 4 TB. En un RAID 10 de dos parejas en espejo quedan también 4 TB. En este último, sobrevivir a dos fallos depende de qué discos se pierdan."
+  ],
+  [
+   "Servidor, escritorio y aplicación",
+   "En virtualización de servidor, varias máquinas comparten hardware con su propio sistema invitado. En VDI el escritorio se ejecuta de forma central y el terminal transmite interacción. Publicar una aplicación remota ofrece una ventana concreta en lugar del escritorio completo. Deben dimensionarse memoria, conexiones simultáneas y latencia entre sede y centro de datos."
+  ],
+  [
+   "Responsabilidades según el servicio",
+   "En una máquina IaaS, el cliente suele actualizar el sistema invitado. En una base gestionada puede delegar mantenimiento de plataforma, pero conserva decisiones sobre usuarios, permisos y datos. En SaaS administra configuraciones y acceso al servicio contratado. Siempre se comprueban alcance de copias, exportación y condiciones de recuperación del proveedor."
+  ]
+ ],
+ "case": [
+  "Copia de las 11 válida",
+  "La completa más seis incrementales permiten volver a las 11:00. El margen restante respecto al RPO es de 100 minutos.",
+  "Copia de las 07 dañada",
+  "Sin otra cadena ni registros, solo se llega a las 05:00. Las incrementales posteriores dependen del eslabón perdido.",
+  "Tiempo de retorno",
+  "Entre 11:20 y 15:35 transcurren 255 minutos. Frente al máximo de 240 minutos, la desviación es de 15 minutos."
+ ],
+ "body": [
+  [
+   "Administrar datos con garantías",
+   [
+    "+Responsabilidades y permisos",
+    ":Se separa propietario de objetos, cuenta de ejecución, persona operadora y perfil de lectura. Una aplicación de consulta necesita acceso a las estructuras utilizadas y lectura de las filas autorizadas. Crear o eliminar tablas es una tarea de administración. Al conceder privilegios por rol se puede retirar a una persona de un grupo sin modificar cada objeto. Se comprueba también el acceso recibido por otras pertenencias y privilegios concedidos por defecto.",
+    ":Una vista puede ofrecer únicamente columnas necesarias y ocultar identificadores internos. Para limitar filas se necesita un criterio de autorización adecuado al usuario y al motor. Una cuenta compartida por el servicio puede impedir distinguir a la persona final en el registro del gestor. Se conserva una referencia de operación que correlacione actividad de la aplicación con la transacción técnica.",
+    "+Índices y planes de consulta",
+    ":Un índice B-tree mantiene claves ordenadas y permite igualdad, intervalos y determinados órdenes. Un índice de dispersión se orienta a igualdad. El optimizador estima el coste de acceso con estadísticas. Buscar un único expediente entre millones de filas favorece un índice selectivo. Recuperar casi toda la tabla puede favorecer lectura secuencial. Un índice adicional ocupa espacio y exige trabajo al insertar o modificar claves.",
+    ":En un índice (oficina, fecha), filtrar por igualdad de oficina y rango de fechas delimita un tramo. Si solo se consulta fecha pueden intervenir varias zonas del índice. Una estimación de diez filas frente a cien mil reales invita a comprobar distribución y estadísticas. Se distinguen tiempo de planificación, ejecución, espera por bloqueo y transferencia de resultados.",
+    "+Mantenimiento coherente",
+    ":Una operación que cambia varias tablas se protege mediante transacción. Las claves foráneas evitan referencias inexistentes. Para validar una recuperación se comprueban también invariantes funcionales, por ejemplo, que cada asiento confirmado tenga justificante y cada documento corresponda a un expediente. Una base arrancada y accesible puede contener una pérdida parcial que solo detecta esa conciliación."
+   ]
+  ],
+  [
+   "Capacidad, rendimiento y recuperación",
+   [
+    "+Archivo, bloque y objeto",
+    ":Un almacenamiento conectado directamente aparece asociado al servidor local. Un NAS ofrece archivos y carpetas mediante protocolos como SMB o NFS. Una SAN proporciona habitualmente bloques que el servidor trata como dispositivos. Los sistemas de archivos convencionales no deben montarse simultáneamente en escritura desde varios servidores sin coordinación adecuada. El almacenamiento de objetos ofrece identificadores, contenido y metadatos mediante una interfaz de servicio.",
+    ":Un grupo de almacenamiento reúne dispositivos físicos y presenta volúmenes lógicos. Con aprovisionamiento fino se reserva capacidad física a medida que se utiliza. Si se publican tres volúmenes lógicos de 2 TB sobre 4 TB reales, la suma prometida supera lo disponible. Se monitorizan consumo efectivo, crecimiento e instantáneas y se planifica ampliación antes de agotar el grupo.",
+    "+Dimensionar operaciones",
+    ":Mil operaciones por segundo de 4 KiB representan unos 3,91 MiB/s. Mil operaciones de 1 MiB equivalen a 1.000 MiB/s. Las IOPS sin tamaño de bloque no describen el caudal. La latencia expresa el tiempo por operación y depende de concurrencia, cola y tipo de acceso. Para un gestor documental se mide apertura de archivos pequeños y transferencia sostenida de lotes grandes.",
+    "+Estrategia de copias",
+    ":Una completa registra el conjunto elegido. Una diferencial conserva cambios desde la completa de referencia. Una incremental habitual conserva cambios desde el punto anterior de su cadena. Con completa del domingo y diferenciales diarias hasta el jueves se necesitan domingo y jueves. Con incrementales diarias se necesitan domingo, lunes, martes, miércoles y jueves, salvo que el producto consolide la cadena.",
+    ":Una instantánea puede depender de bloques del mismo almacenamiento. La replicación puede propagar un borrado o cambio incorrecto. Una estrategia de recuperación mantiene varias copias, soportes o dominios de fallo diferentes y una copia independiente de la ubicación primaria. Se protege además el catálogo de copias, claves necesarias y configuración del software de recuperación.",
+    "+Límite físico del retorno",
+    ":Recuperar 900 GB a 100 MB/s sostenidos exige 9.000 segundos en unidades decimales, dos horas y media. Con 30 minutos de preparación y 45 de validación el mínimo estimado es de tres horas y 45 minutos. Un RTO de tres horas no se alcanza con esa secuencia. Se busca mayor caudal, restauración priorizada o una alternativa lista para prestar servicio."
+   ]
+  ],
+  [
+   "Virtualización y responsabilidad compartida",
+   [
+    "+Hipervisor y máquinas",
+    ":Un hipervisor de tipo 1 actúa directamente sobre la plataforma física. Uno de tipo 2 funciona sobre un sistema anfitrión. La máquina invitada dispone de CPU virtual, memoria, disco y adaptadores virtuales y ejecuta su propio núcleo. La consolidación permite compartir capacidad. La sobreasignación excesiva puede producir espera de CPU o presión de memoria al coincidir cargas.",
+    ":La migración en vivo traslada la ejecución bajo condiciones compatibles de CPU, red y almacenamiento. La alta disponibilidad puede reiniciar una máquina en otro nodo tras un fallo. Ninguna de las dos garantiza por sí sola recuperar una versión anterior de la información. Dos máquinas virtuales sobre el mismo host comparten un dominio de fallo aunque tengan direcciones diferentes.",
+    "+Aplicaciones y contenedores",
+    ":Una imagen contiene capas y metadatos para iniciar un contenedor. La instancia añade estado de ejecución y normalmente una capa modificable. Los datos que deben sobrevivir a su sustitución se guardan en volúmenes o servicios persistentes. Los contenedores comparten el núcleo del entorno donde se ejecutan y aíslan recursos mediante mecanismos del sistema operativo.",
+    ":Un microservicio puede desplegarse como contenedor, pero uno describe el límite funcional y el otro el empaquetado y la ejecución. El orquestador mantiene el número de instancias y dirige tráfico a las preparadas. Una prueba de vida indica si procede reiniciar una instancia. La de preparación determina si puede recibir tráfico. Confundir ambas puede causar reinicios durante una interrupción de una dependencia externa.",
+    "+Elección de modelo",
+    ":La nube pública presta recursos con infraestructura del proveedor para múltiples clientes. Una privada se dedica a una organización y puede alojarse fuera de su sede. Una híbrida integra entornos diferenciados con mecanismos de conexión o portabilidad. El autoservicio, la elasticidad y la medición del uso permiten ajustar capacidad. La facturación puede incluir almacenamiento, solicitudes, transferencia y retención, además de cómputo.",
+    ":Si se necesita controlar sistema operativo y bibliotecas específicas se valora IaaS. Para publicar código sin gestionar cada servidor puede convenir PaaS. Para consumir un gestor ya terminado se estudia SaaS. En cada modalidad se identifican responsables de parches, permisos, exportación, conservación, borrado y continuidad al terminar el contrato."
+   ]
+  ],
+  [
+   "Recuperar una aplicación distribuida",
+   [
+    "+Orden de restauración",
+    ":El registro guarda metadatos en base de datos y documentos en un almacenamiento independiente. A las 10:00 se completa una copia de la base y a las 10:15 una del repositorio. Restaurar ambas a sus valores más recientes no asegura que representen el mismo estado. Un documento añadido a las 10:08 podría carecer de asiento en la base recuperada. Uno eliminado a las 10:12 podría seguir referenciado a las 10:00.",
+    ":Se identifican los puntos de recuperación coordinados, los diarios disponibles y el identificador de cada operación. La restauración se hace en un entorno separado. Se comprueban referencias sin objeto y objetos sin referencia. Los resultados se concilian con el historial antes de permitir nuevas altas. La decisión sobre qué operaciones hay que repetir se toma con el área gestora.",
+    "+Capacidad durante la recuperación",
+    ":Una copia comprimida de 400 GB puede requerir 900 GB restaurados y espacio temporal para índices y diarios. El inventario debe indicar tamaño lógico, tamaño en copia y capacidad de trabajo. Si el destino reserva 1 TB y la reconstrucción exige otros 150 GB, la recuperación no cabe aunque el archivo comprimido se haya transferido sin problemas.",
+    "+Tolerancia de discos",
+    ":Un RAID 5 puede seguir funcionando tras la pérdida de un disco, pero la reconstrucción aumenta carga y mantiene el conjunto temporalmente vulnerable a otra pérdida. Un RAID 6 soporta dos discos averiados. En RAID 10 pueden fallar dos miembros de espejos distintos sin perder el conjunto, mientras que perder ambos miembros de un mismo espejo resulta crítico. Un disco de reserva reduce el tiempo hasta empezar la reconstrucción sin aumentar por sí mismo la tolerancia original del nivel.",
+    "+Validación funcional",
+    ":Se prueban acceso de lectura, alta de prueba, actualización, búsqueda por índices y recuperación desde una sesión ordinaria. Un resultado rápido con la cuenta del administrador no demuestra que las cuentas del servicio ni sus permisos se hayan reconstruido. El acta separa tiempo de transferencia, restauración, comprobación y vuelta a producción. Con esas mediciones se revisa si los objetivos comprometidos son realistas."
+   ]
+  ],
+  [
+   "Elegir la tecnología según el fallo",
+   [
+    "+Regla 3-2-1",
+    ":Se conservan tres ejemplares en total, el original y dos copias, utilizando dos tipos de soporte y manteniendo una copia fuera de la ubicación principal. Se contrasta la independencia real de las copias frente a los riesgos previstos. Una instantánea alojada en el único volumen que se pierde puede quedar inaccesible junto con los datos primarios.",
+    "+Discos y paridad",
+    ":RAID 5 distribuye datos y una paridad, con tolerancia ordinaria a un disco averiado. RAID 6 utiliza doble paridad distribuida y soporta dos fallos de disco. Con seis discos de 4 TB cada uno, las capacidades teóricas útiles son 20 TB y 16 TB respectivamente antes de formato y reservas. La tolerancia a fallos de discos no corrige un borrado lógico propagado al conjunto.",
+    "+Plataformas de ejecución",
+    ":VMware ESXi es un ejemplo de hipervisor de tipo 1. VirtualBox en un escritorio es un ejemplo habitual de tipo 2. Docker empaqueta aplicaciones en imágenes y ejecuta contenedores. docker run crea y arranca un contenedor nuevo desde una imagen. docker start inicia un contenedor ya creado y detenido. Repetir docker run puede crear otra instancia en lugar de reanudar la anterior.",
+    ":Kubernetes orquesta cargas en contenedores. Un pod agrupa uno o más contenedores que comparten contexto de red. Un Deployment gestiona réplicas y actualizaciones declarativas. Un Service proporciona un acceso estable a instancias que pueden cambiar. El almacenamiento persistente requiere una planificación propia."
+   ]
+  ],
+  [
+   "Aplicación al sector público · ENS",
+   [
+    "!Anexo II del RD 311/2022 · Selección de medidas relacionadas con este tema. El apartado de aplicación de cada medida indica los refuerzos exigidos según la categoría o el nivel. La mera descripción de un refuerzo no lo convierte en obligatorio para todos los sistemas.",
+    "+4.5.1 Protección de servicios en la nube [op.nub.1].",
+    "-– [op.nub.1.1] Los sistemas que suministran un servicio en la nube a organismos del sector público deberán cumplir con el conjunto de medidas de seguridad en función del modelo de servicio en la nube que presten: Software como Servicio (Software as a Service, SaaS), Plataforma como Servicio (Platform as a Service, PaaS) e Infraestructura como Servicio (Infrastructure as a Service, IaaS) definidas en las guías CCN-STIC que sean de aplicación.",
+    "-– [op.nub.1.2] Cuando se utilicen servicios en la nube suministrados por terceros, los sistemas de información que los soportan deberán ser conformes con el ENS o cumplir con las medidas desarrolladas en una guía CCN-STIC que incluirá, entre otros, requisitos relativos a:",
+    "-a) Auditoría de pruebas de penetración (pentesting).",
+    "-b) Transparencia.",
+    "-c) Cifrado y gestión de claves.",
+    "-d) Jurisdicción de los datos.",
+    "!Refuerzo R1- Servicios certificados.",
+    "-– [op.nub.1.r1.1] Cuando se utilicen servicios en la nube suministrados por terceros, estos deberán estar certificados bajo una metodología de certificación reconocida por el Organismo de Certificación del Esquema Nacional de Evaluación y Certificación de Seguridad de las Tecnologías de la Información.",
+    "-– [op.nub.1.r1.2] Si el servicio en la nube es un servicio de seguridad deberá cumplir con los requisitos establecidos en [op.pl.5].",
+    "!Refuerzo R2-Guías de Configuración de Seguridad Específicas.",
+    "-– [op.nub.1.r2.1] La configuración de seguridad de los sistemas que proporcionan estos servicios deberá realizarse según la correspondiente guía CCN-STIC de Configuración de Seguridad Específica, orientadas tanto al usuario como al proveedor.",
+    "!Aplicación de la medida.",
+    "-– Categoría BÁSICA: op.nub.1.",
+    "-– Categoría MEDIA: op.nub.1 + R1.",
+    "-– Categoría ALTA: op.nub.1+ R1 + R2.",
+    "+5.7.6 Copias de seguridad [mp.info.6].",
+    "-– [mp.info.6.1] Se realizarán copias de seguridad que permitan recuperar datos perdidos, accidental o intencionadamente. La periodicidad y los plazos de retención de estas copias de seguridad se determinarán en la normativa interna de la organización relativa a copias de seguridad.",
+    "-– [mp.info.6.2] Los procedimientos de respaldo establecidos indicarán:",
+    "-a) Frecuencia de las copias.",
+    "-b) Requisitos de almacenamiento en el propio lugar.",
+    "-c) Requisitos de almacenamiento en otros lugares.",
+    "-d) Controles para el acceso autorizado a las copias de respaldo.",
+    "!Refuerzo R1-Pruebas de recuperación.",
+    "-– [mp.info.6.r1.1] Los procedimientos de copia de seguridad y restauración deben probarse regularmente. Su frecuencia dependerá de la criticidad de los datos y del impacto que cause la falta de disponibilidad.",
+    "!Refuerzo R2-Protección de las copias de seguridad.",
+    "-– [mp.info.6.r2.1] Al menos, una de las copias de seguridad se almacenará de forma separada en lugar diferente, de tal manera que un incidente no pueda afectar tanto al repositorio original como a la copia simultáneamente.",
+    "-– Nivel BAJO: mp.info.6.",
+    "-– Nivel MEDIO: mp.info.6+ R1.",
+    "-– Nivel ALTO: mp.info.6+ R1 + R2.",
+    "+4.6.3 Pruebas periódicas [op.cont.3].",
+    "-– [op.cont.3.1] Se realizarán pruebas periódicas para localizar y, en su caso, corregir los errores o deficiencias que puedan existir en el plan de continuidad.",
+    "!Aplicación de la medida (por disponibilidad).",
+    "-– Nivel BAJO: no aplica.",
+    "-– Nivel MEDIO: no aplica.",
+    "-– Nivel ALTO: op.cont.3.",
+    "+4.6.4 Medios alternativos [op.cont.4].",
+    "-– [op.cont.4.1] Estará prevista la disponibilidad de medios alternativos para poder seguir prestando servicio cuando los medios habituales no estén disponibles. En concreto, se cubrirán los siguientes elementos del sistema:",
+    "-a) Servicios contratados a terceros.",
+    "-b) Instalaciones alternativas.",
+    "-c) Personal alternativo.",
+    "-d) Equipamiento informático alternativo.",
+    "-e) Medios de comunicación alternativos.",
+    "-– [op.cont.4.2] Se establecerá un tiempo máximo para que los medios alternativos entren en funcionamiento.",
+    "-– [op.cont.4.3] Los medios alternativos estarán sometidos a las mismas garantías de seguridad que los originales.",
+    "!Refuerzo R1-Automatización de la transición a medios alternativos.",
+    "-– [op.cont.4.r1.1] El sistema dispondrá de elementos hardware o software que permitan la transferencia de los servicios automáticamente a los medios alternativos.",
+    "!Aplicación de la medida (por disponibilidad).",
+    "-– Nivel BAJO: no aplica.",
+    "-– Nivel MEDIO: no aplica.",
+    "-– Nivel ALTO: op.cont.4."
+   ]
+  ]
+ ]
+}

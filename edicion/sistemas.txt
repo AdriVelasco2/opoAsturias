@@ -1,0 +1,62 @@
+@I-3/1
++Privilegio, núcleo e interfaces
+El **núcleo** administra protección, planificación, memoria y entrada y salida. Un proceso en modo usuario solicita una operación privilegiada mediante una llamada al sistema. La transición de modo salva el contexto necesario, valida argumentos y permisos y devuelve un resultado. Puede continuar el mismo proceso. En cambio, un cambio de contexto entre hilos sustituye el estado de ejecución, con independencia de que ambos pertenezcan al mismo proceso.
+|Arquitectura|Distribución del trabajo|Consecuencia
+|Monolítica modular|Muchos servicios y controladores operan en el núcleo. Linux admite módulos cargables.|Llamadas internas directas. Un fallo de un módulo privilegiado puede comprometer la estabilidad del sistema.
+|Micronúcleo|Mantiene un núcleo reducido y desplaza servicios a procesos separados.|El aislamiento facilita sustituir servicios. El intercambio de mensajes tiene costes.
+|Híbrida|Combina elementos de organización por componentes con servicios en modo núcleo. Windows NT es un ejemplo habitual.|Para saber el efecto de un fallo se examinan el componente y su nivel de privilegio.
+@I-3/2
++Nombres, inodos y permisos
+Un directorio asocia nombres a identificadores de objetos. En sistemas Unix, el **inodo** reúne metadatos y referencias al contenido. Dos enlaces duros del mismo sistema de archivos pueden designar el mismo inodo. Borrar uno elimina ese nombre. El almacenamiento se libera al desaparecer los enlaces y cerrarse las referencias abiertas pertinentes. Un enlace simbólico contiene una ruta que puede cruzar sistemas de archivos y quedar rota.
+|Permiso|Fichero ordinario|Directorio
+|r · valor 4|Leer contenido.|Enumerar nombres. Puede faltar permiso para consultar los objetos enumerados.
+|w · valor 2|Modificar datos.|Crear, borrar o renombrar entradas normalmente requiere además x. Influyen las restricciones adicionales del directorio.
+|x · valor 1|Ejecutar si el formato y las demás condiciones lo permiten.|Atravesar y buscar por nombre conocido. Es necesario en cada componente del camino.
+En el modelo básico se selecciona la clase aplicable de propietario, grupo u otros. Con 640, propietario lee y escribe, grupo solo lee y otros carecen de permisos. La máscara 027 sobre una solicitud 0666 deja 0640 y sobre 0777 deja 0750. Se anulan bits presentes en la máscara. Las ACL por defecto pueden cambiar la regla de creación.
+@I-3/3
++Capas de almacenamiento en Windows y Linux
+|Objeto|Función|Distinción
+|Disco y partición|Dispositivo y división descrita en MBR o GPT.|Un disco puede contener varias particiones y estructuras de arranque.
+|Volumen|Espacio lógico presentado para su uso.|Puede abarcar varios dispositivos o proceder de un grupo LVM. El sistema de archivos se crea sobre un dispositivo lógico adecuado.
+|Sistema de archivos|Organiza nombres, asignación, metadatos y protección.|NTFS incorpora listas de control de acceso. ext4 utiliza inodos y admite permisos y ACL.
+|Montaje|Integra el volumen en un espacio de nombres.|Windows admite letras y carpetas de montaje. Linux emplea una jerarquía que parte de la raíz.
+@I-3/4
++Planificación y fallos de página
+|Política|Decisión de selección|Efecto característico
+|FCFS|Orden de llegada, sin expulsión en el modelo básico.|Una ráfaga larga retrasa a las cortas que llegan detrás.
+|SJF y SRTF|Menor duración prevista o menor tiempo restante en la variante expulsiva.|La predicción es difícil y las tareas largas pueden esperar indefinidamente.
+|Round Robin|Cada tarea lista recibe hasta un cuanto antes de volver al final.|Un cuanto pequeño mejora oportunidades de respuesta y aumenta cambios de contexto. Uno muy largo aproxima FCFS.
+|Prioridades|Se favorece a la tarea de mayor prioridad según la convención del sistema.|El envejecimiento eleva progresivamente la prioridad de las que esperan.
+La unidad de gestión de memoria traduce páginas virtuales a marcos físicos. La TLB almacena traducciones recientes. Un fallo en la TLB puede resolverse consultando las tablas con la página residente. Un fallo de página puede requerir asignar memoria, copiar una página compartida o leer almacenamiento. FIFO expulsa la más antigua en entrar y LRU la de uso más lejano. Con FIFO puede crecer el número de fallos al aumentar los marcos, fenómeno conocido como anomalía de Belady.
+%Recorrido de un hilo que espera una lectura|Listo~Puede ejecutarse y espera procesador.|En ejecución~Solicita una lectura que debe esperar.|Bloqueado~No compite por CPU mientras espera el evento.|Listo de nuevo~Termina la espera. El planificador decide cuándo vuelve a ejecutarse.
+@I-3/5
++Secuencia de inicio
+>Firmware|Cargador|Núcleo|Servicios|Sesión
+En Linux el cargador puede aportar un sistema inicial en memoria para reconocer la raíz definitiva. El proceso de inicio, habitualmente systemd, organiza unidades y dependencias. En Windows, el administrador de arranque selecciona una entrada de configuración y el cargador prepara el núcleo. La pantalla de inicio de sesión presupone que ya se han superado etapas de arranque. En móviles, el aislamiento de cada aplicación, los permisos y las restricciones de segundo plano limitan la comunicación y el uso de recursos incluso con la sesión iniciada.
+@I-4/1
++Qué aprende el modelo
+|Familia|Señal de aprendizaje|Resultado e interpretación
+|Clasificación supervisada|Ejemplos con categoría conocida.|Clase o puntuación por categoría. Un umbral convierte la puntuación en decisión y modifica la matriz de confusión.
+|Regresión supervisada|Ejemplos con magnitud numérica.|Una duración estimada es continua. El error absoluto medio conserva la unidad y el cuadrático penaliza más los errores grandes.
+|Agrupamiento|Semejanza sin etiqueta objetivo.|Los grupos dependen de la escala y de la métrica. La etiqueta administrativa debe justificarse por separado.
+|Aprendizaje por refuerzo|Recompensa asociada a acciones y estados.|Se aprende una política que busca retorno acumulado. Una recompensa incompleta puede incentivar decisiones indeseadas.
+Un árbol de decisión divide los datos usando condiciones sucesivas. Un vecino próximo compara con ejemplos almacenados y es sensible a la escala. Una red neuronal ajusta pesos para transformar representaciones mediante capas. El algoritmo de entrenamiento ajusta parámetros. Los hiperparámetros, como profundidad máxima o tasa de aprendizaje, se seleccionan con datos de validación.
+@I-4/2
++Qué mide cada cociente
+|Indicador|Cálculo|Interpretación
+|Exactitud|(VP + VN) / total|Fracción de decisiones correctas. Con 99 expedientes ordinarios y uno urgente, marcar todos como ordinarios alcanza 99 % sin detectar ninguna urgencia.
+|Precisión positiva|VP / (VP + FP)|De las alertas emitidas, qué proporción está justificada.
+|Sensibilidad|VP / (VP + FN)|De las urgencias reales, qué parte se ha detectado.
+|Especificidad|VN / (VN + FP)|De los casos ordinarios, qué proporción se ha dejado sin alerta.
+|F1|2VP / (2VP + FP + FN)|Media armónica de precisión y sensibilidad. No incorpora verdaderos negativos.
+VP y VN son aciertos positivos y negativos. FP y FN son falsas alarmas y omisiones. Con 18 aciertos positivos, 6 falsas alarmas y 2 omisiones, precisión = 18/24 = 75 %, sensibilidad = 18/20 = 90 % y F1 = 36/44 ≈ 81,8 %. Si no se genera ninguna alerta, el denominador de precisión es cero y debe declararse la convención de cálculo.
+%Una clase positiva con 20 urgencias reales|Casos reales~Se detectan 18 de 20. Quedan dos omisiones.|Alertas~Las 18 correctas y seis falsas suman 24.|Interpretación~Sensibilidad 18/20. Precisión 18/24.
+@I-4/3
++Modelo generativo, contexto y recuperación
+>Consulta|Recuperación|Contexto|Generación|Verificación
+El **tokenizador** divide el texto en unidades que pueden ser fragmentos de palabra. Las representaciones vectoriales permiten comparar proximidad y los mecanismos de atención ponderan información del contexto. En generación autorregresiva se obtiene una distribución para la siguiente unidad y se repite el proceso. La temperatura altera la concentración de esa distribución. Reducirla puede estabilizar la forma de responder sin aportar pruebas nuevas.
+La generación aumentada por recuperación (RAG) selecciona pasajes de un repositorio y los proporciona al modelo durante la consulta. El ajuste fino modifica parámetros mediante entrenamiento adicional. Para actualizar una convocatoria interesa controlar la versión del documento recuperado. Un fallo puede originarse en una consulta que no recuperó la excepción, en un pasaje obsoleto o en una respuesta que tergiversó un pasaje correcto. Cada etapa necesita una evaluación diferente.
+@I-4/5
++Del registro operativo al indicador
+Un sistema transaccional registra cambios individuales. Un almacén analítico integra fuentes e historia. En un esquema en estrella, la **tabla de hechos** fija la granularidad y contiene medidas o eventos. Las dimensiones describen tiempo, sede y tipo de trámite. Una fila por actuación y otra por expediente conducen a recuentos diferentes. ETL transforma antes de cargar en destino. ELT carga y transforma después en la plataforma de destino.
+Las altas diarias se pueden sumar si no hay duplicados. El saldo pendiente al cierre puede sumarse entre oficinas disjuntas, pero sumarlo entre fechas contaría repetidamente expedientes abiertos. Una tasa mensual se obtiene agregando numeradores y denominadores. Con 9/10 y 10/100, el total es 19/110 = 17,27 %. Promediar 90 % y 10 % produciría un 50 % que asigna el mismo peso a grupos de tamaños distintos.

@@ -1,0 +1,48 @@
+@II-4/1
++Identidad, valor y contrato de igualdad
+Dos variables pueden apuntar al mismo objeto. Dos objetos diferentes pueden representar el mismo valor. En Java, == aplicado a referencias comprueba si designan la misma instancia o si ambas son null. El método equals permite definir igualdad lógica. Cuando dos objetos son iguales según equals, sus valores de hashCode deben coincidir. La coincidencia del código hash por sí sola puede deberse a una colisión.
+Una clave modificable crea un problema en un mapa por dispersión. Si cambia un campo usado por hashCode después de insertar la clave, buscarla puede conducir a otra cubeta. La inmutabilidad exige proteger también los objetos internos. Una referencia final impide reasignarla, aunque la lista a la que apunta puede seguir aceptando elementos.
+@II-4/2
++Qué decide el compilador y qué decide la ejecución
+!class Aviso {~    String canal() { return "general"; }~}~class Carta extends Aviso {~    @Override String canal() { return "postal"; }~}~class Envio {~    static String tipo(Aviso a) { return "A"; }~    static String tipo(Carta a) { return "C"; }~    static String emitir() {~        Aviso x = new Carta();~        return tipo(x) + x.canal();~    }~}
+El compilador elige la sobrecarga tipo(Aviso) según el tipo declarado de x. En la llamada al método de instancia sobrescrito, el receptor es una Carta y se ejecuta su implementación. El resultado es Apostal. Cambiar solo el tipo declarado de x a Carta cambia la elección de sobrecarga y produce Cpostal. Un método estático se oculta en lugar de participar en este despacho dinámico.
+%Resultado de emitir() cuando x se declara como Aviso|Tipo declarado~El compilador selecciona tipo(Aviso).|Objeto real~La implementación de canal() corresponde a Carta.|Concatenación~La cadena A y la cadena postal producen Apostal.
+@II-4/3
++Colecciones y garantías
+|Interfaz|Propiedad|Implementación y coste característico
+|List|Posiciones, orden de recorrido y duplicados.|ArrayList permite acceso por índice constante y desplazamientos lineales al insertar al principio.
+|Set|Excluye elementos equivalentes según el criterio de la colección.|HashSet depende de hashCode y equals. TreeSet utiliza el orden de comparación y ofrece operaciones logarítmicas.
+|Map|Asocia un valor a cada clave. No extiende Collection.|HashMap ofrece coste esperado constante con buena dispersión. Una nueva asociación para la misma clave sustituye la anterior.
+|Deque|Acceso por ambos extremos.|ArrayDeque puede representar una pila o una cola según las operaciones elegidas.
+@II-4/4
++Leer los extremos de una asociación
+Una línea entre Oficina y Expediente con 1 junto a Oficina y 0..* junto a Expediente significa que cada expediente pertenece a una oficina y que una oficina puede estar vacía. La multiplicidad se lee desde una instancia del otro extremo. El triángulo hueco de generalización apunta a la clase más general. El rombo relleno se dibuja junto al compuesto e indica pertenencia fuerte con restricciones de ciclo de vida. Una dependencia discontinua puede indicar simplemente que una operación recibe otro tipo como parámetro.
+@II-4/5
++Estados de una entidad
+>Nueva|Gestionada|Separada|Nueva gestión
+En Jakarta Persistence, persist incorpora una entidad nueva al contexto. Mientras está gestionada, el proveedor detecta cambios y puede sincronizarlos con la base de datos. El cierre del contexto puede dejar la instancia separada. merge copia estado a una instancia gestionada y devuelve esa referencia. Seguir modificando el objeto separado no garantiza que se persistan los cambios. remove marca para eliminación una entidad gestionada. Un flush sincroniza con la base y aún permite reversión de la transacción.
+@II-5/1
++Seguridad semántica e idempotencia
+|Método|Propiedades previstas|Resultado de repetir la petición
+|GET y HEAD|Seguros e idempotentes. Se pide una representación o sus metadatos.|El contenido puede cambiar con el tiempo. HEAD no envía el contenido de respuesta.
+|PUT|Idempotente, con intención de crear o sustituir el estado en la URI de destino.|Repetir la misma sustitución busca el mismo efecto. Puede cambiar el código de respuesta.
+|DELETE|Idempotente. Solicita retirar la asociación del recurso con la URI.|Una eliminación válida seguida de un 404 puede conservar el mismo efecto final.
+|POST y PATCH|No hay garantía general de idempotencia.|Añadir una unidad dos veces difiere de fijar la cantidad en cinco. La operación concreta puede diseñarse para tolerar repeticiones.
+La seguridad de un método se refiere al cambio solicitado. El registro de accesos puede producirse en GET. Idempotencia se refiere al efecto pretendido, aunque cambien fecha, trazas o estado de la respuesta. Un reintento tras perder la conexión debe considerar si el servidor ya confirmó la operación.
+@II-5/2
++Dos usos de un validador
+Una etiqueta de entidad **ETag** identifica una versión de una representación a efectos de comparación. Con If-None-Match en GET se puede reutilizar la copia local si el servidor responde 304. Con If-Match en una escritura se condiciona la modificación a una coincidencia fuerte. Si otra persona ha modificado la versión, la precondición puede fallar con 412. El primer uso ahorra transferencia y el segundo evita sobrescribir cambios sin revisarlos.
+%Dos personas editan la versión v7|Lectura~Ana y Luis reciben la misma etiqueta fuerte de versión.|Primer cambio~La escritura de Ana con If-Match de v7 crea la versión v8.|Segundo cambio~La condición de Luis sigue siendo v7. Falla con 412 y debe revisar v8.
+@II-5/3
++Estado, acoplamiento y entrega
+|Estilo|Qué necesita conocer el emisor|Efecto de la indisponibilidad
+|Petición síncrona|Contrato, destino y tiempo máximo de espera.|El llamador espera un resultado. Un timeout deja abierta la posibilidad de que la operación sí terminara.
+|Cola de trabajo|Formato y destino lógico del mensaje.|Un consumidor puede recuperarlo después. Si se pierde la confirmación, puede volver a recibirlo.
+|Publicación y suscripción|Tipo de evento y canal.|Varias suscripciones pueden procesar el mismo hecho. Cada una tiene su propio progreso.
+El patrón **outbox** persiste el cambio de negocio y el evento pendiente en la misma transacción local. Un emisor posterior publica lo pendiente. Si se interrumpe tras publicar y antes de marcar como enviado, habrá reentrega. Un identificador estable y un registro de operaciones procesadas permiten neutralizar el duplicado.
+@II-5/4
++Contrato y representación
+SOAP estructura mensajes XML mediante un sobre, una cabecera opcional y un cuerpo que puede contener un fallo. WSDL describe operaciones, mensajes y enlaces. REST organiza la interacción alrededor de recursos, representaciones e interfaz uniforme. La ausencia de estado de sesión entre peticiones exige que cada solicitud aporte el contexto necesario para procesarla, aunque el servidor conserve los recursos. OpenAPI puede describir rutas, parámetros, cuerpos y respuestas HTTP. Usar JSON no demuestra por sí mismo que la arquitectura satisfaga las restricciones REST.
+@II-5/5
++Elegir una respuesta de error
+Una solicitud con sintaxis defectuosa puede recibir 400. La ausencia de credenciales válidas para el recurso conduce a 401 con un desafío de autenticación. Un servidor que entiende la petición pero rehúsa atenderla puede responder 403. El 405 indica que el método es conocido y no está permitido en el recurso e incluye Allow. El 409 expresa conflicto con el estado actual. Una representación de tipo no admitido corresponde a 415. El 503 describe indisponibilidad previsiblemente temporal y puede acompañarse de Retry-After.

@@ -1,0 +1,79 @@
+@II-1/1
++Tres niveles para una misma regla
+|Nivel|Decisión de diseño|Ejemplo de matrícula
+|Conceptual|Entidades, identificadores, asociaciones y restricciones del dominio, sin elegir gestor.|Una persona puede asistir a varias ediciones y cada edición admitir varias personas. La fecha pertenece a la inscripción.
+|Lógico|Relaciones, claves, dependencias, dominios y restricciones de integridad.|Inscripción tiene referencias a Persona y Edición. Si solo se admite una por pareja, ambas columnas forman una clave candidata.
+|Físico|Organización de almacenamiento y caminos de acceso según consultas y carga.|Un índice por edición y fecha ayuda a generar listados cronológicos. Su coste se paga también al modificar filas.
+La metodología **descendente** parte de reglas generales y refina entidades y relaciones. La ascendente agrupa atributos y dependencias a partir de datos concretos. Al integrar vistas hay que resolver sinónimos, homónimos y diferencias de granularidad. «Usuario» puede designar a una persona en un sistema y a una cuenta en otro. Unirlos por el nombre del atributo puede convertir una relación uno a muchos en una falsa equivalencia.
++Cómo leer mínimos y máximos
+En la regla «cada solicitud pertenece a una oficina y una oficina puede no tener solicitudes», cada solicitud participa obligatoriamente una vez y cada oficina de cero a muchas. La clave ajena va en Solicitud con NOT NULL. Una clave ajena ordinaria garantiza que toda oficina referenciada existe. Para exigir, además, que cada oficina tenga al menos una solicitud haría falta una restricción en la dirección inversa.
+%Paso del modelo conceptual al relacional en una asociación N a M|Persona~Clave primaria idPersona. Puede tramitar varias inscripciones.|Inscripción~Dos referencias forman la clave de la pareja. Aquí se guarda la fecha de inscripción.|Edición~Clave primaria idEdición. Puede recibir a varias personas.
+@II-1/2
++Del conjunto de atributos a la clave candidata
+El **cierre** de un conjunto X, escrito X+, contiene lo que se deduce de X mediante dependencias funcionales. Se empieza con X y se añade el lado derecho de cada dependencia cuyo determinante ya esté incluido. Se itera hasta que no haya cambios. Si aparecen todos los atributos, X es superclave. Para ser candidata tiene que perder esa propiedad al retirar cualquiera de sus componentes.
+En R(A,B,C,D) con A → B y BC → D, el cierre de AC comienza con A y C. Por A se añade B y por BC se añade D. Ni A ni C por separado bastan. AC es clave candidata. B depende de parte de ella y vulnera la segunda forma normal si es atributo no primo. Un atributo primo participa en alguna clave candidata, aunque esa clave no sea la primaria elegida.
+@II-1/4
++Normalizar sin perder información
+|Forma|Condición de estudio|Anomalía que permite reconocer
+|1FN|Un valor del dominio por atributo y tupla, sin grupos repetidos dentro del modelo relacional clásico.|Teléfono1, Teléfono2 y una lista variable incrustada impiden tratar todos los teléfonos con la misma operación.
+|2FN|1FN y dependencia completa de cada atributo no primo respecto de cada clave candidata.|Con clave (alumno, curso), repetir nombreAlumno dependiente solo de alumno genera actualizaciones múltiples.
+|3FN|Para toda dependencia no trivial X → A, X es superclave o A es primo.|Expediente → oficina → dirección repite la dirección si oficina no es superclave y dirección no es prima.
+|FNBC|En toda dependencia funcional no trivial, el determinante es superclave.|Elimina la excepción de la tercera forma normal para atributos primos.
+En una descomposición binaria sin pérdida, la intersección debe determinar uno de los dos esquemas bajo las dependencias funcionales dadas. Al separar Oficina(id, dirección) de Expediente(número, idOficina), la clave de oficina permite reunir sin inventar combinaciones. Conservar dependencias significa poder imponer las reglas en las relaciones resultantes sin tener que reconstruir la original. Ambas propiedades se evalúan por separado.
+@II-1/5
++Índice y selectividad
+Un índice compuesto por (oficina, fecha) mantiene juntas las filas de cada oficina y dentro de ella las ordena por fecha en un árbol ordenado. Para filtrar una oficina por intervalo de fechas encajan ambas condiciones. Buscar solo la fecha puede exigir recorrer muchos grupos. Si una consulta recupera casi toda la tabla, una lectura secuencial puede ser más barata incluso existiendo el índice.
+@II-2/1
++Familias de instrucciones y orden lógico
+|Familia didáctica|Instrucciones habituales|Consecuencia
+|DDL · definición|CREATE, ALTER, DROP|Modifica objetos del esquema. La posibilidad de deshacer una operación concreta depende del gestor.
+|DML · manipulación|INSERT, UPDATE, DELETE, MERGE|Cambia filas. SELECT se agrupa a veces en DML y otras en una categoría de consulta denominada DQL.
+|DCL · permisos|GRANT, REVOKE|Concede o retira privilegios. Puede subsistir acceso por pertenencia a un rol.
+|TCL · transacciones|COMMIT, ROLLBACK, SAVEPOINT|Confirma, deshace o delimita un punto de retorno dentro de una transacción.
+>FROM y JOIN|WHERE|GROUP BY|HAVING|SELECT|ORDER BY
+El orden lógico explica la visibilidad de alias y el efecto de los filtros. WHERE elimina filas antes del agrupamiento. HAVING evalúa grupos. El optimizador puede cambiar el orden físico si conserva el resultado. Sin ORDER BY, un índice o el orden de inserción no garantizan la secuencia devuelta. Para paginar de forma determinista se añade un desempate único.
+@II-2/2
++Lógica de tres valores
+|Expresión si x es NULL|Resultado|Motivo
+|x = 5, x <> 5, NOT (x = 5)|Desconocido|Negar una comparación desconocida no la vuelve verdadera.
+|x IS NULL|Verdadero|Se comprueba expresamente la ausencia de valor.
+|FALSE AND (x = 5)|Falso|El primer operando basta para descartar la conjunción.
+|TRUE OR (x = 5)|Verdadero|El primer operando basta para aceptar la disyunción.
+WHERE solo conserva resultados verdaderos. Una restricción CHECK como importe >= 0 descarta valores negativos, pero admite el desconocido. Para exigir que siempre haya un importe se añade NOT NULL. La lista 2, NULL en NOT IN deja desconocida la prueba para 3 porque equivale a 3 <> 2 AND 3 <> NULL.
+@II-2/3
++Conservar los registros sin correspondencia
+Hay tres oficinas A, B y C. A tiene dos expedientes abiertos, B uno cerrado y C ninguno. Se necesita una fila por oficina con el número de abiertos. El filtro debe intervenir al decidir qué expediente enlaza.
+!SELECT o.id, COUNT(e.id) AS abiertos~FROM oficina o LEFT JOIN expediente e~  ON e.oficina = o.id AND e.estado = 'abierto'~GROUP BY o.id ORDER BY o.id
+El resultado es A = 2, B = 0 y C = 0. En las dos últimas filas el lado derecho queda relleno de nulos. COUNT(*) contaría una fila en cada una. Si se mueve la condición sobre el estado a WHERE, solo queda A. Añadir OR e.id IS NULL recuperaría C, pero B seguiría perdida porque hubo coincidencia con un expediente cerrado antes del filtro.
+%Por qué la oficina B desaparece al filtrar después del enlace|Datos~B tiene un solo expediente y está cerrado.|LEFT JOIN por oficina~Existe coincidencia. El resultado contiene el expediente cerrado.|WHERE por estado~La única fila se descarta. Ya no se genera otra con valores nulos.
+@II-2/4
++Aislamiento y anomalías
+Una lectura sucia observa cambios sin confirmar. Una no repetible vuelve a leer una fila y encuentra otro valor confirmado. Una lectura fantasma vuelve a evaluar el mismo predicado y cambia el conjunto de filas. En el modelo de mínimos de SQL, READ COMMITTED impide lecturas sucias, REPEATABLE READ añade protección frente a las no repetibles y SERIALIZABLE exige un resultado equivalente a alguna ejecución en serie. Un producto puede ofrecer garantías superiores. PostgreSQL trata READ UNCOMMITTED como READ COMMITTED y evita fantasmas también en REPEATABLE READ.
+@II-2/5
++Evento, momento y granularidad
+En una actualización de cien filas se distingue la sentencia del conjunto de filas afectadas. En gestores que admiten ambas modalidades, un disparador FOR EACH ROW puede ejecutarse cien veces y uno FOR EACH STATEMENT una vez, incluso si ninguna fila cumple el filtro en este último caso. BEFORE permite intervenir antes del cambio, AFTER trabaja con el cambio ya realizado dentro de la transacción e INSTEAD OF sustituye la operación donde esté admitido. Un AFTER no equivale a una confirmación definitiva.
+@II-3/1
++Cómo se ejecuta una expresión
+|Concepto|Qué determina|Caso límite
+|Precedencia|Qué operadores se agrupan antes.|En a + b × c el producto es operando de la suma.
+|Asociatividad|Cómo se agrupan operadores de igual precedencia.|En una resta asociativa por la izquierda, 10 − 3 − 2 produce 5.
+|Orden de evaluación|En qué secuencia se obtienen los operandos.|Los efectos laterales dependen de las garantías del lenguaje. Los paréntesis indican agrupación.
+|Cortocircuito|Cuándo se puede omitir el segundo operando lógico.|En Python, d != 0 and n / d > 2 evita la división si d es cero.
+Un tipo estático se comprueba antes de la ejecución en los aspectos previstos por el lenguaje. En tipado dinámico, las operaciones se resuelven sobre los tipos de los valores en ejecución. La inferencia permite omitir la anotación conservando comprobación estática. Compilación e interpretación describen otra dimensión. Un lenguaje puede compilar a código intermedio que luego interpreta o compila una máquina virtual.
+@II-3/2
++Reasignación, mutación y alias
+!def cambiar(xs):~    xs.append(3)~    xs = [9]~    return xs~~a = [1, 2]~b = cambiar(a)
+Al entrar, el parámetro xs y a designan la misma lista. append modifica ese objeto y a pasa a mostrar [1, 2, 3]. La asignación local posterior crea otra vinculación y el retorno la entrega a b, que vale [9]. Una copia superficial del contenedor tampoco duplica los objetos anidados. En Java se pasa por valor incluso la referencia a un objeto. En C++ un parámetro de referencia permite actuar sobre la variable del llamador.
++Coste y terminación recursiva
+Cada activación conserva su propio estado local y punto de retorno. Para factorial(4), la bajada visita 4, 3, 2, 1 si la base devuelve 1 al alcanzar 1. La vuelta calcula 2, 6 y 24. Para incluir cero se define también 0! = 1 y se rechazan negativos. Hay coste lineal en llamadas y profundidad lineal con el modelo habitual. La presencia de un caso base solo asegura terminación si cada rama puede alcanzarlo.
+%Recursión con factorial de cuatro|Llamadas~4! solicita 3!, que solicita 2!, que solicita 1!.|Caso base~1! devuelve 1 y termina el descenso.|Retornos~2 × 1 = 2, luego 3 × 2 = 6 y finalmente 4 × 6 = 24.
+@II-3/3
++División y resto con operandos negativos
+En Python, −7 // 3 es −3 porque se redondea hacia menos infinito. El resto es 2 y se cumple −3 × 3 + 2 = −7. En Java la división de enteros trunca hacia cero, de modo que −7 / 3 es −2 y el resto es −1. Ambas identidades son coherentes. El tipo de los operandos y el lenguaje forman parte del enunciado.
+@II-3/4
++Validación en etapas
+>Bytes|Decodificación|Campos|Tipos|Reglas|Escritura
+Una línea puede ser UTF-8 válida y contener un número erróneo de columnas. Una fecha puede respetar el patrón de día, mes y año y referirse al 31 de abril. Un registro válido individualmente puede repetir la clave de otro anterior. La validación sintáctica, la semántica y la de conjunto descubren fallos distintos. Anotar posición, regla y motivo facilita corregir un lote sin conservar datos personales innecesarios.
+@II-3/5
++Reanudar sin duplicar operaciones
+La automatización robótica de procesos (RPA) reproduce acciones sobre interfaces. Un robot atendido coopera con una persona y uno desatendido ejecuta trabajos programados o encolados. Una excepción de negocio, como un expediente sin documentación, exige decisión o subsanación. Una indisponibilidad transitoria admite reintento limitado. Si falla la comunicación tras pulsar confirmar, primero se consulta por la referencia de la operación. Guardar solo la última pantalla vista no prueba si el sistema grabó el cambio.

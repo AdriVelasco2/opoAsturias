@@ -1,0 +1,332 @@
+{
+ "id": "II-2",
+ "block": "II",
+ "label": "Desarrollo de sistemas",
+ "title": "SQL, procedimientos y disparadores",
+ "points": [
+  "ANSI SQL",
+  "interrogación de datos",
+  "procedimientos almacenados",
+  "eventos y disparadores"
+ ],
+ "tables": [
+  {
+   "concept": "SQL · consulta",
+   "pairs": [
+    [
+     "WHERE",
+     "filtrar filas antes de agrupar",
+     "restringir registros de entrada por fecha"
+    ],
+    [
+     "GROUP BY",
+     "crear grupos de filas",
+     "agrupar importes por oficina"
+    ],
+    [
+     "HAVING",
+     "filtrar grupos calculados",
+     "exigir COUNT(*) mayor que diez por grupo"
+    ],
+    [
+     "ORDER BY",
+     "ordenar la salida",
+     "presentar resultados por fecha descendente"
+    ],
+    [
+     "DISTINCT",
+     "eliminar filas repetidas del resultado",
+     "proyectar combinaciones distintas"
+    ]
+   ]
+  },
+  {
+   "concept": "SQL · agregados",
+   "pairs": [
+    [
+     "COUNT(*)",
+     "contar todas las filas",
+     "contar incluso filas con valores nulos"
+    ],
+    [
+     "COUNT(columna)",
+     "contar valores informados en una columna",
+     "ignorar nulos al contabilizar un campo"
+    ],
+    [
+     "AVG",
+     "media aritmética de valores informados",
+     "promediar salarios conocidos"
+    ],
+    [
+     "SUM",
+     "sumar valores informados",
+     "totalizar importes de facturas"
+    ],
+    [
+     "MAX",
+     "obtener el mayor valor",
+     "fecha más reciente de una columna de fechas"
+    ]
+   ]
+  },
+  {
+   "concept": "SQL · combinaciones",
+   "pairs": [
+    [
+     "INNER JOIN",
+     "solo coincidencias",
+     "pares que cumplen la condición de unión"
+    ],
+    [
+     "LEFT JOIN",
+     "conservar todas las filas izquierdas",
+     "incluir clientes sin pedidos situando clientes a la izquierda y pedidos a la derecha"
+    ],
+    [
+     "FULL OUTER JOIN",
+     "preservar no emparejadas de ambos lados",
+     "combinar incluyendo ausencias en cualquiera de las tablas"
+    ],
+    [
+     "CROSS JOIN",
+     "producto cartesiano",
+     "todas las parejas posibles de dos tablas"
+    ],
+    [
+     "UNION ALL",
+     "concatenación vertical sin deduplicar",
+     "apilar consultas compatibles conservando duplicados"
+    ]
+   ]
+  },
+  {
+   "concept": "SQL · cambios",
+   "pairs": [
+    [
+     "INSERT",
+     "añadir filas",
+     "alta de registros nuevos"
+    ],
+    [
+     "UPDATE",
+     "modificar filas existentes",
+     "cambiar el estado de expedientes seleccionados"
+    ],
+    [
+     "DELETE",
+     "borrado de filas según predicado",
+     "eliminar registros concretos manteniendo estructura"
+    ],
+    [
+     "ALTER TABLE",
+     "cambio de estructura de una tabla existente",
+     "añadir una columna al esquema"
+    ],
+    [
+     "DROP TABLE",
+     "supresión de tabla como objeto",
+     "eliminar definición y contenido de tabla"
+    ]
+   ]
+  },
+  {
+   "concept": "SQL · automatización",
+   "pairs": [
+    [
+     "Procedimiento almacenado",
+     "rutina persistente invocable mediante CALL",
+     "encapsular varias operaciones bajo un nombre invocable"
+    ],
+    [
+     "Disparador BEFORE",
+     "lógica automática previa a un evento de datos",
+     "validación automática anterior a INSERT"
+    ],
+    [
+     "Disparador AFTER",
+     "lógica automática posterior a un evento de datos",
+     "auditar automáticamente después de UPDATE"
+    ],
+    [
+     "COMMIT",
+     "confirmación de transacción",
+     "hacer definitivos cambios pendientes"
+    ],
+    [
+     "ROLLBACK",
+     "cancelación de transacción pendiente",
+     "deshacer cambios sin confirmar"
+    ]
+   ]
+  }
+ ],
+ "programa": "Lenguajes de interrogación de bases de datos. Estándar ANSI SQL. Procedimientos almacenados. Eventos y disparadores.",
+ "intro": [
+  [
+   "Interrogación de bases de datos",
+   "SQL es declarativo. Se describe el conjunto esperado y el gestor elige un plan. En una consulta ordinaria se razona a partir de FROM y JOIN, se filtran filas con WHERE, se agrupan con GROUP BY, se filtran grupos con HAVING y se calcula la proyección SELECT antes de ordenar.",
+   "La expresión estado = NULL produce valor desconocido. Para comprobar ausencia se escribe IS NULL o IS NOT NULL. WHERE conserva únicamente condiciones verdaderas. Al mezclar AND y OR se utilizan paréntesis para expresar las reglas sin depender de recordar la precedencia.",
+   "SELECT oficina, COUNT(*) FROM expediente WHERE estado = 'abierto' GROUP BY oficina HAVING COUNT(*) >= 3 ORDER BY oficina. El resultado contiene una fila por oficina con al menos tres abiertos."
+  ],
+  [
+   "Agregación y valores desconocidos",
+   "Las funciones agregadas condensan un conjunto en un resultado por grupo. En SQL portable se incluyen en GROUP BY las expresiones seleccionadas que no se agregan. COUNT(DISTINCT oficina) cuenta valores distintos informados. Las repeticiones y los nulos alteran de forma diferente cada cálculo.",
+   "Sin filas, COUNT devuelve cero y SUM suele devolver NULL. COALESCE(SUM(importe), 0) expresa que se quiere representar esa ausencia con cero. Sustituir antes los valores nulos por cero cambia el denominador de una media. Hay que decidir si el dato falta o representa realmente cero.",
+   "Alias",
+   "Nombre local de tabla o expresión. En FROM oficina o, la referencia o.id identifica la columna de esa tabla y evita ambigüedades en la unión.",
+   "Con importes 10, NULL y 20, COUNT(*) vale 3, COUNT(importe) vale 2 y AVG(importe) vale 15. AVG(COALESCE(importe,0)) vale 10. Ambas medias responden a definiciones distintas."
+  ],
+  [
+   "Uniones, conjuntos y subconsultas",
+   "Una unión horizontal combina columnas de filas relacionadas. Un cliente con tres pedidos puede generar tres filas. Una operación de conjuntos combina resultados con igual número de columnas y tipos compatibles. UNION elimina duplicados, INTERSECT conserva coincidencias y EXCEPT obtiene la diferencia.",
+   "Una subconsulta correlacionada toma valores de la fila exterior. EXISTS comprueba si hay alguna coincidencia. Para encontrar oficinas sin expediente se puede usar NOT EXISTS. NOT IN puede producir desconocido si la subconsulta incluye un nulo y no hay coincidencia.",
+   "SELECT o.id FROM oficina o WHERE NOT EXISTS (SELECT 1 FROM expediente e WHERE e.oficina = o.id). La constante 1 es irrelevante para el resultado de EXISTS. Solo importa que exista alguna fila."
+  ],
+  [
+   "Definición y modificación",
+   "DDL define objetos con CREATE, ALTER y DROP. DML modifica datos con INSERT, UPDATE y DELETE. SELECT se presenta también como lenguaje de consulta según la clasificación. GRANT y REVOKE gestionan privilegios. El soporte transaccional de cambios de estructura depende del producto.",
+   "En CREATE TABLE se declaran tipos y restricciones. Una sentencia UPDATE sin WHERE afecta a todas las filas. Antes de una operación autorizada se verifica el conjunto destino mediante una consulta equivalente, se comprueba la cantidad afectada y se planifica una reversión compatible con el gestor.",
+   "Atomicidad",
+   "Todas las operaciones de una transacción se confirman como unidad o se deshacen. Aislamiento regula qué observa cada transacción durante la concurrencia.",
+   "Al trasladar una solicitud se actualiza su unidad y se añade una actuación de historial. Si falla el alta de la actuación se deshace también el traslado. Así se conserva la correspondencia entre estado e historial."
+  ],
+  [
+   "Procedimientos, eventos y disparadores",
+   "Una rutina almacenada agrupa instrucciones y admite parámetros. Un procedimiento puede invocarse explícitamente. Una función devuelve un resultado según su definición. Un disparador se asocia a un evento, como INSERT, UPDATE o DELETE, y se ejecuta en el momento configurado.",
+   "Un disparador por fila puede consultar valores anteriores y nuevos según el evento y el gestor. Uno por sentencia puede ejecutarse una sola vez aunque se modifiquen muchas filas. Un evento programado, como los del planificador de MySQL, se activa por calendario. La sintaxis de estas extensiones varía entre gestores.",
+   "Una regla CHECK basta para prohibir cantidades negativas. Para mantener un historial automático se puede usar un disparador. Para calcular un resumen cada madrugada encaja una tarea programada que controla las repeticiones."
+  ],
+  [
+   "Importes acumulados de expedientes por oficina",
+   "La oficina A tiene dos expedientes con importes 40 y 60 en ese orden. B tiene un expediente con importe 30. Se necesita ver cada expediente, el acumulado de su oficina hasta esa fila y el total de la oficina en todas las filas.",
+   "SELECT oficina, id, importe,~       SUM(importe) OVER (PARTITION BY oficina ORDER BY fecha, id~           ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS acumulado,~       SUM(importe) OVER (PARTITION BY oficina) AS total~FROM expediente ORDER BY oficina, fecha, id",
+   "Lectura de las ventanas",
+   "PARTITION BY separa oficinas. La primera ventana incorpora una ordenación con desempate por id y un marco de filas que comienza al inicio de la partición y termina en la fila actual. La segunda incluye la partición completa. El ORDER BY exterior determina la presentación final.",
+   "El resultado conserva tres filas. Si se hubiera agrupado únicamente por oficina, quedarían dos. Dos expedientes con la misma fecha siguen acumulándose en un orden reproducible porque la clave id resuelve el empate dentro de cada oficina."
+  ]
+ ],
+ "extras": [
+  [
+   "Construcción de una consulta",
+   "SELECT oficina, COUNT(*) AS total FROM expediente WHERE estado = 'abierto' GROUP BY oficina HAVING COUNT(*) >= 3 ORDER BY total DESC, oficina. Se descartan los cerrados antes de agrupar. Solo se muestran oficinas con tres o más abiertos. La segunda clave de ordenación resuelve empates de forma determinista."
+  ],
+  [
+   "Lógica de tres valores",
+   "La comparación de una columna nula con 5 produce desconocido, incluso si se usa el operador de desigualdad. WHERE conserva únicamente los resultados verdaderos. Para incluir cantidades distintas de 5 y también las desconocidas se escribe WHERE cantidad <> 5 OR cantidad IS NULL. La comprobación de nulidad nunca se expresa mediante igualdad a NULL."
+  ],
+  [
+   "Existencia y ausencia",
+   "SELECT o.id FROM oficina o WHERE NOT EXISTS (SELECT 1 FROM expediente e WHERE e.oficina = o.id) devuelve las oficinas sin expediente asociado. Cada fila exterior proporciona el identificador que busca la subconsulta. Sustituirla por NOT IN exige revisar si el conjunto interno puede contener nulos, pues cambiaría el resultado lógico."
+  ],
+  [
+   "Integridad transaccional",
+   "Al trasladar un expediente se modifica la oficina y se registra una actuación. Si el historial falla, confirmar solo la primera modificación dejaría un cambio sin explicación. Se agrupan ambas operaciones en una transacción. Atomicidad garantiza la unidad del cambio, consistencia preserva restricciones, aislamiento regula la concurrencia y durabilidad protege lo confirmado."
+  ],
+  [
+   "Tres formas de iniciar una acción",
+   "Un procedimiento se invoca explícitamente, por ejemplo con CALL en motores compatibles. Un disparador responde a una operación como INSERT sobre una tabla. Un evento programado de MySQL puede iniciar una tarea cada noche. La programación temporal, el lenguaje interno y la disponibilidad de valores anteriores y nuevos dependen del gestor."
+  ]
+ ],
+ "case": [
+  "A · primera fila",
+  "Importe 40, acumulado 40, total 100.",
+  "A · segunda fila",
+  "Importe 60, acumulado 100, total 100.",
+  "B · primera fila",
+  "Importe 30, acumulado 30, total 30. El cambio de partición reinicia la suma."
+ ],
+ "body": [
+  [
+   "De la petición al resultado SQL",
+   [
+    "+Esquema de trabajo",
+    ":Oficina tiene id y nombre. Expediente contiene id, oficina, estado, importe y fecha. La oficina referencia Oficina.id. Un expediente puede tener muchas actuaciones y cada actuación pertenece a un expediente. Esta diferencia de granularidad decide si una suma sobre una unión es correcta. En los ejemplos, los puntos separan el alias de la columna y las comillas simples delimitan literales de texto.",
+    "+Orden lógico",
+    ":FROM y JOIN forman las filas de partida. ON establece coincidencias antes de completar una unión externa. WHERE conserva filas verdaderas. GROUP BY agrupa y HAVING filtra grupos. SELECT determina expresiones de salida. DISTINCT elimina duplicados del resultado proyectado. ORDER BY establece el orden y FETCH limita las filas. El optimizador puede ejecutar físicamente otro plan que mantenga ese resultado.",
+    "!SELECT oficina, COUNT(*) AS n, SUM(importe) AS suma~FROM expediente WHERE estado = 'abierto'~GROUP BY oficina HAVING COUNT(*) >= 2~ORDER BY suma DESC, oficina",
+    ":Si la oficina 1 tiene abiertos de 30, 70 y NULL y la 2 solo uno de 200, aparece la 1 con n igual a 3 y suma 100. La 2 no alcanza dos filas. Cambiar HAVING a COUNT(importe) >= 3 excluiría la 1. Incluir una columna como fecha sin agruparla ni agregarla no identifica qué fecha escoger en cada grupo.",
+    "+Operaciones de conjuntos",
+    ":UNION elimina filas duplicadas y UNION ALL conserva multiplicidades. INTERSECT conserva las comunes y EXCEPT las que aparecen en la primera consulta y faltan en la segunda. Las proyecciones deben tener igual número de columnas con tipos compatibles en posiciones correspondientes. La unión de conjuntos añade filas. JOIN combina columnas a partir de pares de filas.",
+    ":Para A = [1, 1, 2] y B = [1, 3], UNION ALL produce cinco filas. UNION da tres valores distintos. INTERSECT produce 1 y A EXCEPT B produce 2. Un JOIN por igualdad entre A y B produce dos coincidencias de 1. Estos resultados no presuponen un orden de presentación."
+   ]
+  ],
+  [
+   "Subconsultas, ventanas y duplicados",
+   [
+    "+Una media por oficina",
+    "!SELECT e.id, e.importe FROM expediente e~WHERE e.importe > (SELECT AVG(x.importe) FROM expediente x~WHERE x.oficina = e.oficina)",
+    ":La referencia a e.oficina relaciona la subconsulta con cada fila exterior. Si los importes de una oficina son 10, 30 y NULL, la media es 20. Solo se devuelve el de 30. Si todos son NULL, la comparación queda desconocida y no se devuelve ninguno. Una subconsulta usada como escalar debe devolver una columna y como máximo una fila. Sin filas su resultado escalar es NULL.",
+    "+Conservar detalle al agregar",
+    "!SELECT id, oficina, importe,~SUM(importe) OVER (PARTITION BY oficina) AS total_oficina,~ROW_NUMBER() OVER (PARTITION BY oficina ORDER BY fecha, id) AS orden~FROM expediente",
+    ":La ventana calcula un valor para cada fila sin colapsar las del grupo. ROW_NUMBER asigna posiciones diferentes. RANK comparte posición en empates y deja huecos. DENSE_RANK comparte posición sin huecos. Para tres importes 80, 80 y 40 en orden descendente, RANK da 1, 1, 3 y DENSE_RANK da 1, 1, 2. Para obtener la primera fila de cada oficina se puede envolver la consulta y filtrar orden = 1 en la consulta exterior.",
+    "+Multiplicación accidental",
+    ":Un expediente de 100 tiene dos actuaciones y otro de 100 tiene tres. La unión con actuaciones genera cinco filas y la suma ingenua da 500. SUM(DISTINCT importe) da 100 porque elimina también un valor legítimo. La suma correcta es 200. Si solo interesan expedientes con actuaciones se utiliza EXISTS. Si hace falta el recuento de actuaciones, se agrupan estas por expediente antes de unirlas.",
+    "+División relacional",
+    ":Para hallar oficinas que ofrecen todos los servicios obligatorios se busca que no exista servicio obligatorio para el que no exista una prestación de esa oficina. El doble NOT EXISTS expresa la ausencia de contraejemplos. Si el catálogo obligatorio está vacío, todas las oficinas cumplen la condición. Este caso límite debe contrastarse con el significado funcional."
+   ]
+  ],
+  [
+   "Definición, transacciones y automatización",
+   [
+    "+Reglas en la tabla",
+    "!CREATE TABLE apunte (~id INTEGER PRIMARY KEY,~expediente INTEGER NOT NULL REFERENCES expediente(id),~importe DECIMAL(12,2) NOT NULL CHECK (importe >= 0),~referencia VARCHAR(40) NOT NULL UNIQUE)",
+    ":DECIMAL(12,2) admite doce cifras en total y dos decimales. El identificador distingue filas. La referencia única evita repetir una operación externa. NOT NULL impide que una referencia ausente eluda la regla de unicidad. Las políticas sobre nulos de restricciones UNIQUE tienen diferencias entre productos. Una vista almacena una definición de consulta. Una vista materializada conserva resultados y necesita una estrategia de actualización.",
+    "+Aislamiento y concurrencia",
+    ":Hay lectura sucia si se observa un cambio sin confirmar de otra transacción. Hay lectura no repetible si se relee una fila y otra transacción ha confirmado un cambio. Un fantasma aparece cuando una nueva evaluación de un predicado encuentra un conjunto de filas diferente. Los niveles estándar elevan garantías desde READ UNCOMMITTED hasta READ COMMITTED, REPEATABLE READ y SERIALIZABLE. Los gestores pueden ofrecer garantías superiores a las mínimas.",
+    ":Un traslado resta 50 de un saldo y añade 50 en otro. Si la segunda actualización afecta cero filas, no basta con que la sentencia sea sintácticamente correcta. El programa comprueba las filas afectadas y revierte la unidad completa. Un punto de salvaguarda permite deshacer parte de una transacción sin confirmar el resto. Si el gestor cancela por conflicto de serialización se reintenta la unidad lógica completa con datos actuales.",
+    "+Rutinas y disparadores",
+    ":Una rutina de alta puede recibir parámetros de entrada, validar reglas e informar de la referencia generada. Una función puede utilizarse como expresión cuando su definición y el motor lo permiten. En un disparador por fila de actualización se comparan los valores anteriores y nuevos. Un disparador por sentencia se ejecuta una vez por la orden, aunque esta afecte muchas filas. Algunos gestores solo admiten una de estas modalidades.",
+    ":Un BEFORE puede normalizar o rechazar valores antes de modificar la fila. Un AFTER permite crear una entrada vinculada al resultado. AFTER no significa después del COMMIT. En una tabla transaccional, si la transacción se revierte, también se revierte la anotación escrita en la misma transacción. Un envío externo de correo podría no poder deshacerse. Resulta más seguro registrar la tarea pendiente y procesarla tras la confirmación.",
+    "+Evento programado",
+    ":Una tarea diaria recalcula expedientes vencidos. Se define zona horaria, cuenta de ejecución, calendario, política ante solapamiento y marca del último intervalo completado. Si la ejecución se retrasa, tomar solo la fecha actual puede omitir el día pendiente. El programador de eventos de MySQL es una facilidad del producto. Las órdenes de definición de eventos y el lenguaje de las rutinas no deben extrapolarse a todos los motores."
+   ]
+  ],
+  [
+   "Taller de consultas con resultados verificables",
+   [
+    "+Datos de partida",
+    "!CREATE TABLE oficina (id INTEGER PRIMARY KEY, nombre VARCHAR(30));~CREATE TABLE expediente (~    id INTEGER PRIMARY KEY,~    oficina INTEGER NOT NULL REFERENCES oficina(id),~    estado VARCHAR(12) NOT NULL, importe DECIMAL(10,2));~INSERT INTO oficina VALUES (1,'Norte'),(2,'Sur'),(3,'Centro');~INSERT INTO expediente VALUES~    (10,1,'abierto',40), (11,1,'abierto',NULL),~    (12,1,'cerrado',60), (13,2,'cerrado',40);",
+    ":Hay tres oficinas y cuatro expedientes. Centro no tiene ninguno. Sur tiene uno cerrado. De los abiertos, uno carece de importe. El importe informado total es 140. Conviene fijar estas cantidades antes de analizar las consultas. Para evitar resultados dependientes del gestor se especifica el orden cuando interesa la secuencia.",
+    "+Agrupación condicional",
+    "!SELECT o.id, COUNT(e.id) AS expedientes,~       SUM(CASE WHEN e.estado = 'abierto' THEN 1 ELSE 0 END) AS abiertos,~       COALESCE(SUM(e.importe),0) AS total~FROM oficina o LEFT JOIN expediente e ON e.oficina = o.id~GROUP BY o.id ORDER BY o.id;",
+    ":La primera fila contiene 1, 3, 2 y 100. La segunda contiene 2, 1, 0 y 40. La tercera contiene 3, 0, 0 y 0. En Centro la unión externa conserva una fila cuya parte derecha es nula. COUNT(e.id) ignora ese nulo. El CASE aporta cero y la suma de importes sin valor se transforma en cero por presentación. Si se desea diferenciar ausencia de importes e importe cero se conserva SUM sin COALESCE y se añade COUNT(e.importe).",
+    "+Comparación con un umbral",
+    "!SELECT id, importe FROM expediente~WHERE importe > (SELECT AVG(importe) FROM expediente)~ORDER BY id;",
+    ":El promedio global es 140/3, aproximadamente 46,67. Solo el expediente 12 supera esa cantidad. Sustituir AVG(importe) por AVG(COALESCE(importe,0)) daría 35 y entrarían también 10 y 13. Sustituir el valor final de una media nula con COALESCE(AVG(importe),0) solo cambiaría los grupos que carecen de importes conocidos.",
+    "+Cruce con el propio conjunto",
+    "!SELECT a.id, b.id FROM expediente a JOIN expediente b~  ON a.importe = b.importe AND a.id < b.id;",
+    ":Se obtiene la pareja 10 y 13. La desigualdad estricta descarta cada fila consigo misma y evita obtener también la pareja inversa. Para un importe que aparece n veces se formarían n(n−1)/2 parejas distintas. Los nulos no se emparejan por igualdad ordinaria."
+   ]
+  ],
+  [
+   "De una consulta a un cambio seguro",
+   [
+    "+Expresión de tabla común",
+    "!WITH resumen AS (~  SELECT oficina, COUNT(*) AS cuantos~  FROM expediente GROUP BY oficina~)~SELECT o.nombre, COALESCE(r.cuantos, 0) AS total~FROM oficina o LEFT JOIN resumen r ON r.oficina=o.id~ORDER BY total DESC, o.id;",
+    ":La expresión común existe durante la sentencia. Preagrupar garantiza una fila por oficina en resumen. El resultado es Norte 3, Sur 1 y Centro 0. Una vista permitiría reutilizar la definición en consultas posteriores. No se presupone que una expresión común se materialice físicamente, ya que el optimizador puede elegir cómo ejecutarla.",
+    "+Actualización condicionada",
+    "!UPDATE expediente SET estado='cerrado'~WHERE id=10 AND oficina=1 AND estado='abierto';",
+    ":En el estado de partida se modifica una fila. Al repetir no se modifica ninguna. El resultado de cero exige distinguir un expediente inexistente, otra oficina o un cambio concurrente. La aplicación decide si el estado ya alcanzado constituye éxito idempotente o si debe informar de conflicto. Para no revelar información ajena, la respuesta externa puede ser menos detallada que el diagnóstico interno.",
+    "+Control de privilegios y cambios estructurales",
+    ":CREATE, ALTER y DROP afectan a la definición. INSERT, UPDATE y DELETE alteran filas. GRANT y REVOKE administran privilegios. COMMIT y ROLLBACK gestionan transacciones. El comportamiento transaccional de órdenes de definición depende del producto. DELETE puede llevar filtro y no suprime la tabla. TRUNCATE vacía según las reglas del motor y puede diferir en disparadores, restricciones e identidad. DROP elimina el objeto.",
+    "+Ejemplo de disparador en PostgreSQL",
+    "!CREATE TABLE cambio (expediente INTEGER, anterior VARCHAR(12),~                     nuevo VARCHAR(12));~CREATE FUNCTION anotar() RETURNS trigger LANGUAGE plpgsql AS $$~BEGIN~  INSERT INTO cambio VALUES (NEW.id, OLD.estado, NEW.estado);~  RETURN NEW;~END;~$$;~CREATE TRIGGER cambio_estado AFTER UPDATE OF estado ON expediente~FOR EACH ROW WHEN (OLD.estado IS DISTINCT FROM NEW.estado)~EXECUTE FUNCTION anotar();",
+    ":El disparador se instala antes de ejecutar la actualización de ejemplo. OLD representa la fila anterior y NEW la posterior. IS DISTINCT FROM compara de manera definida incluso con nulos. Si la actualización afecta una fila cuyo estado cambia, se crea una entrada. Si solo se modifica el importe, la orden queda fuera del evento. Se usa sintaxis de PostgreSQL, no una plantilla portable a todos los motores."
+   ]
+  ],
+  [
+   "Del estándar SQL al producto concreto",
+   [
+    "+Familias de instrucciones",
+    ":La clasificación didáctica habitual llama DDL al lenguaje de definición, DML al de manipulación, DCL al de control de permisos y TCL al de transacciones. SELECT se presenta a veces en DML y otras bajo DQL. GRANT concede privilegios y REVOKE retira concesiones. DENY es una denegación explícita de Transact-SQL. Retirar una concesión directa no excluye que se conserve acceso por un rol.",
+    "+Puntos de salvaguarda",
+    "!SAVEPOINT antes_detalle;~UPDATE expediente SET importe = 90 WHERE id = 12;~ROLLBACK TO SAVEPOINT antes_detalle;",
+    ":El ejemplo parte de una transacción abierta. La vuelta al punto de salvaguarda deshace los cambios posteriores. El trabajo anterior sigue pendiente de confirmación. SAVEPOINT sirve también en Oracle. No debe confundirse con un punto de control interno que el gestor utiliza para su recuperación. Un COMMIT termina la transacción y ya no permite deshacerla mediante sus puntos de salvaguarda.",
+    "+Momento, suceso y ámbito",
+    ":En motores con disparadores BEFORE por fila, BEFORE UPDATE permite validar antes de actualizar la fila. AFTER INSERT se asocia a la inserción ya realizada dentro de la transacción. En SQL Server se distinguen disparadores DML para cambios de datos, DDL para cambios de definición y LOGON para el inicio de sesión. El producto admite AFTER e INSTEAD OF para determinadas operaciones DML. No se debe trasladar literalmente BEFORE UPDATE de PostgreSQL a SQL Server.",
+    ":Un disparador DML de SQL Server puede recibir el efecto de una sentencia que modifica muchas filas. Las estructuras inserted y deleted permiten tratar los conjuntos nuevos y anteriores según la operación. Si se actualizan veinte expedientes en una orden, razonar suponiendo una única fila produciría registros incompletos."
+   ]
+  ]
+ ]
+}

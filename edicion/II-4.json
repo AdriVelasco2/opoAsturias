@@ -1,0 +1,348 @@
+{
+ "id": "II-4",
+ "block": "II",
+ "label": "Desarrollo de sistemas",
+ "title": "Orientación a objetos y plataformas Java",
+ "points": [
+  "Clases y objetos",
+  "encapsulación, herencia, composición y polimorfismo",
+  "diagramas",
+  "componentes, persistencia y seguridad en Java"
+ ],
+ "tables": [
+  {
+   "concept": "Objetos",
+   "pairs": [
+    [
+     "Clase",
+     "molde para instancias",
+     "definición de atributos y métodos de un tipo"
+    ],
+    [
+     "Objeto",
+     "instancia concreta",
+     "ejemplar con identidad y estado"
+    ],
+    [
+     "Atributo",
+     "dato que describe estado",
+     "campo privado saldo"
+    ],
+    [
+     "Método",
+     "operación de una clase",
+     "comportamiento invocable de un objeto"
+    ],
+    [
+     "Constructor",
+     "inicialización de instancia",
+     "rutina Java con nombre de clase y sin tipo de retorno"
+    ]
+   ]
+  },
+  {
+   "concept": "Diseño orientado a objetos",
+   "pairs": [
+    [
+     "Herencia",
+     "especialización de una clase base",
+     "relación es un"
+    ],
+    [
+     "Composición",
+     "relación fuerte todo y parte",
+     "parte con ciclo de vida dependiente del todo"
+    ],
+    [
+     "Encapsulación",
+     "ocultar representación interna",
+     "proteger invariantes mediante acceso controlado"
+    ],
+    [
+     "Polimorfismo",
+     "misma llamada con comportamiento según objeto",
+     "selección dinámica de implementación"
+    ],
+    [
+     "Abstracción",
+     "selección de rasgos esenciales",
+     "representación del dominio omitiendo detalles irrelevantes"
+    ]
+   ]
+  },
+  {
+   "concept": "Java",
+   "pairs": [
+    [
+     "extends",
+     "declarar superclase de una clase",
+     "derivar una clase de otra"
+    ],
+    [
+     "implements",
+     "declarar interfaces realizadas por una clase",
+     "indicar que una clase cumple un contrato de interfaz"
+    ],
+    [
+     "static",
+     "pertenencia a la clase",
+     "campo común a todas las instancias"
+    ],
+    [
+     "final",
+     "impedir herencia de una clase",
+     "impedir reasignación de una variable inicializada"
+    ],
+    [
+     "private",
+     "acceso restringido al entorno de la clase",
+     "ocultar un campo incluso a subclases externas"
+    ]
+   ]
+  },
+  {
+   "concept": "UML de clases",
+   "pairs": [
+    [
+     "Triángulo vacío y línea continua",
+     "generalización",
+     "flecha de subclase a clase base"
+    ],
+    [
+     "Rombo negro",
+     "composición UML",
+     "extremo del todo en una composición fuerte"
+    ],
+    [
+     "Rombo blanco",
+     "agregación compartida",
+     "extremo agregado de una relación débil todo-parte"
+    ],
+    [
+     "0..1",
+     "participación opcional única",
+     "cero o una instancia"
+    ],
+    [
+     "1..*",
+     "pluralidad con mínimo uno",
+     "al menos una instancia sin máximo explícito"
+    ]
+   ]
+  },
+  {
+   "concept": "Plataforma Java",
+   "pairs": [
+    [
+     "JVM",
+     "máquina que ejecuta bytecode",
+     "entorno virtual de ejecución"
+    ],
+    [
+     "javac",
+     "compilación de fuentes Java",
+     "herramienta que traduce .java a .class"
+    ],
+    [
+     "JDBC",
+     "API Java de acceso a bases relacionales",
+     "ejecución de SQL mediante Connection"
+    ],
+    [
+     "Jakarta Persistence",
+     "especificación de persistencia objeto-relacional",
+     "API asociada a EntityManager"
+    ],
+    [
+     "PreparedStatement",
+     "sentencia parametrizada JDBC",
+     "separar valores de usuario de la estructura SQL mediante parámetros"
+    ]
+   ]
+  }
+ ],
+ "programa": "Programación orientada a objetos y plataformas de desarrollo. Clases, objetos, atributos y métodos. Encapsulación, herencia, composición y polimorfismo. Interpretación de diagramas básicos de clases. Componentes, persistencia y seguridad en entornos Java",
+ "intro": [
+  [
+   "Clases, estado y comportamiento",
+   "La orientación a objetos agrupa datos y operaciones que mantienen las reglas de una entidad. En Java una variable de tipo de referencia permite acceder a un objeto o contener null. Dos variables pueden referirse al mismo objeto. Modificarlo mediante una se refleja al consultarlo mediante la otra.",
+   "El constructor establece un estado inicial válido. La clase puede restringir cambios con campos privados y métodos que comprueban condiciones. Si se devuelve directamente una colección interna modificable, el llamador puede alterar el estado fuera de esas comprobaciones. Se emplean copias o vistas adecuadas.",
+   "Una clase Expediente guarda estado y fecha de cierre. El método cerrar comprueba que estaba abierto, registra la fecha y cambia el estado conjuntamente. Dos métodos de asignación independientes facilitarían estados incoherentes."
+  ],
+  [
+   "Diseño y relaciones entre objetos",
+   "Una interfaz expresa un contrato que distintas clases pueden implementar. Una clase abstracta puede compartir implementación y estado y dejar operaciones abstractas. Una clase Java extiende como máximo una clase y puede realizar varias interfaces. La composición permite cambiar colaboradores sin ampliar la jerarquía de herencia.",
+   "La sobrecarga ofrece métodos del mismo nombre con firmas distintas y se resuelve en compilación según los argumentos. La sobrescritura redefine un método de instancia heredado y el despacho dinámico utiliza el tipo real. Cambiar únicamente el retorno no crea una sobrecarga válida.",
+   "Inversión de dependencias",
+   "La lógica de negocio depende de un contrato. Las implementaciones concretas se proporcionan desde fuera y pueden sustituirse en pruebas.",
+   "Un servicio recibe un Notificador. Según se le entregue un objeto Correo o BuzónInterno, la misma llamada enviar ejecutará una implementación distinta sin modificar la regla de negocio."
+  ],
+  [
+   "Lenguaje y plataforma Java",
+   "Un campo de instancia pertenece a un objeto. Un campo static se comparte a nivel de clase. Una referencia final solo puede asignarse conforme a las reglas de inicialización, aunque el objeto referido puede seguir siendo mutable. public, protected, acceso de paquete y private delimitan visibilidad.",
+   "En referencias, == comprueba identidad. equals implementa la igualdad lógica definida por la clase. Objetos iguales deben tener el mismo hashCode. Alterar una propiedad usada para calcular el hash de una clave ya insertada puede impedir encontrarla en una colección hash.",
+   "Dos cadenas construidas separadamente pueden contener el mismo texto y representar objetos distintos. Para comparar el contenido interesa equals, con tratamiento explícito de null si la referencia puede faltar."
+  ],
+  [
+   "Interpretar diagramas UML",
+   "Un diagrama de clases presenta nombre, atributos y operaciones. La notación − indica visibilidad privada, + pública, # protegida y la virgulilla, visibilidad de paquete en UML. En una asociación se lee la multiplicidad junto al extremo que se está contando.",
+   "La generalización apunta a la clase más general. La realización de interfaz utiliza línea discontinua con triángulo hueco. En la composición el rombo negro está en el todo y la parte pertenece como máximo a un compuesto a la vez. La mera referencia a un colaborador no implica propiedad de su ciclo de vida.",
+   "Multiplicidad",
+   "1 exige una instancia, 0..1 permite ausencia y * equivale a cero o más. Un rango 2..5 incluye sus dos extremos.",
+   "Si junto a Oficina figura 1 y junto a Expediente figura 0..*, una oficina admite cualquier número de expedientes y cada expediente corresponde a una sola oficina. En el modelo relacional la referencia se sitúa en Expediente."
+  ],
+  [
+   "Persistencia y seguridad",
+   "El compilador genera bytecode para la máquina virtual. La JVM carga clases, ejecuta instrucciones y gestiona memoria. La compilación JIT puede optimizar partes frecuentes. El recolector recupera memoria de objetos inalcanzables. Ficheros y conexiones se cierran explícitamente, por ejemplo con try con recursos.",
+   "Un controlador recibe datos, un servicio aplica autorización y reglas y un repositorio accede al almacenamiento. JDBC permite SQL parametrizado. Jakarta Persistence relaciona entidades y tablas mediante un contexto de persistencia. Los cambios de una misma operación se delimitan con transacciones.",
+   "Para buscar por número se enlaza el valor a un parámetro. Para elegir columna de ordenación se utiliza un conjunto cerrado de columnas permitidas. La autorización sobre la oficina se verifica aunque la consulta esté parametrizada."
+  ],
+  [
+   "Cierre concurrente de expedientes",
+   "Dos tramitadores abren la versión 4 del mismo expediente. Uno lo cierra y el otro intenta guardar un borrador anterior. La aplicación debe conservar el cierre y evitar que el segundo sobrescriba silenciosamente el trabajo anterior.",
+   "Se carga la entidad y se comprueba el rol y la oficina. El dominio valida la transición. Un atributo de versión permite aplicar control optimista. La primera confirmación eleva la versión a 5. La segunda conserva la versión 4 y se detecta el conflicto.",
+   "Límite transaccional",
+   "El cambio de estado y el historial se guardan en la misma transacción. Ante conflicto se revierte, se recarga la versión actual y se informa de la diferencia. Una anotación de versión en persistencia puede automatizar la comparación.",
+   "La prueba ejecuta dos lecturas independientes y confirma en orden. El estado final permanece cerrado y se conserva una sola actuación de cierre. También se ensayan acceso desde otra oficina y cierre de un expediente ya cerrado."
+  ]
+ ],
+ "extras": [
+  [
+   "Identidad y comparación",
+   "Dos instancias pueden contener el mismo código y ocupar lugares diferentes en memoria. En Java, == aplicado a referencias comprueba si apuntan al mismo objeto. El método equals puede definir una igualdad basada en valores. Cuando se redefine, los objetos iguales deben producir el mismo hashCode para que funcionen correctamente las colecciones basadas en dispersión."
+  ],
+  [
+   "Herencia frente a composición",
+   "Un informe firmado puede contener un objeto Firma y delegar en él la verificación. Hacer que Informe herede de Firma obligaría a tratar todo informe como si fuera una firma. Para decidir si una generalización es válida se comprueba que la subclase pueda ocupar el lugar de la clase base respetando sus operaciones y garantías."
+  ],
+  [
+   "Excepciones y recursos",
+   "Una excepción comprobada debe capturarse o declararse cuando corresponda. En un bloque try con recursos, los objetos AutoCloseable se cierran al salir, también si se produce un error. En JDBC se gestionan así la conexión, la sentencia y el conjunto de resultados. El cierre de recursos y la confirmación de una transacción cumplen funciones diferentes."
+  ],
+  [
+   "Leer la multiplicidad",
+   "Si junto al extremo Expediente aparece 0..* y junto a Oficina aparece 1, una oficina puede estar vacía y cada expediente tiene exactamente una oficina. Se lee siempre la cifra del extremo al que se llega. Para una interfaz implementada se usa una línea discontinua con triángulo hueco orientado hacia la interfaz."
+  ],
+  [
+   "Ciclo de persistencia",
+   "Una entidad nueva puede incorporarse al contexto mediante persist. Una entidad gestionada queda sujeta al seguimiento de cambios. Tras cerrar el contexto pasa a estar separada. merge copia estado a una instancia gestionada y devuelve esa referencia. La sincronización con la base y la confirmación de la transacción son momentos diferenciados."
+  ]
+ ],
+ "case": [
+  "Lectura",
+  "Ambas transacciones ven estado abierto y versión 4. La mera lectura de la versión no impide otras escrituras.",
+  "Primer guardado",
+  "La actualización exige la versión 4 y deja la 5. Se modifica una fila y se registra el cierre en la misma transacción.",
+  "Segundo guardado",
+  "La condición de versión 4 ya no coincide. Cero filas modificadas indica que el borrador necesita reconciliación."
+ ],
+ "body": [
+  [
+   "Del diagrama de clases al dominio",
+   [
+    "+Estado válido desde la construcción",
+    ":Una clase Expediente define identificador, oficina y estado. Cada objeto mantiene sus valores. Si se ofrece un método público que acepta cualquier estado, el llamador puede saltar directamente de borrador a cerrado. Una operación cerrar comprueba que el expediente se haya registrado y tenga resolución. El encapsulamiento protege la regla de transición además de ocultar campos.",
+    "!enum Estado { BORRADOR, REGISTRADO, CERRADO }~class Expediente {~    private Estado estado = Estado.BORRADOR;~    void registrar() {~        if (estado != Estado.BORRADOR) throw new IllegalStateException();~        estado = Estado.REGISTRADO;~    }~    Estado estadoActual() { return estado; }~}",
+    ":El constructor implícito crea el objeto y el inicializador deja estado definido. La primera llamada a registrar cambia el estado. Una segunda produce una excepción antes de modificarlo. Los métodos sin modificador de acceso de este ejemplo son accesibles desde el mismo paquete. Una clase pública con métodos privados puede exponer una API más pequeña que su implementación interna.",
+    "+Identidad e inmutabilidad",
+    ":Una referencia final se asigna una vez. Si apunta a una colección modificable, todavía se puede alterar su contenido. Devolver desde un método la lista interna permite que otra clase la modifique sin pasar por las comprobaciones del objeto. Una copia no modificable protege la estructura, aunque los objetos contenidos también requieren atención si son mutables.",
+    ":Para utilizar un objeto como clave de un mapa de dispersión conviene que su igualdad y código de dispersión permanezcan estables mientras esté incluido. Dos objetos iguales deben tener el mismo hashCode. El recíproco no se garantiza. Dos códigos de dispersión idénticos pueden corresponder a objetos distintos y requieren comprobar equals."
+   ]
+  ],
+  [
+   "Interpretar relaciones y código Java",
+   [
+    "+Visibilidad y miembros",
+    ":private limita el acceso a la implementación de la clase con las reglas de anidamiento de Java. La ausencia de modificador da acceso de paquete. protected lo permite en el paquete y bajo reglas de herencia fuera de él. public expone el miembro donde sea accesible su tipo. Un miembro static pertenece a la clase. Un campo de instancia existe por objeto. Usar un campo estático mutable para la identidad del usuario de una petición puede mezclar solicitudes concurrentes.",
+    "+Sobrecarga frente a sobrescritura",
+    ":Si existen imprimir(Object) e imprimir(String) y la variable está declarada Object, la selección de sobrecarga parte de ese tipo declarado, aunque el valor sea una cadena. Una vez seleccionada la firma de un método de instancia sobrescribible, la implementación que se invoca depende del objeto receptor real. Un método estático con la misma firma se oculta y no participa en ese despacho dinámico.",
+    ":Una interfaz puede declarar operaciones y ofrecer métodos predeterminados. Una clase abstracta puede mantener estado y constructores para inicializarlo. Una subclase debe poder usarse donde se espera el tipo general sin romper sus compromisos. Para añadir capacidades independientes, implementar varias interfaces permite evitar una jerarquía artificial.",
+    "+Del UML a la implementación",
+    ":En una clase UML se suelen distinguir nombre, atributos y operaciones. El signo más indica público, el menos privado, la almohadilla protegido y la virgulilla acceso de paquete. Una flecha de generalización termina en el tipo más general. En composición el rombo negro se sitúa en el todo. En agregación compartida el rombo blanco expresa agrupación con semántica menos fuerte.",
+    ":Un Expediente contiene 0..* Borradores y cada Borrador pertenece a 1 Expediente. Si el borrador solo tiene sentido dentro de ese expediente, se puede modelar composición. Un Técnico puede trabajar en 0..* expedientes y sobrevivir al cierre de cualquiera. En esta relación basta asociación. La navegabilidad del diagrama y las acciones concretas de borrado de la base son decisiones diferentes."
+   ]
+  ],
+  [
+   "Plataforma, transacciones y seguridad",
+   [
+    "+De código fuente a componente",
+    ":javac convierte fuentes en bytecode. La máquina virtual carga y verifica clases y puede compilar en ejecución las partes frecuentes. El JDK proporciona herramientas de desarrollo y ejecución. Un JAR agrupa clases y recursos. Las bibliotecas de Java SE proporcionan la base del lenguaje. Jakarta EE define contratos para aplicaciones empresariales, como servicios REST, inyección de dependencias y persistencia.",
+    ":En una solicitud de cierre, el controlador interpreta la petición y devuelve la respuesta. Un servicio verifica la autorización y coordina la transacción. El objeto de dominio decide si la transición de estado es válida. El repositorio recupera y guarda la entidad. La interfaz web no necesita conocer el esquema físico. Esta separación permite probar una regla sin desplegar el servidor.",
+    "+JDBC y sentencias parametrizadas",
+    "!String sql = \"SELECT estado FROM expediente WHERE id = ? AND oficina = ?\";~try (PreparedStatement p = conexion.prepareStatement(sql)) {~    p.setLong(1, id);~    p.setLong(2, oficinaAutorizada);~    try (ResultSet r = p.executeQuery()) {~        if (r.next()) return r.getString(1);~    }~}",
+    ":Los parámetros se numeran desde uno. El identificador de oficina debe proceder del contexto autorizado. El marcador representa valores, no nombres de columnas ni palabras del lenguaje SQL. Un orden de clasificación variable se resuelve mediante opciones permitidas. executeQuery obtiene resultados y executeUpdate informa de las filas afectadas en operaciones de modificación.",
+    "+Persistencia y actualización concurrente",
+    ":Una entidad se identifica con su clave y una relación ManyToOne puede representar la oficina de muchos expedientes. Cargar una colección de forma diferida puede producir una consulta adicional por entidad si se recorre sin preparar la recuperación. El problema se conoce como N+1. Se estudia el SQL generado y se recuperan las relaciones necesarias en una consulta adecuada evitando duplicar el resultado funcional.",
+    ":Con control optimista un atributo anotado con @Version permite detectar que otra transacción ya cambió la fila. Si hay conflicto, se revierte la unidad y se recupera el estado vigente. Repetir el envío sin revisar la nueva información podría sobrescribir una decisión válida. La respuesta externa evita exponer trazas, datos internos o credenciales."
+   ]
+  ],
+  [
+   "Componentes de una aplicación de expedientes",
+   [
+    "+Dependencias visibles",
+    ":Una oficina emite avisos al cambiar el estado de una solicitud. La clase que registra el cambio necesita un colaborador que publique el aviso. La interfaz expresa esa necesidad. La implementación puede almacenar una tarea en base de datos o registrar un aviso en memoria durante las pruebas. Inyectar el colaborador mediante el constructor hace visible que el servicio no puede trabajar sin él.",
+    "!interface Avisos {~    void registrar(long id);~}~final class Alta {~    private final Avisos avisos;~    Alta(Avisos avisos) {~        this.avisos = java.util.Objects.requireNonNull(avisos);~    }~    void ejecutar(long id, Expediente e) {~        e.registrar();~        avisos.registrar(id);~    }~}",
+    ":El fragmento reutiliza Expediente de la sección anterior. El servicio mantiene una referencia al contrato. La invocación usa la implementación recibida en tiempo de ejecución. Si la transición de dominio falla, la segunda instrucción no se ejecuta. Si falla el aviso después de cambiar el estado, el estado del objeto en memoria ya ha variado. Se necesita definir dónde comienza y termina la transacción y cómo se reconstruye el estado tras un fallo.",
+    "+Colecciones y tipos",
+    ":Una List mantiene orden y admite repeticiones. Un Set aplica una regla de pertenencia sin elementos duplicados. Un Map asocia claves a valores y una clave ya presente puede sustituir su valor. Para actuaciones ordenadas se usa una lista con secuencia definida. Para los roles asignados puede bastar un conjunto. Para localizar por identificador sirve un mapa. La interfaz elegida no determina el comportamiento temporal exacto de todas sus implementaciones.",
+    ":Los genéricos permiten declarar List<Expediente> y comprobar tipos en compilación. Que un tipo Especial sea subtipo de Expediente no convierte automáticamente List<Especial> en List<Expediente>. De admitirlo se podría añadir un expediente ordinario a una lista que prometía contener solo especiales. Un parámetro List<? extends Expediente> permite observar sus elementos como expedientes sin autorizar la inserción arbitraria.",
+    "+Transacciones y separación de funciones",
+    ":Una capa de servicio puede verificar oficina y permiso antes de consultar el expediente y después comprobar su transición. El componente de acceso a datos limita además el ámbito de la consulta. Si los avisos se producen de forma externa se guarda primero una tarea local, vinculada a la transacción. Un trabajador posterior puede reenviar con identificador estable. El destinatario nunca debería recibir dos decisiones incompatibles por reintentos no controlados."
+   ]
+  ],
+  [
+   "Construcción y ejecución de componentes Java",
+   [
+    "+Compilador, máquina virtual y JIT",
+    ":javac convierte código fuente en archivos de clase. El cargador localiza las clases necesarias y la máquina virtual verifica y ejecuta el bytecode. Un compilador JIT puede traducir a código máquina las partes que se ejecutan con frecuencia durante la propia ejecución. El recolector de basura recupera memoria de objetos que han dejado de ser alcanzables. La liberación de conexiones y ficheros necesita además un cierre controlado.",
+    "+Dependencias y empaquetado",
+    ":Apache Maven describe un proyecto mediante pom.xml. Las coordenadas groupId, artifactId y version identifican una dependencia. Una biblioteca puede traer otras dependencias transitivas. Para resolver un conflicto se revisa el árbol efectivo de versiones. Gradle también automatiza construcción y dependencias. Ninguna de estas herramientas sustituye al entorno que ejecuta la aplicación desplegada.",
+    ":Un contenedor de servlets como Tomcat proporciona funciones web. Un servidor compatible con un perfil más amplio de Jakarta EE aporta el conjunto de servicios que exige ese perfil. WildFly y GlassFish son ejemplos de servidores de aplicaciones. Se comprueba siempre la versión y el perfil compatibles. Jakarta Persistence es la especificación de persistencia. Hibernate puede actuar como proveedor de esa especificación.",
+    "+Inversión de dependencias y observadores",
+    ":La inversión de dependencias orienta los módulos de alto nivel y los detalles hacia abstracciones. La inyección es una forma de suministrar el colaborador. En Observer el sujeto notifica cambios a los observadores registrados sin depender de la clase concreta de cada uno. Una aplicación puede actualizar una vista y registrar una métrica al cambiar un expediente. Hay que decidir qué ocurre si uno de los observadores falla."
+   ]
+  ],
+  [
+   "Aplicación al sector público · ENS",
+   [
+    "!Anexo II del RD 311/2022 · Selección de medidas relacionadas con este tema. El apartado de aplicación de cada medida indica los refuerzos exigidos según la categoría o el nivel. La mera descripción de un refuerzo no lo convierte en obligatorio para todos los sistemas.",
+    "+5.6.1 Desarrollo de aplicaciones [mp.sw.1].",
+    "-– [mp.sw.1.1] El desarrollo de aplicaciones se realizará sobre un sistema diferente y separado del de producción, no debiendo existir herramientas o datos de desarrollo en el entorno de producción, ni datos de producción en el de desarrollo.",
+    "!Refuerzo R1-Mínimo privilegio.",
+    "-– [mp.sw.1.r1.1] Las aplicaciones se desarrollarán respetando el principio de mínimo privilegio, accediendo únicamente a los recursos imprescindibles para su función, y con los privilegios que sean indispensables.",
+    "!Refuerzo R2-Metodología de desarrollo seguro.",
+    "-– [mp.sw.1.r2.1] Se aplicará una metodología de desarrollo seguro reconocida que:",
+    "-a) Tendrá en consideración los aspectos de seguridad a lo largo de todo el ciclo de vida.",
+    "-b) Incluirá normas de programación segura, especialmente: control de asignación y liberación de memoria, desbordamiento de memoria (overflow).",
+    "-c) Tratará específicamente los datos usados en pruebas.",
+    "-d) Permitirá la inspección del código fuente.",
+    "!Refuerzo R3-Seguridad desde el diseño.",
+    "-– [mp.sw.1.r3.1] Los siguientes elementos serán parte integral del diseño del sistema:",
+    "-a) Los mecanismos de identificación y autenticación.",
+    "-b) Los mecanismos de protección de la información tratada.",
+    "-c) La generación y tratamiento de pistas de auditoría.",
+    "!Refuerzo R4-Datos de pruebas.",
+    "-– [mp.sw.1.r4.1] Preferiblemente, las pruebas previas a la implantación o modificación de los sistemas de información no se realizarán con datos reales. En caso de que fuese necesario recurrir a datos reales se garantizará el nivel de seguridad correspondiente.",
+    "!Refuerzo R5-Lista de componentes software.",
+    "-– [mp.sw.1.r5.1] El desarrollador elaborará y mantendrá actualizada una relación formal de los componentes software de terceros empleados en la aplicación o producto. Se mantendrá un histórico de los componentes utilizados en las diferentes versiones del software. El contenido mínimo de la lista de componentes, que contendrá, al menos, la identificación del componente, el fabricante y la versión empleada, se concretará en una guía CCN-STIC del CCN.",
+    "!Aplicación de la medida.",
+    "-– Categoría BÁSICA: no aplica.",
+    "-– Categoría MEDIA: mp.sw.1 + R1 + R2 + R3 + R4.",
+    "-– Categoría ALTA: mp.sw.1 + R1 + R2 + R3 + R4.",
+    "+5.6.2 Aceptación y puesta en servicio [mp.sw.2].",
+    "-Antes de pasar a producción se comprobará el correcto funcionamiento de la aplicación.",
+    "-– [mp.sw.2.1] Se comprobará que:",
+    "-a) Se cumplen los criterios de aceptación en materia de seguridad.",
+    "-b) No se deteriora la seguridad de otros componentes del servicio.",
+    "!Refuerzo R1- Pruebas.",
+    "-– [mp.sw.2.r1.1] Las pruebas se realizarán en un entorno aislado (pre-producción).",
+    "!Refuerzo R2-Inspección de código fuente.",
+    "-– [mp.sw.2.r2.1] Se realizará una auditoría de código fuente.",
+    "!Aplicación de la medida.",
+    "-– Categoría BÁSICA: mp.sw.2.",
+    "-– Categoría MEDIA: mp.sw.2 + R1.",
+    "-– Categoría ALTA: mp.sw.2 + R1."
+   ]
+  ]
+ ]
+}

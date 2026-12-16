@@ -1,0 +1,53 @@
+@III-5/1
++Las decisiones que hay detrás de un acceso
+|Etapa|Pregunta que resuelve|Resultado que puede sobrevivir a la etapa
+|Identificación|Qué sujeto afirma actuar.|Un nombre de inicio o identificador. El nombre visible puede repetirse y cambiar.
+|Autenticación|Qué pruebas acreditan el control de los autenticadores vinculados.|Un contexto autenticado con hora, método y nivel de garantía.
+|Autorización|Qué acción concreta puede ejecutar sobre el recurso en las circunstancias presentes.|Una decisión de permitir o denegar que debe revisarse cuando cambia el contexto.
+|Registro y revisión|Qué se hizo y con qué identidad efectiva.|Eventos correlacionables. Una identidad compartida reduce la capacidad de atribución.
+@III-5/3
++Identificadores y pertenencia
+Un nombre distinguido identifica la posición de una entrada LDAP. Si la entrada cambia de contenedor, el nombre puede cambiar. Un identificador persistente del objeto, como objectGUID en Active Directory, sirve para correlacionar el mismo objeto entre ubicaciones. En Windows, el SID identifica al principal de seguridad al que se refieren las entradas de control de acceso. Eliminar una cuenta y crear otra con el mismo nombre no recupera el SID de la anterior.
+|Grupo en Active Directory|Patrón de pertenencia|Alcance de asignación característico
+|Global|Cuentas y grupos globales del mismo dominio.|Agrupa identidades por función y permite asignar permisos donde se reconozca al grupo.
+|Universal|Cuentas y grupos compatibles de distintos dominios del bosque.|Agrupa funciones compartidas en un bosque con varios dominios.
+|Local de dominio|Admite principales de distintos dominios según relaciones de confianza y reglas de anidación.|Se utiliza para asignar derechos sobre recursos del dominio del grupo.
+@III-5/4
++Independencia de factores
+Un segundo secreto memorizado sigue perteneciendo a conocimiento. Una contraseña y una tarjeta criptográfica pueden aportar conocimiento y posesión si ambos se verifican. Un mismo dispositivo puede implementar un autenticador multifactor cuando exige activación local mediante PIN o biometría y acredita la posesión de una clave. Contar pantallas o dispositivos no identifica por sí solo cuántos factores se han usado.
+@III-5/7
++Qué destinatario interpreta cada elemento
+|Elemento|Quién lo utiliza|Qué no debe deducirse
+|Código de autorización|El cliente lo canjea en el servidor de autorización según el flujo.|El código por sí solo no es una credencial general para consultar datos en una API.
+|ID token|El cliente OpenID Connect valida identidad y datos de autenticación, incluido el destinatario.|Una identidad autenticada no acredita permiso para todas las operaciones del servicio.
+|Token de acceso|El servidor de recursos valida su aplicabilidad, vigencia y permisos.|OAuth no exige que sea JWT. Un token opaco puede validarse por mecanismos previstos por el emisor.
+|Token de actualización|El cliente lo presenta al servidor de autorización para solicitar otros tokens cuando está permitido.|Su finalidad no es acompañar cada solicitud de negocio al servidor de recursos.
+%Flujo de código de autorización con OpenID Connect|Usuario~Se autentica en el proveedor de identidad.|Cliente~Recibe un código y lo canjea conforme al flujo.|Identidad~Valida el ID token destinado al cliente.|Recurso~La API evalúa el token de acceso y la autorización.
+@III-5/12
++Tiempo de vida de una autorización
+Revocar la pertenencia a un grupo, invalidar una sesión y bloquear nuevas autenticaciones modifican estados diferentes. Una sesión preexistente puede contener atributos anteriores al traslado. Una aplicación también puede conservar una asignación local independiente del directorio. La revisión ha de cubrir la concesión directa, los grupos anidados, las funciones heredadas y los permisos temporales. Debe distinguirse la fecha de decisión de la fecha en que dejó de ser efectivo el acceso.
+@III-6/1
++De la promesa a la medida
+|Término|Contenido|Ejemplo
+|SLI · indicador|Magnitud y población observadas, con una regla medible.|Fracción de consultas válidas que devuelven respuesta correcta en menos de dos segundos.
+|SLO · objetivo|Valor que debe alcanzar el indicador durante una ventana.|Al menos 99,5 % de las consultas válidas de cada mes.
+|SLA · acuerdo|Compromiso entre partes con alcance, responsabilidades y tratamiento del incumplimiento.|El acuerdo determina qué consultas cuentan y cómo se comunicará una desviación.
+|OLA · acuerdo operativo|Compromiso interno que permite sostener el servicio de extremo a extremo.|El equipo de base de datos se compromete a un tiempo de intervención compatible con el objetivo global.
+Un objetivo del 99,9 % sobre 30 días completos deja un presupuesto de indisponibilidad de 30 × 24 × 60 × 0,001 = 43,2 minutos. Sobre dos millones de consultas admite 2000 resultados fuera del objetivo. No se puede transformar directamente el segundo presupuesto en minutos si la carga varía con la hora.
+%Disponibilidad por tiempo con un objetivo del 99,9 %|Ventana~30 días de 24 horas suman 43 200 minutos.|Fracción admisible~100 % menos 99,9 % deja 0,1 %, equivalente a 0,001.|Presupuesto~43 200 × 0,001 = 43,2 minutos, es decir, 43 min y 12 s.
+@III-6/2
++Restaurar el servicio y eliminar la causa
+Recuperar el acceso mediante una solución temporal puede cerrar la incidencia con la validación correspondiente. Si se desconoce por qué reaparece, la investigación del problema puede continuar. Un error conocido es un problema analizado pendiente de resolución según la terminología de gestión empleada. El registro conserva síntomas, condiciones y solución temporal. La modificación permanente debe evaluar impacto, autorización, retorno y evidencia de éxito.
+@III-6/3
++Magnitudes y agregaciones
+|Serie|Qué representa|Cálculo apropiado
+|Contador|Total acumulado de sucesos, con posibles reinicios.|Obtener tasa a partir del incremento en un intervalo, tratando los reinicios.
+|Indicador instantáneo|Valor que sube y baja, como longitud de cola.|Observar máximo, tendencia o proporción de tiempo sobre el umbral.
+|Histograma|Distribución de observaciones por intervalos.|Combinar recuentos compatibles y estimar cuantiles. Promediar percentiles de servidores no reconstruye el percentil de toda la población.
+|Traza|Recorrido de una solicitud dividido en operaciones con intervalos y relaciones.|Localizar el camino que condiciona el tiempo total. Sumar duraciones solapadas sobreestima el tiempo de respuesta.
+@III-6/4
++Latencia de cola y saturación
+En régimen estable, la ley de Little relaciona el número medio de trabajos en el sistema L, la tasa efectiva de llegada λ y la permanencia media W mediante L = λ × W. Con 12 solicitudes por segundo y 0,25 segundos de permanencia habrá en promedio tres solicitudes dentro del sistema. Si solo se cuenta la cola, debe usarse solo el tiempo de espera en cola. Aplicar la fórmula a un intervalo con acumulación sostenida sin equilibrio puede inducir a error.
+@III-6/5
++Indicadores para una alerta útil
+Una alerta que exige superar un umbral durante varios intervalos puede reducir avisos por picos breves. La histéresis usa umbrales distintos de apertura y recuperación para evitar oscilaciones. Correlacionar por dependencia evita tratar cada síntoma de una interrupción como incidente independiente. Una ausencia de muestras puede indicar que falló la medición. Conviene representarla separada de un valor cero observado.

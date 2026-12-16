@@ -1,0 +1,66 @@
+@G-1/4
++Suspensión de derechos y garantías institucionales
+El artículo 55.1 permite, en los términos constitucionales, la suspensión de determinados derechos al declararse el estado de excepción o sitio. La enumeración alcanza los artículos 17, 18.2 y 18.3, 19, 20.1.a y d y 20.5, 21, 28.2 y 37.2. En el estado de excepción queda a salvo el artículo 17.3. El estado de alarma no figura entre los dos supuestos habilitantes del precepto. Limitar el ejercicio de un derecho y suspender su vigencia tienen presupuestos diferentes.
+La suspensión individual del artículo 55.2 se refiere a los artículos 17.2, 18.2 y 18.3. Exige ley orgánica, intervención judicial necesaria y control parlamentario adecuado en relación con las investigaciones específicamente previstas. La utilización injustificada o abusiva genera responsabilidad penal por lesión de derechos y libertades.
+El Defensor del Pueblo es alto comisionado de las Cortes Generales. El artículo 54 encomienda a una ley orgánica regular la institución. Supervisa la actividad de la Administración para defender los derechos del título I y da cuenta a las Cortes. Esta fiscalización y la revisión judicial de un acto tienen naturaleza y efectos diferentes.
+@G-2/2
++Autonomía de la Cámara y límites a la disolución
+La Junta General es elegida por cuatro años mediante sufragio universal, libre, igual, directo y secreto con representación proporcional. El Estatuto fija una horquilla de 35 a 45 miembros. Dentro de ella, la ley del Principado concreta el número y las demás circunstancias electorales. Aprobación y reforma de esa ley requieren mayoría absoluta. La misma mayoría exige el Reglamento de la Cámara, que incorpora el estatuto de sus miembros.
+|Supuesto|Quién interviene|Consecuencia
+|Elección de la Mesa|La Junta elige en su primera sesión a su presidente y demás integrantes.|El cargo es incompatible con pertenecer al Consejo de Gobierno o presidirlo.
+|Disolución anticipada voluntaria|El Presidente decide bajo su responsabilidad y previa deliberación del Consejo. El decreto convoca elecciones.|La nueva Cámara solo completa el término natural de la legislatura originaria.
+|Prohibiciones temporales|Primer periodo de sesiones, menos de un año para terminar o menos de un año desde la última disolución por esa vía.|Debe comprobarse cada intervalo de forma independiente.
+|Otros impedimentos|Moción de censura en tramitación o proceso electoral estatal convocado.|La facultad queda excluida aunque se cumplan los restantes plazos.
+@G-3/3
++Convocatoria, constitución, acuerdo y constancia
+|Fase|Ley 6/1984|Regla que se aplica
+|Convocatoria|26–27|El Presidente convoca con orden del día. Sin convocatoria previa puede constituirse por decisión suya si están presentes todos. Existe además el supuesto especial de iniciativa de cuatro quintos del artículo 27.1.
+|Constitución válida|28.1|Se requiere Presidente y Secretario o sustitutos y al menos la mitad de los miembros de hecho. Esta cifra se refiere a asistencia.
+|Acuerdo|28.2|Salvo los supuestos especiales señalados en el precepto, mayoría simple. El voto presidencial puede dirimir empates.
+|Deliberación y acta|29–30|Se guardan en secreto las opiniones y votos. Los acuerdos se recogen en el acta que extiende quien desempeña la secretaría.
+La competencia para aprobar un proyecto de ley y enviarlo a la Junta pertenece al Consejo. Una consejería puede preparar la iniciativa y tramitarla en su sector. Una vez aprobada como ley por la Junta, interviene la Presidencia en la promulgación y publicación. La secuencia separa iniciativa política, elaboración administrativa y ejercicio de la potestad legislativa.
+@G-4/2
++Iniciación a solicitud y efectos de subsanar
+|Defecto o actuación|Plazo|Consecuencia
+|Falta de requisitos de la solicitud · 68|Diez días para subsanar o acompañar documentos preceptivos.|Si no se atiende, procede tener por desistido al solicitante previa resolución. No hay denegación sobre el fondo.
+|Aportación especialmente difícil|Ampliación prudencial hasta cinco días, de oficio o a petición.|Se excluyen procedimientos selectivos y de concurrencia competitiva.
+|Sujeto obligado que presenta en papel|Se le requiere subsanación por vía electrónica.|Se considera fecha de presentación aquella en que efectúe la subsanación electrónica.
+|Cumplimiento de trámites ordinarios · 73|Diez días desde el siguiente a la notificación salvo plazo distinto.|Cabe decaimiento en el derecho al trámite, con admisión de la actuación tardía en las condiciones del apartado 3.
+La denuncia comunica hechos y puede motivar una actuación de oficio. Por sí sola no confiere a quien denuncia la condición de interesado. Cuando la Administración inicia de oficio hay un acuerdo del órgano competente, aunque la noticia inicial proceda de una persona particular.
+@G-4/4
++Terminación y revisión de oficio
+En el **desistimiento** se abandona una solicitud. En la **renuncia** se abandona el derecho en que se apoya cuando lo permite el ordenamiento. Si existen terceros interesados personados, pueden pedir continuación en diez días desde la notificación. Cuando concurre interés general o conviene aclarar la cuestión, la Administración puede limitar los efectos al interesado y continuar.
+La caducidad del artículo 95 exige paralización imputable a quien solicitó, advertencia y transcurso de tres meses sin la actuación necesaria. Omitir un trámite no indispensable solo determina la pérdida del derecho a ese trámite. La caducidad por sí sola no produce prescripción, aunque los procedimientos caducados no interrumpen el plazo de prescripción.
+|Mecanismo|Presupuesto|Tiempo y efecto
+|Nulidad · 106|Causa de nulidad y dictamen favorable del Consejo de Estado u órgano consultivo equivalente, conforme al tipo de acto o disposición.|En procedimiento de oficio, seis meses sin resolución producen caducidad. A solicitud del interesado, cabe entenderla desestimada.
+|Lesividad · 107|Acto favorable anulable y audiencia previa.|Declaración dentro de cuatro años desde el acto. El procedimiento caduca a los seis meses de iniciado sin declaración. La anulación se pide al tribunal.
+|Revocación · 109.1|Acto desfavorable o de gravamen, respetando igualdad, interés público, ordenamiento y límites de dispensa.|Solo mientras no haya transcurrido el plazo de prescripción.
+|Rectificación · 109.2|Error material, de hecho o aritmético.|En cualquier momento, de oficio o a instancia del interesado. No permite cambiar la interpretación jurídica del fondo.
+@G-5/2
++Elaboración normativa y contratación autonómica
+Los artículos 31 a 34 distinguen justificación de la iniciativa, iniciación, tramitación y aprobación. Tramita la Secretaría General Técnica de cada consejería. Si la norma afecta a derechos e intereses legítimos, el artículo 33 contempla publicar el texto en el portal de transparencia por al menos diez días hábiles para audiencia y aportaciones, con las particularidades y excepciones del precepto. La audiencia sobre un texto y la consulta anterior a la redacción tienen objetos distintos.
+El órgano que tramita no se convierte por ello en titular de la aprobación. Esta corresponde al competente según el tipo de iniciativa. En contratación, el artículo 37 atribuye a los titulares de las consejerías la condición de órganos de contratación dentro de sus competencias. El artículo 38 exige autorización del Consejo de Gobierno si a este le corresponde autorizar el gasto por cuantía o la cuantía es indeterminada. Autorizar la celebración y otorgar el contrato son actuaciones diferentes.
+@G-6/3
++Representación unitaria y negociación colectiva
+|Figura|Criterio|Consecuencia
+|Delegados de personal|Unidades electorales desde seis hasta 49 funcionarios.|Entre seis y 30 se elige uno. De 31 a 49 se eligen tres que actúan conjunta y mancomunadamente.
+|Juntas de personal|Representación colegiada en las unidades electorales correspondientes.|El artículo 128 concreta las unidades del Principado. La pertenencia a una unidad determina el ámbito representado.
+|Mesas de negociación|Administración y organizaciones sindicales legitimadas negocian condiciones de trabajo.|El ámbito general y los sectores específicos se coordinan conforme a la materia y la competencia.
+|Pactos y acuerdos|Los pactos recaen en materias de competencia del órgano administrativo que los suscribe. Los acuerdos se refieren a competencias de órganos de gobierno.|En el Principado la ratificación de los acuerdos corresponde al Consejo de Gobierno. Si existe reserva de ley se requiere la intervención legislativa correspondiente.
+@G-7/5
++Aplicación sectorial y empleo público
+El artículo 24 ordena promover acceso y uso de las tecnologías en igualdad, integrar esta perspectiva en las políticas de sociedad de la información y promover los contenidos creados por mujeres. Los proyectos TIC financiados por administraciones públicas asturianas han de usar lenguaje y contenidos no sexistas. El precepto abarca el diseño y la ejecución del proyecto, además de los mensajes visibles del producto.
+El artículo 43 distingue el plan de igualdad del personal del plan estratégico autonómico del artículo 6. En la Administración del Principado se negocia con la representación legal del personal. Lo aprueba el Consejo de Gobierno a propuesta de las consejerías competentes en función pública e igualdad y el propio Consejo evalúa anualmente su cumplimiento. La referencia a cada legislatura corresponde al plan estratégico.
+@G-9/4
++Responsabilidad de sede y validación de documentos
+El titular responde de integridad, veracidad y actualización de la información y servicios de su competencia. Si una sede enlaza a otra, el titular de la sede de destino responde por el contenido propio de esta, sin perjuicio de la diligencia exigida al primero respecto del enlace. Para analizar un fallo se identifica en qué sede reside la actuación y cuál se limitó a enlazarla.
+El certificado relaciona una identidad con datos de verificación. La firma vincula al firmante con el contenido. Un sello electrónico permite garantizar el origen e integridad en el contexto de la entidad y un sello de tiempo vincula datos a un instante. Comprobar la vigencia actual de un certificado y demostrar que una firma era válida cuando se produjo son operaciones distintas. La conservación a largo plazo exige preservar las evidencias pertinentes.
+@G-10/5
++Documento, copia, expediente y archivo
+|Elemento|Función|Requisito que lo distingue
+|Documento electrónico|Representar información identificable y tratable de forma diferenciada.|Identificación, referencia temporal, metadatos mínimos y firma cuando proceda según el artículo 26.
+|Copia auténtica|Reproducir con garantías el contenido de un documento.|Debe proceder del órgano competente y asegurar identidad del órgano y contenido. Escanear por sí solo no confiere autenticidad.
+|Expediente|Reunir ordenadamente documentos y actuaciones que fundamentan la resolución y su ejecución.|Cuando se remite se exige integridad, autenticación e índice también autenticado. Puede haber un documento en varios expedientes.
+|Archivo electrónico|Conservar documentos de procedimientos finalizados.|Garantizar autenticidad, integridad, conservación y acceso con independencia del tiempo transcurrido.
+El artículo 70.4 excluye con carácter general material auxiliar como notas o borradores. La excepción sobre informes preceptivos y facultativos solicitados antes de la resolución evita confundir un informe integrado en la decisión con un simple apunte de trabajo. El ENI añade la necesidad de preservar la interpretación futura mediante formatos, metadatos y políticas de gestión documental.
+%Formación y conservación del expediente|Entrada~Documento con identificación, tiempo y metadatos.|Tramitación~Asociación ordenada de documentos y actuaciones.|Remisión~Expediente completo, autenticado y con índice autenticado.|Archivo~Conservar el resultado y sus evidencias.

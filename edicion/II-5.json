@@ -1,0 +1,360 @@
+{
+ "id": "II-5",
+ "block": "II",
+ "label": "Desarrollo de sistemas",
+ "title": "Arquitecturas e integración",
+ "points": [
+  "Cliente-servidor, multicapa y servicios",
+  "HTTP/HTTPS, SOAP, REST y mensajería",
+  "documentación y validación de API"
+ ],
+ "tables": [
+  {
+   "concept": "HTTP · métodos",
+   "pairs": [
+    [
+     "GET",
+     "recuperar representación del recurso",
+     "lectura segura habitual por URL"
+    ],
+    [
+     "POST",
+     "solicitar procesamiento del contenido enviado",
+     "alta en colección con identificador elegido por servidor en REST habitual"
+    ],
+    [
+     "PUT",
+     "sustitución completa en URI conocida",
+     "crear o reemplazar representación de forma idempotente"
+    ],
+    [
+     "PATCH",
+     "modificación parcial",
+     "aplicar documento de cambios al recurso"
+    ],
+    [
+     "DELETE",
+     "solicitar eliminación de recurso",
+     "retirar asociación del recurso con la URI"
+    ]
+   ]
+  },
+  {
+   "concept": "HTTP · cabeceras",
+   "pairs": [
+    [
+     "Accept",
+     "tipos de contenido aceptados por cliente",
+     "preferencias de representación de respuesta"
+    ],
+    [
+     "Content-Type",
+     "tipo de medio del cuerpo enviado",
+     "identificar cuerpo como application/json"
+    ],
+    [
+     "Location",
+     "URI del recurso creado en 201",
+     "destino de redirección"
+    ],
+    [
+     "Authorization",
+     "credenciales HTTP de petición",
+     "transporte de token Bearer en petición"
+    ],
+    [
+     "ETag",
+     "identificador de versión de representación",
+     "validador opaco usado con If-None-Match"
+    ]
+   ]
+  },
+  {
+   "concept": "Arquitecturas",
+   "pairs": [
+    [
+     "Cliente-servidor",
+     "separación entre solicitante y proveedor",
+     "cliente inicia petición que atiende servidor"
+    ],
+    [
+     "Tres capas",
+     "presentación, lógica y datos",
+     "separación clásica en interfaz, negocio y persistencia"
+    ],
+    [
+     "SOA",
+     "arquitectura orientada a servicios",
+     "integración mediante servicios con contratos definidos"
+    ],
+    [
+     "Publicación y suscripción",
+     "distribución de mensajes por temas",
+     "difusión a varios suscriptores interesados"
+    ],
+    [
+     "Cola de trabajo",
+     "reparto de tareas entre consumidores competidores",
+     "desacoplar productores con un consumidor por entrega"
+    ]
+   ]
+  },
+  {
+   "concept": "Servicios",
+   "pairs": [
+    [
+     "SOAP",
+     "mensajes con envolvente XML",
+     "estructura Envelope y Body"
+    ],
+    [
+     "WSDL",
+     "descripción de servicios web basada en XML",
+     "contrato típico de un servicio SOAP"
+    ],
+    [
+     "REST",
+     "estilo arquitectónico con interfaz uniforme",
+     "recursos y representaciones con comunicación sin estado"
+    ],
+    [
+     "OpenAPI",
+     "descripción formal de API HTTP",
+     "contrato con paths y operations para documentación"
+    ],
+    [
+     "TLS",
+     "protección criptográfica del canal HTTPS",
+     "cifrado en tránsito de una conexión HTTPS"
+    ]
+   ]
+  },
+  {
+   "concept": "HTTP · errores",
+   "pairs": [
+    [
+     "405",
+     "método no permitido",
+     "verbo HTTP no admitido por el recurso"
+    ],
+    [
+     "415",
+     "tipo de medio no admitido",
+     "rechazo por formato de cuerpo no soportado"
+    ],
+    [
+     "429",
+     "exceso de peticiones",
+     "límite de frecuencia superado"
+    ],
+    [
+     "502",
+     "respuesta inválida del servidor ascendente",
+     "pasarela recibe respuesta no válida"
+    ],
+    [
+     "504",
+     "tiempo agotado en pasarela",
+     "servidor ascendente tarda demasiado en responder"
+    ]
+   ]
+  }
+ ],
+ "programa": "Arquitecturas de aplicaciones e integración de sistemas. Arquitecturas cliente-servidor, multicapa y orientadas a servicios. Componentes y operación. HTTP y HTTPS: peticiones, respuestas y códigos de estado. Servicios web SOAP y API REST. Mensajería, documentación de API y comprobación de parámetros y respuestas.",
+ "intro": [
+  [
+   "Peticiones HTTP y recursos",
+   "Una petición identifica método y destino, incorpora campos de cabecera y puede llevar contenido. La respuesta aporta estado, cabeceras y, cuando procede, contenido. Una URI identifica un recurso. Una representación describe el estado que se intercambia en un formato como JSON o XML.",
+   "Un método seguro tiene intención de lectura. La idempotencia significa que repetir peticiones idénticas produce el mismo efecto previsto que ejecutarlas una vez. GET es seguro e idempotente. PUT y DELETE son idempotentes aunque alteren el recurso. POST y PATCH no ofrecen esa garantía general.",
+   "Un primer DELETE puede responder 204 y la repetición devolver 404. El recurso continúa ausente. La idempotencia se refiere al efecto previsto y admite respuestas distintas."
+  ],
+  [
+   "Cabeceras, estados y HTTPS",
+   "HTTP distingue respuestas informativas 1xx, éxitos 2xx, redirecciones 3xx, errores de cliente 4xx y errores de servidor 5xx. El 200 indica éxito ordinario, 201 creación, 202 aceptación pendiente y 204 éxito sin cuerpo. El 304 permite reutilizar una representación almacenada tras una validación condicional.",
+   "HTTPS protege la comunicación HTTP mediante TLS. El cliente valida la identidad del servidor y se acuerdan claves de sesión. El canal protege integridad y confidencialidad en tránsito. La aplicación debe seguir comprobando quién solicita el recurso, con qué permiso y si los parámetros son válidos.",
+   "Precondición",
+   "If-Match permite pedir que una modificación se aplique solo si el validador del recurso sigue coincidiendo. Un fallo de la precondición puede producir 412.",
+   "Un cliente envía Accept para solicitar JSON y Content-Type para describir el cuerpo que envía. Si el servidor no admite ese formato de entrada puede responder 415. Son dos direcciones distintas de negociación."
+  ],
+  [
+   "Arquitectura e integración",
+   "En cliente-servidor el cliente solicita una operación y el servidor la atiende. Las capas de presentación, dominio y datos separan responsabilidades lógicas. Pueden ejecutarse en una máquina o distribuirse entre nodos. Distribuir añade latencia y permite fallos parciales que exigen límites de espera y diagnósticos.",
+   "Una llamada síncrona espera una respuesta correlacionada. La mensajería asíncrona permite procesar después y absorber picos. Se definen identificador, formato, versión, confirmación y conducta ante duplicados. Si puede haber reentregas, el consumidor debe reconocer lo ya aplicado.",
+   "Una plataforma acepta una solicitud, devuelve referencia y procesa los anexos mediante una cola. El usuario consulta posteriormente el estado. Un mecanismo de confirmación tras persistir reduce la pérdida de operaciones."
+  ],
+  [
+   "Servicios web y contratos",
+   "SOAP estructura mensajes con una envolvente, cabecera opcional y cuerpo. Puede comunicar errores mediante Fault. WSDL describe operaciones, tipos y formas de conexión. REST organiza recursos con interfaz uniforme, separación cliente-servidor y peticiones que llevan el contexto necesario para procesarlas.",
+   "Una API HTTP se documenta mediante rutas, operaciones, parámetros, cuerpos de entrada, esquemas, códigos de respuesta y mecanismos de autenticación. La documentación debe identificar campos obligatorios y distinguir ejemplos de restricciones comprobables. Una API que usa JSON no adquiere automáticamente las propiedades de REST.",
+   "Sin estado",
+   "Cada petición lleva el contexto necesario para tramitarla. El servicio puede almacenar recursos, datos de negocio y resultados persistentes.",
+   "Para GET /oficinas/7/citas se define el identificador de ruta y se valida la fecha de consulta. La respuesta debe distinguir una oficina existente sin citas, que puede devolver una colección vacía, de una oficina inexistente."
+  ],
+  [
+   "Errores y validación",
+   "Un 400 suele expresar una petición incorrecta, 401 indica que faltan credenciales válidas, 403 denegación de una petición entendida, 404 recurso no encontrado o no revelado y 409 conflicto con su estado. Un 500 indica error interno y 503 indisponibilidad generalmente temporal.",
+   "Antes de llamar se validan formatos, obligatoriedad y límites. Después se comprueban estado, tipo de contenido, esquema y reglas de negocio. Los reintentos se limitan a errores recuperables y operaciones seguras de repetir. Un tiempo agotado puede significar que la respuesta se perdió después de realizar el trabajo.",
+   "Si un alta devuelve tiempo agotado, el cliente consulta por la referencia acordada antes de volver a crear. La correlación entre petición y registros permite determinar dónde se detuvo el intercambio."
+  ],
+  [
+   "Reserva de una cita",
+   "Dos usuarios intentan reservar el último hueco de una oficina. Se define POST /citas con oficina, intervalo y referencia de operación. El servidor obtiene la identidad de la sesión, comprueba los datos y aplica la regla de disponibilidad en el almacenamiento.",
+   "La transacción asegura que una sola reserva activa ocupe la plaza. Si gana la primera solicitud se devuelve 201 con Location e identificador. Para otra referencia que pretenda ocupar la misma plaza se informa del conflicto. Si se repite la primera referencia con los mismos datos, se recupera su resultado.",
+   "Comprobación de integración",
+   "Se verifican altas concurrentes, repetición tras una desconexión, fechas inválidas, permisos sobre la consulta y una caída del servicio de notificaciones. El fallo al enviar correo no debe duplicar la reserva ni hacerla desaparecer.",
+   "Al finalizar se conserva una reserva, una referencia consultable y el estado de la notificación. El contrato permite que el cliente distinga una reserva confirmada de una comunicación aún pendiente."
+  ]
+ ],
+ "extras": [
+  [
+   "Seguridad e idempotencia de un método",
+   "Un método seguro tiene finalidad de lectura aunque el servidor registre la visita. Un método idempotente conserva el efecto previsto al repetir la misma petición. DELETE puede responder primero 204 y después 404 sin perder esa propiedad. Repetir un POST de alta requiere un mecanismo específico si se desea evitar crear dos recursos."
+  ],
+  [
+   "Actualización condicional",
+   "El servidor entrega la representación y una etiqueta ETag fuerte. El cliente conserva esa versión y la envía en If-Match al actualizar. Si alguien modificó el recurso y la etiqueta dejó de coincidir, el servidor puede responder 412 Precondition Failed. El cliente recupera la versión actual y permite revisar el conflicto antes de sobrescribir datos."
+  ],
+  [
+   "Procesamiento asíncrono",
+   "Se guarda una solicitud con estado pendiente y se devuelve una referencia de seguimiento. Un consumidor recoge el mensaje, completa el trabajo y confirma su procesamiento. Si el consumidor falla tras guardar y antes de confirmar, puede recibir el mismo mensaje otra vez. Un identificador estable permite reconocer trabajo ya realizado y recuperar su resultado."
+  ],
+  [
+   "Anatomía de un contrato",
+   "En OpenAPI se declaran ruta, operación, parámetros, cuerpo y respuestas por código. Un identificador en la ruta debe estar presente, mientras un filtro de consulta puede ser opcional. En SOAP el sobre XML contiene un cuerpo, puede incluir cabecera y permite representar un fallo mediante Fault. El contrato WSDL describe operaciones, mensajes y enlaces."
+  ],
+  [
+   "Decisiones del consumidor",
+   "Ante un campo obligatorio ausente se corrige la solicitud. Ante un 401 se revisa la autenticación. Un 403 señala que el servidor rechaza la operación. Ante un 429 se atiende a Retry-After si existe. En un fallo de transporte durante un alta se consulta primero si llegó a confirmarse antes de repetirla."
+  ]
+ ],
+ "case": [
+  "Alta confirmada",
+  "201 Created y Location con la URI de la cita. La respuesta identifica el recurso para futuras consultas.",
+  "Plaza ocupada",
+  "409 Conflict permite comunicar que el estado actual es incompatible con la petición válida de otro usuario.",
+  "Respuesta perdida",
+  "El cliente conserva la referencia inicial. El servicio verifica solicitante y contenido y devuelve la reserva previa."
+ ],
+ "body": [
+  [
+   "Dónde reside cada responsabilidad",
+   [
+    "+Capas lógicas y nodos de despliegue",
+    ":En una solución de dos niveles el cliente puede acceder directamente al gestor de datos. En tres niveles un servidor de aplicación concentra reglas y acceso a los datos. Presentación, dominio y persistencia describen responsabilidades lógicas. Se pueden empaquetar en un proceso o distribuir. Desplegar dos réplicas idénticas del servidor aumenta el número de instancias y no añade una capa funcional.",
+    ":Un proxy inverso recibe solicitudes en nombre de los servidores. Un balanceador reparte trabajo entre instancias disponibles. Una pasarela de API puede aplicar autenticación, límites y enrutamiento. El servicio que recibe la petición sigue comprobando autorización sobre el recurso. Una caché reduce consultas repetidas, pero necesita una regla de caducidad e invalidación y debe respetar el ámbito de los datos privados.",
+    "+Estado y escalado",
+    ":Si la sesión reside solo en la memoria del nodo A y la segunda solicitud llega al B, el usuario puede perder el contexto. Una afinidad de sesión reduce cambios de nodo, pero mantiene dependencia del primero. Es posible compartir un almacén de sesión o enviar en cada petición la información verificable necesaria. El requisito sin estado de REST se refiere al contexto de conversación del cliente. El servidor sí puede conservar los recursos de negocio.",
+    "+Servicios y dependencias",
+    ":Un servicio de registro necesita numeración y almacenamiento documental. Si ambas llamadas son sucesivas, su latencia se suma. Si hay operaciones independientes pueden ejecutarse en paralelo y la ruta más lenta limita el tiempo global. Una dependencia obligatoria no disponible puede impedir el alta. Un correo de cortesía puede quedar en una cola sin invalidar el asiento confirmado.",
+    ":En una arquitectura orientada a servicios se diseñan contratos reutilizables y límites funcionales. Los microservicios enfatizan autonomía de despliegue y responsabilidad sobre datos. Distribuir una operación entre procesos añade problemas de latencia, reintentos y consistencia. Una división prematura puede exigir más coordinación remota que la que ahorra."
+   ]
+  ],
+  [
+   "HTTP en una operación completa",
+   [
+    "+Representación de una petición",
+    "!POST /citas HTTP/1.1~Host: sede.example~Content-Type: application/json~Accept: application/json~Content-Length: 15~~{\"oficina\":\"A\"}",
+    ":La línea inicial contiene método, destino y versión en la representación de HTTP/1.1. Host identifica al servidor lógico. Content-Type describe el cuerpo enviado y Accept el formato deseado de respuesta. Content-Length mide octetos y no incluye la línea en blanco. En HTTP/2 y HTTP/3 cambia la representación en la red, pero se mantienen la semántica de métodos y los códigos.",
+    "+Clases de respuesta",
+    ":1xx comunica información provisional. 2xx indica éxito. 3xx requiere atender una redirección o condición de caché. 4xx indica un problema relacionado con la solicitud. 5xx refleja que el servidor no ha logrado atender una petición aparentemente válida. 200 permite devolver una representación. 201 expresa creación. 202 acepta trabajo pendiente. 204 termina sin contenido. Intentar interpretar un 204 como JSON puede producir un error en el cliente aunque la operación haya tenido éxito.",
+    ":301 y 308 son redirecciones permanentes. 307 y 308 conservan método al seguir la redirección. 303 permite dirigir al cliente a consultar otro recurso después de una operación. 304 responde a una validación de caché cuando se puede reutilizar la representación almacenada. Un If-None-Match con etiqueta coincidente puede obtener 304 en un GET. Un If-Match obsoleto en una modificación conduce normalmente a 412.",
+    "+Interpretar errores",
+    ":400 cubre una solicitud inválida. 401 se utiliza cuando faltan credenciales válidas y se acompaña del desafío correspondiente. 403 rechaza la operación. 404 expresa que no se encuentra el recurso o que no se desea revelar su existencia. 405 informa de método no permitido y se acompaña de Allow. 409 señala conflicto con el estado. 415 afecta al tipo de contenido. 422 indica contenido entendido pero instrucciones no procesables.",
+    ":500 es un error interno. 502 indica respuesta inválida de un servidor ascendente. 503 puede señalar indisponibilidad temporal. 504 corresponde a una espera agotada en una pasarela. Si se agota el tiempo al crear una cita, el cliente desconoce si quedó creada. Para reintentar sin efectos duplicados se conserva una clave de operación asociada al solicitante y al contenido."
+   ]
+  ],
+  [
+   "Contratos, versiones y mensajería",
+   [
+    "+SOAP y REST",
+    ":SOAP estructura el mensaje XML mediante Envelope, una cabecera opcional y Body. En caso de fallo SOAP 1.2 utiliza Fault con un código y una razón, además de información opcional. WSDL describe la interfaz y la vincula a protocolos y extremos. Un servicio SOAP puede transportarse sobre HTTP. El método HTTP y la operación descrita por el mensaje son planos distintos.",
+    ":REST utiliza recursos identificables, representaciones e interfaz uniforme. Un identificador va en la ruta y los criterios de búsqueda suelen ir en la consulta. GET /oficinas/7/citas puede paginar resultados. PUT sobre una URI conocida comunica el estado deseado del recurso y PATCH expresa una modificación parcial. PATCH no garantiza por sí solo idempotencia. Sustituir un valor e incrementar un contador tienen efectos distintos al repetirse.",
+    "+Leer una especificación OpenAPI",
+    ":Se localizan servidor, ruta, método, requisitos de seguridad y parámetros de ruta, consulta y cabecera. Después se comprueban cuerpo obligatorio, tipos, rangos, enumeraciones y formatos. En la respuesta se valida el código documentado, los encabezados, el tipo de contenido y el esquema. La ausencia de una propiedad difiere de su presencia con null. Un cambio de campo opcional a obligatorio puede romper clientes antiguos.",
+    "+Entrega de mensajes",
+    ":En una cola varios consumidores pueden competir por el trabajo. En publicación y suscripción varias suscripciones reciben el mismo evento. Con entrega como máximo una vez puede perderse trabajo. Con entrega al menos una vez puede repetirse. Una confirmación del intermediario no prueba por sí sola que se haya realizado el efecto funcional en el destino.",
+    ":En el patrón de bandeja de salida se escribe el cambio y el evento pendiente en la misma transacción local. Un emisor publica los pendientes. Si cae después de publicar y antes de marcar como enviado, se puede repetir un evento. El consumidor registra su identificador junto con el resultado. Los fallos permanentes se separan en una cola de incidencias con datos suficientes para su revisión."
+   ]
+  ],
+  [
+   "Un contrato de integración de principio a fin",
+   [
+    "+Identificar recursos y restricciones",
+    ":Una unidad expone oficinas y franjas disponibles. GET /oficinas devuelve el catálogo. GET /oficinas/7/franjas con un filtro de día consulta disponibilidad. La fecha se interpreta en la zona horaria del servicio. Una respuesta puede incluir un identificador de franja, hora de comienzo, duración y plazas libres. Ver una plaza libre informa de la situación al consultar y no constituye una reserva.",
+    ":POST /citas recibe franja y referencia del intento. El servidor obtiene al solicitante de la identidad comprobada y valida su representación. En una transacción se controla el cupo y se crea la reserva. Si hay una sola plaza, una restricción de unicidad sobre la ocupación activa o un mecanismo equivalente evita dobles asignaciones aun cuando dos clientes enviaran al mismo tiempo.",
+    "+Respuestas completas",
+    "!HTTP/1.1 201 Created~Location: /citas/381~Content-Type: application/json~Content-Length: 32~~{\"id\":381,\"estado\":\"confirmada\"}",
+    ":El cliente comprueba que el código indica creación y que la representación concuerda con la ubicación. Si el cuerpo estuviera vacío se seguiría el contrato documentado. Una respuesta en HTML de una pasarela no se interpreta como JSON por el hecho de haberse utilizado esa ruta. Las respuestas de error deberían conservar un identificador de seguimiento y una explicación utilizable sin información interna.",
+    "+Entrega diferida",
+    ":La cita y un evento CitaConfirmada se guardan juntos. El emisor publica un mensaje con referencia de evento y de cita. Los consumidores de correo y estadísticas tienen responsabilidades distintas. Un reenvío del mismo identificador no altera los totales. Si llega una cancelación antes de que se procese una confirmación antigua, se compara la versión del recurso o se consulta el estado vigente.",
+    "+Evolución y prueba del contrato",
+    ":Añadir un campo opcional suele permitir que clientes tolerantes lo ignoren. Eliminar un campo requerido, cambiar horas locales a UTC sin indicarlo o reutilizar un valor de estado con significado distinto puede romper consumidores. Para introducir una versión se determina qué clientes dependen del contrato anterior, durante cuánto tiempo se mantienen ambas y cómo se retira la antigua.",
+    ":La prueba de integración reproduce una alta correcta, franja agotada, fecha imposible, ausencia de autenticación, representación insuficiente, desconexión después de confirmar, consulta de resultado y error de mensajería. Además de los códigos HTTP se cotejan ocupación de la franja, número de citas, número de eventos e identidad del destinatario autorizado."
+   ]
+  ],
+  [
+   "Diferencias entre métodos HTTP",
+   [
+    "+HEAD y GET",
+    ":HEAD solicita la respuesta que correspondería a GET sin transferir el contenido. Puede comprobar metadatos o validadores. El servidor puede omitir algunos campos que solo conocería al generar el cuerpo. Un 200 a HEAD es correcto aunque no contenga representación. La falta de cuerpo en este caso se explica por el método y no obliga a cambiar el estado a 204.",
+    "+Seguridad e idempotencia",
+    ":GET, HEAD y OPTIONS tienen semántica segura e idempotente. PUT y DELETE son idempotentes pero cambian estado. Eliminar dos veces puede producir respuestas distintas y mantener el mismo efecto final. POST no garantiza idempotencia. Una operación de sustitución sobre un recurso conocido se distingue de solicitar al servidor que cree otro recurso con identificador nuevo.",
+    "+Interpretación de respuestas",
+    ":El 200 informa de éxito con significado dependiente del método. En una lectura se suele recibir la representación. El 201 identifica creación y un 202 deja trabajo pendiente. Un 204 declara éxito sin contenido. Si se necesita conservar la representación anterior tras validar la caché, un 304 tiene una función diferente, porque responde a una petición condicional."
+   ]
+  ],
+  [
+   "Aplicación al sector público · ENS",
+   [
+    "!Anexo II del RD 311/2022 · Selección de medidas relacionadas con este tema. El apartado de aplicación de cada medida indica los refuerzos exigidos según la categoría o el nivel. La mera descripción de un refuerzo no lo convierte en obligatorio para todos los sistemas.",
+    "+4.4.4 Interconexión de sistemas [op.ext.4].",
+    "-Se denomina interconexión al establecimiento de enlaces con otros sistemas de información para el intercambio de información y servicios.",
+    "-– [op.ext.4.1] Todos los intercambios de información y prestación de servicios con otros sistemas deberán ser objeto de una autorización previa. Todo flujo de información estará prohibido salvo autorización expresa.",
+    "-– [op.ext.4.2] Para cada interconexión se documentará explícitamente: las características de la interfaz, los requisitos de seguridad y protección de datos y la naturaleza de la información intercambiada.",
+    "!Refuerzo R1-Coordinación de actividades.",
+    "-– [op.ext.4.r1.1] Cuando se interconecten sistemas en los que la identificación, autenticación y autorización tengan lugar en diferentes dominios de seguridad, bajo distintas responsabilidades, las medidas de seguridad locales se acompañarán de los correspondientes mecanismos y procedimientos de coordinación para la atribución y ejercicio efectivos de las responsabilidades de cada sistema.",
+    "!Aplicación de la medida.",
+    "-– Categoría BÁSICA: no aplica.",
+    "-– Categoría MEDIA: op.ext.4.",
+    "-– Categoría ALTA: op.ext.4 + R1.",
+    "+5.4.2 Protección de la confidencialidad [mp.com.2].",
+    "-– [mp.com.2.1] Se emplearán redes privadas virtuales cifradas cuando la comunicación discurra por redes fuera del propio dominio de seguridad.",
+    "!Refuerzo R1-Algoritmos y parámetros autorizados.",
+    "-– [mp.com.2.r1.1] Se emplearán algoritmos y parámetros autorizados por el CCN.",
+    "!Refuerzo R2-Dispositivos hardware.",
+    "-– [mp.com.2.r2.1] Se emplearán, dispositivos hardware en el establecimiento y utilización de la red privada virtual.",
+    "!Refuerzo R3-Productos certificados.",
+    "-– [mp.com.2.r3.1] Se usarán productos o servicios que cumplan lo establecido en [op.pl.5].",
+    "!Refuerzo R4-Cifradores.",
+    "-– [mp.com.2.r4.1] Se emplearán cifradores que cumplan con los requisitos establecidos en la guía CCN-STIC que sea de aplicación.",
+    "!Refuerzo R5-Cifrado de información especialmente sensible.",
+    "-– [mp.com.2.r5.1] Se cifrará toda la información transmitida.",
+    "!Aplicación de la medida (por confidencialidad).",
+    "-– Nivel BAJO: mp.com.2.",
+    "-– Nivel MEDIO: mp.com.2 + R1.",
+    "-– Nivel ALTO: mp.com.2 + R1 + R2+ R3.",
+    "+5.4.3 Protección de la integridad y de la autenticidad [mp.com.3].",
+    "-– [mp.com.3.1] En comunicaciones con puntos exteriores al dominio propio de seguridad, se asegurará la autenticidad del otro extremo del canal de comunicación antes de intercambiar información. (Ver [op.acc.5]).",
+    "-– [mp.com.3.2] Se prevendrán ataques activos garantizando que al ser detectados se activarán los procedimientos previstos de tratamiento del incidente. Se considerarán ataques activos:",
+    "-a) La alteración de la información en tránsito.",
+    "-b) La inyección de información espuria.",
+    "-c) El secuestro de la sesión por una tercera parte.",
+    "-– [mp.com.3.3] Se aceptará cualquier mecanismo de identificación y autenticación de los previstos en el ordenamiento jurídico y en la normativa de aplicación.",
+    "!Refuerzo R1-Redes privadas virtuales.",
+    "-– [mp.com.3.r1.1] Se emplearán redes privadas virtuales cifradas cuando la comunicación discurra por redes fuera del propio dominio de seguridad.",
+    "!Refuerzo R2-Algoritmos y parámetros autorizados.",
+    "-– [mp.com.3.r2.1] Se emplearán algoritmos y parámetros autorizados por el CCN.",
+    "!Refuerzo R3-Dispositivos hardware.",
+    "-– [mp.com.3.r3.1] Se recomienda emplear dispositivos hardware en el establecimiento y utilización de la red privada virtual.",
+    "!Refuerzo R4-Productos certificados.",
+    "-– [mp.com.3.r4.1] Se emplearán productos certificados conforme a lo establecido en [op.pl.5].",
+    "!Refuerzo R5-Cifradores.",
+    "-– [mp.com.3.r5.1] Se emplearán cifradores que cumplan con los requisitos establecidos en la guía CCN-STIC que sea de aplicación.",
+    "!Aplicación de la medida (por integridad y autenticidad).",
+    "-– Nivel BAJO: mp.com.3.",
+    "-– Nivel MEDIO: mp.com.3 + R1 + R2.",
+    "-– Nivel ALTO: mp.com.3 + R1 + R2 + R3 + R4."
+   ]
+  ]
+ ]
+}

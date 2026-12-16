@@ -1,0 +1,406 @@
+{
+ "id": "III-1",
+ "block": "III",
+ "label": "Sistemas y comunicaciones",
+ "title": "Administración de sistemas y soporte",
+ "points": [
+  "Instalación, configuración, actualizaciones y mantenimiento",
+  "GUI y consola",
+  "soporte y ciclo de incidencias"
+ ],
+ "tables": [
+  {
+   "concept": "Soporte",
+   "pairs": [
+    [
+     "Incidencia",
+     "interrupción imprevista",
+     "degradación no planificada del servicio"
+    ],
+    [
+     "Petición estándar",
+     "solicitud ordinaria de alta",
+     "petición de software del catálogo"
+    ],
+    [
+     "Problema",
+     "causa potencial de incidentes",
+     "investigación de origen recurrente"
+    ],
+    [
+     "Cambio",
+     "modificación controlada de configuración",
+     "actualización planificada de producción"
+    ],
+    [
+     "Solución temporal",
+     "alternativa provisional para recuperar actividad",
+     "medida paliativa mientras se corrige la causa"
+    ]
+   ]
+  },
+  {
+   "concept": "Priorización",
+   "pairs": [
+    [
+     "Impacto",
+     "alcance de la interrupción",
+     "cantidad y criticidad de servicios afectados"
+    ],
+    [
+     "Urgencia",
+     "demora tolerable",
+     "necesidad temporal de intervención"
+    ],
+    [
+     "Prioridad",
+     "orden de atención resultante",
+     "clasificación combinada de impacto y urgencia"
+    ],
+    [
+     "Escalado funcional",
+     "derivación a especialista",
+     "remisión por falta de conocimientos técnicos"
+    ],
+    [
+     "Escalado jerárquico",
+     "elevación a responsable de gestión",
+     "petición de decisión directiva ante bloqueo"
+    ]
+   ]
+  },
+  {
+   "concept": "Linux",
+   "pairs": [
+    [
+     "systemctl status",
+     "consultar estado de unidad",
+     "ver situación actual de un servicio systemd"
+    ],
+    [
+     "journalctl",
+     "leer el diario de systemd",
+     "filtrar registros históricos de unidades"
+    ],
+    [
+     "apt update",
+     "refrescar índices de paquetes Debian",
+     "actualizar metadatos de repositorios APT"
+    ],
+    [
+     "apt upgrade",
+     "actualizar paquetes instalados con APT",
+     "instalar versiones disponibles compatibles según APT"
+    ],
+    [
+     "uname -r",
+     "mostrar versión de lanzamiento del núcleo",
+     "consultar release del kernel activo"
+    ]
+   ]
+  },
+  {
+   "concept": "Windows",
+   "pairs": [
+    [
+     "sfc /scannow",
+     "comprobación de archivos protegidos",
+     "intento de reparación de archivos de sistema Windows"
+    ],
+    [
+     "winver",
+     "mostrar versión de Windows en diálogo",
+     "consultar compilación en Acerca de Windows"
+    ],
+    [
+     "msinfo32",
+     "abrir Información del sistema",
+     "consultar inventario gráfico de componentes del sistema"
+    ],
+    [
+     "tasklist",
+     "listar procesos desde consola Windows",
+     "obtener lista de tareas con PID en CMD"
+    ],
+    [
+     "services.msc",
+     "administrar servicios desde consola MMC",
+     "configurar gráficamente inicio de servicios"
+    ]
+   ]
+  },
+  {
+   "concept": "Mantenimiento",
+   "pairs": [
+    [
+     "Piloto",
+     "despliegue inicial limitado",
+     "ensayo con usuarios representativos"
+    ],
+    [
+     "Reversión",
+     "volver a versión previa",
+     "restablecer configuración anterior tras fallo"
+    ],
+    [
+     "Inventario",
+     "censo de equipos y versiones",
+     "registro de software instalado por activo"
+    ],
+    [
+     "Soporte remoto",
+     "asistencia autorizada a distancia",
+     "intervención técnica sin desplazamiento"
+    ],
+    [
+     "Cierre documentado",
+     "registro final de solución validada",
+     "dejar evidencia de resolución y aceptación del usuario"
+    ]
+   ]
+  }
+ ],
+ "programa": "Administración de sistemas y soporte técnico. Instalación, configuración, actualización y mantenimiento de sistemas operativos y software de base. Administración mediante herramientas gráficas y de línea de comandos. Soporte presencial y remoto. Registro, priorización, diagnóstico, resolución y escalado de incidencias y peticiones.",
+ "intro": [
+  [
+   "Administración y soporte técnico",
+   "Administrar sistemas incluye preparar, instalar, configurar, mantener y retirar equipos y software de base. El soporte recibe la incidencia o petición, identifica al solicitante y al activo, determina el alcance y conserva evidencias antes de intervenir. Una descripción útil distingue el síntoma observado de la causa supuesta.",
+   "Se registra el servicio afectado, ubicación, hora, mensaje exacto, resultado esperado, cambios recientes y alternativa disponible. Una incidencia persigue recuperar el servicio. Si el mismo síntoma reaparece se abre la investigación de problema y se vinculan los incidentes sin perder el historial de cada uno.",
+   "Una persona solicita instalar una aplicación autorizada por primera vez. Es una petición. Si la aplicación que utilizaba deja de arrancar tras una actualización, hay una incidencia que requiere restablecimiento."
+  ],
+  [
+   "Priorización y escalado",
+   "El impacto considera número de usuarios, servicios esenciales, alcance territorial y consecuencias. La urgencia depende del tiempo que puede esperarse antes de sufrir un daño significativo. La matriz de prioridad cruza ambas variables según el catálogo y los compromisos de cada organización.",
+   "Se acuerda un responsable de seguimiento, plazo de primera respuesta y frecuencia de actualización. El soporte presencial es apropiado si hay una conexión física que revisar. El remoto exige canal autorizado, comprobación de identidad y límites de sesión. Se documenta lo realizado y se cierra el acceso al finalizar.",
+   "Escalado",
+   "El funcional busca capacidad técnica especializada. El jerárquico solicita decisiones, recursos o coordinación ante un impacto relevante. Pueden coexistir.",
+   "Una avería afecta a un único puesto, pero es el único disponible para registrar solicitudes antes de un vencimiento. El impacto potencial crece aunque el número de usuarios directos sea reducido. Se busca continuidad y se moviliza soporte."
+  ],
+  [
+   "Administración de Linux",
+   "La línea de comandos permite consultar un estado de forma reproducible. Se contrasta versión, espacio, memoria, servicios y registros en el intervalo de la incidencia. Una interfaz gráfica presenta los mismos recursos con opciones dependientes de la distribución. Se registra siempre el equipo y usuario sobre los que se trabaja.",
+   "En Debian y derivados, actualizar los índices de paquetes y actualizar paquetes instalados son acciones distintas. Antes de cambiar software se revisan procedencia, dependencias, espacio libre y posibles reinicios. En sistemas con systemd se distingue que una unidad esté habilitada para el arranque de que esté actualmente activa.",
+   "Un servicio figura habilitado y fallido. Se consulta el diario de la unidad y se observa un volumen ausente al iniciar. Se corrige la dependencia, se prueba el arranque controlado y se comprueba que la aplicación lee sus datos."
+  ],
+  [
+   "Administración de Windows",
+   "Antes de instalar se validan requisitos, soporte del fabricante, licencia y compatibilidad de aplicaciones y periféricos. Se dispone de copia probada, configuración anterior y plan de recuperación. Tras instalar se comprueban controladores, actualizaciones, perfiles, protección del puesto y conectividad corporativa.",
+   "La consola de servicios permite examinar tipo de inicio, cuenta y dependencias. El Visor de eventos filtra por hora, origen, identificador y gravedad. El Administrador de tareas muestra procesos y consumo. En PowerShell, Get-Service consulta servicios y Get-Process ofrece una instantánea de procesos.",
+   "Evidencia temporal",
+   "Dos errores próximos en el tiempo pueden estar relacionados. Hay que comprobar el orden de eventos y reproducir la hipótesis antes de atribuir causalidad.",
+   "Un proceso de impresión aparece activo pero nadie imprime. Se compara impresión local y compartida, se revisa el estado físico, la cola y los errores de controlador. El estado de un proceso por sí solo no confirma la prestación completa."
+  ],
+  [
+   "Actualización y mantenimiento",
+   "El preventivo reduce probabilidad de fallos, el correctivo restaura tras una avería y el evolutivo adapta el entorno a necesidades nuevas. En los tres se conserva una línea de base con versiones, dependencias y parámetros relevantes. Los cambios se prueban primero en equipos representativos.",
+   "Una actualización se evalúa por urgencia, riesgo de incompatibilidad y exposición del servicio. Se fijan ventana, responsables, puntos de parada y criterio de reversión. Un cambio que altera datos o esquema exige comprobar que el estado anterior sigue siendo compatible con la restauración prevista.",
+   "Después del piloto se compara la tasa de incidencias con el periodo anterior. Si falla una aplicación esencial se detiene la expansión, se recupera la versión compatible y se documentan modelo, versión, registros y condiciones del fallo."
+  ],
+  [
+   "Incidencia tras una actualización",
+   "Veinte puestos reciben un nuevo controlador. Seis dejan de escanear al gestor documental. Desde la aplicación del fabricante funciona el escaneo. Los seis equipos tienen el mismo modelo y una versión antigua del conector de captura.",
+   "Se detiene el despliegue. Se identifica una combinación que funciona y se compara con otra afectada. Se ensaya en un puesto de prueba el conector admitido por el fabricante manteniendo constantes los demás componentes. Se conserva el paquete anterior para reversión y se proporciona una alternativa de registro.",
+   "Resolución y comunicación",
+   "Si la prueba funciona se valida captura simple y dúplex, envío al expediente y lectura desde otro puesto. Se despliega por lotes, se informa a las oficinas del progreso y se actualiza inventario. Si persiste el fallo se escala con datos reproducibles y documentación de las pruebas.",
+   "Se cierra con confirmación del usuario y evidencia de un documento de prueba completo. La incompatibilidad se incorpora a la matriz de versiones para futuras instalaciones."
+  ]
+ ],
+ "extras": [
+  [
+   "Preparación de una instalación",
+   "Se inventarían hardware, aplicaciones, licencias y perfiles. Se comprueba compatibilidad de firmware y controladores y se verifica una copia recuperable. Una actualización sobre la instalación existente puede conservar aplicaciones y ajustes. Una instalación limpia exige prever migración de datos y configuración. Al terminar se valida acceso, red, impresión y uso de las aplicaciones esenciales."
+  ],
+  [
+   "Contenido de un escalado",
+   "El segundo nivel necesita saber qué operación falla, desde cuándo, a quién afecta, en qué versión se reproduce y qué cambió. Se adjuntan evidencias pertinentes y resultados de pruebas, sin contraseñas ni datos ajenos. Se indican la solución temporal, el plazo comprometido y la hora prevista de la siguiente comunicación."
+  ],
+  [
+   "Inicio y estado de un servicio",
+   "En un sistema con systemd, una unidad activa funciona ahora y una habilitada está configurada para iniciarse al activarse su destino. Ambos estados son independientes. Un servicio puede estar funcionando por inicio manual y faltar tras el siguiente arranque. Se comparan estado, configuración de inicio, dependencias y registro de la unidad."
+  ],
+  [
+   "Herramienta gráfica y consola",
+   "El Administrador de tareas permite localizar un proceso con consumo alto. Get-Process ofrece una vista reutilizable desde PowerShell. Get-Service muestra el estado de los servicios y Get-WinEvent permite seleccionar sucesos por registro y fecha. Antes de atribuir una incidencia a un proceso se compara el instante del suceso con el periodo afectado."
+  ],
+  [
+   "Mantenimiento preventivo y correctivo",
+   "El preventivo programa revisiones, limpieza, actualizaciones y pruebas para reducir fallos. El correctivo actúa sobre un defecto ya observado. Un despliegue por fases comienza en un conjunto representativo de equipos. Debe contar con criterios explícitos de parada, una versión recuperable y una comprobación funcional que refleje el trabajo real de la oficina."
+  ]
+ ],
+ "case": [
+  "Alcance",
+  "Seis de veinte puestos equivalen al 30 % del lote. Falta conocer cuántos comparten modelo y conector para estimar el riesgo.",
+  "Prueba de control",
+  "Dos equipos del mismo modelo con conectores distintos permiten aislar mejor el efecto de la versión.",
+  "Retorno",
+  "Si el piloto falla, se restablece la combinación previamente validada y se verifica el flujo completo antes de reanudar el servicio."
+ ],
+ "body": [
+  [
+   "Preparar y desplegar un sistema",
+   [
+    "+Inventario de partida",
+    ":Se identifica el equipo por número de serie y código patrimonial. Se anotan procesador, memoria, firmware, almacenamiento, adaptadores, versión y edición de sistema, aplicaciones y licencias. Se identifica qué datos están en servidores, cuáles solo en el perfil local y qué configuración requiere restauración. Un cambio de disco puede afectar a certificados, perfiles, configuración de impresión y componentes de firma aunque los documentos estén sincronizados.",
+    ":El plan de instalación distingue requisitos del sistema y requisitos del servicio. Una aplicación antigua puede depender de una biblioteca concreta, arquitectura de 32 bits, permisos o controlador firmado. Antes de decidir se contrasta compatibilidad y soporte. En un puesto piloto se prueba con la identidad ordinaria que lo usará. Administrar el equipo con una cuenta privilegiada puede ocultar permisos insuficientes del usuario.",
+    "+Métodos de implantación",
+    ":La instalación limpia permite definir particiones y configuración de partida. La actualización conserva parte de la instalación anterior según la ruta admitida. Una imagen de referencia facilita homogeneidad. Debe estar preparada para generar los identificadores propios de cada equipo y excluir perfiles personales o secretos. Una instalación automatizada mediante parámetros permite variar paquetes y ajustes según el departamento.",
+    ":En Linux un repositorio proporciona paquetes, índices y metadatos de dependencias. Actualizar el índice cambia el catálogo local de versiones conocidas. Instalar actualizaciones modifica paquetes. Una actualización del núcleo puede estar instalada en disco y seguir ejecutándose la versión anterior hasta reiniciar. En Windows se distinguen sistema, componentes opcionales, controladores y aplicaciones. Cada uno puede tener calendario y mecanismo de reversión propios.",
+    "+Aceptación y retorno",
+    ":Se prueban arranque en frío, autenticación ordinaria, red, acceso a archivos y operaciones críticas. Para una oficina de registro se realiza una captura de varias hojas, firma de prueba y recuperación posterior. Se anota duración y resultado. La reversión debe incluir cambios en esquema de datos y compatibilidad de documentos creados durante la prueba. Restaurar únicamente el ejecutable anterior podría dejar datos ilegibles."
+   ]
+  ],
+  [
+   "Diagnóstico con consola y herramientas gráficas",
+   [
+    "+Linux",
+    "!uname -r~df -h~df -i~systemctl status informes.service~journalctl -u informes.service -b",
+    ":La primera consulta identifica el núcleo en uso. df -h resume capacidad de los sistemas montados y df -i permite distinguir agotamiento de inodos allí donde corresponda. Un volumen puede disponer de bytes libres y carecer de entradas para crear más archivos. systemctl muestra estado de la unidad y sucesos recientes. journalctl limita la lectura a esa unidad durante el arranque actual. El nombre informes.service es ilustrativo.",
+    ":Si se informa de espacio agotado se identifica el punto de montaje exacto de la ruta. El espacio de la raíz puede estar disponible aunque el volumen de datos esté lleno. Un archivo desprovisto de nombre puede seguir ocupando bloques mientras un proceso lo mantiene abierto. La suma de tamaños visibles puede diferir del espacio asignado. Se analiza antes de tomar medidas que afecten a información o evidencias.",
+    "+Windows",
+    "!Get-Service -Name Spooler~Get-Process -Name spoolsv~Get-WinEvent -LogName System -MaxEvents 20~Get-Volume",
+    ":Spooler identifica el servicio de cola de impresión y spoolsv el proceso habitual. El primero informa del estado lógico y el segundo de la ejecución y consumo. La lectura del registro se contrasta con la hora de la incidencia. Get-Volume muestra unidades, formato y capacidad. Estas consultas son de observación y su disponibilidad depende de los módulos y permisos del equipo.",
+    ":Un proceso activo puede estar esperando una respuesta. Un puerto disponible puede pertenecer a un servicio que falla al consultar sus datos. Por eso se complementa el estado técnico con una prueba funcional desde la red afectada. El Administrador de dispositivos se utiliza para detectar problemas de controladores. El Administrador de tareas y el Monitor de recursos permiten localizar consumos y seguir su evolución.",
+    "+CPU, memoria y entrada/salida",
+    ":Una aplicación monohilo que ocupa por completo uno de ocho procesadores lógicos puede aparecer cerca del 12,5 % global. Una lectura de memoria ocupada incluye en muchos sistemas cachés recuperables. Se buscan esperas, paginación sostenida y latencia de disco, no solo el porcentaje ocupado. Para comparar equipos se utiliza una carga semejante y una ventana temporal definida."
+   ]
+  ],
+  [
+   "Organizar la atención al usuario",
+   [
+    "+Alcance antes de actuar",
+    ":Una persona no imprime desde una aplicación. Se averigua si imprime desde otras, si el mismo documento falla en otra impresora y si otros puestos utilizan la cola. Si todos fallan en una cola se investiga el tramo compartido. Si solo falla una plantilla, se comprueban tamaño, fuentes, orientación y composición. Si un usuario falla en varios equipos mientras sus compañeros imprimen, se revisan perfil y autorización.",
+    "+Soporte presencial y remoto",
+    ":El acceso remoto se inicia por el canal autorizado, comprobando la identidad de las partes, el alcance y las condiciones de la sesión. Se pide cerrar información no relacionada. El usuario introduce sus credenciales en el mecanismo previsto. Se registra la intervención y se finaliza la conexión al concluir. Una incidencia de alimentación, cable deteriorado o ausencia total de conectividad puede requerir presencia física.",
+    "+Gestión del ticket",
+    ":La ficha contiene servicio, ubicación, usuarios afectados, inicio, frecuencia, mensaje exacto, última operación que funcionó, cambios recientes y alternativa disponible. Se distingue el impacto sobre el servicio de la urgencia temporal. Un único puesto puede ser prioritario si es la única estación habilitada para una función con vencimiento inmediato.",
+    ":El escalado funcional traslada el caso a un especialista. El jerárquico solicita capacidad de decisión o coordinación. Pueden coexistir. Para evitar repetir pruebas se indica hipótesis, evidencia, cambios realizados y resultado de cada acción. Si existe una solución temporal se explica su duración y limitaciones.",
+    "+Ejemplo de cierre",
+    ":La oficina podía imprimir texto y fallaba con documentos escaneados de más de 20 MB. El mismo lote funcionó con un controlador admitido y la misma impresora. Se validaron cinco trabajos consecutivos de tamaños distintos, se comprobó orden de páginas y la oficina confirmó la recuperación. Se registraron modelo, versión anterior y nueva. Si la causa de la incompatibilidad queda abierta, se mantiene vinculada al registro de problema."
+   ]
+  ],
+  [
+   "Registrar y resolver una degradación",
+   [
+    "+Escenario de apertura lenta",
+    ":Tras una actualización, seis personas indican que la primera apertura del gestor tarda cuarenta segundos. La segunda tarda tres. Se mide el tiempo desde el inicio de sesión hasta disponibilidad de red, el lanzamiento de la aplicación y la primera consulta. Se comparan un perfil afectado, otro de control y un equipo sin la actualización. Se mantiene la misma operación para que las diferencias se puedan atribuir.",
+    ":Si la demora solo aparece al comienzo de sesión y coincide con un recurso que tarda en estar disponible, se revisan dependencias y políticas de montaje. Si se repite al consultar cualquier expediente de una oficina, se estudia el acceso remoto a datos. Una mejora al repetir puede deberse a caché, al establecimiento de conexiones o a inicialización. No basta para descartar una incidencia real.",
+    "+Unidad de prueba",
+    ":Se registra una línea base de cinco inicios comparables y la dispersión de los tiempos. Se modifica un único componente en el piloto, se conserva su valor inicial y se repite la medición después de reiniciar. Si la mejora requiere desactivar una medida de protección se busca una solución compatible antes de extenderla. El cierre incluye la combinación exacta de versiones y un criterio de reapertura.",
+    "+Escalado reproducible",
+    ":El equipo de plataforma necesita fecha, zona horaria, versión de cliente, tipo de dispositivo, paso que tarda, resultado esperado y demora observada. El equipo de aplicación necesita además referencia de operación y fase en que se detiene. La comunicación a la oficina se centra en el alcance, la alternativa disponible y el próximo momento de actualización. Cada destinatario recibe los datos útiles para su función."
+   ]
+  ],
+  [
+   "Órdenes y programación del mantenimiento",
+   [
+    "+Linux",
+    ":ps muestra una instantánea de procesos. ps -ef utiliza una selección amplia con formato completo. top actualiza la vista periódicamente. tail muestra las últimas líneas de un fichero y tail -f sigue las nuevas entradas. Cuando el registro se rota por nombre puede interesar tail -F en GNU. Para un servicio gestionado mediante systemd se pueden leer sus mensajes con journalctl -u y seguir la salida con -f.",
+    "+Cron de cinco campos",
+    ":Los campos indican minuto, hora, día del mes, mes y día de la semana. El asterisco acepta cualquier valor de su posición. La expresión 30 6 * * * representa las 06:30 de cada día. En 0 8 * * 1-5 se seleccionan las 08:00 de lunes a viernes en la convención habitual. Un paso */15 en el campo de minutos indica los minutos 0, 15, 30 y 45. Se verifica la zona horaria del servicio y el entorno de ejecución.",
+    "+Windows",
+    ":net start sin indicar nombre enumera servicios iniciados. Con el nombre de servicio solicita su inicio, sujeto a permisos. Get-Service permite consultar estados desde PowerShell. Para distinguir un servicio parado de un problema del proceso se comparan dependencias y sucesos. sfc /scannow comprueba los archivos protegidos del sistema e intenta reparar los dañados. No restaura documentos personales ni la base de datos de una aplicación."
+   ]
+  ],
+  [
+   "Aplicación al sector público · ENS",
+   [
+    "!Anexo II del RD 311/2022 · Selección de medidas relacionadas con este tema. El apartado de aplicación de cada medida indica los refuerzos exigidos según la categoría o el nivel. La mera descripción de un refuerzo no lo convierte en obligatorio para todos los sistemas.",
+    "+4.3.2 Configuración de seguridad [op.exp.2].",
+    "-Se configurarán los equipos previamente a su entrada en operación, de forma que:",
+    "-– [op.exp.2.1] Se retiren cuentas y contraseñas estándar.",
+    "-– [op.exp.2.2] Se aplicará la regla de «mínima funcionalidad», es decir:",
+    "-a) El sistema debe proporcionar la funcionalidad mínima imprescindible para que la organización alcance sus objetivos.",
+    "-b) No proporcionará funciones injustificadas (de operación, administración o auditoría) al objeto de reducir al mínimo su perímetro de exposición, eliminándose o desactivándose aquellas funciones que sean innecesarias o inadecuadas al fin que se persigue.",
+    "-– [op.exp.2.3] Se aplicará la regla de «seguridad por defecto», es decir:",
+    "-a) Las medidas de seguridad serán respetuosas con el usuario y protegerán a éste, salvo que se exponga conscientemente a un riesgo.",
+    "-b) Para reducir la seguridad, el usuario tendrá que realizar acciones conscientes.",
+    "-c) El uso natural, en los casos que el usuario no ha consultado el manual, será un uso seguro.",
+    "-– [op.exp.2.4] Las máquinas virtuales estarán configuradas y gestionadas de un modo seguro. La gestión del parcheado, cuentas de usuarios, software antivirus, etc. se realizará como si se tratara de máquinas físicas, incluyendo la máquina anfitriona.",
+    "!Aplicación de la medida.",
+    "-– Categoría BÁSICA: op.exp.2.",
+    "-– Categoría MEDIA: op.exp.2.",
+    "-– Categoría ALTA: op.exp.2.",
+    "+4.3.3 Gestión de la configuración de seguridad [op.exp.3].",
+    "-Se gestionará de forma continua la configuración de los componentes del sistema, de forma que:",
+    "-– [op.exp.3.1] Se mantenga en todo momento la regla de \"funcionalidad mínima\" ([op.exp.2]).",
+    "-– [op.exp.3.2] Se mantenga en todo momento la regla de \"mínimo privilegio\" ([op.exp.2]).",
+    "-– [op.exp.3.3] El sistema se adapte a las nuevas necesidades, previamente autorizadas. (Ver [op.acc.4]).",
+    "-– [op.exp.3.4] El sistema reaccione a vulnerabilidades notificadas. (Ver [op.exp.4]).",
+    "-– [op.exp.3.5] El sistema reaccione a incidentes. (Ver [op.exp.7]).",
+    "-– [op.exp.3.6] La configuración de seguridad solamente podrá editarse por personal debidamente autorizado.",
+    "!Refuerzo R1-Mantenimiento regular de la configuración.",
+    "-– [op.exp.3.r1.1] Existirán configuraciones hardware/software, autorizadas y mantenidas regularmente, para los servidores, elementos de red y estaciones de trabajo.",
+    "-– [op.exp.3.r1.2] Se verificará periódicamente la configuración hardware/software del sistema para asegurar que no se han introducido ni instalado elementos no autorizados.",
+    "-– [op.exp.3.r1.3] Se mantendrá una lista de servicios autorizados para servidores y estaciones de trabajo.",
+    "!Refuerzo R2-Responsabilidad de la configuración.",
+    "-– [op.exp.3.r2.1] La configuración de seguridad del sistema operativo y aplicaciones, tanto de estaciones y servidores como de la electrónica de red del sistema, será responsabilidad de un número muy limitado de administradores del sistema.",
+    "!Refuerzo R3-Copias de seguridad.",
+    "-– [op.exp.3.r3.1] Se realizarán copias de seguridad de la configuración del sistema de forma que sea posible reconstruirlo en parte o en su totalidad tras un incidente.",
+    "!Refuerzo R4-Aplicación de la configuración.",
+    "-– [op.exp.3.r4.1] La configuración de seguridad del sistema operativo y de las aplicaciones se mantendrá actualizada a través de una aplicación o procedimiento manual que permita la instalación de las correspondientes modificaciones de versión y actualizaciones de seguridad oportunas.",
+    "!Refuerzo R5-Control del estado de seguridad de la Configuración.",
+    "-– [op.exp.3.r5.1] Se dispondrá de herramientas que permitan conocer de forma periódica el estado de seguridad de la configuración de los dispositivos de red y, en el caso de que resulte deficiente, permitir su corrección.",
+    "!Aplicación de la medida.",
+    "-– Categoría BÁSICA: op.exp.3.",
+    "-– Categoría MEDIA: op.exp.3 + R1.",
+    "-– Categoría ALTA: op.exp.3 + R1 + R2 + R3.",
+    "+4.3.4 Mantenimiento y actualizaciones de seguridad [op.exp.4].",
+    "-Para mantener el equipamiento físico y lógico que constituye el sistema, se aplicará lo siguiente:",
+    "-– [op.exp.4.1] Se atenderá a las especificaciones de los fabricantes en lo relativo a instalación y mantenimiento de los sistemas, lo que incluirá un seguimiento continuo de los anuncios de defectos.",
+    "-– [op.exp.4.2] Se dispondrá de un procedimiento para analizar, priorizar y determinar cuándo aplicar las actualizaciones de seguridad, parches, mejoras y nuevas versiones. La priorización tendrá en cuenta la variación del riesgo en función de la implantación o no de la actualización.",
+    "-– [op.exp.4.3] El mantenimiento solo podrá realizarse por personal debidamente autorizado.",
+    "!Refuerzo R1-Pruebas en preproducción.",
+    "-[op.exp.4.r1.1] Antes de poner en producción una nueva versión o una versión parcheada, se comprobará en un entorno de prueba controlado y consistente en configuración al entorno de producción, que la nueva instalación funciona correctamente y no disminuye la eficacia de las funciones necesarias para el trabajo diario.",
+    "!Refuerzo R2-Prevención de fallos.",
+    "-[op.exp.4.r2.1] Antes de la aplicación de las configuraciones, parches y actualizaciones de seguridad se preverá un mecanismo para revertirlos en caso de aparición de efectos adversos.",
+    "!Refuerzo R3-Actualizaciones y pruebas periódicas.",
+    "-[op.exp.4.r3.1] Se deberá comprobar de forma periódica la integridad del firmware utilizado en los dispositivos hardware del sistema (infraestructura de red, BIOS, etc.). La periodicidad de estas comprobaciones seguirá las recomendaciones de la Guía CCN-STIC que sea de aplicación.",
+    "!Refuerzo R4 - Monitorización continua.",
+    "-[op.exp.4.r4.1] Se desplegará a nivel de sistema una estrategia de monitorización continua de amenazas y vulnerabilidades. Esta estrategia detallará:",
+    "-1. Los indicadores críticos de seguridad a emplear.",
+    "-2. La política de aplicación de parches de seguridad de los componentes software relacionados en las listas de [op.exp.1.r4], [op.ext.3.r3] y [mp.sw.1.r5]).",
+    "-3. Los criterios de revisión regular y excepcional de las amenazas sobre el sistema.",
+    "!Aplicación de la medida.",
+    "-– Categoría BÁSICA: op.exp.4.",
+    "-– Categoría MEDIA: op.exp.4 + R1.",
+    "-– Categoría ALTA: op.exp.4 + R1 + R2.",
+    "+4.3.5 Gestión de cambios [op.exp.5].",
+    "-Se mantendrá un control continuo de los cambios realizados en el sistema, de forma que:",
+    "-– [op.exp.5.1] Los cambios se planificarán para reducir el impacto sobre la prestación de los servicios afectados. Para ello, todas las peticiones de cambio se registrarán asignando un número de referencia que permita su seguimiento, de forma equivalente al registro de los incidentes.",
+    "-– [op.exp.5.2] La información a registrar para cada petición de cambio será suficiente para que quien deba autorizarlos no tenga dudas al respecto y permita gestionarlo hasta su desestimación o implementación.",
+    "-– [op.exp.5.3] Las pruebas de preproducción, siempre que sea posible realizarlas, se efectuarán en equipos equivalentes a los de producción, al menos en los aspectos específicos del cambio.",
+    "-– [op.exp.5.4] Mediante un análisis de riesgos se determinará si los cambios son relevantes para la seguridad del sistema. Aquellos cambios que impliquen un riesgo de nivel ALTO deberán ser aprobados, explícitamente, de forma previa a su implantación, por el Responsable de la Seguridad.",
+    "-– [op.exp.5.5] Una vez implementado el cambio, se realizarán las pruebas de aceptación convenientes. Si son positivas, se actualizará la documentación de configuración (diagramas de red, manuales, el inventario, etc.), siempre que proceda.",
+    "!Refuerzo R1-Prevención de fallos.",
+    "-– [op.exp.5.r1.1] Antes de la aplicación de los cambios, se deberá tener en cuenta la posibilidad de revertirlos en caso de la aparición de efectos adversos.",
+    "-– [op.exp.5.r1.2] Todos los fallos en el software y hardware deberán ser comunicados al responsable designado en la organización de la seguridad.",
+    "-– [op.exp.5.r1.3] Todos los cambios en el sistema deberán documentarse, incluyendo una valoración del impacto que dicho cambio supone en la seguridad del sistema.",
+    "!Aplicación de la medida.",
+    "-– Categoría BÁSICA: no aplica.",
+    "-– Categoría MEDIA: op.exp.5.",
+    "-– Categoría ALTA: op.exp.5+ R1.",
+    "+4.3.6 Protección frente a código dañino [op.exp.6].",
+    "-– [op.exp.6.1] Se dispondrá de mecanismos de prevención y reacción frente a código dañino, incluyendo el correspondiente mantenimiento de acuerdo a las recomendaciones del fabricante.",
+    "-– [op.exp.6.2] Se instalará software de protección frente a código dañino en todos los equipos: puestos de usuario, servidores y elementos perimetrales.",
+    "-– [op.exp.6.3] Todo fichero procedente de fuentes externas será analizado antes de trabajar con él.",
+    "-– [op.exp.6.4] Las bases de datos de detección de código dañino permanecerán permanentemente actualizadas.",
+    "-– [op.exp.6.5] El software de detección de código dañino instalado en los puestos de usuario deberá estar configurado de forma adecuada e implementará protección en tiempo real de acuerdo a las recomendaciones del fabricante.",
+    "!Refuerzo R1-Escaneo periódico.",
+    "-– [op.exp.6.r1.1] Todo el sistema se escaneará regularmente para detectar código dañino.",
+    "!Refuerzo R2-Revisión preventiva del sistema.",
+    "-– [op.exp.6.r2.1] Las funciones críticas se analizarán al arrancar el sistema en prevención de modificaciones no autorizadas.",
+    "!Refuerzo R3 - Lista blanca.",
+    "-– [op.exp.6.r3.1] Solamente se podrán ejecutar aquellas aplicaciones previamente autorizadas. Se implementará una lista blanca para impedir la ejecución de aplicaciones no autorizadas.",
+    "!Refuerzo R4-Capacidad de respuesta en caso de incidente.",
+    "-– [op.exp.6.r4.1] Se emplearán herramientas de seguridad orientadas a detectar, investigar y resolver actividades sospechosas en puestos de usuario y servidores (EDR - Endpoint Detection and Response).",
+    "!Refuerzo R5-Configuración de la herramienta de detección de código dañino.",
+    "-– [op.exp.6.r5.1] El software de detección de código dañino permitirá realizar configuraciones avanzadas y revisar el sistema en el arranque y cada vez que se conecte un dispositivo extraíble.",
+    "-– [op.exp.6.r5.2] El software de detección de código dañino instalado en servidores y elementos perimetrales deberá estar configurado de forma adecuada e implementará protección en tiempo real de acuerdo a las recomendaciones del fabricante.",
+    "!Aplicación de la medida.",
+    "-– Categoría BÁSICA: op.exp.6.",
+    "-– Categoría MEDIA: op.exp.6+ R1 + R2.",
+    "-– Categoría ALTA: op.exp.6+ R1 + R2 + R3 + R4."
+   ]
+  ]
+ ]
+}

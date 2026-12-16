@@ -109,3 +109,23 @@ legend{font-size:1.25rem;font-weight:720;line-height:1.28;margin:10px 0 13px}
 @media(max-width:1000px){.hero-art{opacity:.57}.layout{grid-template-columns:194px minmax(0,1fr)}.sidebar{padding-inline:11px}.row .count{font-size:.75rem}}
 @media(max-width:760px){.layout{display:block}.sidebar{height:auto;position:static;padding:13px 15px}.brand{margin:0 0 10px}.sidebar-foot{display:none}nav{display:flex;flex-wrap:wrap;gap:2px}nav a{padding:6px 8px;font-size:.78rem;gap:4px}nav a span{font-size:.92rem;width:14px}.topbar{height:43px}.hero-art{opacity:.25;width:61%}main{padding-top:19px}.columns{grid-template-columns:1fr}}
 @media(max-width:490px){.metrics,.shortcuts,.case-grid{grid-template-columns:1fr;gap:9px}.metric{grid-template-columns:1fr auto;align-items:center}.metric small{grid-column:1/-1}.hero{padding:23px}.hero .eyebrow{font-size:.63rem}.row{grid-template-columns:auto 1fr auto;gap:7px}.row .count{grid-column:2}.row .arrow{grid-column:3;grid-row:1}.row meter{grid-column:2}.topbar{font-size:.73rem}}
+
+/* Cuadernillos de examen */
+.tai-panel{border-top:3px solid var(--blue);margin:18px 0}
+.tai-panel h2{margin-top:5px}
+.tai-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;margin:17px 0}
+.tai-controls label{font-size:.87rem;font-weight:650;min-width:0}
+.tai-controls select{display:block;width:100%;margin-top:4px;font-weight:400;text-overflow:ellipsis}
+.tai-checks{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.92rem}
+.tai-checks input{accent-color:var(--blue)}
+#tai-count{font-size:.9rem;color:var(--muted)}
+.tai-text{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0;max-width:100%;tab-size:4}
+.tai-text code{font: .94em/1.5 Consolas,monospace;background:#eff4fc;border-radius:4px;padding:.05em .18em;color:#173258}
+.tai-code{display:block;padding:12px!important;margin:6px 0;white-space:pre-wrap;font-size:.92rem!important}
+.tai-context{background:#f2f6fc;margin:14px 0;padding:12px 14px;border-radius:8px}
+.tai-context>div{margin-top:14px;font-size:.96rem}
+.tai-context img{display:block;max-width:100%;height:auto;margin:8px auto}
+.correction details,.correction .source{margin-top:12px}
+.correction,.session .panel{min-width:0;overflow-wrap:anywhere}
+.question-grid{max-height:52vh;overflow:auto;padding:3px}
+@media(max-width:600px){.tai-controls{grid-template-columns:1fr}.tai-context{padding:10px}.session legend{font-size:1.04rem}.answer{gap:6px;padding:8px}.session .panel{padding:14px}}

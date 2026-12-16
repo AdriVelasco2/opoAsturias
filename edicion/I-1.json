@@ -1,0 +1,380 @@
+{
+ "id": "I-1",
+ "block": "I",
+ "label": "Tecnología básica",
+ "title": "Informática básica y puesto digital",
+ "points": [
+  "Arquitectura de equipos",
+  "periféricos y conectividad",
+  "controladores e inventario",
+  "entorno Microsoft 365"
+ ],
+ "tables": [
+  {
+   "concept": "Arquitectura",
+   "pairs": [
+    [
+     "CPU",
+     "Procesador de propósito general. Ejecuta instrucciones y coordina operaciones.",
+     "Una frecuencia mayor solo implica más ciclos por segundo."
+    ],
+    [
+     "RAM",
+     "Memoria principal volátil. Contiene páginas de los procesos activos.",
+     "La presión sobre la memoria puede aumentar la paginación."
+    ],
+    [
+     "SSD",
+     "Almacenamiento persistente basado habitualmente en memoria flash.",
+     "Conserva archivos al apagar. El protocolo puede ser NVMe."
+    ],
+    [
+     "GPU",
+     "Unidades paralelas orientadas a operaciones repetidas sobre muchos datos.",
+     "Acelera gráficos y ciertos cálculos con paralelismo de datos."
+    ],
+    [
+     "Placa base",
+     "Integra zócalos, ranuras y vías de comunicación.",
+     "Condiciona modelos de CPU, memoria y expansión."
+    ]
+   ]
+  },
+  {
+   "concept": "Periféricos",
+   "pairs": [
+    [
+     "Escáner",
+     "Entrada de imágenes a partir de originales físicos.",
+     "El OCR posterior añade texto buscable a la captura."
+    ],
+    [
+     "Micrófono",
+     "Entrada de audio. Convierte presión acústica en señal.",
+     "La ganancia influye en el nivel. La cancelación de eco trata la realimentación."
+    ],
+    [
+     "Webcam",
+     "Entrada de secuencias de imagen para vídeo en directo.",
+     "Resolución espacial y fotogramas por segundo son independientes."
+    ],
+    [
+     "Impresora",
+     "Salida sobre soporte físico.",
+     "Una impresora multifunción también puede ser entrada si incorpora escáner."
+    ],
+    [
+     "Monitor",
+     "Salida visual con una matriz de píxeles.",
+     "Una pantalla táctil añade un dispositivo de entrada."
+    ]
+   ]
+  },
+  {
+   "concept": "Interfaces",
+   "pairs": [
+    [
+     "HDMI",
+     "transmisión audiovisual digital habitual en televisores",
+     "conector de vídeo tipo A de 19 contactos"
+    ],
+    [
+     "USB-C",
+     "conector USB reversible",
+     "formato de conector que por sí solo no garantiza vídeo"
+    ],
+    [
+     "RJ45 de Ethernet",
+     "conexión habitual de red por par trenzado",
+     "conector modular de ocho posiciones usado en LAN"
+    ],
+    [
+     "SATA",
+     "interfaz serie habitual de discos internos de 2,5 pulgadas",
+     "conexión de datos de una unidad SATA III"
+    ],
+    [
+     "PCI Express",
+     "bus de expansión por carriles",
+     "ranura x16 habitual de tarjetas gráficas"
+    ]
+   ]
+  },
+  {
+   "concept": "Microsoft 365",
+   "pairs": [
+    [
+     "Excel",
+     "libro de hojas de cálculo",
+     "tablas dinámicas de una hoja"
+    ],
+    [
+     "Word",
+     "edición de archivos DOCX",
+     "combinación de correspondencia en documentos"
+    ],
+    [
+     "PowerPoint",
+     "presentaciones PPTX",
+     "diseño de diapositivas"
+    ],
+    [
+     "Teams",
+     "reuniones y canales de equipo",
+     "chat integrado en espacios de equipo"
+    ],
+    [
+     "OneDrive",
+     "espacio personal de archivos en la nube Microsoft",
+     "sincronización de archivos personales de trabajo"
+    ]
+   ]
+  },
+  {
+   "concept": "Inventario",
+   "pairs": [
+    [
+     "Número de serie",
+     "identificador físico de fabricante",
+     "referencia individual para garantía"
+    ],
+    [
+     "Etiqueta patrimonial",
+     "código interno del activo",
+     "identificador asignado por inventario corporativo"
+    ],
+    [
+     "Versión del controlador",
+     "revisión del software de comunicación con un dispositivo",
+     "dato para comparar controladores instalados"
+    ],
+    [
+     "Firmware",
+     "software integrado en el dispositivo",
+     "código residente que gobierna el periférico"
+    ],
+    [
+     "Ubicación",
+     "sede física asignada",
+     "dato de inventario que cambia al trasladar un equipo de despacho"
+    ]
+   ]
+  }
+ ],
+ "programa": "Informática básica, puesto de trabajo digital y entorno Microsoft 365. Arquitectura de ordenadores: procesador, memoria, almacenamiento y componentes internos. Periféricos de impresión, visualización, digitalización y videoconferencia. Conectividad, controladores e inventario de equipos.",
+ "intro": [
+  [
+   "Arquitectura del puesto digital",
+   "Al abrir una hoja de cálculo, el sistema lee el fichero del almacenamiento, coloca en memoria las páginas necesarias y entrega tiempo de procesador a la aplicación. La unidad de control busca y decodifica instrucciones. La unidad aritmético-lógica opera sobre datos y los registros guardan operandos y resultados inmediatos.",
+   "La caché mantiene copias de datos cercanos al procesador. Los niveles L1, L2 y L3 equilibran capacidad y latencia. Un núcleo ejecuta instrucciones, un hilo lógico representa un contexto de ejecución y la frecuencia mide ciclos por segundo. El rendimiento también depende de instrucciones por ciclo, paralelismo, memoria y entrada/salida.",
+   "Un equipo con CPU al 20 %, memoria casi llena y paginación sostenida puede mejorar al reducir aplicaciones residentes o ampliar RAM. Se comprueba antes y después con la misma carga y se evita atribuir toda lentitud al procesador."
+  ],
+  [
+   "Periféricos y calidad de captura",
+   "La resolución de pantalla indica píxeles horizontales y verticales. La frecuencia de refresco expresa actualizaciones por segundo. El escalado modifica el tamaño aparente. En digitalización los puntos por pulgada determinan las muestras obtenidas de cada dimensión física y la profundidad de color determina bits por píxel.",
+   "La impresión láser utiliza tóner y un proceso electrofotográfico. La inyección deposita tinta. En un equipo compartido se revisan controlador, cola, estado físico y consumibles. Un alimentador automático facilita lotes y el dúplex permite trabajar con ambas caras. En videoconferencia se comprueban dispositivos seleccionados, permisos de aplicación y prueba de retorno de audio.",
+   "OCR",
+   "Reconocimiento óptico de caracteres. Convierte la imagen de un texto en contenido buscable. Los nombres, cifras e identificadores requieren verificación.",
+   "Una imagen de 2.000 por 3.000 píxeles con color de 24 bits ocupa 18.000.000 bytes sin compresión ni cabeceras. Duplicar la resolución lineal multiplica aproximadamente por cuatro el número de píxeles."
+  ],
+  [
+   "Almacenamiento e interfaces",
+   "Un disco magnético debe posicionar el cabezal y esperar el giro. Una unidad de estado sólido utiliza memoria no volátil y reduce esas esperas. En accesos aleatorios importan latencia y operaciones por segundo. En una copia grande interesa el caudal sostenido de extremo a extremo.",
+   "Hay que separar forma física, bus y protocolo. M.2 define un formato y conexiones posibles. Una unidad M.2 puede utilizar SATA o PCIe según el modelo y la placa. NVMe es un protocolo orientado a almacenamiento no volátil que habitualmente funciona sobre PCIe. En USB se verifican equipo, puerto, cable, alimentación y modos de vídeo admitidos.",
+   "Un puerto de 5 Gbit/s tiene un máximo aritmético de 625 MB/s antes de sobrecargas. Si el disco origen entrega 110 MB/s, sustituir únicamente el cable por otro más rápido no supera ese límite."
+  ],
+  [
+   "Trabajo compartido en Microsoft 365",
+   "La ubicación del archivo determina su gobierno. OneDrive permite trabajar con archivos de la cuenta individual y compartirlos. Para documentos de continuidad departamental interesa una biblioteca de SharePoint con propietarios de equipo, permisos revisables e historial de versiones. Teams integra conversación, reuniones y acceso a archivos.",
+   "Los archivos habituales de un canal se guardan en SharePoint. Los compartidos directamente desde un chat suelen quedar en el OneDrive de quien los aporta. La coautoría requiere formato y aplicaciones compatibles. Antes de remitir un vínculo se comprueba quién puede abrirlo, si permite editar y si el destinatario necesita descargar.",
+   "Sincronización",
+   "Mantiene cambios entre ubicaciones. Una eliminación puede propagarse. El historial, la retención y las copias recuperables atienden a necesidades distintas.",
+   "Si un informe debe quedar disponible tras una baja, se traslada a la biblioteca del equipo, se actualizan enlaces y se valida la lectura desde una cuenta del grupo antes de cerrar la anterior."
+  ],
+  [
+   "Controladores e inventario",
+   "El firmware inicia componentes y ofrece servicios de bajo nivel. El controlador traduce las operaciones del sistema al dispositivo. Tras detectar un periférico se identifica el modelo y se elige un controlador compatible con arquitectura y versión del sistema, obtenido del canal autorizado.",
+   "El inventario relaciona activo, sede, usuario o unidad, modelo, serie, CPU, RAM, almacenamiento, sistema, versiones, garantía y estado. Se actualiza tras altas, reasignaciones, reparaciones y retirada. Los identificadores se contrastan con el equipo físico antes de modificar el registro.",
+   "Si falla una impresora tras una actualización, se registra la versión anterior, se compara con otro equipo equivalente y se ensaya la versión admitida en un puesto piloto. Se confirma impresión de prueba y de un documento de la aplicación afectada."
+  ],
+  [
+   "Renovación de un puesto de registro",
+   "La oficina necesita digitalizar lotes a doble cara, consultar expedientes y mantener videollamadas. El equipo se bloquea al abrir varios documentos y el escáner pierde páginas. Se parte de una medición en un lote de prueba numerado, con datos ficticios.",
+   "Se anota uso de memoria, disco y CPU durante la carga. Se compara escaneo desde la utilidad del fabricante y desde el gestor documental. Si la primera conserva todas las páginas y el gestor no, se revisan integración, formato y límites de tamaño antes de sustituir el alimentador.",
+   "Implantación",
+   "Se instala un puesto piloto con RAM suficiente para la carga observada, almacenamiento de estado sólido, puertos compatibles y controlador validado. Se configura la biblioteca compartida, se prueban permisos y se comprueba que la cámara y el micrófono funcionan simultáneamente.",
+   "La aceptación exige conservar ambas caras en orden, obtener texto legible, abrir el expediente desde otro puesto autorizado y verificar los tiempos acordados. Se documentan configuración, incidencias y cambios de inventario."
+  ]
+ ],
+ "extras": [
+  [
+   "Frecuencia, núcleos y memoria caché",
+   "La frecuencia mide ciclos por segundo. El trabajo conseguido en cada ciclo depende de la arquitectura y de la espera de datos. Una caché próxima al procesador reduce accesos a RAM al reutilizar datos. Varios núcleos pueden ejecutar tareas simultáneas, pero el tiempo de una fase estrictamente secuencial limita la mejora global."
+  ],
+  [
+   "Tamaño de una digitalización",
+   "Una cara de 8 × 10 pulgadas a 300 puntos por pulgada produce 2.400 × 3.000 píxeles. En escala de grises de 8 bits ocupa unos 7,2 MB sin comprimir. En RGB de 24 bits ocupa unos 21,6 MB. Duplicar la resolución en ambos ejes cuadruplica el número de píxeles, con impacto en memoria, tiempo de envío y archivo."
+  ],
+  [
+   "Velocidad de transferencia",
+   "La tasa de enlace suele expresarse en bits por segundo y los ficheros en bytes. Un enlace de 1 Gbit/s transportaría como máximo teórico 125 MB/s. Enviar 500 MB requeriría al menos cuatro segundos. El tiempo real añade cabeceras, esperas, procesamiento y posibles límites de lectura o escritura del almacenamiento."
+  ],
+  [
+   "Propiedad y permisos de archivos",
+   "Un documento personal de trabajo puede partir de OneDrive. Para la documentación que debe sobrevivir al traslado del empleado se elige una biblioteca de equipo en SharePoint. Los canales de Teams utilizan almacenamiento de SharePoint. Se revisan los permisos efectivos del archivo y los enlaces compartidos, además de la pertenencia al equipo."
+  ],
+  [
+   "Capas del diagnóstico",
+   "Si el sistema no detecta el dispositivo, se comprueban alimentación, cable y puerto. Si lo enumera pero muestra error, se contrasta su identificador de hardware con el paquete instalado. Si la utilidad del fabricante funciona, se pasa a la aplicación y al perfil de usuario. Tras cada cambio se repite la misma operación para atribuir el resultado."
+  ]
+ ],
+ "case": [
+  "Captura",
+  "Con 25 hojas impresas por ambas caras se esperan 50 imágenes. Numerarlas permite localizar omisiones o inversiones.",
+  "Capacidad",
+  "Una imagen de 2 MB por cara da un lote de unos 100 MB. Se comprueban por separado tiempo de captura y tiempo de envío.",
+  "Integración",
+  "Si un lote pequeño se registra y el grande falla al final, se contrastan tamaño admitido y tiempo de espera del servicio."
+ ],
+ "body": [
+  [
+   "Del programa al hardware",
+   [
+    "+Instrucciones y datos",
+    ":Al abrir un fichero, sus bytes pasan desde almacenamiento a memoria principal. El procesador ejecuta instrucciones que el sistema operativo ha cargado en el espacio del proceso. Un contador de programa señala la instrucción que debe obtenerse. La unidad de control la decodifica, selecciona operandos y dirige la operación. La unidad aritmético-lógica realiza operaciones como sumas y comparaciones. Los registros conservan operandos y resultados inmediatos. Un salto puede cambiar la dirección de la instrucción siguiente.",
+    ":La segmentación permite solapar etapas de instrucciones diferentes. Aumenta la cantidad de trabajo terminado por unidad de tiempo cuando hay tareas independientes. Si una instrucción necesita un resultado anterior que aún no está disponible, puede aparecer una espera. Una predicción de salto equivocada obliga a descartar trabajo especulativo. La frecuencia por sí sola resulta insuficiente para comparar equipos de arquitecturas diferentes.",
+    "+Paralelismo real",
+    ":Un núcleo dispone de recursos de ejecución. El multihilo simultáneo expone varios procesadores lógicos que comparten parte de esos recursos. Dos hilos lógicos sobre un núcleo no equivalen a dos núcleos completos. La GPU dispone de muchas unidades para aplicar operaciones semejantes a grandes conjuntos de datos. Se aprovecha en composición de imagen, vídeo y ciertos cálculos paralelos.",
+    ":Si digitalizar tarda 20 segundos por una limitación mecánica y tratar las imágenes otros 80, cuadruplicar la velocidad de tratamiento reduce la segunda parte a 20. El total pasa de 100 a 40 segundos. La mejora global es 100/40 = 2,5. Si el escáner y el procesamiento pudieran solaparse entre lotes, habría que medir también el ritmo sostenido.",
+    "+Jerarquía de memoria",
+    ":Los registros están junto a la ejecución. Las cachés L1, L2 y, cuando existe, L3 guardan bloques reutilizables. La localidad temporal explica por qué sirve conservar un dato recién utilizado. La localidad espacial explica la utilidad de traer posiciones vecinas. Recorrer un vector en orden suele aprovechar mejor las líneas de caché que saltar entre posiciones dispersas.",
+    ":La RAM de trabajo habitual es volátil. La memoria flash conserva contenido sin energía. La memoria virtual separa direcciones lógicas y físicas, permite protección y puede recurrir al almacenamiento secundario. Si la actividad se frena al abrir varias aplicaciones y aumenta la paginación, se compara memoria comprometida y disponible antes de atribuir el fallo a la CPU."
+   ]
+  ],
+  [
+   "Almacenamiento, conexiones y periféricos",
+   [
+    "+Del conector al rendimiento",
+    ":Un HDD conserva datos en superficies magnéticas giratorias. La búsqueda mecánica y la rotación penalizan accesos aleatorios. Un SSD emplea memoria flash y un controlador que reparte escrituras, gestiona bloques y corrige errores. En una copia grande interesa la tasa secuencial. Al iniciar aplicaciones importan también la latencia y las operaciones pequeñas por segundo.",
+    ":SATA es una interfaz de almacenamiento. PCI Express conecta dispositivos mediante carriles. NVMe define cómo enviar órdenes a almacenamiento no volátil, habitualmente a través de PCIe en un puesto. M.2 describe un formato físico. Para sustituir una unidad M.2 hay que comprobar longitud, llave, protocolos admitidos por la ranura, soporte de arranque y capacidad de disipación.",
+    ":USB-C describe la forma del conector. Datos, entrega de energía y salida de vídeo dependen de capacidades del puerto, cable, base y periférico. Un portátil puede cargar a través de una base y no emitir vídeo por ese enlace. Se comprueba la salida directa y después se añaden los componentes uno a uno. La potencia se calcula multiplicando voltaje por intensidad. Una alimentación negociada a 20 V y 3 A entrega hasta 60 W.",
+    "+Impresión y digitalización",
+    ":Un trabajo pasa de la aplicación al sistema de impresión, al controlador y a una cola antes de llegar al dispositivo. La cola desacopla generación y salida física. Si una página de prueba local de la impresora sale bien, se ha demostrado el funcionamiento básico del mecanismo. Una prueba desde el sistema operativo añade controlador y comunicación. Imprimir el mismo documento desde otra aplicación ayuda a separar errores de formato de problemas globales.",
+    ":Para escanear documentos de varias páginas se comprueban separación de hojas, orientación, dúplex, recorte, legibilidad de sellos y tamaño final. La compresión con pérdida puede degradar caracteres finos. OCR añade texto reconocible para búsquedas. El original visual debe conservarse cuando sea necesario porque el reconocimiento puede confundir un cero y una letra O.",
+    "+Pantalla y videoconferencia",
+    ":Una imagen de 1.920 × 1.080 tiene 2.073.600 píxeles. Con cuatro bytes por píxel, un búfer ocupa 8.294.400 bytes. Aumentar a 3.840 × 2.160 multiplica por cuatro esa memoria. La frecuencia de refresco se expresa en hercios. La tasa de fotogramas entregada por la aplicación y el refresco del panel pueden diferir. El escalado del escritorio aumenta el tamaño lógico sin cambiar el número físico de píxeles.",
+    ":La cámara captura, el codificador comprime y el servicio transmite. Al recibir se descodifica y representa. Si la vista previa es correcta y varios participantes ven cortes, se observan subida, pérdidas y saturación de CPU. Un eco suele aparecer cuando el micrófono recoge los altavoces. Se prueba con auriculares y se evita activar varios equipos de audio cercanos en la misma sala."
+   ]
+  ],
+  [
+   "Microsoft 365 en una unidad administrativa",
+   [
+    "+Documentos y colaboración",
+    ":Word separa contenido y formato mediante estilos. Aplicar Título 1 y Título 2 permite construir navegación y tabla de contenido. Un salto de página inicia otra página. Un salto de sección permite cambiar orientación, encabezados o numeración en una parte. El control de cambios conserva propuestas hasta que se aceptan o rechazan. Ocultar las marcas no equivale a retirarlas del archivo entregado.",
+    ":En Excel una referencia relativa cambia al copiar la fórmula. Si C2 contiene =A2*B2, copiarla a C3 da =A3*B3. Si todas las filas usan un porcentaje en F1, se escribe =B2*$F$1. La referencia $F1 fija la columna y F$1 fija la fila. Un porcentaje del 15 % se almacena como 0,15. Cambiar el formato de presentación no redondea necesariamente el valor usado en cálculos posteriores.",
+    ":Una tabla de 60 expedientes incluye oficina, fecha y estado. Un filtro muestra las filas seleccionadas. Una tabla dinámica puede agrupar por oficina y contar referencias por estado. Si una referencia aparece en varias actuaciones, contar filas medirá actuaciones. Antes de interpretar un total se define qué representa una fila y se actualiza el origen de la tabla.",
+    "+Mensajería y reuniones",
+    ":Outlook reúne correo y calendario. Para contiene destinatarios principales, CC informa a otros receptores y CCO oculta esas direcciones a los demás. Responder a todos puede revelar información a participantes innecesarios. Un vínculo de acceso restringido permite actualizar una copia común y administrar su acceso. Un adjunto crea una copia independiente que el destinatario puede conservar.",
+    ":Un canal de Teams organiza conversaciones y archivos del equipo. Los documentos de un canal estándar se almacenan en el sitio de SharePoint del equipo. Los canales privados y compartidos disponen de sitios separados. Un archivo cargado desde el equipo local en un chat se aloja habitualmente en OneDrive del remitente y se comparte con los participantes. Mover el original o retirar permisos puede romper el acceso desde la conversación.",
+    "+Sincronización y recuperación",
+    ":Un archivo solo en línea ocupa poco espacio local y necesita conexión para abrirse por primera vez. Marcarlo para que esté siempre disponible permite trabajar desconectado. Liberar espacio retira la copia local descargada conservando el archivo en la nube. Eliminar dentro de una carpeta sincronizada puede propagar la eliminación. Ante una pérdida se distingue papelera, historial de versiones y copia de seguridad independiente.",
+    ":Si dos empleados ven contenidos distintos se comparan primero cuenta y organización activas, dirección de la biblioteca y versión web. Después se revisa el estado del cliente, espacio, nombres incompatibles y conflictos pendientes. Se preserva cualquier edición local que no se haya cargado antes de modificar la sincronización. Una aceptación completa incluye editar desde un puesto, leer desde otro y comprobar que el historial permite recuperar la versión anterior."
+   ]
+  ],
+  [
+   "Dimensionar un puesto y validar su entrega",
+   [
+    "+Balance entre CPU, memoria y almacenamiento",
+    ":Durante el trabajo simultáneo el sistema y los servicios consumen 4 GiB, el navegador 3, el gestor de expedientes 2 y la videoconferencia 1,5. El tratamiento de imágenes exige 3 más durante unos minutos. El máximo conjunto estimado es de 13,5 GiB. Con 16 GiB quedarían 2,5 para fluctuaciones, cachés y crecimiento. Si se exige conservar libre una cuarta parte de la memoria instalada, se divide 13,5 entre 0,75. La capacidad mínima resultante es 18 GiB antes de elegir una configuración comercial compatible.",
+    ":La memoria anunciada puede diferir de la que utiliza el sistema por reservas de hardware. Una gráfica integrada puede compartir RAM. Se comprueba número de ranuras, módulos instalados, generación compatible y capacidad de placa y procesador. La ampliación se valida repitiendo el lote y observando tiempos, fallos de página y estabilidad. Una disminución en paginación sin mejora de captura desplaza el estudio a otras fases.",
+    "+Carga de una oficina",
+    ":Si se digitalizan 600 caras al día y el promedio medido es de 300 kB por cara, la producción diaria es 180 MB. Con 220 días se alcanzan 39,6 GB decimales. A esta estimación se incorporan anexos, versiones y crecimiento. Las copias independientes se dimensionan aparte. Un escáner de 30 hojas por minuto a doble cara podría captar 60 imágenes por minuto si el fabricante distingue hojas e imágenes y el modo elegido mantiene ese ritmo.",
+    "+Inventario que sirve para recuperar",
+    ":La ficha de entrega incluye número patrimonial, números de serie de equipo y periféricos, responsable, ubicación, sistema, revisiones de firmware, paquete de controlador y fecha de prueba. Se separan datos de modelo de datos de cada ejemplar. Si se reemplaza una base de conexión, la relación anterior se conserva como histórica. Una versión válida para una revisión de hardware puede no serlo para la siguiente.",
+    ":Antes de entregar se realiza una videollamada con audio bidireccional, se imprime una página de prueba a doble cara, se incorpora un documento sencillo al repositorio y se abre desde otra estación autorizada. El acta recoge resultados individuales. Un fallo de sincronización no queda oculto por el éxito de las demás operaciones."
+   ]
+  ],
+  [
+   "Arquitecturas y conexiones del puesto",
+   [
+    "+Modelo de instrucciones",
+    ":El contador de programa señala la posición de la siguiente instrucción según el modelo clásico. El registro de instrucción conserva la que se está decodificando. El registro de estado reúne indicadores como cero, signo, acarreo y desbordamiento. La unidad de control coordina las señales de ejecución y la unidad aritmético-lógica trabaja sobre los operandos.",
+    ":ARM se asocia tradicionalmente al diseño RISC, con operaciones de carga y almacenamiento diferenciadas de las que operan sobre registros. x86 se clasifica históricamente como CISC, con repertorio amplio e instrucciones de longitud variable. Estas familias describen el repertorio visible para el programador. Una implementación puede traducir internamente instrucciones a operaciones más simples. RISC no implica por definición que todo programa sea más rápido.",
+    "+Puertos y protocolos",
+    ":Thunderbolt permite transportar datos PCI Express y vídeo DisplayPort. Desde Thunderbolt 3 utiliza el conector USB-C. La coincidencia física con un puerto USB-C no basta para deducir todas las capacidades. En una estación de acoplamiento se comprueba la compatibilidad de cada tramo y la potencia que necesita el equipo. Para Ethernet se distingue el adaptador de red del conector de cableado.",
+    ":IPP es un protocolo de impresión en red sobre HTTP que permite consultar capacidades de impresoras y enviar o administrar trabajos. No es un lenguaje de descripción de páginas. PDF representa contenido y diseño del documento. El controlador y las capacidades del dispositivo determinan cómo se prepara el trabajo. Un equipo puede acceder a la web de administración de la impresora y carecer de la configuración adecuada para imprimir.",
+    "+Qué se conserva al apagar",
+    ":La RAM ordinaria pierde contenido. Un SSD conserva datos en memoria no volátil sin mecanismos giratorios. Una unidad NVMe puede ser SSD y otra SSD puede conectarse a través de SATA. El término SSD describe la tecnología de almacenamiento y NVMe el protocolo. Una unidad que conserva datos sin corriente sigue necesitando copias frente a avería, pérdida o borrado."
+   ]
+  ],
+  [
+   "Aplicación al sector público · ENS",
+   [
+    "!Anexo II del RD 311/2022 · Selección de medidas relacionadas con este tema. El apartado de aplicación de cada medida indica los refuerzos exigidos según la categoría o el nivel. La mera descripción de un refuerzo no lo convierte en obligatorio para todos los sistemas.",
+    "+4.3.1 Inventario de activos [op.exp.1].",
+    "-[op.exp.1.1] Se mantendrá un inventario actualizado de todos los elementos del sistema, detallando su naturaleza e identificando a su responsable; es decir, la persona que toma las decisiones relativas al mismo.",
+    "!Refuerzo R1-Inventario de etiquetado.",
+    "-– [op.exp.1.r1.1] El etiquetado del equipamiento y del cableado formará parte del inventario.",
+    "!Refuerzo R2-Identificación periódica de activos.",
+    "-– [op.exp.1.r2.1] Se dispondrá de herramientas que permitan visualizar de forma continua el estado de todos los equipos en la red, en particular, los servidores y los dispositivos de red y de comunicaciones.",
+    "!Refuerzo R3-Identificación de activos críticos.",
+    "-– [op.exp.1.r3.1] Se dispondrá de herramientas que permitan categorizar los activos críticos por contexto de la organización y riesgos de seguridad.",
+    "!Refuerzo R4-Lista de componentes software.",
+    "-– [op.exp.1.r4.1] Se mantendrá actualizada una relación formal de los componentes software de terceros empleados en el despliegue del sistema. Esta lista incluirá librerías software y los servicios requeridos para su despliegue (plataforma o entorno operacional). El contenido de la lista de componentes será equivalente a lo requerido en [mp.sw.1.r5].",
+    "!Aplicación de la medida.",
+    "-– Categoría BÁSICA: op.exp.1.",
+    "-– Categoría MEDIA: op.exp.1.",
+    "-– Categoría ALTA: op.exp.1.",
+    "+5.3.1 Puesto de trabajo despejado [mp.eq.1].",
+    "-– [mp.eq.1.1] Los puestos de trabajo permanecerán despejados, sin que exista material distinto del necesario en cada momento.",
+    "!Refuerzo R1-Almacenamiento del material.",
+    "-– [mp.eq.1.r1.1] Una vez usado, y siempre que sea factible, el material se almacenará en lugar cerrado.",
+    "!Aplicación de la medida.",
+    "-– Categoría BÁSICA: mp.eq.1.",
+    "-– Categoría MEDIA: mp.eq.1 + R1.",
+    "-– Categoría ALTA: mp.eq.1 + R1.",
+    "+5.3.2 Bloqueo de puesto de trabajo [mp.eq.2].",
+    "-– [mp.eq.2.1] El puesto de trabajo se bloqueará al cabo de un tiempo prudencial de inactividad, requiriendo una nueva autenticación del usuario para reanudar la actividad en curso.",
+    "!Refuerzo R1-Cierre de sesiones.",
+    "-– [mp.eq.2.r1.1] Pasado un cierto tiempo, superior al anterior, se cancelarán las sesiones abiertas desde dicho puesto de trabajo.",
+    "-Una Guía CCN-STIC concretará la implementación de la configuración de seguridad adaptada a la categorización del sistema o perfil de cumplimiento asociado.",
+    "!Aplicación de la medida (por autenticidad).",
+    "-– Nivel BAJO: no aplica.",
+    "-– Nivel MEDIO: mp.eq.2.",
+    "-– Nivel ALTO: mp.eq.2 + R1.",
+    "+5.3.3 Protección de dispositivos portátiles [mp.eq.3].",
+    "-Los equipos (ordenadores portátiles, tabletas, etc.) que sean susceptibles de salir de las instalaciones de la organización y no puedan beneficiarse de la protección física correspondiente, con un riesgo manifiesto de pérdida o robo, serán protegidos adecuadamente.",
+    "-Sin perjuicio de las medidas generales que les afecten, se adoptarán las siguientes:",
+    "-– [mp.eq.3.1] Se llevará un inventario de dispositivos portátiles junto con una identificación de la persona responsable de cada uno de ellos y un control regular de que está positivamente bajo su control.",
+    "-– [mp.eq.3.2] Se establecerá un procedimiento operativo de seguridad para informar al servicio de gestión de incidentes de pérdidas o sustracciones.",
+    "-– [mp.eq.3.3] Cuando un dispositivo portátil se conecte remotamente a través de redes que no están bajo el estricto control de la organización, el ámbito de operación del servidor limitará la información y los servicios accesibles a los mínimos imprescindibles, requiriendo autorización previa de los responsables de la información y los servicios afectados. Este punto es de aplicación a conexiones a través de internet y otras redes que no sean de confianza.",
+    "-– [mp.eq.3.4] Se evitará, en la medida de lo posible, que el dispositivo portátil contenga claves de acceso remoto a la organización que no sean imprescindibles. Se considerarán claves de acceso remoto aquellas que sean capaces de habilitar un acceso a otros equipos de la organización u otras de naturaleza análoga.",
+    "!Refuerzo R1– Cifrado del disco.",
+    "-– [mp.eq.3.r1.1] Se protegerá el dispositivo portátil mediante cifrado del disco duro cuando el nivel de confidencialidad de la información almacenada en el mismo sea de nivel MEDIO.",
+    "!Refuerzo R2– Entornos protegidos.",
+    "-– [mp.eq.3.r2.1] El uso de dispositivos portátiles fuera de las instalaciones de la organización se restringirá a entornos protegidos, donde el acceso sea controlado y a salvo de hurtos y miradas indiscretas.",
+    "!Aplicación de la medida.",
+    "-– Categoría BÁSICA: mp.eq.3.",
+    "-– Categoría MEDIA: mp.eq.3.",
+    "-– Categoría ALTA: mp.eq.3 + R1 + R2.",
+    "+5.3.4 Otros dispositivos conectados a la red [mp.eq.4].",
+    "-Esta medida afecta a todo tipo de dispositivos conectados a la red y que puedan tener en algún momento acceso a la información, tales como:",
+    "-a) Dispositivos multifunción: impresoras, escáneres, etc.",
+    "-b) Dispositivos multimedia: proyectores, altavoces inteligentes, etc.",
+    "-c) Dispositivos internet de las cosas, en inglés Internet of Things (IoT).",
+    "-d) Dispositivos de invitados y los personales de los propios empleados, en inglés Bring Your Own Device (BYOD).",
+    "-e) Otros.",
+    "-– [mp.eq.4.1] Los dispositivos presentes en el sistema deberán contar con una configuración de seguridad adecuada de manera que se garantice el control del flujo definido de entrada y salida de la información.",
+    "-– [mp.eq.4.2] Los dispositivos presentes en la red que dispongan de algún tipo de almacenamiento temporal o permanente de información proporcionarán la funcionalidad necesaria para eliminar información de soportes de información. (Ver [mp.si.5]).",
+    "!Refuerzo R1-Productos certificados.",
+    "-– [mp.eq.4.r1.1] Se usarán, cuando sea posible, productos o servicios que cumplan lo establecido en [op.pl.5].",
+    "!Refuerzo R2-Control de dispositivos conectados a la red.",
+    "-– [mp.eq.4.r2.1] Se dispondrá de soluciones que permitan visualizar los dispositivos presentes en la red, controlar su conexión/desconexión a la misma y verificar su configuración de seguridad.",
+    "!Aplicación de la medida (por confidencialidad).",
+    "-– Nivel BAJO: mp.eq.4.",
+    "-– Nivel MEDIO: mp.eq.4 + R1.",
+    "-– Nivel ALTO: mp.eq.4+ R1."
+   ]
+  ]
+ ]
+}

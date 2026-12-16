@@ -1,0 +1,338 @@
+{
+ "id": "II-7",
+ "block": "II",
+ "label": "Desarrollo de sistemas",
+ "title": "Accesibilidad, usabilidad y seguridad web",
+ "points": [
+  "Diseño universal, estructura, etiquetas, contraste y teclado",
+  "errores de formulario",
+  "validación en servidor, acceso y datos sensibles"
+ ],
+ "tables": [
+  {
+   "concept": "Accesibilidad",
+   "pairs": [
+    [
+     "Contraste",
+     "diferencia de luminancia entre texto y fondo",
+     "comprobar legibilidad cromática del texto"
+    ],
+    [
+     "Foco visible",
+     "indicación del control activo al usar teclado",
+     "contorno perceptible al tabular"
+    ],
+    [
+     "Texto alternativo",
+     "equivalente textual de una imagen informativa",
+     "descripción breve mediante alt"
+    ],
+    [
+     "Subtítulos",
+     "alternativa sincronizada a audio de vídeo",
+     "texto temporal para diálogos y sonidos relevantes"
+    ],
+    [
+     "Encabezados jerárquicos",
+     "organización semántica de secciones",
+     "navegación estructurada por niveles h1 a h6"
+    ]
+   ]
+  },
+  {
+   "concept": "Formularios",
+   "pairs": [
+    [
+     "label",
+     "etiqueta explícita de un control",
+     "elemento con for que apunta al id del campo"
+    ],
+    [
+     "fieldset",
+     "agrupación de controles relacionados",
+     "contenedor semántico de opciones de radio"
+    ],
+    [
+     "legend",
+     "título de grupo de campos",
+     "rótulo del fieldset"
+    ],
+    [
+     "aria-describedby",
+     "referencia a texto descriptivo adicional",
+     "asociar instrucciones externas mediante identificadores"
+    ],
+    [
+     "aria-invalid",
+     "indicación programática de valor inválido",
+     "marcar error de validación en tecnología asistiva"
+    ]
+   ]
+  },
+  {
+   "concept": "Los cuatro principios WCAG y el diseño universal",
+   "pairs": [
+    [
+     "Perceptible",
+     "disponer de alternativas sensoriales",
+     "información distinguible del fondo"
+    ],
+    [
+     "Operable",
+     "navegación por teclado",
+     "tiempo suficiente para interactuar"
+    ],
+    [
+     "Comprensible",
+     "comportamiento predecible",
+     "ayuda para corregir entradas erróneas"
+    ],
+    [
+     "Robusto",
+     "compatibilidad con tecnologías de apoyo",
+     "interpretación fiable por agentes de usuario"
+    ],
+    [
+     "Diseño universal",
+     "concebir productos para el mayor número de personas desde su origen",
+     "diseño utilizable sin adaptación especial en la mayor medida posible"
+    ]
+   ]
+  },
+  {
+   "concept": "Desarrollo seguro",
+   "pairs": [
+    [
+     "Validación de servidor",
+     "comprobar límites en backend",
+     "rechazar formatos inválidos antes de procesar"
+    ],
+    [
+     "Autenticación",
+     "verificar identidad de usuario",
+     "comprobar credenciales al iniciar sesión"
+    ],
+    [
+     "Autorización",
+     "comprobar permiso sobre expediente solicitado",
+     "decidir acceso a una función administrativa"
+    ],
+    [
+     "Minimización",
+     "evitar pedir datos superfluos",
+     "limitar campos personales a los imprescindibles"
+    ],
+    [
+     "Codificación de salida",
+     "representar caracteres especiales como texto en contexto HTML",
+     "evitar interpretar contenido textual como marcado"
+    ]
+   ]
+  },
+  {
+   "concept": "Usabilidad",
+   "pairs": [
+    [
+     "Consistencia",
+     "acciones iguales con apariencia estable",
+     "mismo patrón de navegación entre páginas"
+    ],
+    [
+     "Prevención de errores",
+     "confirmación antes de operación irreversible",
+     "desactivar opción incompatible antes del envío"
+    ],
+    [
+     "Retroalimentación",
+     "mensaje de guardado correcto",
+     "indicador de progreso durante carga"
+    ],
+    [
+     "Reversibilidad",
+     "posibilidad de deshacer cambios",
+     "restaurar estado anterior tras edición"
+    ],
+    [
+     "Diseño adaptable",
+     "reorganizar columnas según pantalla",
+     "ajustar interfaz a distintos anchos de dispositivo"
+    ]
+   ]
+  }
+ ],
+ "programa": "Accesibilidad, usabilidad y seguridad en el desarrollo. Diseño universal y comprobaciones básicas de accesibilidad en páginas y formularios: estructura, etiquetado, contraste, navegación por teclado y mensajes de error. Validación en servidor, control de acceso y protección de datos sensibles en las aplicaciones.",
+ "intro": [
+  [
+   "Accesibilidad, usabilidad y diseño universal",
+   "La accesibilidad permite que personas con distintas capacidades perciban y utilicen el servicio. La usabilidad se evalúa por la eficacia, eficiencia y satisfacción al completar tareas en contexto. El diseño universal incorpora diversidad desde el principio y admite ayudas técnicas cuando sean necesarias.",
+   "Se estructura la página con títulos jerárquicos, regiones y controles HTML nativos. Los enlaces expresan destino y los botones ejecutan acciones. El texto alternativo depende de la función. Una imagen decorativa lleva alternativa vacía y un icono que actúa como botón necesita un nombre que describa la acción.",
+   "Si un icono de impresora constituye el único contenido de un botón, su nombre accesible debe expresar la acción de imprimir. Si el botón ya muestra ese texto, repetir la imagen en voz alta puede ser redundante."
+  ],
+  [
+   "Formularios y mensajes de error",
+   "Cada campo requiere un nombre accesible y una etiqueta visible comprensible. Las instrucciones se presentan antes de que resulten necesarias. El placeholder puede desaparecer mientras se escribe. Para opciones relacionadas se utilizan grupos con un título común y etiquetas individuales.",
+   "Tras un envío fallido se conservan los valores admitidos, se identifica cada campo afectado y se explica cómo corregirlo. Un resumen con enlaces permite localizar los errores. El campo se vincula al mensaje y se comprueba que la tecnología de apoyo anuncie el cambio sin repeticiones innecesarias.",
+   "ARIA",
+   "Conjunto de atributos para expresar nombres, estados y relaciones de accesibilidad. No proporciona por sí mismo interacción por teclado ni comportamiento de un control.",
+   "Si el día introducido no existe, el texto indica el campo, el problema y un formato admitido. Se evita depender exclusivamente del borde rojo y se mantiene el foco en una posición previsible."
+  ],
+  [
+   "Comprobación con WCAG",
+   "Los cuatro principios WCAG son perceptible, operable, comprensible y robusto. Los criterios se agrupan en niveles A, AA y AAA. En WCAG 2.2, nivel AA, el contraste mínimo ordinario del texto es 4,5 a 1 y el del texto grande 3 a 1, salvo excepciones. El texto grande parte de 18 puntos o 14 en negrita.",
+   "Se recorre con Tab y Mayús más Tab, se activan controles con sus teclas convencionales y se comprueba que el foco permanezca visible y no quede atrapado. Al cerrar un diálogo debe volver a un lugar lógico. Se ensayan ampliación, redistribución, contraste y lector de pantalla. Una herramienta automática cubre solo parte de los criterios.",
+   "Una página puede superar contraste y fallar si un menú solo se abre al pasar el ratón. Se registra el paso concreto, el efecto sobre la tarea y la comprobación manual posterior al cambio."
+  ],
+  [
+   "Validación, autorización y datos",
+   "En servidor se valida el tipo, longitud, estructura, rango y coherencia de cada entrada. Las consultas parametrizadas separan valores y estructura SQL. En la salida se codifican datos según el contexto de HTML, atributo o URL. La información sensible se limita a los destinatarios y campos necesarios.",
+   "La autenticación verifica identidad. La autorización se comprueba en cada petición y sobre el objeto concreto. Ocultar un botón solo modifica la interfaz. Se evita incluir secretos en direcciones o registros, se protegen las sesiones y se limita el contenido comunicado en los errores.",
+   "Privilegio mínimo",
+   "La cuenta del servicio y cada usuario reciben las operaciones estrictamente necesarias. Las restricciones se aplican también a descargas, listados y exportaciones.",
+   "Una persona habilitada para leer expedientes de Norte puede entrar al portal. Si solicita un expediente de Sur, el servidor debe aplicar la misma regla de oficina que utiliza al generar el listado."
+  ],
+  [
+   "Usabilidad y calidad del servicio",
+   "Se define una tarea observable, como completar una inscripción sin ayuda. Se miden finalización, tiempo, errores y necesidad de asistencia. Los resultados se interpretan con las características de participantes y dispositivos. Una media rápida entre quienes completan puede ocultar un alto abandono.",
+   "Los formularios largos se dividen en etapas coherentes. Se informa del avance y se facilita corregir datos sin rehacer pasos. Para operaciones con efectos importantes se ofrece una vista de revisión. Una confirmación identifica lo presentado y facilita recuperar el justificante.",
+   "De 40 personas, 32 finalizan y 8 abandonan al adjuntar. La eficacia observada es 80 %. Se prueba si tamaño máximo, tipos admitidos y mensajes son perceptibles antes de cambiar el diseño."
+  ],
+  [
+   "Revisión de una solicitud de beca",
+   "El formulario contiene campos sin etiqueta, selector de fecha solo con ratón, un aviso rojo y una descarga de documentos comunes y personales. Se revisa el recorrido completo desde autenticación hasta justificante usando datos ficticios.",
+   "Se asocian etiquetas, se admite fecha mediante teclado, se describen formatos y se mantiene la entrada tras error. Los cambios se anuncian y el resumen conduce al campo. En servidor se comprueban plazo, formato, relación entre solicitante y documento y permiso de descarga.",
+   "Criterios de aceptación",
+   "Se documentan pruebas con teclado, lector de pantalla, ampliación y contraste. Se verifica la descarga para el titular y su denegación para una cuenta sin acceso. El justificante muestra únicamente la información necesaria y la referencia del expediente.",
+   "El informe registra componente, barrera, consecuencia, cambio realizado y repetición de la tarea. Una corrección queda acreditada cuando la operación puede completarse y el acceso sigue limitado a personas autorizadas."
+  ]
+ ],
+ "extras": [
+  [
+   "Orden de lectura y teclado",
+   "Se recorre la página con Tab y en sentido inverso con Mayús y Tab. El foco debe seguir una secuencia comprensible y verse en cada control. Un diálogo modal mantiene la interacción dentro mientras está abierto, ofrece una forma accesible de cerrarlo y devuelve el foco al elemento que lo abrió cuando procede."
+  ],
+  [
+   "Vincular información al campo",
+   "El atributo for de la etiqueta coincide con el id único del control. El texto de ayuda y el error disponen de identificadores propios que pueden referenciarse mediante aria-describedby. Tras validar, aria-invalid comunica el estado incorrecto. Si el campo vuelve a ser válido se retira el mensaje obsoleto y se actualiza el estado."
+  ],
+  [
+   "Redistribución del contenido",
+   "En el criterio 1.4.10 se revisa el contenido que se desplaza verticalmente a una anchura equivalente a 320 píxeles CSS. La lectura ordinaria debe poder continuar sin desplazarse en dos dimensiones ni perder información o funciones. Un mapa o una tabla que necesite conservar relaciones espaciales puede requerir una excepción limitada a ese componente."
+  ],
+  [
+   "Decisión de acceso por objeto",
+   "La sesión permite conocer quién actúa. A continuación se comprueban operación, recurso y relación con el usuario o con su unidad. En un listado se filtran resultados autorizados y al descargar se vuelve a evaluar el permiso. Los registros de auditoría conservan identidad, referencia y resultado sin copiar el documento ni secretos de sesión."
+  ],
+  [
+   "Medición de usabilidad",
+   "De 20 personas, 16 logran completar la solicitud. La eficacia observada es del 80 %. Para estudiar eficiencia se mide tiempo y esfuerzo con tareas comparables. La satisfacción se recoge de manera independiente. Conviene revisar por qué abandonaron las otras cuatro personas, pues calcular el tiempo solo entre quienes terminan puede ocultar barreras."
+  ]
+ ],
+ "case": [
+  "Campo de fecha",
+  "Se identifica el formato antes de escribir. Tras un valor imposible se anuncia el motivo y se conserva el resto del formulario.",
+  "Confirmación",
+  "El foco llega al resumen de errores y cada enlace conduce al control que debe revisarse. El color tiene apoyo textual.",
+  "Justificante",
+  "El servidor comprueba la relación con el expediente en cada descarga, incluso cuando el enlace se abre desde otra sesión."
+ ],
+ "body": [
+  [
+   "Diseñar un recorrido accesible",
+   [
+    "+Equivalencia y estructura",
+    ":El diseño universal busca que personas con distintas capacidades puedan utilizar el servicio desde el principio. En una página de trámites esto implica permitir lectura sin depender de un único sentido, distintas formas de introducir datos, información comprensible, prevención de errores y espacio suficiente para operar controles. Las ayudas técnicas siguen siendo necesarias para determinadas personas.",
+    ":Un encabezado describe la sección que inicia. Una región principal delimita el contenido central. Un enlace permite saltar una navegación extensa. Los lectores de pantalla pueden recorrer encabezados, regiones y controles sin leer toda la página. Agrandar visualmente un párrafo no lo convierte en encabezado. Una tabla de datos relaciona encabezados con celdas mediante la estructura adecuada.",
+    "+Alternativas según finalidad",
+    ":Una imagen decorativa lleva alternativa vacía para no añadir ruido. Una imagen que actúa como enlace necesita un nombre que comunique el destino o la acción. Un gráfico de solicitudes mensuales puede acompañarse de una síntesis de tendencia y una tabla con cifras. El nombre del archivo no explica el contenido. En vídeo se distinguen subtítulos, que representan audio relevante, y audiodescripción, que transmite información visual necesaria.",
+    "+Teclado y foco",
+    ":Un enlace lleva a otro destino. Un botón ejecuta una acción. Utilizar estos elementos nativos conserva comportamiento, foco y semántica. En un formulario, Tab recorre los controles y Mayús más Tab retrocede. Las flechas pueden mover la selección dentro de un grupo de opciones. El orden del DOM se compara con el visual. Se evita reconstruirlo mediante valores positivos de tabindex.",
+    ":Si aparece una ventana modal se proporciona nombre, se lleva el foco a un punto adecuado y se limita el recorrido a la ventana activa. Debe existir una forma clara de cerrarla. Al cerrar se devuelve el foco al elemento de apertura o a una posición lógica si aquel desapareció. Un encabezado fijo no debe ocultar el control enfocado."
+   ]
+  ],
+  [
+   "Campos, mensajes y confirmación",
+   [
+    "+Un error completo",
+    "!<label for=\"cp\">Código postal</label>~<p id=\"ayuda\">Introduce cinco cifras.</p>~<input id=\"cp\" name=\"cp\" type=\"text\" inputmode=\"numeric\"~       aria-describedby=\"ayuda fallo\" aria-invalid=\"true\">~<p id=\"fallo\">Falta una cifra en el código postal.</p>",
+    ":El tipo texto conserva posibles ceros iniciales. inputmode orienta al dispositivo sobre el teclado y no valida. La etiqueta permanece visible. La descripción vincula ayuda y error. Se activa el estado inválido al detectar el problema y se retira al corregirlo. Una marca roja puede reforzar el mensaje, pero este se entiende también sin color.",
+    "+Grupos y actualización",
+    ":Un fieldset agrupa controles relacionados y legend proporciona el nombre del grupo. Cada opción necesita además su propia etiqueta. Para varias selecciones independientes se usan casillas. Para una única elección dentro de un conjunto se utilizan botones de opción con el mismo nombre. Una selección no debería provocar inesperadamente la presentación de una solicitud.",
+    ":Un cambio de estado como «Se han guardado los datos» puede comunicarse mediante una región de estado sin trasladar el foco. En un envío con varios errores se muestra resumen enlazado y se permite llegar a cada campo. Se mantienen los valores correctos. La información sensible que no pueda conservarse debe pedirse de nuevo de forma comprensible.",
+    "+Comprobación de conformidad",
+    ":Para nivel AA se cumplen también los requisitos de nivel A. La revisión comprende páginas completas y todos los pasos necesarios de un proceso. Un formulario accesible seguido de una firma imposible de efectuar con teclado deja sin completar el trámite. Se combinan comprobaciones automáticas con pruebas manuales de orden, significado y uso efectivo de ayudas técnicas.",
+    ":El contraste se calcula con las luminancias relativas como (L clara + 0,05) dividido por (L oscura + 0,05). Con 0,70 y 0,10 se obtiene 5 a 1. Supera 4,5 a 1 para texto normal en AA. Un valor de 4,49 a 1 queda por debajo del umbral. La legibilidad depende también de tamaño, espaciado, tipografía y posibilidad de ampliar."
+   ]
+  ],
+  [
+   "Seguridad del trámite y protección del dato",
+   [
+    "+Validación por capas",
+    ":El navegador ofrece respuesta inmediata sobre obligatoriedad o formato. El servidor comprueba tipos, longitud, rangos y relaciones entre campos. Verifica además que el plazo siga abierto, que el usuario pueda actuar y que la versión del expediente siga vigente. La base protege invariantes como unicidad y referencias. El mismo control de negocio se aplica a la interfaz, a una importación y a otras vías de entrada.",
+    ":Un documento adjunto requiere límites de tamaño y cantidad, tipos admitidos, verificación del contenido conforme al procedimiento y almacenamiento con permisos adecuados. Se asigna una referencia interna y se evita revelar la ruta de almacenamiento. Al descargar se comprueba de nuevo la relación entre expediente, documento y solicitante.",
+    "+Sesión y decisiones de autorización",
+    ":La autenticación vincula una sesión a una identidad. La autorización decide si esa identidad puede realizar esa acción sobre ese recurso en su estado actual. Una persona puede consultar sus solicitudes y no aprobarlas. Un representante puede tener facultades para presentar un documento y carecer de poder para desistir. La decisión se toma con la información vigente y se deniega por defecto cuando no se acredita el permiso.",
+    ":Los identificadores de sesión requieren protección en tránsito, límites temporales y cierre efectivo. Las cookies Secure se restringen a transporte seguro en condiciones normales. HttpOnly impide el acceso mediante las API ordinarias de scripts de la página. SameSite regula su envío en contexto entre sitios. Cada atributo cubre una propiedad distinta y debe combinarse con comprobaciones del servidor.",
+    "+Tratamiento y salida",
+    ":Una consulta parametrizada separa instrucciones y valores. Al construir una respuesta se codifica cada valor para el contexto de salida. Insertar texto, formar una URL y generar un documento estructurado exigen tratamientos distintos. Los errores visibles indican cómo continuar y una referencia de seguimiento. Los registros internos conservan detalles técnicos con acceso y conservación limitados.",
+    ":Se evita incluir datos sensibles en rutas, historial, métricas o registros innecesarios. Un justificante de prueba no precisa datos reales. En la pantalla final de confirmación se muestran datos relevantes, se permite corregir y se informa de la consecuencia de enviar. Tras el registro se facilita una referencia recuperable y una confirmación perceptible, incluso si falla el correo de aviso."
+   ]
+  ],
+  [
+   "Auditoría de una solicitud electrónica",
+   [
+    "+Preparar el recorrido",
+    ":El caso comienza en el buscador y termina en un justificante descargable. Se define un perfil autorizado y otro sin relación con el expediente. Los datos son ficticios. El mismo recorrido se repite con teclado, ampliación y tecnología de apoyo. Para comparar los resultados se documentan navegador, configuración, paso, resultado observado y criterio de aceptación.",
+    "+Acceso y elección",
+    ":Se prueba que la pantalla de identificación tenga título útil y que la sesión no caduque de forma inesperada sin información suficiente cuando se pueda ampliar. Una vez dentro, el perfil puede elegir entre solicitud nueva y reanudación. Los enlaces a varias solicitudes se distinguen mediante nombres comprensibles. Una lista de enlaces idénticos «Abrir» obliga a comprobar que el contexto programático permita identificar el destino.",
+    "+Errores e interrupciones",
+    ":Se introduce una fecha válida de calendario pero posterior al plazo. Debe indicarse la regla que incumple, mantener el resto de datos y permitir corregir. En la carga de adjuntos se informa del máximo antes de seleccionar y del progreso cuando sea necesario. Un corte de red no debe mostrarse como rechazo de la solicitud si se desconoce el resultado. Se ofrece comprobar el estado de la operación.",
+    "+Prevención de errores con consecuencias",
+    ":En una presentación con efectos jurídicos debe existir una garantía apropiada de reversibilidad, comprobación o revisión y confirmación según el criterio aplicable. La pantalla de resumen ofrece una forma directa de corregir. Si la persona vuelve atrás se recuperan los campos pertinentes. La confirmación final indica si se registró la solicitud o solo se guardó un borrador.",
+    "+Documentar la corrección",
+    ":Una incidencia bien descrita identifica el control «Fecha», indica que el selector solo permite ratón y explica que no puede completarse la tarea con teclado. La solución admite escritura con formato explícito y un selector operable. La repetición de la prueba comprueba apertura, selección, cierre, lectura del valor y corrección de un dato imposible. Marcar el control como accesible por haber añadido una etiqueta dejaría sin resolver la operación.",
+    ":La revisión automática se usa para comprobar regresiones repetibles, como asociaciones o nombres ausentes. La revisión manual confirma si el nombre es adecuado, si el orden resulta coherente y si la persona puede recuperarse de errores. El informe de cierre vincula cada corrección con una nueva ejecución del paso afectado y del proceso completo."
+   ]
+  ],
+  [
+   "Aplicación al sector público · ENS",
+   [
+    "!Anexo II del RD 311/2022 · Selección de medidas relacionadas con este tema. El apartado de aplicación de cada medida indica los refuerzos exigidos según la categoría o el nivel. La mera descripción de un refuerzo no lo convierte en obligatorio para todos los sistemas.",
+    "+5.7.1 Datos personales [mp.info.1].",
+    "-– [mp.info.1.1] Cuando el sistema trate datos personales, el responsable de seguridad recogerá los requisitos de protección de datos que sean fijados por el responsable o por el encargado del tratamiento, contando con el asesoramiento del DPD, y que sean necesarios implementar en los sistemas de acuerdo a la naturaleza, alcance, contexto y fines del mismo, así como de los riesgos para los derechos y libertades de acuerdo a lo establecido en los artículos 24 y 32 del RGPD, y de acuerdo a la evaluación de impacto en la protección de datos, si se ha llevado a cabo.",
+    "!Aplicación de la medida.",
+    "-– Categoría BÁSICA: mp.info.1.",
+    "-– Categoría MEDIA: mp.info.1.",
+    "-– Categoría ALTA: mp.info.1.",
+    "+5.7.5 Limpieza de documentos [mp.info.5].",
+    "-– [mp.info.5.1] En el proceso de limpieza de documentos, se retirará de estos toda la información adicional contenida en campos ocultos, metadatos, comentarios o revisiones anteriores, salvo cuando dicha información sea pertinente para el receptor del documento.",
+    "-Esta medida es especialmente relevante cuando el documento se difunde ampliamente, como ocurre cuando se ofrece al público en un servidor web u otro tipo de repositorio de información.",
+    "!Aplicación de la medida (por confidencialidad).",
+    "-– Nivel BAJO: mp.info.5.",
+    "-– Nivel MEDIO: mp.info.5.",
+    "-– Nivel ALTO: mp.info.5.",
+    "+5.8.2 Protección de servicios y aplicaciones web [mp.s.2].",
+    "-Los sistemas que prestan servicios web deberán ser protegidos frente a las siguientes amenazas:",
+    "-– [mp.s.2.1] Cuando la información requiera control de acceso se garantizará la imposibilidad de acceder a la información obviando la autenticación, en particular, tomando medidas en los siguientes aspectos:",
+    "-a) Se evitará que el servidor ofrezca acceso a los documentos por vías alternativas al protocolo determinado.",
+    "-b) Se prevendrán ataques de manipulación del localizador uniforme de recursos (Uniform Resource Locator, URL).",
+    "-c) Se prevendrán ataques de manipulación de fragmentos de información que se almacena en el disco duro del visitante de una página web a través de su navegador, a petición del servidor de la página, conocido en terminología inglesa como cookies.",
+    "-d) Se prevendrán ataques de inyección de código.",
+    "-– [mp.s.2.2] Se prevendrán intentos de escalado de privilegios.",
+    "-– [mp.s.2.3] Se prevendrán ataques de cross site scripting.",
+    "!Refuerzo R1-Auditorías de seguridad.",
+    "-– [mp.s.2.r1.1] Se realizarán auditorías continuas de seguridad de «caja negra» sobre las aplicaciones web durante la fase de desarrollo y antes de la fase de producción.",
+    "-– [mp.s.2.r1.2] La frecuencia de estas auditorías de seguridad quedará definida en el procedimiento de auditoría.",
+    "!Refuerzo R2-Auditorías de seguridad avanzada.",
+    "-– [mp.s.2.r2.1] Se realizarán auditorías de seguridad de «caja blanca» sobre las aplicaciones web durante la fase de desarrollo.",
+    "-– [mp.s.2.r2.2] Se emplearán metodologías definidas y herramientas automáticas de detección de vulnerabilidades en la realización de las auditorías de seguridad sobre las aplicaciones web.",
+    "-– [mp.s.2.r2.3] Una vez finalizada una auditoría de seguridad, se analizarán los resultados y se solventarán las vulnerabilidades encontradas mediante los procedimientos definidos [op.exp.5].",
+    "!Refuerzo R3-Protección de las cachés.",
+    "-– [mp.s.2.r3.1] Se prevendrán ataques de manipulación de programas o dispositivos que realizan una acción en representación de otros, conocidos en terminología inglesa como \"proxies\" y, sistemas especiales de almacenamiento de alta velocidad, conocidos en terminología inglesa como \"cachés\".",
+    "!Aplicación de la medida.",
+    "-– Categoría BÁSICA: mp.s.2 + [R1 o R2].",
+    "-– Categoría MEDIA: mp.s.2 + [R1 o R2].",
+    "-– Categoría ALTA: mp.s.2 + R2 + R3."
+   ]
+  ]
+ ]
+}

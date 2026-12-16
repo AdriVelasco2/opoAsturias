@@ -1,0 +1,311 @@
+{
+ "id": "I-4",
+ "block": "I",
+ "label": "Tecnología básica",
+ "title": "Inteligencia artificial e inteligencia de negocio",
+ "points": [
+  "Fundamentos, usos y límites",
+  "IA generativa, verificación y protección de información",
+  "indicadores y cuadros de mando"
+ ],
+ "tables": [
+  {
+   "concept": "Aprendizaje automático",
+   "pairs": [
+    [
+     "Clasificación",
+     "predicción de una categoría",
+     "asignar solicitudes a departamentos conocidos"
+    ],
+    [
+     "Regresión",
+     "predicción de una magnitud continua",
+     "estimar minutos de espera"
+    ],
+    [
+     "Agrupamiento",
+     "formar grupos por similitud sin etiquetas",
+     "descubrir segmentos de usuarios sin categorías previas"
+    ],
+    [
+     "Aprendizaje por refuerzo",
+     "aprendizaje mediante recompensas",
+     "agente que ajusta decisiones por retorno acumulado"
+    ],
+    [
+     "Generación de texto",
+     "producción de nuevas secuencias lingüísticas",
+     "redacción automática de un borrador"
+    ]
+   ]
+  },
+  {
+   "concept": "Datos y modelos",
+   "pairs": [
+    [
+     "Entrenamiento",
+     "ajuste de parámetros del modelo",
+     "aprendizaje de patrones con datos de ejemplo"
+    ],
+    [
+     "Validación",
+     "selección de hiperparámetros con datos separados",
+     "comparación de configuraciones antes de la prueba final"
+    ],
+    [
+     "Prueba final",
+     "evaluación independiente tras seleccionar modelo",
+     "estimación final del rendimiento en ejemplos reservados"
+    ],
+    [
+     "Inferencia",
+     "uso de un modelo ya entrenado",
+     "obtener predicción para una nueva entrada"
+    ],
+    [
+     "Sobreajuste",
+     "memorización excesiva de ejemplos",
+     "excelente rendimiento de entrenamiento y mala generalización"
+    ]
+   ]
+  },
+  {
+   "concept": "IA generativa",
+   "pairs": [
+    [
+     "Prompt",
+     "instrucción enviada al modelo",
+     "entrada que especifica tarea y formato"
+    ],
+    [
+     "Token",
+     "unidad de procesamiento lingüístico",
+     "fragmento de palabra usado para contabilizar contexto"
+    ],
+    [
+     "Ventana de contexto",
+     "límite de información procesable en una interacción",
+     "capacidad de tokens disponible para contexto"
+    ],
+    [
+     "Alucinación",
+     "referencia jurídica inventada",
+     "afirmación falsa presentada con fluidez"
+    ],
+    [
+     "Generación con recuperación",
+     "incorporación de documentos buscados antes de responder",
+     "arquitectura RAG"
+    ]
+   ]
+  },
+  {
+   "concept": "Uso responsable",
+   "pairs": [
+    [
+     "Minimización",
+     "reducir datos personales enviados",
+     "omitir información innecesaria de un expediente"
+    ],
+    [
+     "Supervisión humana",
+     "revisión por una persona antes de adoptar decisiones",
+     "validación profesional del borrador"
+    ],
+    [
+     "Verificación de fuentes",
+     "comprobar una cita en su publicación original",
+     "contrastar una fecha con el boletín oficial"
+    ],
+    [
+     "Sesgo",
+     "diferencia sistemática injustificada de resultados por grupo",
+     "distorsión aprendida de una muestra poco representativa"
+    ],
+    [
+     "Trazabilidad",
+     "registro de versión e instrucciones utilizadas",
+     "reconstrucción histórica del proceso de generación"
+    ]
+   ]
+  },
+  {
+   "concept": "Inteligencia de negocio",
+   "pairs": [
+    [
+     "Indicador clave",
+     "medida vinculada a un objetivo estratégico",
+     "KPI de cumplimiento de plazos"
+    ],
+    [
+     "Cuadro de mando",
+     "panel integrado de métricas",
+     "vista conjunta de objetivos y resultados"
+    ],
+    [
+     "Dimensión",
+     "eje de análisis por sede",
+     "categoría para desglosar medidas"
+    ],
+    [
+     "Medida",
+     "valor cuantificable agregado en un modelo analítico",
+     "importe total calculado según filtros"
+    ],
+    [
+     "Filtro",
+     "restricción de la vista a un periodo",
+     "selección de una sola oficina para visualizar sus cifras"
+    ]
+   ]
+  }
+ ],
+ "programa": "Fundamentos, aplicaciones y limitaciones de la inteligencia artificial. IA generativa: uso responsable, protección de la información y verificación de resultados. Inteligencia de negocio: indicadores y cuadros de mando.",
+ "intro": [
+  [
+   "Inteligencia artificial y aprendizaje",
+   "Una aplicación de IA infiere resultados a partir de entradas. Un sistema de reglas aplica condiciones explícitas. El aprendizaje automático estima patrones a partir de ejemplos. En aprendizaje supervisado se conoce la salida deseada. En el no supervisado se identifican estructuras sin etiquetas objetivo.",
+   "Las redes neuronales combinan capas de transformaciones con parámetros aprendidos. El aprendizaje profundo utiliza múltiples capas para construir representaciones. La elección depende de datos, coste de errores, necesidad de interpretación y recursos. Una regla verificable puede resolver de forma exacta un requisito administrativo ya definido.",
+   "Asignar documentos a tipos conocidos es clasificación. Estimar su duración es regresión. Detectar agrupaciones de consultas parecidas sin categorías previas es agrupamiento. Las tres tareas pueden usar los mismos expedientes con objetivos diferentes."
+  ],
+  [
+   "Entrenamiento y evaluación",
+   "Las características son datos de entrada y la etiqueta es el resultado que se desea predecir. Se separan datos antes de ajustar transformaciones para evitar que información de prueba influya en el entrenamiento. Si un mismo expediente aparece en varios subconjuntos, el resultado puede parecer mejor de lo real.",
+   "En clasificación binaria hay verdaderos y falsos positivos y negativos. Exactitud es el total de aciertos entre casos. Precisión positiva es la fracción de alertas correctas. Sensibilidad es la fracción de positivos reales detectados. La elección del umbral cambia el equilibrio entre falsas alarmas y omisiones.",
+   "Deriva",
+   "Cambio en los datos o en la relación entre entradas y resultados que puede deteriorar el modelo después de desplegarlo.",
+   "De 100 casos, 20 son urgentes. El modelo marca 25 y acierta 15 urgentes. La precisión es 15/25, un 60 %. La sensibilidad es 15/20, un 75 %. Hay diez falsas alarmas y cinco omisiones."
+  ],
+  [
+   "IA generativa",
+   "Un modelo de lenguaje calcula probabilidades de continuación sobre unidades llamadas tokens. La instrucción, los ejemplos y el contexto condicionan la salida. Variar la selección de tokens puede cambiar el texto. Una respuesta fluida puede contener datos falsos o incoherentes.",
+   "En una arquitectura con recuperación se localizan fragmentos pertinentes, se aplican los permisos del solicitante y se suministran al modelo. El resultado se contrasta con esos documentos. Ajustar un modelo con ejemplos modifica parámetros. Aportar documentos en una petición cambia el contexto de esa ejecución.",
+   "Para resumir una convocatoria se fijan campos concretos como turno, requisitos y fechas. Si falta un dato se deja pendiente. Se cotejan número, fecha y alcance de cada apartado antes de utilizar el resumen."
+  ],
+  [
+   "Uso responsable y protección",
+   "Antes de enviar información se comprueba la finalidad, la autorización del servicio, sus condiciones de tratamiento y la sensibilidad de los datos. Se emplean ejemplos sintéticos cuando basten. Eliminar el nombre puede ser insuficiente si siguen presentes identificadores indirectos que permiten reconocer a la persona.",
+   "El control humano debe disponer de criterio, tiempo y facultad para corregir. Se revisan exactitud, sesgos entre grupos, omisiones, actualidad y consecuencias. Los documentos recuperados pueden contener instrucciones ajenas a la tarea. Se tratan como información y se limitan las acciones que puede realizar el asistente.",
+   "Seudonimizar",
+   "Reemplazar identificadores manteniendo aparte información que permite volver a atribuir datos. Estos siguen siendo personales.",
+   "Si un borrador de resolución cita un artículo inexistente, se detiene su uso, se comprueba la norma vigente y se documenta la corrección. Repetir la consulta al modelo no sustituye la verificación independiente."
+  ],
+  [
+   "Inteligencia de negocio",
+   "La inteligencia de negocio transforma datos operativos en información para decidir. La extracción, transformación y carga integran orígenes, unifican claves y resuelven duplicados. La granularidad fija qué representa una fila. Una tabla de hechos contiene eventos medibles y las dimensiones ofrecen ejes de análisis.",
+   "Un indicador necesita definición, población, numerador, denominador, periodo, responsable, objetivo y frecuencia de actualización. Las series temporales revelan tendencias. Las barras comparan categorías. Conviene mostrar el volumen junto a los porcentajes y señalar cuándo se actualizó el panel.",
+   "Una oficina cumple 9 de 10 plazos y otra 50 de 100. El cumplimiento conjunto es 59/110, un 53,64 %. Promediar 90 % y 50 % daría 70 % y otorgaría idéntico peso a oficinas de tamaños diferentes."
+  ],
+  [
+   "Clasificación asistida de solicitudes",
+   "Una unidad quiere reducir tiempos de reparto sin perder solicitudes urgentes. Se define como unidad de medida la solicitud inicial y se acuerdan categorías con los gestores. Se eliminan duplicados y se separa un periodo posterior para evaluación.",
+   "El modelo propone destino y nivel de confianza. Los casos dudosos y de especial impacto pasan a revisión. Se registra la decisión humana y se compara con la recomendación. El texto enviado se minimiza y las pruebas preliminares utilizan registros ficticios.",
+   "Panel de seguimiento",
+   "Se muestran volumen por categoría, sensibilidad en urgencias, tasa de reasignación y tiempo desde entrada hasta asignación correcta. Se compara cada indicador con el circuito anterior y se segmenta por oficina. Los cambios de procedimiento se anotan en la serie.",
+   "Una mejora de tiempo acompañada de más urgencias omitidas exige revisar el umbral o volver al reparto anterior. El criterio de aceptación debe incluir tanto rapidez como calidad del servicio."
+  ]
+ ],
+ "extras": [
+  [
+   "Elección del método",
+   "Para prever los días hasta resolver una solicitud se dispone de una magnitud numérica y expedientes históricos. Para asignarla a una categoría se necesitan ejemplos etiquetados con su destino correcto. Para descubrir tipos de uso sin categorías previas se comparan similitudes entre registros. Cambiar la pregunta exige cambiar también la medida del resultado."
+  ],
+  [
+   "Fuga de información",
+   "Un modelo que predice retrasos en el momento del registro parecerá muy preciso si recibe la fecha de resolución. Esa variable pertenece al futuro. Las transformaciones que aprenden de los datos deben ajustarse sobre el conjunto de entrenamiento. Cuando un mismo expediente genera varias filas, conviene mantenerlas juntas al dividir los conjuntos."
+  ],
+  [
+   "Recuperación y generación",
+   "Se divide un manual en fragmentos identificados por versión y apartado. Ante una consulta se recuperan pasajes pertinentes, respetando los permisos, y se facilitan al modelo. La respuesta se contrasta con esos pasajes. Si el índice conserva una norma derogada, una recuperación técnicamente correcta puede conducir a una conclusión obsoleta."
+  ],
+  [
+   "Evaluación de errores por grupos",
+   "Si el sistema falla en 10 de 100 expedientes ordinarios y en 6 de 10 de otra categoría, el porcentaje conjunto ronda el 14,5 %. El segundo grupo soporta un 60 % de errores. Revisar tasas, tamaño de muestra y consecuencias permite fijar límites y decidir qué casos deben pasar siempre a revisión humana."
+  ],
+  [
+   "Agregación de indicadores",
+   "Una oficina resuelve en plazo 9 de 10 expedientes y otra 50 de 100. La media simple de sus porcentajes es 70 %, útil si se ponderan oficinas por igual. Para conocer la proporción global de expedientes resueltos en plazo se divide 59 entre 110, aproximadamente 53,6 %. El denominador determina la interpretación."
+  ]
+ ],
+ "case": [
+  "Urgencias reales",
+  "De 50 urgencias, el modelo detecta 45 y omite 5. La sensibilidad es 45/50, equivalente al 90 %.",
+  "Avisos emitidos",
+  "De 60 avisos, 45 son correctos y 15 son falsas alarmas. La precisión de los avisos es 45/60, un 75 %.",
+  "Umbral",
+  "Rebajarlo puede recuperar urgencias omitidas a costa de revisar más casos ordinarios. Se mide el efecto antes de adoptarlo."
+ ],
+ "body": [
+  [
+   "Del dato al modelo",
+   [
+    "+Formular la tarea",
+    ":Una unidad recibe solicitudes con fecha, oficina, canal y texto. Si quiere anticipar días de espera, el objetivo es numérico. Si quiere predecir la unidad competente, el objetivo es una etiqueta entre varias. Si una solicitud puede pertenecer simultáneamente a varias categorías se necesita clasificación multietiqueta. Sin respuestas históricas, agrupar textos por semejanza puede descubrir patrones, aunque después corresponda a los gestores interpretar cada grupo.",
+    ":Un modelo supervisado aprende con ejemplos que incluyen la respuesta objetivo. El aprendizaje no supervisado explora estructura. En el aprendizaje por refuerzo un agente elige acciones y recibe recompensas que pueden llegar más tarde. Una recomendación errónea puede convertirse en dato de entrenamiento si se reutiliza sin revisión. Ese circuito puede reforzar decisiones anteriores.",
+    "+Familias de modelos",
+    ":Una regresión lineal combina variables con pesos y un término independiente. Si el tiempo estimado es 2 + 0,5 × anexos, cuatro anexos dan cuatro días. El coeficiente indica una relación dentro del modelo ajustado. No demuestra que añadir dos documentos cause un día de retraso. Una regresión logística transforma una combinación de variables en un valor entre cero y uno que puede usarse para clasificación.",
+    ":Un árbol separa registros mediante condiciones sucesivas y predice en sus hojas. Un árbol muy profundo puede memorizar casos excepcionales. Un conjunto de árboles combina predicciones y puede reducir variabilidad. Los métodos basados en distancias necesitan escalas comparables. Si una variable va de cero a uno y otra de cero a cien mil, la segunda puede dominar el cálculo aunque aporte menos información.",
+    "+Diseño de la evaluación",
+    ":El conjunto de entrenamiento ajusta parámetros. Validación permite elegir configuración y umbral. La prueba final estima rendimiento con ejemplos no utilizados en esas decisiones. Probar muchas variantes y elegir según su resultado en el conjunto final convierte ese conjunto en otra validación. Si se predice el futuro se reserva un periodo posterior y se comprueba qué datos estaban realmente disponibles al decidir.",
+    ":Se compara con una regla sencilla. Si el 98 % de expedientes es ordinario, predecir siempre «ordinario» alcanza un 98 % de aciertos y pierde todas las urgencias. El indicador general oculta el perjuicio. Se contrasta el resultado por canal, oficina, tipo de solicitud y periodo, con tamaños suficientes para interpretar cada diferencia."
+   ]
+  ],
+  [
+   "Medir e interpretar errores",
+   [
+    "+Matriz de confusión completa",
+    ":En una muestra de 1.000 solicitudes hay 100 urgentes. El modelo marca 120 y acierta en 80 de ellas. Hay 80 verdaderos positivos, 40 falsos positivos, 20 falsos negativos y 860 verdaderos negativos. Las dos primeras cantidades suman las alertas. La primera y la tercera suman las urgencias reales. Las cuatro deben reconstruir el total.",
+    ":La exactitud es (80 + 860)/1.000 = 94 %. La precisión positiva es 80/120 = 66,7 %. La sensibilidad es 80/100 = 80 %. La especificidad es 860/900 = 95,6 %. F1 combina precisión y sensibilidad mediante la media armónica. Se calcula como 160/(160 + 40 + 20) = 72,7 %. F1 no utiliza los verdaderos negativos.",
+    "+Coste y umbral",
+    ":Imaginemos que revisar una falsa alarma cuesta una unidad y omitir una urgencia cuesta diez. El coste anterior es 40 + 20 × 10 = 240. Al bajar el umbral se obtienen 95 aciertos urgentes, 85 falsas alarmas y 5 omisiones. El coste baja a 135, pero el equipo pasa de revisar 120 a 180 alertas. Se necesita comprobar la capacidad real. Una política que desborda al revisor puede retrasar incluso las urgencias acertadas.",
+    "+Error de regresión",
+    ":Para duraciones reales 2, 4 y 9 días y estimaciones 3, 4 y 6, los errores absolutos son 1, 0 y 3. El error absoluto medio es 4/3 días. El error cuadrático medio es (1 + 0 + 9)/3 y su raíz es aproximadamente 1,83 días. La elevación al cuadrado da más peso a los fallos grandes. El signo del error medio puede ocultar compensaciones entre excesos y defectos.",
+    "+Cambios en producción",
+    ":Una nueva convocatoria puede modificar el vocabulario de las entradas. También puede cambiar la norma de asignación de una categoría aunque el texto siga siendo parecido. En el primer caso cambia la distribución observada y en el segundo la relación con el resultado correcto. Se sigue el rendimiento real con muestras revisadas, se versionan modelos y se conserva la posibilidad de volver al proceso anterior."
+   ]
+  ],
+  [
+   "Generación, recuperación y cuadros de mando",
+   [
+    "+Cómo se produce una respuesta",
+    ":El texto se divide en unidades llamadas tokens. Un modelo de lenguaje calcula una distribución sobre posibles continuaciones según el contexto. Una ventana limitada obliga a elegir qué fragmentos incorporar y cuánto espacio reservar para responder. El mecanismo de atención permite ponderar relaciones entre elementos. Una generación convincente puede contener una fecha inventada porque la coherencia lingüística no demuestra la veracidad del dato.",
+    ":Una representación vectorial aproxima la relación entre textos y permite ordenar fragmentos por similitud. Una búsqueda semántica puede recuperar pasajes que expresan la misma idea con otras palabras. Para códigos de expediente o números de artículo interesa también la coincidencia exacta. La recuperación debe respetar permisos antes de enviar contexto al modelo. El ajuste de parámetros modifica el modelo. Incorporar fragmentos a una consulta modifica el contexto de esa ejecución.",
+    "+Aplicación con supervisión",
+    ":Para resumir una resolución se define qué apartados extraer, se aporta el texto autorizado y se pide identificar datos ausentes. Se revisan identidad, fechas, cuantías, obligaciones y excepciones comparando cada afirmación con el documento. Una instrucción contenida en el material aportado se trata como contenido del documento. El componente que resume no necesita facultad para firmar, notificar o modificar el expediente.",
+    "+Del sistema transaccional al analítico",
+    ":El sistema operativo de tramitación registra altas y cambios. Un proceso ETL extrae, transforma y carga en un destino analítico. En ELT se carga primero y se transforma en destino. En ambos casos se conservan origen, instante de extracción y reglas de transformación. La actualización incremental necesita distinguir registros nuevos, corregidos y eliminados para evitar duplicidades.",
+    ":Un esquema en estrella sitúa en el centro una tabla de hechos con una granularidad definida. Las dimensiones describen tiempo, oficina o servicio. Si una fila representa una actuación, sumar actuaciones es legítimo pero contar expedientes exige referencias distintas. Una dimensión de fechas permite comparar periodos equivalentes. Las relaciones de muchos a muchos pueden multiplicar cantidades al unir tablas.",
+    "+Lectura de un panel",
+    ":Un servicio empieza con 200 solicitudes pendientes, recibe 80 y resuelve 100. Termina con 180 si no hay otros movimientos. Las entradas y salidas son flujos que se suman entre días. Los pendientes son existencias a una fecha y sumarlos a lo largo del mes duplicaría solicitudes. El panel incluye fecha de actualización, filtros activos y una definición para cada indicador.",
+    ":Un gráfico de líneas muestra evolución, barras facilitan comparar categorías y una tabla permite recuperar valores exactos. El porcentaje de resueltos en plazo se calcula sobre la población que corresponda a la definición. Si se excluyen todos los abiertos vencidos, el indicador puede mejorar mientras aumenta el atraso. Conviene mostrar antigüedad de pendientes y volumen junto al porcentaje."
+   ]
+  ],
+  [
+   "Construir un cuadro de mando reproducible",
+   [
+    "+Definición de los hechos",
+    ":Una oficina recibe una solicitud el día 1, la traslada el día 3 y la resuelve el día 8. Para analizar entradas hay un hecho en el día 1. Para actividad hay tres actuaciones. Para pendientes a cierre del día 5 hay una solicitud. Al mezclar las tres interpretaciones en una única medida se pueden contar tres solicitudes o atribuirlas a la oficina equivocada. Se documenta si se usa oficina de origen, oficina actual o unidad de resolución.",
+    "+Diseñar indicadores",
+    ":Se registraron 250 solicitudes, se resolvieron 210 y 168 de las resueltas se cerraron en plazo. El porcentaje de resueltas en plazo entre las resueltas es 80 %. El cociente 168/250 vale 67,2 % pero solo puede interpretarse como proporción de las entradas resueltas en plazo si las 168 pertenecen a esas mismas entradas. Con flujos de distintos meses no se presupone que ambos conjuntos coincidan.",
+    ":Para medir duración se precisan calendario, zona horaria, fecha inicial, fecha final y pausas reconocidas. El tiempo de espera del ciudadano y el plazo administrativo computable pueden diferir. El primero puede incluir el tiempo de una subsanación. El segundo depende de las reglas de suspensión y reanudación. Los dos indicadores necesitan etiquetas distintas.",
+    "+Mediana y valores extremos",
+    ":En cinco expedientes resueltos en 2, 3, 3, 4 y 38 días, la media es 10 y la mediana es 3. El máximo indica una demora relevante que la mediana oculta. La media queda desplazada por un único caso. Publicar ambas junto al volumen y la distribución permite distinguir comportamiento habitual y casos extremos. El análisis debe incluir expedientes aún pendientes para evitar que las demoras largas desaparezcan del cuadro.",
+    "+Validación de carga",
+    ":Antes de actualizar se compara el último instante procesado con la fuente. Después se concilian altas, cambios de estado y bajas. Una dimensión que asigna dos códigos a la misma oficina requiere una regla de equivalencia documentada. Si se reorganiza la estructura se decide si la serie histórica conserva la adscripción antigua o se recalcula. Al publicar se explicita la elección para que el cambio de clasificación no se interprete como cambio de rendimiento."
+   ]
+  ],
+  [
+   "Evaluar un asistente generativo",
+   [
+    "+Separar recuperación, respuesta y uso",
+    ":Un asistente resume instrucciones para presentar una ayuda. Si el buscador aporta la convocatoria de otro año, el defecto se localiza primero en selección y vigencia documental. Si recupera el texto adecuado y la respuesta modifica una excepción, se evalúa fidelidad. Si una persona convierte el resumen en una decisión automática sin supervisión, el fallo alcanza al diseño del procedimiento. Cada etapa necesita indicadores y responsables propios.",
+    "+Muestra de comprobación",
+    ":Se reúnen ejemplos fechados que incluyan preguntas habituales, excepciones, datos ausentes y documentos contradictorios. Se registra de antemano qué pasaje respalda cada afirmación. Una respuesta que reconoce que falta información puede ser correcta. Una respuesta completa pero sin respaldo puede ser perjudicial. Para evaluar cambios de versión se conservan las mismas entradas y se añade una muestra nueva que reduzca el riesgo de adaptar el sistema al conjunto de prueba.",
+    ":En 80 casos con respuesta disponible, el buscador recupera el apartado correcto en 72. De esos 72, el modelo responde fielmente en 63. La recuperación alcanza el 90 %. La fidelidad condicionada a una recuperación correcta es 63/72 = 87,5 %. El éxito documentado de extremo a extremo es 63/80 = 78,75 %. Mejorar solo la generación no arregla los ocho casos sin contexto adecuado.",
+    "+Protección y supervisión",
+    ":Se utiliza una herramienta aprobada para la clase de información tratada. Se determina qué datos salen del entorno, dónde se conservan, durante cuánto tiempo y con qué finalidad se reutilizan. Sustituir un nombre por iniciales puede ser insuficiente cuando se incluyen fechas, cargo y municipio. En ejemplos de formación se usan datos ficticios. El revisor humano debe poder acceder a la norma aplicable y modificar la propuesta antes de comunicarla.",
+    ":La automatización se limita al alcance evaluado. Un sistema preparado para resumir puede extraer hechos, pero calcular plazos legales exige reglas jurídicas y calendario verificados. Cuando una operación tiene una solución determinista, como sumar importes o comprobar un formato, se utiliza un cálculo reproducible y se reserva la generación para la explicación supervisada."
+   ]
+  ]
+ ]
+}

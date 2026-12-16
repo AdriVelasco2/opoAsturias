@@ -1,0 +1,364 @@
+{
+ "id": "III-4",
+ "block": "III",
+ "label": "Sistemas y comunicaciones",
+ "title": "Servicios de red y acceso remoto",
+ "points": [
+  "DNS, DHCP, correo, TLS, cortafuegos y VPN",
+  "diagnóstico de IP, conectividad, puertos y nombres"
+ ],
+ "tables": [
+  {
+   "concept": "DNS",
+   "pairs": [
+    [
+     "A",
+     "nombre a dirección IPv4",
+     "publicación DNS de dirección de 32 bits"
+    ],
+    [
+     "AAAA",
+     "nombre a dirección IPv6",
+     "publicación DNS de dirección de 128 bits"
+    ],
+    [
+     "MX",
+     "intercambiador de correo",
+     "prioridad de servidores de recepción del dominio"
+    ],
+    [
+     "CNAME",
+     "alias de nombre canónico",
+     "redirección DNS de alias a nombre"
+    ],
+    [
+     "PTR",
+     "resolución inversa",
+     "nombre asociado a dirección en zona inversa"
+    ]
+   ]
+  },
+  {
+   "concept": "Servicios",
+   "pairs": [
+    [
+     "SMTP",
+     "transferencia entre servidores de correo",
+     "envío de mensajes de correo"
+    ],
+    [
+     "IMAP",
+     "gestión remota de carpetas de correo",
+     "sincronización de buzón en varios clientes"
+    ],
+    [
+     "POP3",
+     "recuperación clásica de correo por descarga",
+     "protocolo de buzón del puerto 110"
+    ],
+    [
+     "DHCP",
+     "concesión temporal de parámetros IP",
+     "asignación dinámica de puerta de enlace y DNS"
+    ],
+    [
+     "DNS",
+     "resolución de nombres de dominio",
+     "consultas de registros de zona"
+    ]
+   ]
+  },
+  {
+   "concept": "Diagnóstico Windows",
+   "pairs": [
+    [
+     "ping",
+     "solicitud de eco ICMP",
+     "estimación de tiempo de ida y vuelta por eco"
+    ],
+    [
+     "tracert",
+     "identificar saltos hacia destino",
+     "diagnóstico de ruta por TTL crecientes"
+    ],
+    [
+     "nslookup",
+     "consultar registros DNS",
+     "preguntar directamente a un resolvedor por nombre"
+    ],
+    [
+     "ipconfig /all",
+     "consultar parámetros de adaptadores",
+     "mostrar DHCP y DNS configurados en Windows"
+    ],
+    [
+     "netstat -an",
+     "listar puertos y conexiones numéricos",
+     "inspección de sockets en escucha y conexiones sin resolver nombres"
+    ]
+   ]
+  },
+  {
+   "concept": "Comunicaciones",
+   "pairs": [
+    [
+     "TLS",
+     "protección del canal de transporte de aplicaciones",
+     "protocolo criptográfico habitual de HTTPS"
+    ],
+    [
+     "VPN",
+     "túnel privado sobre red compartida",
+     "acceso remoto a red corporativa mediante túnel protegido"
+    ],
+    [
+     "Cortafuegos",
+     "filtrado por reglas de tráfico",
+     "permitir o denegar conexiones por política de red"
+    ],
+    [
+     "Certificado de servidor",
+     "credencial de identidad presentada en HTTPS",
+     "vinculación del nombre del servidor a clave pública"
+    ],
+    [
+     "Autoridad de certificación",
+     "entidad emisora de certificados",
+     "firma de credenciales de clave pública"
+    ]
+   ]
+  },
+  {
+   "concept": "DHCPv4 · mensajes",
+   "pairs": [
+    [
+     "DISCOVER",
+     "búsqueda inicial de servidores",
+     "difusión inicial de cliente sin concesión"
+    ],
+    [
+     "OFFER",
+     "propuesta de configuración del servidor",
+     "oferta de dirección disponible"
+    ],
+    [
+     "REQUEST",
+     "solicitud formal de dirección ofrecida",
+     "mensaje del cliente para renovar concesión"
+    ],
+    [
+     "ACK",
+     "confirmación positiva de concesión",
+     "aceptación de la solicitud por servidor"
+    ],
+    [
+     "RELEASE",
+     "devolución voluntaria de dirección",
+     "liberación anticipada por el cliente"
+    ]
+   ]
+  }
+ ],
+ "programa": "Servicios de red, acceso remoto y seguridad de las comunicaciones. DNS, DHCP y protocolos de correo electrónico. Cifrado en tránsito mediante TLS. Cortafuegos, filtrado de tráfico y redes privadas virtuales (VPN). Diagnóstico de configuración IP, conectividad, puertos y resolución de nombres.",
+ "intro": [
+  [
+   "Resolución de nombres con DNS",
+   "DNS organiza nombres en un árbol jerárquico. Una zona es la parte administrada bajo una autoridad concreta y puede delegar ramas. El cliente habitual consulta a un resolvedor recursivo. Este puede reutilizar la caché o seguir referencias desde la raíz y el dominio superior hasta el servidor autoritativo.",
+   "Un registro NS identifica servidores de nombres y el SOA contiene información de administración de zona y número de serie. El TTL limita cuánto tiempo puede reutilizarse una respuesta en caché. Los registros TXT pueden publicar información adicional. DNS usa normalmente UDP o TCP 53 según las necesidades del intercambio.",
+   "Si una aplicación cambió de dirección, dos sedes pueden recibir respuestas distintas mientras existan entradas válidas en caché. Se compara el valor autoritativo, el devuelto por cada resolvedor y el tiempo restante antes de modificar la zona."
+  ],
+  [
+   "Correo y servicios de aplicación",
+   "El cliente entrega el mensaje al servicio de presentación. El servidor de salida localiza los intercambiadores MX del dominio destino y utiliza SMTP para transferir el correo. El menor número de preferencia MX se intenta antes. En el buzón, IMAP permite gestionar carpetas y estado en el servidor. POP3 se orienta a recuperar mensajes.",
+   "Los puertos habituales son TCP 25 entre servidores, 587 para presentación con negociación de TLS y 465 para presentación con TLS implícito. IMAP utiliza 143 o 993 con TLS implícito y POP3 110 o 995 con TLS implícito. La configuración efectiva depende del servicio.",
+   "Entrega y lectura",
+   "El envío y la consulta del buzón son etapas independientes. Una persona puede leer correos antiguos aunque falle la presentación de mensajes nuevos.",
+   "Si varios usuarios reciben correo pero no pueden enviarlo, se comprueban servicio de presentación, autenticación, configuración TLS y registro de salida. El funcionamiento de IMAP solo acredita la fase de lectura."
+  ],
+  [
+   "Diagnóstico por capas",
+   "Se delimita el fallo por equipo, sede, red, aplicación y hora. Se verifica enlace, dirección, longitud de prefijo, puerta de enlace, rutas y servidores DNS. Se compara un puesto afectado con uno sano y se conservan los resultados antes de aplicar cambios.",
+   "Un eco ICMP sin respuesta puede deberse a filtrado. Una conexión TCP a un servicio autorizado concreto comprueba otra capa. A continuación se distingue negociación TLS, estado HTTP y autorización de la aplicación. Una prueba por IP puede provocar diferencias de certificado o de selección de sitio virtual.",
+   "En un equipo corporativo se revisa el nombre configurado y la resolución del servicio previsto. Una dirección correcta seguida de un certificado caducado sitúa la avería después de DNS. Deben revisarse la hora del equipo y la vigencia del certificado."
+  ],
+  [
+   "Acceso remoto y comunicaciones",
+   "TLS negocia parámetros criptográficos y claves y protege los datos de aplicación. En una conexión web ordinaria el cliente verifica la cadena de confianza, el nombre del servidor y el periodo de validez. El servidor puede solicitar además un certificado del cliente.",
+   "Una VPN crea conectividad protegida entre extremos. Puede unir sedes o conectar una persona autorizada. El acceso preciso sigue condicionado por identidad, rutas y filtrado. Las reglas de cortafuegos expresan origen, destino, protocolo y servicio. Su revisión debe considerar el tráfico de respuesta, la vigencia de la autorización y la evidencia registrada.",
+   "Estado de conexión",
+   "Un cortafuegos con seguimiento de estado puede relacionar respuestas con comunicaciones iniciadas previamente según la política configurada.",
+   "Una VPN conectada con nombres internos que no resuelven obliga a comprobar qué resolvedor y sufijo recibió el cliente. Si el nombre responde correctamente, se examina después la ruta específica al recurso."
+  ],
+  [
+   "Configuración dinámica con DHCP",
+   "Un cliente IPv4 sin configuración puede localizar servidores y solicitar una concesión. En la secuencia inicial habitual DORA intervienen Discover, Offer, Request y ACK. Un agente de retransmisión permite atender subredes desde un servidor central. Se emplean normalmente UDP 67 en servidor y 68 en cliente.",
+   "El ámbito define direcciones disponibles y opciones como máscara, puerta de enlace y DNS. Una reserva vincula una configuración con un identificador de cliente. La renovación intenta conservar la concesión antes de que expire. Una dirección local de enlace 169.254.x.x inesperada puede indicar ausencia de configuración válida.",
+   "Un equipo conserva IP y puerta de enlace correctas pero recibe un DNS antiguo al renovar. Se compara el ámbito que respondió con el de la otra sede y se revisan las opciones heredadas antes de forzar una nueva concesión."
+  ],
+  [
+   "Fallo de resolución tras una renovación",
+   "Tras cambiar el servidor DHCP, doce equipos de una sede pierden el acceso por nombre a una aplicación interna. El servicio funciona desde otra oficina. La configuración muestra que todos los afectados recibieron el mismo resolvedor, distinto del documentado.",
+   "Se verifica la configuración y el nombre completo. Se compara la respuesta del DNS recibido con la del corporativo previsto para esa sede. Si solo falla el nombre corto se comprueba el sufijo. Si ambos resuelven correctamente se revisan alcance de la ruta y estado de la aplicación.",
+   "Intervención",
+   "Confirmada la opción incorrecta, se corrige el ámbito mediante el proceso de cambios y se renueva un cliente piloto. Se verifican parámetros, resolución, negociación segura y acceso ordinario con cuenta autorizada. Se extiende de forma controlada y se revisa la otra sede.",
+   "Se registra el antes y el después, la franja afectada, causa, acciones y prueba final. Se incorpora una comprobación de opciones DHCP al procedimiento de migración de futuras sedes."
+  ]
+ ],
+ "extras": [
+  [
+   "Caché y delegación",
+   "Un resolvedor recursivo busca la respuesta por cuenta del cliente y puede reutilizar datos durante el tiempo permitido por el TTL. Si carece de respuesta almacenada, puede seguir delegaciones desde la raíz hasta los servidores autoritativos de la zona. Un cambio de registro puede verse en momentos distintos desde dos oficinas por la edad de sus cachés."
+  ],
+  [
+   "Sobre y cabeceras del mensaje",
+   "El sobre SMTP indica a los servidores a qué direcciones entregar el mensaje. Las cabeceras From, To y Cc forman parte del contenido que ve el destinatario. Una copia oculta permite que una dirección intervenga en la entrega sin figurar entre los destinatarios visibles. Un mismo envío puede aceptarse para un destinatario y fallar para otro."
+  ],
+  [
+   "Interpretación de evidencias",
+   "Una dirección correcta sin ruta por defecto puede permitir comunicación local y fallar para destinos externos. Si la resolución devuelve una dirección válida y la aplicación sigue sin abrir, se revisa el servicio y su negociación segura. La ausencia de respuesta a una prueba ICMP aislada no demuestra que la aplicación esté caída."
+  ],
+  [
+   "Alcance de la protección",
+   "La VPN crea un canal protegido entre sus extremos. Las rutas determinan qué redes se alcanzan por ese canal. TLS protege la comunicación de la aplicación hasta el punto donde termina la sesión segura. La autorización del usuario para ver un expediente se comprueba en la aplicación, incluso cuando la conexión procede de una red corporativa."
+  ],
+  [
+   "Renovación de la concesión",
+   "El cliente intenta renovar con el servidor original al alcanzar T1. Si no obtiene respuesta y llega T2, intenta recuperar la concesión con otros servidores. Como valores predeterminados, T1 corresponde al 50 % y T2 al 87,5 % de la duración. Con ocho horas de concesión son cuatro y siete horas, respectivamente."
+  ]
+ ],
+ "case": [
+  "Configuración",
+  "La opción 6 indica los servidores DNS en DHCPv4. Un equipo con concesión antigua puede seguir funcionando hasta renovar.",
+  "Nombre completo",
+  "Contrastar el nombre completo con el corto separa el fallo de resolución de un sufijo de búsqueda ausente.",
+  "Servicio",
+  "Una respuesta DNS correcta acredita la traducción del nombre. Para dar por recuperado el servicio se verifica también la operación."
+ ],
+ "body": [
+  [
+   "DNS y configuración automática",
+   [
+    "+Resolver un nombre de principio a fin",
+    ":Un usuario abre la aplicación de registro. El cliente consulta las fuentes de resolución configuradas y su caché. Si necesita DNS, envía el nombre y tipo de registro al resolvedor. Este puede responder con datos propios o almacenados. En resolución iterativa, un servidor raíz remite al nivel superior correspondiente, este identifica los servidores de la zona y el autoritativo responde por los datos que administra.",
+    ":Una zona representa la parte del espacio de nombres administrada conjuntamente. Una delegación puede separar una rama en otra zona. NS identifica servidores de nombres. SOA proporciona datos de autoridad y parámetros como el número de serie usado para reconocer versiones de la zona. Un cambio en un servidor autoritativo no modifica instantáneamente las respuestas conservadas por todos los resolvedores.",
+    ":A representa IPv4 y AAAA representa IPv6. Un alias CNAME lleva a otro nombre y exige resolverlo hasta obtener el dato solicitado. Un registro MX apunta a un intercambiador de correo por nombre. Un PTR permite resolución inversa. Para 192.0.2.18 se consulta 18.2.0.192.in-addr.arpa. Que exista un A no implica que exista el PTR correspondiente. TXT conserva texto usado por distintos servicios.",
+    "+Respuestas que parecen iguales",
+    ":NXDOMAIN significa que el nombre consultado no existe. Una respuesta satisfactoria sin datos del tipo pedido puede significar que sí existe, pero carece de ese registro. SERVFAIL indica que el servidor no ha conseguido completar la operación. Un tiempo de espera implica que no llegó la respuesta dentro del límite. Puede haber caché negativa. Se comprueba el nombre completo y la consulta desde la ubicación afectada.",
+    ":DNS convencional utiliza UDP y TCP en el puerto 53. Si una respuesta UDP llega truncada, puede requerir repetición por TCP. Por tanto, permitir solo UDP puede producir errores que dependen del tamaño de la respuesta. DNSSEC aporta verificación de autenticidad e integridad de datos en zonas firmadas con cadena válida. El cifrado del canal de consulta responde a otra necesidad.",
+    "+Qué conserva DHCP",
+    ":El cliente DHCPv4 inicial busca configuración y puede recibir varias ofertas. Selecciona una mediante Request y espera la confirmación. Un NAK indica que la configuración solicitada no es válida. El retransmisor permite alcanzar al servidor en otra red e identificar el enlace de procedencia. Se revisan ámbito, exclusiones, reservas, direcciones libres, máscara, opción de router y opción de DNS. Una reserva se administra en el servidor y no equivale a fijar manualmente una dirección en el equipo."
+   ]
+  ],
+  [
+   "Correo, TLS y conexión remota",
+   [
+    "+Recorrido del mensaje",
+    ":El agente de usuario entrega el mensaje al servicio de presentación. El agente de transferencia resuelve el destino y realiza la entrega SMTP. Un almacén mantiene los mensajes para su consulta. Una respuesta positiva de aceptación confirma responsabilidad en esa etapa. No prueba que la persona haya abierto el mensaje. Un resultado SMTP 4xx suele indicar dificultad temporal. Un 5xx indica que repetir sin cambios normalmente no resolverá el problema.",
+    ":IMAP permite gestionar buzones y estados en el servidor, con sincronización entre dispositivos. POP3 permite recuperar mensajes y puede configurarse para conservar copia. MIME describe tipos de contenido y permite mensajes con varias partes y adjuntos. La codificación Base64 convierte tres bytes de entrada en cuatro caracteres de salida, salvo ajustes finales. Un fichero de 9 MB puede requerir aproximadamente 12 MB antes de cabeceras y saltos de línea.",
+    "+Qué se verifica en TLS",
+    ":El cliente y el servidor acuerdan versión y parámetros criptográficos compatibles. En una conexión web ordinaria el servidor acredita su identidad con un certificado y la correspondiente prueba de posesión de la clave. El cliente comprueba confianza, vigencia y correspondencia del nombre solicitado con la identidad certificada. Se establecen claves de sesión para proteger la comunicación. El servidor también puede pedir certificado al cliente cuando se usa autenticación mutua.",
+    ":Un sitio accesible por nombre puede mostrar un error si se introduce directamente su dirección IP porque la IP no figura en el certificado o porque el servidor virtual depende del nombre. Tampoco se ignora un error de hora. Un equipo con reloj incorrecto puede considerar caducado un certificado vigente. Una prueba adecuada reproduce el nombre y la ruta usados por el usuario.",
+    "+VPN y filtrado",
+    ":Una VPN de acceso remoto conecta un equipo a una red. Una VPN entre sedes une redes a través de pasarelas. Con túnel completo el tráfico previsto pasa por el extremo corporativo. En una configuración dividida solo se encaminan por él determinados destinos. La asignación de DNS y las rutas deben ser coherentes. Dos redes privadas con prefijos coincidentes pueden generar ambigüedad sobre dónde se encuentra un destino.",
+    ":Un filtro puede considerar origen, destino, protocolo y puerto. Un cortafuegos con estado relaciona las respuestas con flujos permitidos. NAT traduce direcciones o puertos y tiene una finalidad diferente de la política de acceso. Para documentar una necesidad se identifican ambos extremos, sentido de inicio, servicio, responsable y periodo. Se comprueba el flujo autorizado sin ampliar permisos de forma indiscriminada."
+   ]
+  ],
+  [
+   "Diagnóstico razonado de un servicio",
+   [
+    "+Primera separación",
+    ":Si la estación carece de enlace se revisan alimentación, conexión física, asociación inalámbrica y estado del adaptador. Si tiene enlace y configuración de enlace local inesperada, se contrasta la concesión DHCP. Una dirección válida con máscara equivocada puede hacer que el equipo busque directamente un vecino que realmente exige router. Una puerta de enlace ausente permite acceso local mientras fallan redes remotas.",
+    "+Lectura de la configuración",
+    ":En Windows, ipconfig /all permite consultar adaptadores, configuración dinámica, puerta de enlace y DNS. En Linux se distinguen direcciones de interfaz y tabla de rutas. Se identifica qué interfaz tiene realmente la ruta al servicio, especialmente si hay Ethernet, Wi-Fi y VPN simultáneamente. Se compara con un equipo funcional de la misma sede y con los parámetros autorizados.",
+    "+Mismo síntoma, cuatro causas",
+    ":Si falla solo el nombre corto, se comprueba el sufijo de búsqueda. Si el nombre completo se resuelve en una oficina y no en otra, se revisan resolvedor y vista de zona. Si ambas obtienen la misma IP pero solo una llega al servicio, se estudian rutas y política de comunicaciones. Si la conexión llega y aparece una respuesta HTTP 403, el análisis se desplaza a identidad y autorización de la aplicación.",
+    ":Un tiempo de espera puede deberse a indisponibilidad, pérdida, ruta de vuelta o filtrado. Una negativa inmediata de conexión indica una respuesta activa y requiere comprobar el servicio previsto. Una negociación TLS fallida sucede en otra fase. El parte recoge el punto más alto del recorrido que se ha comprobado con éxito y el primer resultado anómalo, sin convertir una observación aislada en causa probada.",
+    "+Verificación final",
+    ":Corregido el origen se realiza una prueba funcional desde la red afectada. Si el problema se relaciona con caché o concesiones se comprueba también otro cliente que renueve en condiciones ordinarias. Se anotan valores anteriores, nuevos, hora de cambio y usuario que valida. Los datos personales de mensajes o expedientes se sustituyen por referencias de prueba."
+   ]
+  ],
+  [
+   "Interpretar una migración de correo y DNS",
+   [
+    "+Preparar la transición",
+    ":Una organización traslada su correo a otro proveedor. Se identifica qué zona es autoritativa, cuáles son los intercambiadores actuales y cuánto tiempo conservan las respuestas los resolvedores. Si el TTL anterior era de 24 horas y se reduce a una hora en el instante del cambio, algunas cachés conservan todavía el dato antiguo durante el intervalo que les restase. La reducción se prepara con antelación.",
+    ":El dominio publica dos registros MX con preferencias 10 y 20. Se intenta antes el de 10. No representan porcentajes de reparto de tráfico. Cada nombre de intercambiador debe conducir a direcciones adecuadas. El certificado del servicio de consulta que usa el empleado se verifica respecto del nombre que tiene configurado su cliente. Ese nombre puede diferir del utilizado por otros servidores para entregar mensajes.",
+    "+Identidad del remitente",
+    ":SPF permite indicar qué sistemas están autorizados a enviar para una identidad de dominio del transporte. DKIM permite verificar la firma de ciertos encabezados y del cuerpo con una clave publicada por el dominio firmante. DMARC relaciona los resultados de SPF o DKIM con el dominio visible de From mediante alineación. Ninguno de estos mecanismos cifra por sí mismo el mensaje. TLS protege el tramo de transporte que lo utiliza.",
+    "+Separar entrega, consulta y presentación",
+    ":Un mensaje externo llega al buzón web pero no aparece en el móvil. La recepción y el almacenamiento han funcionado para ese mensaje. Se comprueba cuenta activa, sincronización, carpetas suscritas y conectividad del móvil. Si la lectura funciona y falla al enviar, se estudia la configuración de presentación. Si solo fallan mensajes grandes, se compara tamaño real una vez codificados y límites del servicio.",
+    ":Una entrega diferida se estudia mediante hora, identificador del mensaje, destino y respuesta de la etapa que lo retiene. Se evita copiar el texto del correo cuando basten metadatos. Tras la migración se prueba envío interno, salida externa, recepción externa, acceso desde dos dispositivos y recuperación después de cerrar la sesión."
+   ]
+  ],
+  [
+   "Protocolos y referencias de versión",
+   [
+    "+TLS 1.3",
+    ":La especificación revisada de TLS 1.3 es la RFC 9846, que sustituye a la RFC 8446. El número del documento cambia, pero sigue tratándose de TLS 1.3. Que exista una especificación más reciente no permite deducir qué versión ha negociado una conexión concreta. Para establecerlo se necesita la información de sesión del cliente o servidor.",
+    ":La negociación autentica los extremos en los términos del mecanismo elegido y establece claves para el tráfico. En HTTPS se valida la identidad correspondiente al nombre del sitio. El certificado del servidor no acredita que el usuario esté autorizado para consultar un expediente. La autorización se comprueba después en la aplicación.",
+    "+Correo",
+    ":DMARC se especifica en la RFC 9989. Para interpretar un resultado se distingue el dominio visible del remitente de las identidades que validan SPF y DKIM. Basta una vía válida y alineada en las condiciones del protocolo. Una firma DKIM válida de un dominio sin alineación no basta por sí sola. Un mensaje legítimo reenviado puede conservar la firma aunque cambie la dirección del servidor que lo entrega.",
+    "+Puntos de comprobación",
+    ":La consulta DNS y la conexión al servicio son etapas distintas. Los registros A y AAAA pueden ofrecer caminos con distinto comportamiento. Una conexión TCP completada seguida de error de certificado exige revisar la identidad, el reloj y la confianza. Una respuesta HTTP válida acredita que se alcanzó la capa de aplicación aunque el contenido informe de un error."
+   ]
+  ],
+  [
+   "Aplicación al sector público · ENS",
+   [
+    "!Anexo II del RD 311/2022 · Selección de medidas relacionadas con este tema. El apartado de aplicación de cada medida indica los refuerzos exigidos según la categoría o el nivel. La mera descripción de un refuerzo no lo convierte en obligatorio para todos los sistemas.",
+    "+5.4.2 Protección de la confidencialidad [mp.com.2].",
+    "-– [mp.com.2.1] Se emplearán redes privadas virtuales cifradas cuando la comunicación discurra por redes fuera del propio dominio de seguridad.",
+    "!Refuerzo R1-Algoritmos y parámetros autorizados.",
+    "-– [mp.com.2.r1.1] Se emplearán algoritmos y parámetros autorizados por el CCN.",
+    "!Refuerzo R2-Dispositivos hardware.",
+    "-– [mp.com.2.r2.1] Se emplearán, dispositivos hardware en el establecimiento y utilización de la red privada virtual.",
+    "!Refuerzo R3-Productos certificados.",
+    "-– [mp.com.2.r3.1] Se usarán productos o servicios que cumplan lo establecido en [op.pl.5].",
+    "!Refuerzo R4-Cifradores.",
+    "-– [mp.com.2.r4.1] Se emplearán cifradores que cumplan con los requisitos establecidos en la guía CCN-STIC que sea de aplicación.",
+    "!Refuerzo R5-Cifrado de información especialmente sensible.",
+    "-– [mp.com.2.r5.1] Se cifrará toda la información transmitida.",
+    "!Aplicación de la medida (por confidencialidad).",
+    "-– Nivel BAJO: mp.com.2.",
+    "-– Nivel MEDIO: mp.com.2 + R1.",
+    "-– Nivel ALTO: mp.com.2 + R1 + R2+ R3.",
+    "+5.4.3 Protección de la integridad y de la autenticidad [mp.com.3].",
+    "-– [mp.com.3.1] En comunicaciones con puntos exteriores al dominio propio de seguridad, se asegurará la autenticidad del otro extremo del canal de comunicación antes de intercambiar información. (Ver [op.acc.5]).",
+    "-– [mp.com.3.2] Se prevendrán ataques activos garantizando que al ser detectados se activarán los procedimientos previstos de tratamiento del incidente. Se considerarán ataques activos:",
+    "-a) La alteración de la información en tránsito.",
+    "-b) La inyección de información espuria.",
+    "-c) El secuestro de la sesión por una tercera parte.",
+    "-– [mp.com.3.3] Se aceptará cualquier mecanismo de identificación y autenticación de los previstos en el ordenamiento jurídico y en la normativa de aplicación.",
+    "!Refuerzo R1-Redes privadas virtuales.",
+    "-– [mp.com.3.r1.1] Se emplearán redes privadas virtuales cifradas cuando la comunicación discurra por redes fuera del propio dominio de seguridad.",
+    "!Refuerzo R2-Algoritmos y parámetros autorizados.",
+    "-– [mp.com.3.r2.1] Se emplearán algoritmos y parámetros autorizados por el CCN.",
+    "!Refuerzo R3-Dispositivos hardware.",
+    "-– [mp.com.3.r3.1] Se recomienda emplear dispositivos hardware en el establecimiento y utilización de la red privada virtual.",
+    "!Refuerzo R4-Productos certificados.",
+    "-– [mp.com.3.r4.1] Se emplearán productos certificados conforme a lo establecido en [op.pl.5].",
+    "!Refuerzo R5-Cifradores.",
+    "-– [mp.com.3.r5.1] Se emplearán cifradores que cumplan con los requisitos establecidos en la guía CCN-STIC que sea de aplicación.",
+    "!Aplicación de la medida (por integridad y autenticidad).",
+    "-– Nivel BAJO: mp.com.3.",
+    "-– Nivel MEDIO: mp.com.3 + R1 + R2.",
+    "-– Nivel ALTO: mp.com.3 + R1 + R2 + R3 + R4.",
+    "+5.8.1 Protección del correo electrónico [mp.s.1].",
+    "-El correo electrónico se protegerá frente a las amenazas que le son propias, actuando del siguiente modo:",
+    "-– [mp.s.1.1] La información distribuida por medio de correo electrónico se protegerá, tanto en el cuerpo de los mensajes como en los anexos.",
+    "-– [mp.s.1.2] Se protegerá la información de encaminamiento de mensajes y establecimiento de conexiones.",
+    "-Se protegerá a la organización frente a problemas que se materializan por medio del correo electrónico, en concreto:",
+    "-– [mp.s.1.3] Correo no solicitado, en su expresión inglesa «spam».",
+    "-– [mp.s.1.4] Código dañino, constituidos por virus, gusanos, troyanos, espías, u otros de naturaleza análoga.",
+    "-– [mp.s.1.5] Código móvil de tipo micro-aplicación, en su expresión inglesa «applet».",
+    "-Se establecerán normas de uso del correo electrónico para el personal. (Ver [org.2]). Estas normas de uso contendrán:",
+    "-– [mp.s.1.6] Limitaciones al uso como soporte de comunicaciones privadas.",
+    "-– [mp.s.1.7] Actividades de concienciación y formación relativas al uso del correo electrónico.",
+    "!Aplicación de la medida.",
+    "-– Categoría BÁSICA: mp.s.1.",
+    "-– Categoría MEDIA: mp.s.1.",
+    "-– Categoría ALTA: mp.s.1."
+   ]
+  ]
+ ]
+}

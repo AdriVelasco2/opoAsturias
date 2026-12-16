@@ -1,0 +1,57 @@
+@III-1/1
++Estados y métodos de despliegue
+|Método|Qué se distribuye|Aspectos que hay que individualizar
+|Instalación limpia|Archivos de instalación, configuración inicial y paquetes.|Identidad, certificados, datos y preferencias se incorporan después. Se necesita un plan de migración.
+|Actualización sobre el sistema|Se conservan los elementos compatibles y se sustituyen componentes.|Versiones de origen admitidas, espacio temporal, controladores y posibilidad real de retorno.
+|Imagen de referencia|Estado previamente preparado de un volumen o equipo.|Generalización previa, identificadores únicos y adaptación a hardware. Una imagen puede quedar obsoleta al publicarse parches.
+|Configuración declarativa|Descripción del estado deseado.|El agente compara estado actual y objetivo. La idempotencia permite repetir sin acumular efectos.
+Un inventario describe qué existe. Una **línea base** define el estado autorizado para una clase de puestos. La diferencia entre ambos revela desviaciones. Dos versiones distintas pueden ser correctas si pertenecen a anillos de actualización diferentes. La homologación identifica qué combinación de plataforma, paquete y configuración se acepta.
+%De un paquete disponible a una versión aceptada|Referencia~Inventario, versión actual y configuración recuperable.|Piloto~Comprobar compatibilidad y comportamiento con carga representativa.|Despliegue~Ampliar por grupos y vigilar errores frente a la referencia.|Aceptación~Registrar versión y evidencias o aplicar la decisión de retorno.
+@III-1/2
++Clasificación de la demanda
+La incidencia representa una interrupción o pérdida de calidad. La petición solicita una prestación ordinaria. Un problema estudia la causa y un cambio gestiona una modificación. La prioridad combina **impacto**, que mide alcance y efecto en el servicio, con **urgencia**, que considera el tiempo disponible hasta sufrir consecuencias. Un único usuario que debe cerrar una nómina con plazo inminente puede tener prioridad superior a decenas de usuarios con una anomalía estética.
+El escalado funcional aporta competencias técnicas o permisos distintos. El jerárquico solicita capacidad de decisión, comunicación o recursos. Se pueden usar ambos a la vez. Derivar la investigación mantiene la necesidad de que exista un responsable visible del seguimiento.
+@III-1/3
++Interpretación de las herramientas
+|Objeto|Linux|Windows
+|Procesos|ps muestra una instantánea y top permite observar evolución. PID identifica la instancia y PPID a su proceso padre.|Administrador de tareas y Get-Process. Un proceso puede alojar varios servicios.
+|Servicios|systemctl status muestra estado. is-active consulta actividad e is-enabled la habilitación.|services.msc y Get-Service muestran servicios. El modo de inicio es distinto del estado actual.
+|Registros|journalctl permite seleccionar unidad, periodo o arranque.|Visor de eventos y Get-WinEvent. Se interpreta el identificador junto con proveedor y canal.
+|Espacio|df informa del sistema de archivos y du agrega el uso de entradas recorridas.|Administración de discos y Get-Volume distinguen volumen y espacio disponible.
+Un fichero eliminado que un proceso mantiene abierto puede seguir ocupando bloques. df lo cuenta dentro del sistema y du ya no encuentra su nombre. También pueden divergir por permisos, instantáneas y límites de montaje. El espacio libre en bytes y la disponibilidad de inodos son restricciones diferentes.
+@III-1/4
++Consola y automatización
+Una canalización de órdenes nativas de Unix transporta habitualmente flujos de bytes. La salida estándar, la de error y la entrada corresponden a los descriptores 1, 2 y 0. En PowerShell, entre cmdlets circulan objetos. Filtrar por una propiedad antes de aplicar formato permite conservar fechas y números con sus tipos originales. Exportar una tabla ya formateada puede perder las propiedades que otra orden necesita.
+@III-1/5
++Actualizaciones y alternativas de retorno
+Una corrección acumulativa reúne cambios previos del ámbito indicado por el fabricante. Una actualización de características puede alterar versiones, interfaces y requisitos. Una reversión del paquete revierte binarios cuando el producto lo permite. Restaurar una configuración corrige parámetros. Recuperar una imagen repone un conjunto más amplio y puede perder cambios posteriores. Si la actualización convirtió una base de datos, la compatibilidad del esquema debe comprobarse junto a la del ejecutable.
+@III-2/1
++Costes y garantías del almacenamiento de datos
+|Estructura|Ventaja|Coste o límite
+|Árbol B o B+|Igualdad, intervalos y recorrido en orden de clave.|Espacio, mantenimiento y divisiones. El orden de columnas importa en índices compuestos.
+|Dispersión|Localización por igualdad con función de distribución apropiada.|Colisiones y ausencia de orden natural para intervalos.
+|Índice único|Evita duplicados de la clave según las reglas del motor.|La semántica de valores nulos depende del sistema y de la definición.
+|Índice de cobertura|Contiene los datos necesarios para una consulta.|Puede evitar lecturas adicionales si el motor dispone de la información de visibilidad. Aumenta el tamaño al incluir más campos.
+Una vista ordinaria conserva una definición de consulta. Una vista materializada almacena el resultado y necesita actualización para incorporar cambios. Un plan estimado se apoya en estadísticas. Al compararlo con la ejecución interesa localizar el primer nodo donde las filas reales se apartan de las previstas. Un índice existente puede ser descartado razonablemente por el optimizador.
+@III-2/2
++Cadena mínima de recuperación
+|Modalidad|Qué incorpora cada ejecución|Para recuperar el jueves
+|Completa diaria|Todo el conjunto seleccionado en cada copia.|La completa del jueves si terminó correctamente.
+|Completa el domingo e incremental diario|Cambios desde la última copia de referencia de la cadena.|Domingo y cada incremento de lunes a jueves, por orden.
+|Completa el domingo y diferencial diario|Cambios desde la completa.|Domingo y diferencial del jueves. Las de lunes a miércoles no son necesarias para ese punto.
+El **RPO** expresa la pérdida de datos tolerable en tiempo y el **RTO** el objetivo de tiempo para recuperar el servicio. Si el incidente ocurre a las 16:40 y la última recuperación posible es de las 16:10, se pierden 30 minutos de cambios. Volver a funcionar a las 17:20 supone 40 minutos de interrupción desde el incidente. El primer dato se contrasta con RPO y el segundo con RTO.
+%Interpretar una recuperación tras una interrupción|16:10~Último estado recuperable de los datos.|16:40~Interrupción. Hay 30 minutos de cambios en riesgo.|17:20~Servicio validado de nuevo. Han transcurrido 40 minutos de indisponibilidad.
+@III-2/3
++Dónde reside el sistema de archivos
+|Modalidad|Unidad que recibe el cliente|Implicaciones
+|DAS|Dispositivo conectado directamente al servidor.|El servidor gestiona el volumen. Compartir después una carpeta añade otra capa de servicio.
+|NAS|Archivos y directorios mediante protocolos como NFS o SMB.|El servidor de archivos gestiona la estructura y coordina acceso concurrente.
+|SAN|Bloques presentados por una red de almacenamiento, por ejemplo iSCSI o Fibre Channel.|El host crea o monta el sistema de archivos. Acceso simultáneo desde hosts exige coordinación adecuada.
+|Objetos|Contenido, metadatos y clave mediante una interfaz de servicio.|Los prefijos pueden simular carpetas. Las operaciones de actualización y bloqueo dependen de la API.
+El aprovisionamiento fino asigna espacio físico según se utiliza. Se pueden presentar volúmenes cuya suma nominal supera el almacenamiento físico. Si varios crecen a la vez, el conjunto compartido puede agotarse aunque cada volumen muestre espacio lógico disponible.
+@III-2/4
++Qué se aísla
+Un hipervisor de tipo 1 controla directamente la plataforma, aunque disponga de un entorno de administración. Uno de tipo 2 funciona sobre un sistema anfitrión. Una máquina virtual incorpora su núcleo invitado. Los contenedores aíslan procesos compartiendo normalmente el núcleo del anfitrión. Los espacios de nombres aíslan vistas y los grupos de control gestionan recursos. Una imagen describe capas de partida. Para conservar datos al sustituir la instancia se necesita almacenamiento persistente.
+@III-2/5
++Responsabilidad en la nube
+En IaaS el consumidor administra el sistema operativo invitado, aplicaciones y datos. En PaaS despliega código o componentes sobre un entorno gestionado. En SaaS utiliza una aplicación y configura funciones permitidas. Las identidades, el acceso y la licitud de los datos siguen requiriendo decisiones del cliente. Público, privado, comunitario e híbrido clasifican el despliegue. Una aplicación SaaS y una infraestructura privada describen ejes distintos.

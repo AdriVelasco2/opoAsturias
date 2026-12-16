@@ -1,0 +1,92 @@
+@I-1/1
++Memoria de programa y caminos de comunicación
+El modelo de **Von Neumann** guarda instrucciones y datos en una memoria común. Si ambas lecturas necesitan el mismo camino al mismo tiempo, una espera. Este límite de transferencia explica el cuello de botella clásico. En **Harvard** hay espacios y caminos separados para código y datos. Un microcontrolador puede leer una instrucción mientras accede a una muestra. Una organización híbrida puede tener una caché L1 de instrucciones y otra de datos sobre una memoria principal común.
+|Bus en el modelo clásico|Qué circula|Consecuencia de su anchura
+|Direcciones|Identificador de la posición seleccionada por el iniciador.|Con n bits hay 2ⁿ combinaciones. Si se direcciona por byte, 32 bits permiten 4 GiB.
+|Datos|Instrucciones, operandos y resultados entre componentes.|Un camino de 64 bits mueve 8 bytes por transferencia. El caudal depende también del ritmo de transferencias.
+|Control|Órdenes de lectura o escritura, confirmaciones, arbitraje e interrupciones.|Cada señal tiene un sentido. No se calcula la memoria direccionable contando estas líneas.
++Del contador de programa al resultado
+>Captación|Decodificación|Ejecución|Escritura
+En un procesador didáctico, **PC** indica qué instrucción buscar. El registro de dirección de memoria (MAR) conserva la dirección del acceso y el de datos (MDR o MBR) recibe el contenido leído. El registro de instrucción (IR) retiene el código que interpreta la unidad de control. La ALU, unidad aritmético-lógica, calcula el resultado y puede actualizar indicadores del registro de estado. Un salto tomado cambia la secuencia prevista por el PC.
+En ocho bits, 11111111 + 00000001 produce 00000000 y acarreo. Como enteros sin signo, 256 excede la capacidad. En complemento a dos, la operación equivale a −1 + 1 y el cero es válido. En cambio, 01111111 + 1 produce 10000000 sin acarreo de salida y con desbordamiento de signo. **Acarreo y desbordamiento** describen interpretaciones distintas de los mismos bits.
++Memorias, latencia y fiabilidad
+|Nivel|Tecnología habitual|Por qué ocupa esa posición
+|Registros|Circuitos internos de la CPU|Operan con los datos inmediatos. Capacidad muy pequeña y acceso rápido.
+|Caché|SRAM, RAM estática|Conserva el estado mientras recibe alimentación sin refresco periódico. Su coste por bit limita el tamaño.
+|Principal|DRAM, RAM dinámica, como DDR4 o DDR5|Necesita refresco. La mayor densidad permite alojar procesos y páginas de datos. Sigue siendo volátil.
+|Firmware|Flash no volátil|Conserva código y configuración persistente para inicializar el equipo. La memoria de trabajo se prepara durante el arranque.
+La memoria con **ECC** añade redundancia para detectar y corregir determinados errores. Un código SECDED corrige un bit y detecta dos en la palabra protegida. La placa y el controlador de memoria han de admitir esa función. Los canales de memoria mejoran el ancho de banda disponible. Aumentar la capacidad resuelve otro problema, el de mantener más datos residentes.
+Si consultar la caché cuesta 1 ns y cada fallo añade 80 ns, una tasa de aciertos del 95 % da un tiempo medio de 1 + 0,05 × 80 = 5 ns. Al llegar al 99 % queda en 1,8 ns. Se multiplica la penalización por la probabilidad de fallo porque solo se paga en esos accesos.
++Placa, compatibilidad y arranque
+El **zócalo** aloja el procesador. Además del encaje físico cuentan la generación admitida, la alimentación y la versión de firmware. El chipset aporta conectividad de entrada y salida. Las ranuras DIMM reciben módulos de memoria, mientras que las PCIe alojan tarjetas de expansión. Una ranura de longitud x16 puede tener menos carriles eléctricos. La fuente convierte corriente alterna en continua y los reguladores adaptan las tensiones para el procesador.
+BIOS y UEFI designan entornos de firmware. En el arranque UEFI es habitual cargar una aplicación de la partición de sistema EFI. **Secure Boot** valida componentes de arranque frente a las claves autorizadas y revocaciones. El módulo de plataforma segura (TPM) protege material criptográfico y puede registrar medidas del arranque para condicionar el uso de una clave. Verificar una firma, medir el estado y cifrar el disco cumplen funciones diferentes.
++Paralelismo y ley de Amdahl
+Si una fracción p del tiempo original mejora por un factor k, el tiempo relativo queda en (1 − p) + p/k. La aceleración es su inverso. En un lote de 100 s con 20 s de captura y 80 s de proceso, cuadruplicar solo el proceso deja 20 + 80/4 = 40 s. El lote termina 2,5 veces más rápido. Incluso con procesamiento instantáneo seguirían haciendo falta 20 s. El límite es 5× si las fases son sucesivas. El número de núcleos solo equivale a k con reparto ideal y sin sobrecostes.
+@I-1/2
++Tecnologías de impresión y formación de la imagen
+|Sistema|Cómo marca el soporte|Qué lo distingue
+|Matricial|Un cabezal de agujas golpea una cinta entintada.|El impacto permite copias en papel autocopiativo. Se suele expresar el ritmo en caracteres por segundo.
+|Inyección|Las boquillas proyectan gotas mediante calor o deformación piezoeléctrica.|Importan tinta, cabezal y tipo de papel. La inactividad puede obstruir boquillas.
+|Láser o LED|Una imagen electrostática atrae tóner que se transfiere y fija al papel.|El tambor forma la imagen y el fusor fija el polvo. Son elementos distintos del cartucho de tóner.
+|Térmica|La directa oscurece papel sensible al calor. La de transferencia funde material de una cinta.|La primera sirve para recibos. La segunda admite etiquetas resistentes con cinta y soporte compatibles.
+>Carga|Exposición|Revelado|Transferencia|Fusión|Limpieza
+El esquema resume un ciclo electrofotográfico. La exposición modifica la carga del tambor y el revelado hace visible la imagen con tóner. Después de la transferencia, el fusor aplica calor y presión. Si el polvo se desprende al rozar la hoja, la fijación merece atención. Una marca periódica orienta a una pieza rotatoria. El color impreso suele combinar cian, magenta, amarillo y negro (CMYK), frente a la mezcla aditiva RGB de una pantalla.
+La **cola de impresión** almacena trabajos pendientes y permite ordenar o cancelar. CUPS gestiona impresión en sistemas tipo Unix. IPP permite consultar y enviar trabajos, habitualmente por TCP 631. LPR/LPD utiliza TCP 515 y la impresión directa en bruto suele usar TCP 9100. PCL y PostScript describen páginas. La compatibilidad con el lenguaje y la conectividad al servicio son requisitos independientes.
++Pantallas, proyectores y medida de calidad
+|Tecnología|Producción de luz|Distinción útil
+|LCD|El cristal líquido modula una retroiluminación, a menudo LED.|TN, IPS y VA son familias de paneles. IPS suele favorecer los ángulos de visión y VA el contraste.
+|OLED|Cada elemento orgánico emite luz.|Puede apagar píxeles individuales. El contenido fijo prolongado puede provocar desgaste desigual.
+|Tinta electrónica|Refleja la luz y conserva el estado de la imagen.|Lectura estática con bajo consumo y refresco más lento. El resto del equipo sigue consumiendo energía.
+|Proyección DLP|Un conjunto de microespejos dirige la luz.|El flujo luminoso se expresa en lúmenes. La iluminación ambiente afecta a la percepción de contraste.
+La **densidad** se obtiene dividiendo la diagonal en píxeles por la diagonal en pulgadas. Un panel de 24 pulgadas y 1920 × 1080 alcanza unos 92 ppi. Con los mismos píxeles en 27 pulgadas baja a unos 82 ppi. El refresco de 60 Hz da un intervalo de 16,7 ms entre actualizaciones. El tiempo de respuesta describe la transición del píxel y la luminancia se expresa en cd/m².
++Captura óptica, adquisición y conservación
+El sensor **CCD** recibe la luz por un sistema óptico y suele tolerar mejor pequeños desniveles de un libro. El **CIS**, sensor de imagen por contacto, ocupa menos espacio y requiere buena proximidad al cristal. La interpolación calcula nuevas muestras a partir de las existentes. Para recuperar un trazo fino interesa la resolución óptica. Un ADF alimenta hojas automáticamente. La captura dúplex incorpora las dos caras, incluso cuando una está en blanco si no se configura su descarte.
+TWAIN, WIA y SANE permiten a las aplicaciones adquirir imágenes. JPEG fotográfico suele emplear compresión con pérdida, PNG es sin pérdida y TIFF admite distintas codificaciones. PDF/A define perfiles de conservación documental. La conformidad con un perfil y la presencia de texto reconocido son propiedades independientes. Una página puede conservarse como imagen y carecer de texto buscable.
+Tamaño bruto en bytes = ancho en píxeles × alto en píxeles × bits por píxel / 8. Para un original de tamaño fijo, pasar de 300 a 600 muestras por pulgada duplica cada dimensión y cuadruplica el área. La relación exacta se refiere a muestras sin comprimir, con la misma profundidad y sin contar cabeceras.
++Videoconferencia por funciones
+|Función|Tecnologías|Responsabilidad
+|Captura|UVC, UAC, PTZ|Las clases USB de vídeo y audio facilitan la interoperabilidad. PTZ identifica giro, inclinación y zoom de cámara.
+|Señalización|SIP, negociación de sesión|Localizar extremos y pactar parámetros. En WebRTC la aplicación elige el mecanismo de señalización.
+|Conectividad|ICE, STUN, TURN|ICE evalúa rutas candidatas. STUN ayuda a descubrir la dirección vista desde fuera. TURN ofrece retransmisión.
+|Medios|RTP, RTCP y SRTP|RTP lleva medios temporizados, RTCP aporta informes de control y SRTP protege los flujos. Opus y H.264 son códecs de audio y vídeo.
+|Distribución|MCU y SFU|Una MCU puede mezclar medios. Una SFU selecciona y reenvía flujos para que cada receptor componga su vista.
+Un búfer de fluctuación absorbe parte de la variación del retardo, llamada **jitter**, a cambio de latencia. Aumentarlo puede dar audio más continuo y hacer más incómodo el diálogo. La cancelación de eco usa la señal reproducida como referencia. La reducción de ruido se dirige a sonidos ambientales.
+@I-1/3
++Del sector al bloque de memoria flash
+En un **HDD** cada plato tiene pistas divididas en sectores. El controlador expone direcciones lógicas de bloque (LBA). Un disco 512e presenta sectores lógicos de 512 bytes sobre sectores físicos de 4096. En 4Kn ambos son de 4096. El tiempo de acceso incluye búsqueda del cabezal, espera de giro y transferencia. Una vuelta tarda 60 000/rpm ms. Para una posición aleatoria se espera en promedio media vuelta, 30 000/7200 = 4,17 ms a 7200 rpm.
+En un **SSD** de memoria NAND se programan páginas y se borran bloques que contienen varias páginas. El controlador traduce direcciones lógicas a posiciones físicas mediante su capa FTL. Una actualización puede escribirse en una página nueva e invalidar la anterior. La recolección de basura agrupa páginas útiles para liberar bloques y el reparto de desgaste evita agotar siempre las mismas celdas. TRIM comunica que ciertos datos ya no se necesitan. No certifica el borrado físico inmediato.
+|Celda|Bits y estados|Interpretación
+|SLC|1 bit, 2 estados|Mayor separación entre niveles eléctricos. Suele soportar más ciclos por celda.
+|MLC de dos bits|2 bits, 4 estados|En sentido amplio MLC engloba varias densidades. En catálogos suele designar dos bits.
+|TLC y QLC|3 y 4 bits, 8 y 16 estados|Aumenta la densidad. La resistencia depende también del controlador, la capacidad y la reserva de celdas.
+3D NAND describe el apilamiento vertical. **TBW** expresa el volumen acumulado de escrituras especificado para la unidad. Las IOPS cuentan operaciones por segundo. Con 10 000 operaciones de 4 KiB se transfieren unos 39,1 MiB/s. Hay que conocer el tamaño de operación para convertir entre ambas medidas.
++Formato, interfaz y protocolo
+|Dato leído en el equipo|Qué describe|Qué queda por comprobar
+|M.2 2280|Tarjeta de 22 mm de ancho y 80 mm de largo.|Fijación, llave y compatibilidad eléctrica de la ranura.
+|SATA o PCIe|Enlace de datos serie o bus de expansión por carriles.|Generación, carriles conectados y recursos compartidos.
+|AHCI o NVMe|Interfaz de programación habitual de controladores SATA o conjunto de especificaciones optimizado para memoria no volátil.|Soporte del sistema y del firmware. NVMe permite múltiples colas de envío y finalización.
+MBR con direccionamiento de 32 bits y sectores lógicos de 512 bytes alcanza 2 TiB y ofrece cuatro entradas primarias. GPT incorpora identificadores, comprobación CRC y copia de estructuras. La tabla describe particiones. El sistema de archivos organiza el contenido de un volumen. FAT32 limita cada fichero a 4 GiB menos un byte. exFAT admite ficheros mayores. NTFS y ext4 incorporan registro de cambios. El tema I-3 desarrolla permisos y montaje.
++Capacidad y redundancia
+|Nivel con N discos iguales de tamaño S|Capacidad útil ideal|Pérdidas de disco tolerables
+|RAID 0 · bandas|N × S|Ninguna. Reparte bloques sin redundancia.
+|RAID 1 · espejo de N copias|S|Hasta N − 1 si todas las unidades replican el mismo conjunto.
+|RAID 5 y 6| (N − 1) × S y (N − 2) × S|Una y dos respectivamente, por paridad distribuida. Mínimos habituales de tres y cuatro discos.
+|RAID 10 · pares en espejo|(N/2) × S|Una garantizada y hasta una por pareja. Perder las dos copias del mismo par rompe el conjunto.
+%Latencia media de un disco que gira a 7200 rpm|Frecuencia~7200 vueltas por minuto equivalen a 120 por segundo.|Vuelta entera~1000 ms entre 120 vueltas dan 8,33 ms por vuelta.|Media vuelta~4,17 ms de espera media de giro antes de sumar búsqueda y transferencia.
+@I-1/4
++Estados de archivo y acciones del usuario
+|Estado en OneDrive|Sin conexión|Cambio de estado
+|Solo en línea|Se ve la entrada. Para leer el contenido hace falta descargarlo.|Abrirlo con conexión deja una copia disponible localmente.
+|Disponible localmente|La copia descargada permite trabajar sin red.|Liberar espacio conserva el original en la nube y retira el contenido local sincronizado.
+|Siempre disponible|El archivo se mantiene descargado en ese equipo.|Se elige Mantener siempre en este dispositivo. Eliminar el archivo puede propagar el borrado.
+El **historial** permite retroceder a otra versión del documento. La papelera permite recuperar elementos eliminados durante el periodo aplicable. La retención preserva contenido según una política. Cada mecanismo tiene alcance y permisos propios. Una copia de seguridad independiente debe poder restaurarse incluso cuando el usuario pierde el acceso al origen.
+@I-1/5
++Prestaciones de los enlaces
+|Familia|Tasa nominal de referencia|Interpretación
+|USB 2.0 y USB 3.2|480 Mb/s en High Speed. 5, 10 y 20 Gb/s en Gen 1×1, Gen 2×1 y Gen 2×2.|La tasa negociada depende de ambos extremos, cable y carriles. El rendimiento de ficheros es inferior.
+|USB4 y Thunderbolt|USB4 original llega a 40 Gb/s. USB4 v2 admite 80 Gb/s simétricos. Thunderbolt 3 y 4 llegan a 40 Gb/s.|La capacidad máxima del estándar no caracteriza por sí sola a cada puerto. USB Power Delivery negocia potencia por separado.
+|HDMI y DisplayPort|HDMI 2.0 alcanza 18 Gb/s y 2.1, 48 Gb/s. DisplayPort HBR3 usa 4 × 8,1 Gb/s.|Para una resolución concreta cuentan refresco, profundidad, codificación y compresión. DisplayPort puede transportar varias pantallas con MST.
+|Conexiones heredadas|VGA es analógica. DVI-D es digital y DVI-I combina señales.|Un adaptador pasivo exige que la señal necesaria ya esté disponible. La conversión activa requiere electrónica.
++Cómo se coordina la entrada y salida
+En **sondeo** el procesador consulta el estado. Con **interrupciones** el dispositivo avisa de un evento y el sistema ejecuta una rutina de atención. Con **DMA**, acceso directo a memoria, el procesador configura la transferencia y un controlador mueve el bloque sin que la CPU copie cada dato. DMA e interrupciones pueden coexistir. El primero explica quién mueve los datos y la segunda cómo se anuncia que ha terminado.
+El controlador físico es la electrónica. El driver es el software que integra el dispositivo con el sistema operativo. El firmware se ejecuta en el propio equipo o periférico. Plug and Play describe identificación y configuración. Hot plug permite la conexión en caliente. La extracción segura sigue siendo necesaria cuando hay escrituras pendientes.

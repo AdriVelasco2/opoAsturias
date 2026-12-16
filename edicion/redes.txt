@@ -1,0 +1,59 @@
+@III-3/1
++Encapsulación y unidades de datos
+>Datos|Segmento TCP|Paquete IP|Trama|Señal
+Un proceso produce datos de aplicación. TCP numera bytes y gestiona recepción ordenada, retransmisiones y flujo. IP selecciona el siguiente salto sin prometer entrega. En Ethernet se añade una cabecera de enlace y una secuencia de comprobación de trama. En el medio se transmiten señales. Con UDP la unidad de transporte se denomina datagrama y se conservan los límites de los mensajes.
+Un servidor que recibe dos escrituras TCP puede entregarlas juntas o repartidas entre varias lecturas. El protocolo de aplicación debe delimitar sus mensajes. UDP conserva el datagrama pero la aplicación ha de contemplar su pérdida. La fiabilidad y la conservación de fronteras son propiedades distintas.
+@III-3/2
++Qué aprende cada dispositivo
+|Equipo|Información usada|Alcance de la decisión
+|Repetidor o concentrador clásico|Señal física.|Regenera o replica. En Ethernet compartida mantiene un único dominio de colisión.
+|Puente o conmutador|Dirección MAC de origen para aprender, destino para reenviar, dentro de la VLAN.|Un destino unicast desconocido se difunde por puertos pertinentes salvo el de entrada. En dúplex completo no se esperan colisiones.
+|Encaminador|Prefijo de destino y tabla de rutas.|Se elige la coincidencia más larga. Se crea una nueva trama de salida y se reduce TTL en IPv4 o Hop Limit en IPv6.
+|Punto de acceso|Asociación inalámbrica y puente al sistema de distribución.|Conecta estaciones a una red. Las funciones adicionales de router o servidor DHCP son independientes.
++Calcular una subred sin memorizar intervalos
+Para 192.0.2.173/27 quedan 32 − 27 = 5 bits de host. El último octeto de máscara es 11100000, equivalente a 224. El salto es 256 − 224 = 32. Los inicios son 0, 32, 64, 96, 128, 160, 192 y 224. El mayor que no supera 173 es 160. El siguiente empieza en 192, así que la difusión de esta subred termina en 191. El intervalo ordinario utilizable es .161 a .190, treinta direcciones.
+Una ruta /27 coincidente se prefiere a una /24 coincidente antes de aplicar métricas entre rutas equiparables. En enlaces punto a punto /31 se pueden utilizar ambos valores según la regla específica. Un /32 designa una dirección. Restar dos a cualquier tamaño de bloque produciría errores en estos casos.
+%Último octeto de 192.0.2.173/27 en binario|Dirección~10101101 equivale a 173.|Máscara~11100000 conserva los tres primeros bits.|Red~10100000 equivale a 160.|Difusión~10111111 equivale a 191.
+@III-3/3
++Interpretación de prefijos IPv6
+|Prefijo o dirección|Significado|Alcance
+|:: y ::1|Dirección sin especificar y bucle local.|La primera puede aparecer como origen durante inicialización. La segunda permanece en el propio nodo.
+|fe80::/10|Enlace local.|Se utiliza en el enlace, por ejemplo para descubrir vecinos. Puede necesitar identificador de interfaz.
+|fc00::/7|Direcciones locales únicas.|Permiten interconexión interna. No están destinadas al encaminamiento global público.
+|ff00::/8|Multidifusión.|El campo de ámbito limita el alcance. IPv6 carece de broadcast.
+|2001:db8::/32|Documentación.|Permite redactar ejemplos sin usar prefijos de producción.
+La autoconfiguración sin estado utiliza anuncios de router y el prefijo anunciado cuando es apto para ello. DHCPv6 puede aportar dirección o parámetros adicionales. La ruta predeterminada se aprende normalmente del anuncio del router. NDP utiliza ICMPv6 y cubre descubrimiento de vecinos y routers. ARP pertenece a IPv4.
+@III-3/4
++Conmutación, etiquetas y bucles
+Una VLAN define un dominio lógico de difusión. En el caso habitual, el puerto de acceso asocia tráfico sin etiqueta a una VLAN y un enlace troncal transporta varias con etiquetas 802.1Q, sujeto a la configuración de VLAN nativa. El identificador de VLAN ocupa 12 bits. Los valores 0 y 4095 tienen tratamiento reservado, por lo que los identificadores ordinarios van del 1 al 4094. Comunicar dos VLAN diferentes exige una función de capa 3.
+STP selecciona una topología lógica sin bucles entre puentes. La agregación de enlaces presenta varios enlaces compatibles como uno lógico. La redundancia física, la prevención de bucles y la suma de capacidad son objetivos diferentes. El reparto por flujo puede impedir que una sola comunicación aproveche el caudal agregado.
+@III-3/5
++Medios físicos y rendimiento
+La fibra monomodo reduce la dispersión modal y se utiliza para enlaces largos con ópticas adecuadas. En multimodo influyen ancho de banda modal y distancia. En cobre balanceado, el trenzado ayuda frente a interferencias. La categoría de los componentes, la instalación y la longitud condicionan el canal completo. Un panel de parcheo organiza terminaciones sin aprender direcciones. En radio, varios clientes comparten tiempo de aire. El caudal útil depende de contención, señal, retransmisiones y anchura de canal.
+@III-4/1
++Registros DNS y zonas
+|Registro|Información|Distinción
+|A y AAAA|Dirección IPv4 o IPv6 asociada al nombre.|Un mismo nombre puede devolver varios registros. La presencia de dirección no acredita disponibilidad de la aplicación.
+|CNAME|Alias hacia el nombre canónico.|En el mismo propietario no coexiste normalmente con otros datos. No es una redirección HTTP.
+|MX|Servidor de correo y preferencia.|Se prefiere el número menor. El destino es un nombre de servidor.
+|NS y SOA|Servidores autoritativos y datos de autoridad de zona.|El número de serie de SOA ayuda a los secundarios a decidir si deben actualizar su copia.
+|PTR|Nombre asociado en el árbol inverso.|La publicación de A o AAAA no garantiza la existencia del inverso.
+|TXT y SRV|Texto utilizado por políticas y localización de servicios con prioridad, peso, puerto y destino, respectivamente.|La aplicación define cómo interpreta el texto. El peso de SRV se considera entre destinos de igual prioridad.
+Un resolvedor recursivo obtiene la respuesta para el cliente y puede reutilizarla dentro del TTL. Un servidor autoritativo responde por las zonas que sirve. DNS admite UDP y TCP en el puerto 53 clásico. Una respuesta truncada puede requerir TCP. NXDOMAIN indica nombre inexistente, mientras que NOERROR sin registro del tipo pedido puede indicar un nombre existente sin ese dato.
+@III-4/5
++Concesión, renovación y reenlace en DHCPv4
+>Discover|Offer|Request|ACK
+La secuencia representa la obtención inicial típica. El cliente utiliza UDP 68 y el servidor UDP 67. Un agente de retransmisión permite servir otras subredes. En renovación el cliente intenta prolongar la concesión con el servidor original. En reenlace intenta obtener respuesta de cualquier servidor apropiado. Sin valores explícitos, T1 se sitúa normalmente en la mitad del plazo y T2 en siete octavos. En una concesión de ocho horas serían las horas cuatro y siete. Al expirar sin renovación debe dejar de usar la dirección concedida.
+%Concesión de ocho horas con temporizadores por defecto|Inicio~Se acepta la dirección y sus opciones.|T1 · 4 h~Se intenta renovar con el servidor original.|T2 · 7 h~Se intenta el reenlace si no hubo renovación.|Fin · 8 h~Al expirar sin respuesta válida se deja de usar la dirección.
+@III-4/2
++Correo por etapas
+|Función|Puerto habitual TCP|Interpretación
+|SMTP entre servidores|25|Transferencia al servidor de destino o siguiente salto. STARTTLS permite negociar protección cuando está disponible.
+|Presentación de mensajes|587 o 465|El cliente entrega el mensaje a su servicio de envío. En 465 se usa TLS implícito.
+|IMAP|143 o 993 con TLS implícito|Sincroniza carpetas y estado de mensajes en el servidor.
+|POP3|110 o 995 con TLS implícito|Recupera mensajes. La conservación en el servidor depende de las órdenes y configuración.
+SPF contrasta la autorización del emisor para el dominio de sobre o identidad pertinente. DKIM verifica una firma asociada al dominio firmante sobre partes del mensaje. DMARC relaciona los identificadores autenticados con el dominio visible de From. Basta un mecanismo que pase y esté alineado según la política. Un mensaje autenticado puede contener información falsa. La autenticación de dominio y el contenido son propiedades distintas.
+@III-4/4
++Qué garantiza cada mecanismo de comunicación
+TLS protege el canal entre extremos de la sesión. La cadena de certificación, vigencia e identidad del servicio intervienen en la autenticación. La criptografía asimétrica permite autenticar y acordar material de clave. Las claves simétricas de tráfico protegen los registros de datos. El certificado del servidor no concede roles al usuario de una aplicación.
+Una VPN entre sedes une redes mediante pasarelas. La de acceso remoto incorpora un cliente autorizado. En túnel completo se dirige por él el tráfico previsto por la política general y en túnel dividido solo ciertos destinos. La resolución de nombres, las rutas y los permisos del servicio se evalúan por separado. Un cortafuegos con estado relaciona paquetes con conexiones. La traducción de direcciones cambia identificadores de red y no sustituye a la política de filtrado.

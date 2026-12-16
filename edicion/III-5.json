@@ -1,0 +1,427 @@
+{
+ "id": "III-5",
+ "block": "III",
+ "label": "Sistemas y comunicaciones",
+ "title": "Identidades y accesos",
+ "points": [
+  "Directorios y cuentas",
+  "grupos y roles",
+  "autenticación, autorización, federación, SSO y MFA",
+  "ciclo de permisos y mínimo privilegio"
+ ],
+ "tables": [
+  {
+   "concept": "Directorio corporativo",
+   "pairs": [
+    [
+     "Cuenta personal",
+     "identidad nominativa de empleado",
+     "inicio interactivo individual de una tramitadora"
+    ],
+    [
+     "Cuenta de servicio",
+     "identidad de una tarea automática",
+     "cuenta dedicada al proceso nocturno de informes"
+    ],
+    [
+     "Grupo de seguridad",
+     "conjunto de miembros para asignar permisos",
+     "agrupación de cuentas de una unidad con acceso compartido"
+    ],
+    [
+     "Unidad organizativa",
+     "contenedor jerárquico para delegar administración en AD DS",
+     "estructura de directorio asociable a directivas de grupo en AD DS"
+    ],
+    [
+     "Controlador de dominio",
+     "servidor que hospeda AD DS",
+     "réplica de directorio de dominio que atiende autenticaciones"
+    ]
+   ]
+  },
+  {
+   "concept": "Acceso",
+   "pairs": [
+    [
+     "Identificación",
+     "declaración de identidad",
+     "introducción del nombre de cuenta"
+    ],
+    [
+     "Autenticación",
+     "comprobación de identidad declarada",
+     "validación de credenciales"
+    ],
+    [
+     "Autorización",
+     "decisión sobre acciones permitidas",
+     "comprobación del permiso de firma"
+    ],
+    [
+     "Auditoría",
+     "examen de actuaciones registradas",
+     "revisión retrospectiva de accesos realizados"
+    ],
+    [
+     "Aprovisionamiento",
+     "creación técnica de recursos de acceso",
+     "materializar una cuenta en las aplicaciones de destino"
+    ]
+   ]
+  },
+  {
+   "concept": "Autenticación",
+   "pairs": [
+    [
+     "Conocimiento",
+     "PIN memorizado",
+     "contraseña recordada"
+    ],
+    [
+     "Posesión",
+     "llave física registrada",
+     "control de dispositivo autenticador"
+    ],
+    [
+     "Inherencia",
+     "rasgo biométrico facial",
+     "huella dactilar"
+    ],
+    [
+     "MFA",
+     "combinación de factores de distinta categoría",
+     "uso conjunto de contraseña y llave física"
+    ],
+    [
+     "SSO",
+     "inicio de sesión único",
+     "acceso a varias aplicaciones con sesión de autenticación compartida"
+    ]
+   ]
+  },
+  {
+   "concept": "Federación",
+   "pairs": [
+    [
+     "Proveedor de identidad",
+     "entidad que autentica y emite aserciones",
+     "IdP de confianza del servicio"
+    ],
+    [
+     "Parte que confía",
+     "aplicación que valida la aserción recibida",
+     "servicio consumidor de identidad federada"
+    ],
+    [
+     "Federación",
+     "relación de confianza para aceptar identidades externas",
+     "aceptación de autenticación de otra entidad mediante aserciones"
+    ],
+    [
+     "Audiencia",
+     "destinatario previsto del token",
+     "restricción de uso de la aserción a un servicio determinado"
+    ],
+    [
+     "Emisor",
+     "campo que identifica quién expide el token",
+     "dato iss de un token OIDC"
+    ]
+   ]
+  },
+  {
+   "concept": "Gobierno de permisos",
+   "pairs": [
+    [
+     "Mínimo privilegio",
+     "solo permisos imprescindibles",
+     "limitar alcance y duración al trabajo requerido"
+    ],
+    [
+     "Separación de funciones",
+     "evitar que quien propone sea quien aprueba",
+     "reparto de funciones incompatibles"
+    ],
+    [
+     "Revisión de acceso",
+     "recertificación de derechos vigentes",
+     "comprobación periódica por responsables"
+    ],
+    [
+     "Revocación",
+     "retirada de permisos ya concedidos",
+     "eliminación de derechos obsoletos"
+    ],
+    [
+     "RBAC",
+     "control de acceso basado en roles",
+     "asignación de permisos mediante perfiles funcionales"
+    ]
+   ]
+  }
+ ],
+ "programa": "Gestión de identidades y accesos. Directorios corporativos, cuentas de usuario y de servicio, grupos y roles. Autenticación, autorización, federación, inicio de sesión único y autenticación multifactor. Altas, modificaciones y bajas. Asignación, revisión y revocación de permisos. Principio de mínimo privilegio.",
+ "body": [
+  [
+   "Gestión de identidades y accesos",
+   [
+    ":Ana tramita expedientes en una oficina del Principado. Hoy empieza a trabajar, dentro de seis semanas cambia de unidad y al final del trimestre causa baja.",
+    "+Qué se controla",
+    ":El sistema tiene que reconocer a Ana, verificar que controla su cuenta y decidir si puede actuar sobre cada expediente. También debe dejar constancia de las operaciones relevantes. Cada decisión responde a una pregunta distinta. Una identidad comprobada puede carecer de permiso para aprobar un expediente.",
+    "^IAM|Gestión de identidades y accesos. Reúne personas, procedimientos y tecnología para administrar cuentas y derechos.",
+    "+Cómo leer una autorización",
+    ":Describe quién solicita la acción, qué quiere hacer, sobre qué objeto y con qué condiciones. «Ana puede editar los borradores de su oficina mientras dure su adscripción» permite comprobar el acceso. «Ana tiene acceso al gestor» deja sin definir las operaciones y el alcance.",
+    "^Ámbito|Conjunto de recursos sobre los que se aplica un permiso. Puede limitarse a una oficina, un proyecto o un solo documento.",
+    "+Identidad, cuenta y credencial",
+    ":La identidad digital reúne atributos que representan a un sujeto en un contexto. La cuenta es el registro operativo del sistema. Ana puede tener una cuenta de trabajo y otra para administrar equipos. Una credencial vincula una identidad con un autenticador. El sistema verifica que quien intenta entrar controla ese autenticador.",
+    "^Autenticador|Medio que permite demostrar control de una cuenta. Puede ser una contraseña memorizada o una llave criptográfica.",
+    "+Identificar, autenticar y autorizar",
+    ":Identificación. Ana introduce su nombre de cuenta.\\nAutenticación. El sistema comprueba la prueba aportada, por ejemplo, una respuesta firmada por su llave.\\nAutorización. La aplicación decide si esa identidad puede modificar el expediente 42 en su estado actual. La decisión debe aplicarse en el servicio que controla el recurso.",
+    "^Sujeto y objeto|El sujeto solicita una operación. El objeto recibe la acción. Un proceso automático también puede ser sujeto de una autorización."
+   ]
+  ],
+  [
+   "Sesiones y directorio corporativo",
+   [
+    ":El directorio mantiene identidades. Las aplicaciones deciden durante cuánto tiempo reconocen una sesión y qué operaciones autorizan.",
+    "+Sesión, auditoría y trazabilidad",
+    ":Tras autenticar, el servicio puede abrir una sesión y reconocer peticiones posteriores. Una sesión expira o puede revocarse. Para reconstruir una actuación se registran fecha, identidad, recurso, operación y resultado. Se protegen los registros y se excluyen contraseñas y tokens reutilizables.",
+    ":Una compañera usa la cuenta compartida de la oficina para cambiar un domicilio. El registro identifica la cuenta, pero resulta difícil atribuir la acción a una persona concreta. Una cuenta nominativa por empleado mejora la trazabilidad.",
+    "^Sesión|Contexto temporal de interacción. Su duración puede ser diferente de la vigencia de la cuenta y de la autorización.",
+    "+Objetos y atributos",
+    ":Una entrada representa un objeto, por ejemplo, una cuenta, un equipo o un grupo. Cada tipo de objeto admite ciertos atributos. Una cuenta podría tener identificador interno, nombre visible, correo y unidad. Un cambio de apellido puede modificar el nombre visible sin alterar el identificador interno que utiliza la aplicación.",
+    "^Esquema|Conjunto de reglas que define clases de objetos, atributos permitidos, formatos y restricciones del directorio.",
+    "+Directorio, dominio y controlador",
+    ":Active Directory Domain Services (AD DS) es un servicio de directorio. Un dominio reúne objetos bajo una estructura administrativa común. Un controlador de dominio aloja datos del directorio y atiende operaciones como la autenticación. La replicación propaga los cambios entre controladores. Puede existir una demora hasta que todos muestran el nuevo estado.",
+    "^Replicación|Copia coordinada de cambios entre servidores. Ayuda a mantener el servicio disponible. Un borrado también puede replicarse.",
+    "+Árbol, bosque y unidad organizativa",
+    ":Un árbol agrupa dominios con un espacio de nombres continuo, como oficina.example y norte.oficina.example. Un bosque puede reunir varios árboles que comparten esquema y configuración. Dentro del dominio, una unidad organizativa permite ordenar objetos, delegar administración y vincular directivas.",
+    ":Se mueve la cuenta de Ana de la OU Norte a la OU Sur. El movimiento por sí solo conserva la pertenencia al grupo Editores Norte. Debe revisarse el grupo y cualquier automatización que lo gestione.",
+    "^OU|Unidad organizativa. Es un contenedor del directorio. Pertenecer a una OU y ser miembro de un grupo son relaciones diferentes."
+   ]
+  ],
+  [
+   "LDAP y cuentas corporativas",
+   [
+    ":Una consulta al directorio permite localizar una cuenta y leer los atributos que necesita una aplicación.",
+    "+Leer un nombre distinguido",
+    ":CN=Ana Ruiz,OU=Norte,DC=oficina,DC=example\\nSe empieza por la entrada concreta y se continúa hacia sus contenedores. CN identifica aquí el nombre común. OU indica la unidad organizativa. Los dos componentes DC representan oficina.example. El nombre completo puede cambiar si se traslada la entrada a otra unidad.",
+    "^DN y RDN|DN es el nombre distinguido completo. RDN es el nombre relativo al padre. En el ejemplo, el RDN es CN=Ana Ruiz.",
+    "+Operaciones principales",
+    ":Bind establece o cambia el contexto de autenticación de la conexión. Search consulta entradas. Add crea una entrada, Modify modifica atributos y Delete elimina una entrada. Modify DN permite renombrar o trasladar. Para buscar se eligen una base, un alcance, un filtro y los atributos que deben devolverse.",
+    "^Alcance de búsqueda|Base examina la propia entrada. Un nivel examina sus hijos inmediatos. Subárbol incluye la base y sus descendientes.",
+    "+Transporte y confidencialidad",
+    ":LDAP utiliza habitualmente TCP 389. Con StartTLS se inicia la protección del canal en una conexión LDAP existente. LDAP sobre TLS desde el inicio suele emplear TCP 636. Antes de transmitir credenciales simples se protege el canal y se valida la identidad del servidor. El número de puerto por sí solo no acredita una conexión segura.",
+    ":Norte contiene a Ana y a la subunidad Archivo. Luis pertenece a Archivo. Una búsqueda de usuarios de un nivel desde Norte encuentra a Ana. Una búsqueda de subárbol puede devolver también a Luis si el filtro y los permisos lo permiten.",
+    "^TLS|Protocolo que protege los datos en tránsito y permite verificar la identidad del servidor mediante certificados.",
+    "+Cuentas personales y técnicas",
+    ":Una cuenta personal se asigna a una persona concreta. Una cuenta de servicio representa una aplicación o tarea, como el proceso nocturno que genera estadísticas. Debe tener finalidad, responsable, recursos autorizados y fecha de revisión. Si la tarea solo consulta una vista agregada, basta con permitir la lectura de esa vista.",
+    "^Identidad administrada|Identidad de una carga de trabajo cuyas credenciales gestiona la plataforma. Reduce la necesidad de guardar secretos en el código."
+   ]
+  ],
+  [
+   "Grupos y autenticación multifactor",
+   [
+    ":La pertenencia a grupos simplifica la asignación de permisos. La autenticación permite comprobar quién controla cada cuenta.",
+    "+Gestionar las credenciales del servicio",
+    ":Se identifican los procesos que usan la cuenta antes de renovar o retirar credenciales. Si se necesita un secreto, se custodia en un almacén controlado. Se prepara el cambio, se actualizan las dependencias, se valida la ejecución y se invalida el secreto antiguo. Se restringe el inicio interactivo cuando la tarea no lo requiere.",
+    "^Rotación|Sustitución controlada de una credencial. Incluye comprobar que el servicio sigue funcionando y retirar la anterior.",
+    "+Agrupar personas y asignar funciones",
+    ":Un grupo de seguridad reúne miembros. Un rol reúne operaciones asociadas a una función. A un grupo de tramitadores se le asigna el rol Editor con alcance Norte. En AD DS los grupos de seguridad sirven para conceder permisos. Los grupos de distribución se destinan al correo y carecen de esa función de seguridad.",
+    ":Ana figura en Personal Norte, que pertenece a Editores Norte. Aunque Ana no aparezca directamente en Editores Norte, puede recibir sus permisos. Al trasladarla hay que revisar las dos pertenencias y las concesiones individuales.",
+    "^Anidamiento|Un grupo pertenece a otro. Sus miembros pueden obtener permisos indirectos a través de esa cadena si el sistema la admite.",
+    "+Tres categorías de evidencia",
+    ":Conocimiento. Algo que el usuario sabe, como un PIN o una contraseña.\\nPosesión. Algo que controla, como una llave física o un dispositivo con una clave registrada.\\nInherencia. Un rasgo del usuario, como la huella o el rostro. Un rasgo biométrico puede activar localmente un autenticador físico.",
+    "^MFA y 2FA|MFA exige factores de categorías distintas. La autenticación de dos factores es el caso que combina dos categorías.",
+    "+Cómo contar factores",
+    ":Una contraseña y un PIN memorizado aportan conocimiento. Huella, iris y rostro aportan inherencia. Una contraseña y una llave que demuestra posesión aportan dos categorías. Una sola llave criptográfica puede integrar dos factores si para usar su clave es necesario verificar también un PIN o un rasgo biométrico.",
+    "^Verificación local|El dispositivo comprueba el PIN o la biometría en el propio equipo. El servidor puede recibir una prueba criptográfica de esa verificación."
+   ]
+  ],
+  [
+   "Códigos y claves de acceso",
+   [
+    ":Los códigos temporales y las claves de acceso emplean pruebas diferentes para verificar al usuario.",
+    "+Contraseñas de un solo uso",
+    ":HOTP utiliza un secreto compartido y un contador de eventos. TOTP deriva el contador del tiempo, por lo que requiere suficiente sincronización entre generador y verificador. El código temporal cambia por intervalos. Su breve duración reduce la ventana de uso, aunque un código introducido manualmente puede entregarse a un sitio falso.",
+    ":Una tarjeta con certificado exige un PIN para firmar el reto del servidor. Intervienen dos factores si se exige controlar la tarjeta y conocer el PIN. El certificado público por sí solo puede copiarse y no demuestra posesión de la clave privada.",
+    "^OTP|Contraseña de un solo uso. La categoría de factor depende de cómo se genera y se controla, no de que se escriba con el teclado.",
+    "+Registro de una clave de acceso",
+    ":El servicio solicita crear una credencial vinculada a su dominio de confianza. El autenticador genera un par de claves y el servicio registra la clave pública y un identificador de credencial. La clave privada permanece bajo control del autenticador o de su entorno de sincronización protegido.",
+    "^Passkey|Credencial de clave pública para iniciar sesión. Puede estar vinculada a un dispositivo o sincronizarse de forma protegida entre dispositivos.",
+    "+Inicio de sesión con WebAuthn",
+    ":El servicio genera un reto nuevo. El navegador y el autenticador vinculan la operación al sitio correspondiente. Tras la interacción exigida, el autenticador firma los datos de la operación. El servicio valida firma, reto, origen, identificador del servicio y requisitos de verificación del usuario. La vinculación al sitio aporta resistencia a la suplantación web.",
+    "^FIDO2|WebAuthn ofrece la interfaz web. CTAP permite la comunicación con autenticadores externos, por ejemplo una llave de seguridad.",
+    "+Pérdida de un dispositivo",
+    ":Se verifica la identidad mediante el procedimiento de recuperación autorizado. Se retiran los medios perdidos o comprometidos y se revisan sesiones activas. Se registra un sustituto, se prueba y se comunica el cambio por un canal fiable. La recuperación debe conservar un nivel de garantía adecuado al riesgo de la cuenta.",
+    ":Hay que comprobar qué ha exigido el servicio y qué acredita el autenticador. Una simple pulsación y una operación que requiere verificar al usuario aportan evidencias distintas.",
+    "^Presencia y verificación|Tocar una llave demuestra interacción. Verificar al usuario exige una comprobación adicional, por ejemplo mediante PIN o biometría."
+   ]
+  ],
+  [
+   "Kerberos, RADIUS e inicio único",
+   [
+    ":Una misma organización puede utilizar tickets para servicios internos y un servidor central para decidir el acceso a la red.",
+    "+Kerberos paso a paso",
+    ":1. El cliente obtiene del servicio de autenticación un ticket inicial llamado TGT y material de sesión.\\n2. Presenta el TGT al servicio de concesión de tickets para pedir uno destinado al servicio concreto.\\n3. Presenta al servicio final su ticket y un autenticador reciente. El servicio comprueba la evidencia y aplica sus reglas de acceso.",
+    "^KDC|Centro de distribución de claves. Integra el servicio de autenticación (AS) y el servicio de concesión de tickets (TGS).",
+    "+Tickets y tiempo",
+    ":El TGT permite pedir tickets para servicios. Un ticket para el servidor de archivos tiene un destino concreto. El cliente puede solicitar varios tickets sin volver a escribir la contraseña. Kerberos utiliza marcas temporales y periodos de validez. Una diferencia grande entre relojes puede impedir la autenticación aunque la contraseña sea correcta.",
+    "^Ticket|Estructura protegida emitida por una autoridad de confianza. Aporta información de identidad y de sesión destinada a un servicio.",
+    "+RADIUS en una red corporativa",
+    ":Un punto de acceso actúa como cliente RADIUS y remite una solicitud al servidor. Puede recibir aceptación, rechazo o un desafío adicional. En el uso clásico se emplea UDP 1812 para autenticación y autorización y UDP 1813 para contabilidad. LDAP puede intervenir por detrás para consultar atributos del directorio.",
+    ":Buscar el correo de un empleado por su DN apunta a LDAP. Obtener un ticket para un recurso de dominio apunta a Kerberos, habitualmente en el puerto 88. Consultar a un servidor central si se admite una conexión Wi-Fi apunta a RADIUS.",
+    "^AAA|Autenticación, autorización y registro del uso de recursos. La última función permite contabilizar sesiones y actividad.",
+    "+Inicio de sesión único",
+    ":En un entorno con SSO, el usuario se autentica y varias aplicaciones pueden aprovechar esa autenticación. Cada una puede crear su propia sesión y aplicar permisos distintos. Una operación de mayor riesgo puede exigir una prueba adicional aunque ya exista una sesión válida. Así se combinan SSO y MFA.",
+    "^SSO|Single Sign-On. Experiencia de acceso a varios servicios tras una autenticación inicial, dentro o fuera de una organización."
+   ]
+  ],
+  [
+   "Federación, SAML y OAuth",
+   [
+    ":Una aplicación puede delegar la autenticación y solicitar acceso limitado a recursos de otro servicio.",
+    "+Relación de confianza",
+    ":En la federación, un proveedor de identidad autentica a la persona y emite una declaración verificable. Una aplicación que confía en ese proveedor valida la declaración y vincula la identidad con su cuenta o perfil. Las partes acuerdan qué atributos aceptan, qué claves usan y qué garantías exigen.",
+    "^IdP y SP|IdP es el proveedor de identidad. SP designa al proveedor del servicio en SAML. También se habla de parte que confía o RP.",
+    "+Qué se comprueba al recibir una aserción",
+    ":Se comprueba que la evidencia es auténtica, que el emisor es de confianza y que el destinatario es el servicio actual. Se valida la vigencia y, cuando el flujo lo requiere, la correspondencia con la solicitud iniciada. Después se aplican los permisos locales. Una firma válida no corrige un destinatario equivocado.",
+    ":Un único dominio puede ofrecer SSO mediante Kerberos. Dos organismos pueden federarse y pedir nueva autenticación en cada trámite sensible. La federación describe la confianza entre sistemas y el SSO describe la experiencia de acceso.",
+    "^Aserción|Declaración sobre una identidad o una autenticación. La audiencia limita qué servicio puede aceptarla.",
+    "+SAML 2.0",
+    ":En un flujo web iniciado por el servicio, este envía una solicitud de autenticación al proveedor de identidad mediante el navegador. El proveedor devuelve una respuesta con una aserción XML. El servicio valida la protección criptográfica aplicable, el emisor, el destino, la audiencia, las condiciones temporales y la relación con la solicitud antes de abrir sesión.",
+    "^XML|Formato de datos con elementos y atributos. SAML lo emplea para representar mensajes y afirmaciones de identidad.",
+    "+OAuth 2.0",
+    ":Una aplicación necesita consultar una agenda. Solicita permiso al servidor de autorización. En el flujo de código con PKCE recibe un código temporal y lo canjea aportando un verificador. Obtiene un token de acceso que presenta a la API de agenda. El servidor de recursos valida el token y el permiso concreto de lectura.",
+    "^Scope y PKCE|API es la interfaz de un servicio. Scope delimita el alcance solicitado. PKCE vincula el canje del código a un secreto temporal generado por el cliente que inició el flujo."
+   ]
+  ],
+  [
+   "OpenID Connect y modelos de acceso",
+   [
+    ":Una vez comprobada la identidad, el servicio evalúa las reglas que protegen el recurso solicitado.",
+    "+OpenID Connect (OIDC)",
+    ":OIDC añade identidad sobre OAuth 2.0. El cliente solicita el alcance openid y recibe un token de identidad destinado a él. Debe validar, entre otros datos, emisor (iss), audiencia (aud), firma y caducidad (exp). La combinación de emisor y sujeto permite distinguir identidades aunque dos proveedores reutilicen el mismo identificador local.",
+    ":La aplicación quiere saber quién inició sesión y leer su calendario. Usa OIDC para la identidad y un token de acceso con alcance de lectura para la API. El token de identidad destinado al cliente no sustituye al de acceso de la agenda.",
+    "^Tokens|El ID token informa al cliente sobre la autenticación. El access token se presenta al recurso protegido. Un refresh token permite solicitar nuevos tokens de acceso.",
+    "+DAC y MAC",
+    ":En el control discrecional (DAC), el propietario u otro sujeto autorizado dispone de capacidad para conceder acceso dentro de las reglas del sistema. Ejemplo: compartir un archivo con otra persona. En el control obligatorio (MAC), una política impuesta por la organización limita el acceso, por ejemplo, comparando etiquetas de clasificación y habilitaciones.",
+    "^Etiqueta|Marca asociada a un recurso o sujeto. Una política obligatoria puede exigir cierto nivel y determinadas categorías para poder leer.",
+    "+RBAC. La función determina permisos",
+    ":En el control por roles (RBAC) se vinculan usuarios con roles y roles con permisos. El rol Tramitación permite leer y editar borradores. El rol Supervisión añade la función de aprobar. Si cambia una competencia, modificar el rol actualiza la política de quienes lo reciben. Si solo cambia Ana de puesto, se modifica su asignación.",
+    "^Rol|Conjunto de facultades asociado a una función. Puede incluir restricciones, jerarquías y condiciones de activación.",
+    "+ABAC. La decisión depende de atributos",
+    ":El control basado en atributos (ABAC) evalúa atributos del sujeto, del recurso, de la operación y del entorno. Ejemplo: permitir lectura si la persona está de servicio, su oficina coincide con la del expediente y el equipo está gestionado. Si falta un atributo requerido y no puede acreditarse la condición, procede denegar según una política de cierre por defecto.",
+    ":Ana tiene el rol Editor y trabaja en Norte. El expediente pertenece a Sur. Una política exige rol Editor y coincidencia de oficina. RBAC aporta la función y ABAC restringe el recurso. Al incumplirse la segunda condición, se deniega la edición.",
+    "^Atributo|Propiedad que interviene en la decisión. Puede ser estable, como la unidad de adscripción, o variable, como la hora."
+   ]
+  ],
+  [
+   "Control de acceso en Windows",
+   [
+    ":Los permisos efectivos dependen de la identidad, de las reglas del objeto y de la vía de acceso.",
+    "+Identificadores y listas",
+    ":Windows representa las identidades de seguridad mediante identificadores SID. El token de acceso del proceso contiene el SID del usuario y los de sus grupos aplicables, además de otros datos. Al acceder a un objeto, el sistema compara el token con las entradas de su lista discrecional de acceso, la DACL.",
+    "^ACL y ACE|Una ACL es una lista de control de acceso. Cada entrada, o ACE, identifica a quién se aplica, los derechos afectados y el tipo de regla.",
+    "+Concesiones y denegaciones",
+    ":Con una solicitud ordinaria de permisos concretos, el sistema recorre las entradas aplicables en orden. Una denegación de un derecho aún pendiente impide el acceso. Las concesiones van cubriendo los derechos solicitados. Cuando todos quedan concedidos, la evaluación puede terminar. Si quedan derechos sin conceder al final, se deniega.",
+    "^DACL y SACL|La DACL decide permisos discrecionales. La SACL permite especificar, entre otras funciones, qué intentos se auditan si la política de auditoría lo habilita.",
+    "+Orden y herencia",
+    ":En el orden canónico, las entradas explícitas preceden a las heredadas. Dentro del bloque explícito se sitúan antes las denegaciones. Las heredadas se ordenan empezando por el antecesor más cercano. Por eso hay que examinar el orden, la procedencia y el derecho concreto antes de resolver un conflicto.",
+    ":En la comprobación discrecional ordinaria, una DACL presente pero vacía carece de entradas que concedan acceso. Una DACL nula permite el acceso discrecional completo. La diferencia entre una lista vacía y la ausencia de esa lista es decisiva.",
+    "^Herencia|Propagación de reglas de una carpeta a objetos descendientes. Las reglas explícitas se configuran directamente sobre el objeto estudiado.",
+    "+Permisos del recurso y del archivo",
+    ":Al acceder por la red deben autorizar la operación tanto el recurso compartido como NTFS. Evalúa cada capa con sus grupos y reglas y conserva solo las operaciones permitidas por ambas. Al abrir la ruta local directamente en el servidor se evalúa NTFS sin pasar por la capa de recurso compartido.",
+    "^SMB y NTFS|SMB permite acceder por red a archivos compartidos. NTFS es el sistema de archivos que conserva los permisos de carpetas y archivos del volumen."
+   ]
+  ],
+  [
+   "Carpetas de red y permisos Linux",
+   [
+    ":El primer paso para calcular un permiso efectivo es determinar qué capas intervienen y a quién se aplica cada regla.",
+    "+Ejemplos con dos capas",
+    ":Caso A. Recurso compartido con Lectura y NTFS con Modificar. Por red se puede leer, pero la primera capa impide escribir.\\nCaso B. Recurso con Cambiar y NTFS con Lectura. También queda lectura por red. Aquí la limitación está en NTFS. Otorgar más permisos en el recurso compartido no soluciona el caso B.",
+    "^Intersección|Para cada operación concreta se exige un sí en ambas capas. En los ejemplos se presuponen permisos ordinarios y ausencia de otras restricciones.",
+    "+Grupos de dominio",
+    ":Un grupo global suele reunir cuentas del mismo dominio por función. Un grupo local de dominio permite asignar permisos a recursos de su dominio y admitir miembros de otros dominios de confianza. Un grupo universal puede reunir miembros de varios dominios del bosque. Para un solo dominio es habitual organizar cuentas, grupos globales, grupos locales y permisos.",
+    ":Ana tiene Modificar en NTFS por un grupo global incluido en un grupo local de dominio. El recurso solo le concede Lectura. Puede leer por red. Si debe editar, autoriza el cambio mínimo en el recurso, verifica su pertenencia efectiva y prueba con su cuenta.",
+    "^AGDLP|Accounts, Global, Domain Local, Permissions. Ruta de asignación desde las cuentas hasta los permisos a través de dos niveles de grupos.",
+    "+Interpretar r, w y x",
+    ":En un fichero, r permite leer, w modificar el contenido y x ejecutarlo si se cumplen los demás requisitos. En un directorio, r permite listar nombres, x buscar o atravesar y w modificar las entradas. Para crear o retirar entradas se necesita normalmente w y x en el directorio, además de superar las demás restricciones.",
+    "^Octal|r vale 4, w vale 2 y x vale 1. Se suman dentro de cada categoría. El orden de los tres dígitos es propietario, grupo y otros.",
+    "+Elegir la categoría correcta",
+    ":El modo 640 equivale a «rw-r-----». El propietario lee y escribe. El grupo lee. El resto carece de permisos. Sin ACL extendidas ni privilegios especiales se aplica la clase del propietario si coincide, en su defecto la de grupo si pertenece a él y, en último lugar, otros. No se suman las tres categorías.",
+    "^Ejemplo 750|En un directorio, el propietario tiene rwx. El grupo dispone de r-x y puede recorrer y listar. Otros carecen de acceso."
+   ]
+  ],
+  [
+   "Máscaras y ciclo de vida de las cuentas",
+   [
+    ":La protección empieza al crear un fichero y continúa cuando cambian las funciones de las personas que pueden utilizarlo.",
+    "+Máscara de creación y ACL",
+    ":Sin ACL predeterminada del directorio, umask elimina bits del modo solicitado. Si una aplicación pide 666 y la máscara es 027, resulta 640. Si pide 777, resulta 750. Con una ACL ampliada, la máscara ACL limita los permisos efectivos del grupo propietario y de usuarios y grupos nombrados, salvo el propietario del fichero.",
+    ":El directorio permite a Ana buscar nombres pero no listarlos. Conoce la ruta completa de un fichero y tiene lectura sobre él. Si puede atravesar todos los directorios de la ruta, puede abrirlo aunque no pueda enumerar el contenido del directorio.",
+    "^Dos máscaras|umask influye en la creación. La máscara de una ACL limita derechos de determinadas entradas de esa lista. Pueden actuar en momentos distintos.",
+    "+Alta. Partir de una necesidad validada",
+    ":Se recibe el alta de una fuente autorizada, se verifica la identidad y se comprueba si ya existe cuenta. Se asignan unidad, responsable y fechas. Se crean las cuentas necesarias, se registran autenticadores y se aplican los grupos aprobados. Se prueba el trabajo ordinario y se comprueba que las acciones reservadas estén bloqueadas.",
+    "^Aprovisionamiento|Creación o actualización de cuentas y asignaciones en los sistemas de destino. Puede automatizarse a partir de cambios validados.",
+    "+Cambio. Comparar origen y destino",
+    ":El traslado exige comparar permisos actuales y requeridos. Se conservan los comunes, se retiran los antiguos y se conceden los nuevos. Hay que revisar grupos anidados, asignaciones directas, aplicaciones locales y recursos compartidos. Si se autoriza un solapamiento temporal, se justifica y se fija su vencimiento.",
+    "^Acumulación|Un usuario conserva capacidades de puestos anteriores. Con el tiempo puede reunir permisos excesivos o funciones incompatibles.",
+    "+Baja. Cortar y comprobar",
+    ":La revocación bloquea nuevos inicios, retira medios de acceso y cierra las sesiones que permita cada sistema. Se eliminan grupos, delegaciones y permisos locales. Se transfieren recursos necesarios y se preservan las evidencias conforme a las reglas de conservación. Se verifica la baja en las aplicaciones de destino.",
+    ":Se bloquea la cuenta central, pero una aplicación conserva su propia sesión. Comprueba qué identidad utiliza, si admite cierre centralizado y cuándo vuelve a validar el acceso. Actúa también en el servicio de destino y documenta el resultado.",
+    "^Desactivar y borrar|Desactivar impide el uso previsto de la cuenta. Borrar elimina el objeto. La decisión sobre su eliminación depende del proceso y de la conservación exigida."
+   ]
+  ],
+  [
+   "Privilegios y revisión de derechos",
+   [
+    ":El responsable del recurso debe poder justificar cada permiso, comprobar su vigencia y retirar las excepciones vencidas.",
+    "+Limitar y separar funciones",
+    ":El mínimo privilegio limita operaciones, recursos y duración. La necesidad de conocer restringe la información visible. La separación de funciones distribuye tareas incompatibles. Un diseño puede prohibir tener dos roles al mismo tiempo o permitir ambos y bloquear la aprobación de un expediente elaborado por la misma persona.",
+    "^Estática y dinámica|La separación estática impide acumular roles incompatibles. La dinámica restringe su uso simultáneo o una combinación de acciones concretas.",
+    "+Administración privilegiada",
+    ":El acceso administrativo se separa del trabajo diario. Para una intervención puntual se solicita el rol mínimo, se valida la necesidad y se activa durante una ventana limitada. Se registra la intervención y se comprueba que la elevación ha terminado. Una cuenta de emergencia requiere custodia, control de uso y pruebas periódicas.",
+    "^PAM y JIT|PAM reúne controles sobre accesos privilegiados. JIT permite activarlos justo cuando se necesitan y durante un plazo acotado.",
+    "+Revisión de accesos y derechos",
+    ":Se obtiene la relación de permisos efectivos, incluido el acceso indirecto. El responsable confirma, ajusta o retira cada derecho frente a la función actual. Se priorizan privilegios elevados, cuentas sin responsable y excepciones vencidas. Se registra la decisión y se verifica su ejecución en el sistema de destino.",
+    ":Un técnico necesita consultar registros durante dos horas. El perfil adecuado concede lectura sobre los registros del servicio afectado, con vencimiento y trazabilidad. Darle el control completo de todos los servidores excede esa necesidad.",
+    "^Recertificación|Revalidación de permisos existentes. Debe identificar el derecho, el revisor, la decisión, la fecha y la evidencia del resultado."
+   ]
+  ],
+  [
+   "Control de acceso en el ENS",
+   [
+    ":El tema III-7 desarrolla el Esquema Nacional de Seguridad. Aquí se estudian las medidas que afectan a las identidades y a la gestión de permisos.",
+    "+Identificar y limitar",
+    ":El artículo 20 del Real Decreto 311/2022 recoge el mínimo privilegio. En el anexo II, op.acc.1 trata la identificación y op.acc.2 los requisitos de acceso. Para aplicarlos se delimita quién puede intervenir, sobre qué recursos y con qué derechos. La medida op.acc.3 aborda la segregación de funciones y tareas.",
+    "^Código de medida|op identifica el marco operacional. acc corresponde al control de acceso. El número distingue la medida. Un refuerzo añade requisitos concretos.",
+    "+Gestionar derechos. Medida op.acc.4",
+    ":Se parte de la denegación salvo autorización expresa. Se conceden los privilegios imprescindibles y se equilibra la necesidad de conocer con la disponibilidad de información necesaria para trabajar. Solo el personal competente concede, modifica o retira derechos. Se revisan periódicamente. El acceso remoto exige una política específica y autorización expresa.",
+    "^Periodicidad|La medida exige revisión periódica. Para un supuesto, concreta un calendario según riesgo y añade revisiones al cambiar de puesto o terminar la relación.",
+    "+Autenticar según el contexto",
+    ":op.acc.5 se refiere a usuarios externos y op.acc.6 a internos. Para internos, el refuerzo R8 de op.acc.6 exige doble factor al acceder desde zonas no controladas o a través de ellas. R8 figura en los tres niveles de aplicación de esa medida. Importa tanto el origen como el trayecto de la conexión.",
+    ":Una empleada trabaja desde casa a través de una zona no controlada. Su condición de interna se mantiene. Comprueba autorización expresa, política de acceso remoto y doble factor. El cifrado del canal no sustituye la comprobación del segundo factor.",
+    "^Usuario interno|Su relación con la organización y la ubicación física son cuestiones diferentes. Un empleado interno puede conectarse desde una zona no controlada."
+   ]
+  ],
+  [
+   "Traslado entre dos oficinas",
+   [
+    ":Ana cambia de Norte a Sur el lunes. Puede tramitar en Sur, pero sigue viendo documentos de Norte. Un informe nocturno utiliza su cuenta. Su contrato termina el viernes.",
+    "+1. Localizar la vía de acceso",
+    ":Separa el acceso al gestor del acceso a la carpeta de red. Comprueba la identidad utilizada, el expediente de ejemplo, la hora y el resultado. Revisa roles de aplicación, grupos directos y anidados, permisos individuales y sesiones activas. Contrasta los datos con la adscripción vigente y la orden de traslado.",
+    "^Hallazgo|Ana conserva el grupo global Norte. Este pertenece al grupo local que permite leer la carpeta. La aplicación mantiene además una sesión anterior.",
+    "+2. Corregir sin paralizar el informe",
+    ":Retira la pertenencia antigua bajo autorización y actualiza las sesiones afectadas. Conserva solo la edición de Sur y excluye la aprobación propia. Identifica el propietario del informe, crea una identidad técnica con lectura de la vista agregada, cambia la tarea y comprueba su ejecución. Retira después la dependencia de la cuenta personal.",
+    "^Dependencia|El informe depende de la cuenta configurada en la tarea y del permiso sobre los datos. Cambiar solo el nombre de la tarea no resuelve esa dependencia.",
+    "+3. Probar y cerrar",
+    ":Antes del viernes, verifica que Ana edita en Sur y recibe una denegación en Norte. Comprueba que tampoco aprueba su propia propuesta. El viernes, ejecuta la baja y verifica de nuevo ambos servicios. Revisa el resultado de la siguiente ejecución del informe. Registra evidencias, incidencias pendientes y responsables.",
+    ":La intervención corrige el acceso heredado, separa identidad humana y técnica y comprueba continuidad. Si el informe fallara, se revisaría su identidad y el permiso específico sobre la vista. Reactivar la cuenta de Ana devolvería accesos ajenos a la tarea.",
+    "^Prueba negativa|Consiste en verificar que el sistema deniega una operación prohibida."
+   ]
+  ]
+ ]
+}

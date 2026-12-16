@@ -1,0 +1,369 @@
+{
+ "id": "I-3",
+ "block": "I",
+ "label": "Tecnología básica",
+ "title": "Sistemas operativos",
+ "points": [
+  "Windows y Linux: arranque, procesos, memoria, ficheros, volúmenes, usuarios, grupos, permisos y servicios",
+  "sistemas móviles"
+ ],
+ "tables": [
+  {
+   "concept": "Sistema operativo",
+   "pairs": [
+    [
+     "Núcleo",
+     "gestión privilegiada de recursos",
+     "atención de llamadas al sistema"
+    ],
+    [
+     "Planificador",
+     "elección del siguiente proceso ejecutable",
+     "asignación de turnos de CPU"
+    ],
+    [
+     "Gestor de memoria",
+     "asignación de páginas",
+     "administración del espacio virtual"
+    ],
+    [
+     "Sistema de archivos",
+     "organización de directorios y ficheros",
+     "estructura lógica de almacenamiento de nombres y datos"
+    ],
+    [
+     "Intérprete de órdenes",
+     "ejecución interactiva de comandos",
+     "shell de usuario"
+    ]
+   ]
+  },
+  {
+   "concept": "Linux",
+   "pairs": [
+    [
+     "chmod",
+     "modificar permisos tradicionales",
+     "asignar modo 640"
+    ],
+    [
+     "chown",
+     "cambiar propietario",
+     "transferir titularidad de fichero"
+    ],
+    [
+     "ps",
+     "instantánea de procesos",
+     "listar procesos activos en consola"
+    ],
+    [
+     "df",
+     "espacio disponible por sistema de archivos",
+     "consultar capacidad libre de volúmenes montados"
+    ],
+    [
+     "pwd",
+     "mostrar directorio actual",
+     "imprimir ruta de trabajo"
+    ]
+   ]
+  },
+  {
+   "concept": "Windows",
+   "pairs": [
+    [
+     "Administrador de tareas",
+     "visión interactiva de procesos y CPU",
+     "finalización gráfica de una aplicación bloqueada"
+    ],
+    [
+     "Administración de discos",
+     "crear volúmenes desde consola gráfica",
+     "asignar letra de unidad"
+    ],
+    [
+     "Visor de eventos",
+     "consulta gráfica del registro de sistema",
+     "filtrar sucesos por identificador"
+    ],
+    [
+     "Servicios de Windows",
+     "configurar inicio automático de un servicio en services.msc",
+     "detener un servicio desde su consola específica"
+    ],
+    [
+     "Administrador de dispositivos",
+     "inspección gráfica de hardware y controladores",
+     "consulta de dispositivos desconocidos"
+    ]
+   ]
+  },
+  {
+   "concept": "Memoria y procesos",
+   "pairs": [
+    [
+     "Proceso",
+     "instancia de programa en ejecución",
+     "contenedor de recursos e hilos"
+    ],
+    [
+     "Hilo",
+     "flujo de ejecución dentro del proceso",
+     "unidad con pila propia y memoria compartida del proceso"
+    ],
+    [
+     "Página",
+     "bloque de tamaño fijo de memoria virtual",
+     "unidad virtual que se mapea a un marco"
+    ],
+    [
+     "Intercambio",
+     "uso de disco para descargar memoria",
+     "área swap de Linux"
+    ],
+    [
+     "Fallo de página",
+     "excepción por acceso a página no presente",
+     "evento que puede requerir traer una página desde disco"
+    ]
+   ]
+  },
+  {
+   "concept": "Arranque y plataformas",
+   "pairs": [
+    [
+     "UEFI",
+     "firmware moderno de arranque",
+     "entorno de arranque con aplicaciones EFI"
+    ],
+    [
+     "GRUB",
+     "gestor de arranque habitual en Linux",
+     "menú para seleccionar núcleo Linux"
+    ],
+    [
+     "systemd",
+     "gestor Linux de unidades de servicio",
+     "sistema de inicio asociado a systemctl"
+    ],
+    [
+     "Android",
+     "plataforma móvil basada en núcleo Linux",
+     "aplicaciones distribuidas como APK"
+    ],
+    [
+     "iOS",
+     "sistema operativo de iPhone",
+     "plataforma móvil de Apple para sus teléfonos"
+    ]
+   ]
+  }
+ ],
+ "programa": "Sistemas operativos. Estructura y funciones de los sistemas operativos. Fundamentos de Windows y Linux en servidor y puesto de trabajo: arranque, procesos, memoria, sistemas de archivos y volúmenes. Usuarios y grupos locales, permisos y servicios. Nociones de sistemas operativos para dispositivos móviles.",
+ "intro": [
+  [
+   "Funciones de un sistema operativo",
+   "El núcleo administra CPU, memoria, dispositivos y almacenamiento. Los programas trabajan con abstracciones como procesos, archivos y sockets. Una llamada al sistema solicita una operación protegida. Los controladores ofrecen una interfaz para los dispositivos y las interrupciones permiten atender eventos sin consultar continuamente el hardware.",
+   "La distinción entre modo usuario y modo privilegiado limita el efecto de los fallos. En un núcleo monolítico modular muchos servicios se ejecutan en el núcleo y se cargan módulos según necesidad. Un micronúcleo traslada más servicios a procesos separados. La interfaz gráfica y la consola son vías para solicitar operaciones.",
+   "Al guardar un documento, la aplicación pide abrir una ruta y escribir datos. El sistema verifica permisos, resuelve el fichero, gestiona caché y almacenamiento y devuelve éxito o error. La aplicación debe comprobar ese resultado."
+  ],
+  [
+   "Linux, sistemas de archivos y permisos",
+   "Linux presenta una jerarquía desde la raíz /. Montar asocia un sistema de archivos a un directorio. Una partición delimita espacio en disco y un volumen lógico puede agrupar o dividir capacidad. El sistema de archivos organiza nombres, datos y metadatos. /etc contiene configuración y /var aloja datos variables como registros.",
+   "El propietario, el grupo y otros tienen permisos de lectura, escritura y ejecución. En directorios, ejecución permite atravesar, lectura enumerar y escritura junto a ejecución modificar entradas según las demás restricciones. Los permisos se representan con pesos 4, 2 y 1. Los grupos complementarios permiten conceder acceso sin compartir cuentas.",
+   "Inodo",
+   "Estructura que conserva metadatos y referencias a los datos en sistemas como ext4. Distintos enlaces físicos pueden apuntar al mismo inodo.",
+   "Un directorio 750 permite al propietario gestionar entradas y al grupo listar y atravesar. Un fichero 640 situado dentro permite lectura al grupo. También se necesita atravesar cada directorio anterior de la ruta."
+  ],
+  [
+   "Administración de Windows",
+   "Windows identifica usuarios y grupos mediante SID. Una cuenta local se administra en el equipo. Una cuenta de dominio puede utilizar servicios centralizados. El token del proceso refleja identidades y privilegios aplicables. NTFS evalúa entradas de acceso explícitas y heredadas para decidir operaciones sobre objetos.",
+   "Un disco puede contener particiones y volúmenes con letras o puntos de montaje. El sistema de archivos condiciona funciones como permisos y compatibilidad. Un servicio se ejecuta bajo una identidad configurada y puede iniciar automáticamente, bajo demanda o permanecer deshabilitado. Se revisan dependencias antes de cambiar el inicio.",
+   "Una letra de unidad ausente puede deberse a que un volumen existente carece de asignación. Primero se contrasta capacidad, sistema de archivos y estado. Formatear destruiría contenido y no resuelve una simple falta de letra."
+  ],
+  [
+   "Procesos, hilos y memoria",
+   "Un proceso tiene recursos y espacio de direcciones. Sus hilos comparten datos pero mantienen pila y estado de ejecución propios. Un hilo listo espera procesador. Uno bloqueado espera un evento. El planificador decide la ejecución y un cambio de contexto conserva el estado necesario para reanudarla.",
+   "La memoria virtual se divide en páginas que se traducen a marcos físicos. Un fallo de página puede resolverse sin disco o requerir lectura. Si el conjunto activo supera la memoria disponible puede aparecer paginación intensa. Los fallos de página por sí solos no demuestran falta de RAM.",
+   "Quantum",
+   "Porción de tiempo que puede consumir un proceso o hilo en un planificador por turnos antes de ceder paso a otro listo.",
+   "Dos procesos necesitan 5 y 3 unidades de CPU. Con turnos de 2 y llegada simultánea en orden A, B, se ejecutan A2, B2, A2, B1 y A1. Sin coste de cambio, B finaliza en el instante 7 y A en el 8."
+  ],
+  [
+   "Arranque y sistemas móviles",
+   "Tras encender, el firmware inicializa hardware y selecciona una entrada de arranque. El cargador localiza el núcleo y los elementos iniciales. Linux puede utilizar un sistema inicial en memoria para preparar la raíz real. El primer proceso de espacio de usuario coordina servicios. Windows Boot Manager encadena con el cargador del sistema seleccionado.",
+   "Un servicio de servidor puede funcionar sin sesión interactiva. En móvil se limita la ejecución en segundo plano para conservar batería y se aíslan aplicaciones. Android utiliza un núcleo Linux e identidades de aplicación. iOS aplica aislamiento y permisos. El usuario concede acceso a recursos como cámara o ubicación según las reglas de la plataforma.",
+   "Si el firmware no localiza el dispositivo, la investigación precede al cargador. Si aparece el inicio de sesión y falla una aplicación, el núcleo ya ha arrancado y se deben comprobar servicios, perfil y dependencias."
+  ],
+  [
+   "Diagnóstico de un servicio de documentos",
+   "Tras reiniciar, los usuarios entran al sistema pero no pueden generar informes. Se comprueba si el problema afecta a todas las cuentas y si la aplicación obtiene datos. El registro muestra que el servicio no puede abrir su directorio de trabajo.",
+   "En Windows se comprueban estado, identidad y eventos del servicio y la lista de acceso de la ruta. En Linux se consultan systemctl status y los registros de la unidad con journalctl, además del montaje y permisos de cada componente del camino. Se comparan las dependencias de arranque con el momento del fallo.",
+   "Resolución",
+   "Si el volumen se monta después de iniciar el servicio, se declara la dependencia en la configuración administrada y se realiza una prueba controlada. Si el problema es de permisos, se concede solo el acceso requerido a la cuenta técnica. Se conserva la configuración previa.",
+   "Se valida generación con un usuario ordinario, lectura del resultado y nuevo arranque controlado. Se registran duración, causa, modificación y prueba de recuperación."
+  ]
+ ],
+ "extras": [
+  [
+   "De la aplicación al dispositivo",
+   "Una aplicación solicita abrir un archivo mediante una llamada al sistema. El núcleo comprueba la ruta y los permisos, localiza los bloques y puede servirlos desde caché. Si debe esperar al dispositivo, el hilo queda bloqueado y otro puede ocupar la CPU. Cuando finaliza la entrada o salida vuelve a estar listo para ejecutarse."
+  ],
+  [
+   "Enlaces físicos y simbólicos",
+   "Un enlace físico añade un nombre al mismo inodo dentro de un sistema de archivos. Si se elimina uno de los nombres, el otro conserva los datos. Un enlace simbólico contiene una ruta que puede apuntar a otro volumen. Si se mueve el destino, el enlace puede quedar roto. Eliminar únicamente el enlace simbólico deja intacto el destino."
+  ],
+  [
+   "Unidades y volúmenes",
+   "Un disco físico puede contener varias particiones. Un volumen formateado dispone de sistema de archivos y puede montarse mediante una letra o una carpeta. Si una unidad desaparece del Explorador, primero se comprueban su detección, estado y punto de montaje. Asignar una letra y formatear el volumen tienen consecuencias muy diferentes para los datos."
+  ],
+  [
+   "Estados y conmutación",
+   "Un proceso listo espera CPU. Mientras se ejecuta puede agotar su turno o bloquearse por entrada y salida. Al cambiar de tarea, el sistema conserva registros y posición de ejecución. Si el conjunto de páginas activas excede de forma persistente la memoria disponible, el equipo puede dedicar gran parte del tiempo a mover páginas."
+  ],
+  [
+   "Aislamiento y actualizaciones móviles",
+   "El entorno aislado de cada aplicación limita el acceso a datos ajenos. El sistema media el uso de cámara, micrófono, contactos y ubicación mediante permisos. En equipos gestionados se revisan versión del sistema, nivel de actualizaciones y perfiles de trabajo. Revocar un permiso detiene accesos futuros sujetos a él, pero puede quedar información previamente copiada."
+  ]
+ ],
+ "case": [
+  "Falta la ruta",
+  "Comprobar que la unidad montada coincide con la prevista. Una carpeta vacía puede ocultar un montaje fallido.",
+  "Acceso denegado",
+  "Examinar el permiso de paso por los directorios padre y la escritura en destino con la identidad efectiva del servicio.",
+  "Fallo al reiniciar",
+  "Comparar la hora en que el volumen quedó disponible con la del primer intento. Un reinicio manual posterior puede ocultar la causa."
+ ],
+ "body": [
+  [
+   "Del encendido a la sesión",
+   [
+    "+Inicialización",
+    ":El firmware inicializa hardware y selecciona una entrada de arranque. En UEFI puede cargar un ejecutable desde la partición de sistema EFI. El cargador localiza el núcleo y prepara parámetros de inicio. En Linux es habitual utilizar una imagen inicial con controladores y utilidades para localizar y montar la raíz definitiva. Después el primer proceso de espacio de usuario organiza el arranque de servicios.",
+    ":En Windows el administrador de arranque consulta la configuración de inicio y selecciona el cargador correspondiente. Se inicializan núcleo y controladores esenciales antes de completar la preparación de servicios y el inicio de sesión. Un error antes del menú de arranque apunta a una etapa distinta de un fallo después de introducir credenciales. Si solo falla un perfil y el resto entra, el núcleo ya ha superado las primeras etapas.",
+    "+Unidades y dependencias",
+    ":En Linux con systemd, una unidad de servicio describe un proceso y una de montaje describe un sistema de archivos. Una dependencia de orden establece qué debe ocurrir primero. Una dependencia de requisito indica qué otra unidad hace falta. Es posible fijar orden sin solicitar que la otra unidad se active. Los objetivos agrupan unidades para alcanzar estados del sistema.",
+    ":En Windows, el administrador de control de servicios distingue inicio automático, manual y deshabilitado. Un servicio configurado para inicio automático puede quedar detenido si falla una dependencia, si su identidad carece de acceso o si el ejecutable termina. Se comparan configuración, estado actual, código de salida y momento del registro. Un inicio manual satisfactorio minutos después apunta a una condición temporal.",
+    "+Identidades",
+    ":Un nombre visible no identifica de forma permanente una cuenta. Windows utiliza identificadores de seguridad y Linux utiliza identificadores numéricos de usuario y grupo. Si una cuenta se elimina y se crea otra con el mismo nombre, sus permisos anteriores pueden no corresponderle. En Linux reutilizar deliberadamente un número de usuario puede producir el efecto opuesto sobre los archivos antiguos. Conviene comprobar el propietario efectivo antes de reasignar.",
+    ":La pertenencia a grupos se refleja en las credenciales de los procesos. Un cambio de pertenencia puede exigir iniciar otra sesión o renovar el contexto de ejecución. Una cuenta de servicio necesita acceso a sus rutas de datos y configuración en su propio contexto. La unidad de red montada en la sesión interactiva de un administrador puede no existir para el servicio."
+   ]
+  ],
+  [
+   "Planificación y memoria virtual",
+   [
+    "+Comparación de planificadores",
+    ":En una CPU llegan al mismo tiempo A, B y C, con demandas de 6, 2 y 1 unidades. En orden de llegada terminan en 6, 8 y 9. Sus esperas son 0, 6 y 8 y la media es 14/3. Si se conoce la duración y se ejecuta primero el más corto, C, B y A terminan en 1, 3 y 9. Las esperas pasan a 0, 1 y 3. El criterio puede perjudicar a tareas largas si siguen entrando otras pequeñas.",
+    ":Con turnos de dos unidades y cola inicial A, B, C, A ejecuta hasta 2 y pasa al final. B termina en 4. C termina en 5. A ejecuta de 5 a 7 y de 7 a 9. El tiempo de retorno de cada proceso es fin menos llegada. Sin bloqueos ni coste de cambio, espera es retorno menos CPU consumida. A espera 3, B espera 2 y C espera 4. El primer acceso de C llega antes que con el orden original.",
+    "+Concurrencia",
+    ":Dos hilos comparten una variable con valor 8. Ambos leen 8, calculan 9 y guardan 9. Se pierde un incremento. La sección crítica debe incluir lectura, cálculo y escritura o utilizar una operación atómica equivalente. Un mutex ofrece exclusión. Un semáforo contador puede representar varias plazas disponibles. Una espera circular aparece si un hilo conserva A y pide B mientras otro conserva B y pide A. Adquirir siempre los recursos en el mismo orden puede evitar ese ciclo.",
+    "+Dirección lógica y marco físico",
+    ":Con páginas de 4.096 bytes, la dirección virtual 10.000 pertenece a la página 2 y tiene desplazamiento 1.808. Si la tabla la asigna al marco 7, la dirección física es 7 × 4.096 + 1.808 = 30.480. El desplazamiento se conserva. La TLB guarda traducciones recientes. Un fallo en esta caché obliga a localizar la traducción, pero no implica necesariamente recuperar una página desde disco.",
+    ":Si la página no está presente, el sistema atiende el fallo, comprueba la validez del acceso y obtiene un marco. Puede necesitar expulsar otra página y escribirla si fue modificada. FIFO elige la que entró antes. LRU utiliza la menos recientemente usada. Para referencias 1, 2, 3, 1, 4 con tres marcos, FIFO descarta 1 y LRU descarta 2."
+   ]
+  ],
+  [
+   "Archivos, volúmenes y movilidad",
+   [
+    "+El espacio visto desde dos sistemas",
+    ":Una tabla de particiones divide el dispositivo. Formatear crea las estructuras de un sistema de archivos. Montar lo incorpora a la jerarquía accesible. Una partición puede existir sin formatear y un volumen puede estar formateado sin punto de montaje. En Linux, montar sobre un directorio con contenido oculta temporalmente sus entradas anteriores. En Windows una carpeta puede ser un punto de montaje de otro volumen sin letra independiente.",
+    ":NTFS incorpora permisos, registro de cambios de metadatos y otras funciones avanzadas. FAT32 facilita compatibilidad con dispositivos, pero un archivo individual no puede alcanzar 4 GiB. exFAT permite archivos de mayor tamaño en soportes extraíbles. En Linux, ext4 utiliza inodos y diario. El diario favorece la coherencia tras interrupciones, mientras una copia independiente permite recuperar versiones perdidas.",
+    "+Interpretación de permisos",
+    ":Con máscara 027 y modo solicitado 666 para un archivo ordinario, se eliminan los bits de escritura del grupo y todos los de otros. El resultado es 640. Si un directorio solicita 777, queda 750. Se calcula quitando bits y no mediante resta decimal. Los permisos heredados o una lista de control de acceso predeterminada pueden alterar el resultado efectivo.",
+    ":En Windows, los permisos de una carpeta compartida se combinan con los del sistema de archivos cuando se accede por red. Si el recurso compartido admite lectura y NTFS permite modificación, a través de esa ruta queda lectura. En acceso local la autorización de la carpeta compartida no interviene. Se revisan grupos, reglas explícitas y heredadas y la operación concreta solicitada.",
+    "+Entornos móviles",
+    ":Una aplicación móvil pasa por estados visibles, en segundo plano y suspendidos según el sistema. Puede ser terminada para recuperar memoria. Por ello debe conservar el estado importante antes de perder el primer plano. Una sincronización pendiente necesita identificadores para reanudar sin duplicar operaciones. El ahorro de batería y las restricciones de red pueden retrasar trabajos aunque el servidor esté operativo.",
+    ":El aislamiento del almacenamiento por aplicación y los permisos revocables restringen el acceso a recursos comunes. En equipos corporativos una política puede separar perfil profesional y personal, exigir bloqueo y controlar las aplicaciones autorizadas. Para retirar un dispositivo se comprueba sincronización, custodia de información, revocación del acceso y alcance del borrado gestionado."
+   ]
+  ],
+  [
+   "Interpretar el estado de un sistema",
+   [
+    "+Proceso, hilo y recurso",
+    ":En un servidor de informes, un proceso puede mantener varios hilos. Cada hilo conserva contador de programa, registros y pila. Los hilos comparten espacio de direcciones y recursos del proceso, por lo que comparten fácilmente datos y también errores. Dos procesos separados pueden comunicarse mediante tuberías, colas, memoria compartida o conexiones. Una tubería transmite una secuencia y la memoria compartida exige coordinación explícita.",
+    ":En Linux un proceso hijo que ya terminó puede conservar una entrada mínima hasta que el padre recoja su estado. Es un zombi. Un hijo activo cuyo padre termina se reasigna a otro proceso encargado de recogerlo. Son situaciones distintas. Un servicio en segundo plano puede existir sin una sesión interactiva abierta. Su identidad, directorio inicial y variables de entorno deben verificarse en el contexto del servicio.",
+    "+Permisos calculados",
+    ":Una ruta de informes contiene un directorio propiedad de ana y grupo archivo con modo 750 y un fichero propiedad de ana y grupo archivo con modo 640. Luis pertenece a archivo. Puede atravesar y listar el directorio y leer el fichero. No puede modificarlo ni crear otra entrada allí. Dar escritura únicamente al fichero permitiría modificar su contenido si se mantiene el recorrido, pero seguiría sin poder crear un fichero nuevo para sustituirlo mediante renombrado.",
+    ":Una aplicación puede guardar creando un temporal y después renombrándolo. Por ello, editar directamente y guardar mediante la aplicación pueden tener resultados diferentes. Para diagnosticar se averigua la secuencia de operaciones necesaria y se concede únicamente el conjunto de permisos justificado. En presencia de ACL se revisa el resultado efectivo y no solo las letras del modo tradicional.",
+    "+Memoria en diagnóstico",
+    ":Los tamaños virtuales de dos procesos pueden incluir bibliotecas compartidas y reservas sin respaldo físico inmediato. Sumar los tamaños virtuales no proporciona la RAM necesaria. Se observan conjuntos residentes, memoria compartida, presión, paginación y evolución. Un aumento repetido de memoria privada bajo una carga estable justifica investigar si se conservan objetos después de terminar cada trabajo."
+   ]
+  ],
+  [
+   "Planificación y aislamiento de aplicaciones",
+   [
+    "+Round Robin",
+    ":En la planificación por turno rotatorio, también llamada Round Robin, cada proceso listo recibe un cuanto máximo de CPU. Si lo agota sin terminar vuelve al final de la cola de listos. Si se bloquea por entrada o salida deja libre el procesador antes de agotar el turno. Un cuanto muy grande aproxima el comportamiento al orden de llegada. Un cuanto muy pequeño puede dedicar demasiado tiempo a cambios de contexto.",
+    "+Kernel y entorno de aplicación",
+    ":Android se apoya en el núcleo Linux. Una aplicación funciona habitualmente con una identidad propia y un entorno aislado. iOS se apoya en Darwin y el núcleo XNU. El aislamiento de aplicaciones o sandboxing restringe el acceso a recursos ajenos. El sistema puede mediar el acceso a fotografías, ubicación y cámara sin que la aplicación obtenga acceso general a todo el almacenamiento.",
+    ":Una aplicación puede tener permiso para acceder a la cámara y seguir sin poder leer documentos privados de otra. Una autorización de usuario, el aislamiento de cada proceso y los permisos del sistema de archivos son controles complementarios. Para trasladar un fichero se usan los mecanismos de compartición que proporciona la plataforma."
+   ]
+  ],
+  [
+   "Aplicación al sector público · ENS",
+   [
+    "!Anexo II del RD 311/2022 · Selección de medidas relacionadas con este tema. El apartado de aplicación de cada medida indica los refuerzos exigidos según la categoría o el nivel. La mera descripción de un refuerzo no lo convierte en obligatorio para todos los sistemas.",
+    "+4.2.1 Identificación [op.acc.1].",
+    "-La identificación de los usuarios del sistema se realizará de acuerdo con lo que se indica a continuación:",
+    "-– [op.acc.1.1] Se podrá utilizar como identificador único los sistemas de identificación previstos en la normativa de aplicación, entre ellos, los sistemas de clave concertada y cualquier otro sistema que las administraciones consideren válido en los términos y condiciones establecidos en la Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas.",
+    "-– [op.acc.1.2] Cuando el usuario tenga diferentes roles frente al sistema (como ciudadano o usuario final, como trabajador del organismo o como administrador de los sistemas, por ejemplo) recibirá identificadores singulares para cada perfil, de forma que se recaben siempre los correspondientes registros de actividad, delimitándose los privilegios correspondientes a cada perfil.",
+    "-– [op.acc.1.3] Cada entidad (entidad, usuario o proceso) que accede al sistema, contará con un identificador singular que permita conocer el destinatario de los mismos y los derechos de acceso que recibe, así como las acciones realizadas por cada entidad.",
+    "-– [op.acc.1.4] Las cuentas de usuario se gestionarán de la siguiente forma:",
+    "-a) Cada cuenta (de entidad, usuario o proceso) estará asociada a un identificador único.",
+    "-b) Las cuentas deben ser inhabilitadas en los siguientes casos: cuando el usuario deja la organización; cuando el usuario cesa en la función para la cual se requería la cuenta de usuario; o, cuando la persona que la autorizó da orden en sentido contrario.",
+    "-c) Las cuentas se retendrán durante el periodo necesario para atender a las necesidades de trazabilidad de los registros de actividad asociados a las mismas. A este periodo se le denominará «periodo de retención».",
+    "-– [op.acc.1.5] En los supuestos de comunicaciones electrónicas, las partes intervinientes se identificarán atendiendo a los mecanismos previstos en la legislación europea y nacional en la materia, con la siguiente correspondencia entre los niveles de la dimensión de autenticidad de los sistemas de información a los que se tiene acceso y los niveles de seguridad (bajo, sustancial, alto) de los sistemas de identificación electrónica previstos en el Reglamento (UE) n.º 910/2014, del Parlamento Europeo y del Consejo, de 23 de julio de 2014, relativo a la identificación electrónica y los servicios de confianza para las transacciones electrónicas en el mercado interior y por el que se deroga la Directiva 1999/93/CE y sus normas de desarrollo o ejecución que resulten de aplicación:",
+    "-a) Si se requiere un nivel BAJO en la dimensión de autenticidad (anexo I): Nivel de seguridad bajo, sustancial o alto (artículo 8 del Reglamento (UE) n.º 910/2014).",
+    "-b) Si se requiere un nivel MEDIO en la dimensión de autenticidad (anexo I): Nivel de seguridad sustancial o alto (artículo 8 del Reglamento (UE) n.º 910/2014).",
+    "-c) Si se requiere un nivel ALTO en la dimensión de autenticidad (anexo I): Nivel de seguridad alto (artículo 8 del Reglamento (UE) n.º 910/2014).",
+    "!Refuerzo R1-Identificación avanzada.",
+    "-– [op.acc.1.r1.1] La identificación del usuario permitirá al Responsable del Sistema, al Responsable de la Seguridad o a sus respectivos administradores delegados, singularizar a la persona asociada al mismo, así como sus responsabilidades en el sistema.",
+    "-– [op.acc.1.r1.2] Los datos de identificación serán utilizados por el sistema para determinar los privilegios del usuario conforme a los requisitos de control de acceso establecidos en la documentación de seguridad.",
+    "-– [op.acc.1.r1.3] Se asegurará la existencia de una lista actualizada de usuarios autorizados y mantenida por el administrador del sistema/de la seguridad del sistema.",
+    "!Aplicación de la medida (por trazabilidad y autenticidad).",
+    "-– Nivel BAJO: op.acc.1.",
+    "-– Nivel MEDIO: op.acc.1 +R1.",
+    "-– Nivel ALTO: op.acc.1+ R1.",
+    "+4.2.2 Requisitos de acceso [op.acc.2].",
+    "-– [op.acc.2.1] Los recursos del sistema se protegerán con algún mecanismo que impida su utilización, salvo a las entidades que disfruten de derechos de acceso suficientes.",
+    "-– [op.acc.2.2] Los derechos de acceso de cada recurso, se establecerán según las decisiones de la persona responsable del recurso, ateniéndose a la política y normativa de seguridad del sistema.",
+    "-– [op.acc.2.3] Particularmente, se controlará el acceso a los componentes del sistema operativo y a sus ficheros o registros de configuración.",
+    "!Refuerzo R1-Privilegios de acceso.",
+    "-– [op.acc.2.r1.1] Todos los usuarios autorizados deben tener un conjunto de atributos de seguridad (privilegios) que puedan ser mantenidos individualmente.",
+    "-– [op.acc.2.r1.2] Los privilegios de acceso se implementarán para restringir el tipo de acceso que un usuario puede tener (lectura, escritura, modificación, borrado, etc.).",
+    "!Refuerzo R2-Control de acceso a dispositivos.",
+    "-– [op.acc.2.r2.1] Se dispondrá de soluciones que permitan establecer controles de acceso a los dispositivos en función de la política de seguridad de la organización.",
+    "!Aplicación de la medida (por confidencialidad, integridad, trazabilidad y autenticidad).",
+    "-– Nivel BAJO: op.acc.2.",
+    "-– Nivel MEDIO: op.acc.2.",
+    "-– Nivel ALTO: op.acc.2+ R1.",
+    "+4.2.3 Segregación de funciones y tareas [op.acc.3].",
+    "-El sistema de control de acceso se organizará de forma que se exija la concurrencia de dos o más personas para realizar tareas críticas, anulando la posibilidad de que un solo individuo autorizado pueda abusar de sus derechos para cometer alguna acción ilícita o no autorizada.",
+    "-– [op.acc.3.1] Siempre que sea posible, las capacidades de desarrollo y operación no recaerán en la misma persona.",
+    "-– [op.acc.3.2] Siempre que sea posible, las personas que autorizan y controlan el uso serán distintas.",
+    "!Refuerzo R1-Segregación rigurosa.",
+    "-– [op.acc.3.r1.1] Siempre que sea posible, la misma persona no aunará funciones de configuración y mantenimiento del sistema.",
+    "-– [op.acc.3.r1.2] La misma persona no puede aunar funciones de auditoría o supervisión con cualquier otra función.",
+    "!Refuerzo R2-Privilegios de auditoría.",
+    "-– [op.acc.3.r2.1] Existirán cuentas con privilegios de auditoría estrictamente controladas y personalizadas.",
+    "!Refuerzo R3-Acceso a la información de seguridad.",
+    "-– [op.acc.3.r3.1] El acceso a la información de seguridad del sistema estará permitido únicamente a los administradores de seguridad/sistema autorizados, utilizando los mecanismos de acceso imprescindibles (consola, interfaz web, acceso remoto, etc.).",
+    "!Aplicación de la medida (por confidencialidad, integridad, trazabilidad y autenticidad).",
+    "-– Nivel BAJO: no aplica.",
+    "-– Nivel MEDIO: op.acc.3.",
+    "-– Nivel ALTO: op.acc.3 + R1.",
+    "+4.2.4 Proceso de gestión de derechos de acceso [op.acc.4].",
+    "-Los derechos de acceso de cada entidad, usuario o proceso se limitarán atendiendo a los siguientes principios:",
+    "-– [op.acc.4.1] Todo acceso estará prohibido, salvo autorización expresa.",
+    "-– [op.acc.4.2] Mínimo privilegio: los privilegios de cada entidad, usuario o proceso se reducirán al mínimo imprescindible para cumplir sus obligaciones o funciones.",
+    "-– [op.acc.4.3] Necesidad de conocer y responsabilidad de compartir: los privilegios se asignarán de forma que las entidades, usuarios o procesos sólo accederán al conocimiento de aquella información requerida para cumplir sus obligaciones o funciones. La información es patrimonio del organismo y toda aquella que resulte necesaria para el usuario estará a su disposición.",
+    "-– [op.acc.4.4] Capacidad de autorizar: Exclusivamente el personal con competencia para ello podrá conceder, alterar o anular la autorización de acceso a los recursos, conforme a los criterios establecidos por su responsable. Los permisos de acceso se revisarán de forma periódica.",
+    "-– [op.acc.4.5] Se establecerá una política específica de acceso remoto, requiriéndose autorización expresa.",
+    "!Aplicación de la medida (por confidencialidad, integridad, trazabilidad y autenticidad).",
+    "-Nivel BAJO: op.acc.4.",
+    "-Nivel MEDIO: op.acc.4.",
+    "-Nivel ALTO: op.acc.4."
+   ]
+  ]
+ ]
+}

@@ -1,0 +1,65 @@
+@G-8/1
++Identificabilidad, finalidad y responsabilidad demostrable
+Los datos de ubicación, identificadores en línea y combinaciones de atributos pueden identificar indirectamente a una persona. La evaluación considera los medios razonablemente utilizables, incluidos coste, tiempo y tecnología. Sustituir el nombre por un código conservando la correspondencia por separado es **seudonimización**. La información sigue sujeta al RGPD. Una anonimización efectiva exige que la persona deje de ser identificable en ese análisis.
+|Principio del artículo 5|Qué decisión orienta|Evidencia útil
+|Limitación de finalidad|Para qué se recogen y en qué condiciones cabe un uso ulterior.|Finalidades explícitas y análisis de compatibilidad cuando corresponda.
+|Minimización|Cuántos campos y qué precisión se necesitan.|Justificación por campo. Una edad mínima puede acreditarse sin conservar una copia íntegra del documento.
+|Exactitud|Cómo se corrigen datos incorrectos.|Origen del dato, actualizaciones y procedimiento de rectificación.
+|Limitación del plazo|Durante cuánto tiempo se conserva la identificación.|Calendario de supresión, bloqueo o archivo según las obligaciones aplicables.
+|Integridad y confidencialidad|Cómo se evita pérdida, alteración o acceso indebido.|Control de accesos, restauración probada y revisión de medidas según riesgo.
+La responsabilidad proactiva obliga además a poder demostrar el cumplimiento. La protección desde el diseño influye en la arquitectura elegida. Por defecto se limita la cantidad de datos, el alcance del tratamiento, el plazo y la accesibilidad a lo necesario para cada finalidad específica.
+@G-8/2
++Ejercicio de derechos y plazos
+Acceso permite conocer el tratamiento y obtener copia de los datos. Rectificación corrige o completa. Supresión depende de los motivos y excepciones del artículo 17, entre ellos las obligaciones legales y determinadas misiones públicas. Limitación conserva los datos y restringe los usos permitidos. Oposición exige identificar la base y el contexto. La oposición a mercadotecnia directa impide seguir tratando para esa finalidad.
+La portabilidad requiere datos facilitados por el interesado, tratamiento automatizado y base de consentimiento o contrato. El cumplimiento de una misión pública queda fuera de este derecho. El plazo ordinario de respuesta es un mes desde la recepción. Es posible ampliarlo otros dos por complejidad o número de solicitudes, informando dentro del primer mes de la ampliación y sus motivos.
+@G-8/3
++Escala de comunicación de una brecha
+|Destinatario|Umbral|Tiempo
+|Responsable del tratamiento|El encargado conoce una violación de seguridad de datos personales.|Sin dilación indebida. No se asigna al encargado el plazo de notificación del responsable a la autoridad.
+|Autoridad de control|El responsable notifica salvo que sea improbable un riesgo para derechos y libertades.|Sin dilación indebida y, de ser posible, dentro de 72 horas desde que tenga constancia. Motivar la demora.
+|Personas afectadas|Probable alto riesgo, con las excepciones del artículo 34.3.|Sin dilación indebida y con lenguaje claro. Medidas eficaces o esfuerzos desproporcionados pueden alterar la vía exigible.
+El responsable documenta todas las violaciones, incluidos hechos, efectos y medidas correctoras. Un incidente de indisponibilidad puede ser una brecha de datos aunque nadie haya leído los registros. La evaluación de impacto es preventiva cuando es probable un alto riesgo. La consulta previa interviene ante el alto riesgo residual en las condiciones del artículo 36.
+%Decisiones sucesivas del responsable ante una violación de seguridad|Constancia~Documentar hechos, efectos y medidas incluso sin notificación.|Evaluación~Si el riesgo no es improbable, procede notificación a la autoridad.|Alto riesgo~Examinar también comunicación a afectados y excepciones del artículo 34.
+@G-8/5
++Funciones en el Reglamento europeo de IA
+**Proveedor** designa a quien desarrolla o encarga el desarrollo y comercializa o pone en servicio el sistema con su nombre o marca. **Responsable del despliegue** es quien lo utiliza bajo su autoridad en el sentido del Reglamento. En una aplicación contratada deben estudiarse por separado los papeles del Reglamento de IA y los de responsable y encargado del RGPD. Las funciones pueden cambiar si se altera sustancialmente el sistema o su finalidad.
+Se distinguen prohibiciones de usos concretos, requisitos para alto riesgo, obligaciones específicas de transparencia y régimen de modelos de uso general. Un modelo de propósito general puede integrarse en sistemas de finalidades y riesgos diferentes. Que una actividad sea pública no la clasifica automáticamente. Hay que examinar uso previsto, excepciones, operador y disposición temporal aplicable.
+@G-9/1
++Servicios comunes según la operación que realizan
+|Necesidad|Infraestructura o servicio|Evidencia o resultado
+|Acreditar identidad|Cl@ve integra medios de identificación electrónica.|Una autenticación válida permite asociar una sesión a una identidad. El permiso de acceso al expediente se comprueba después.
+|Comprobar una firma|La plataforma @firma valida certificados y firmas.|El resultado permite evaluar integridad y validez conforme a la política. La representación se acredita aparte.
+|Consultar un dato|La Plataforma de Intermediación de Datos comunica cedentes y cesionarios habilitados.|La consulta requiere finalidad y habilitación y debe poder trazarse.
+|Enviar un asiento|El Sistema de Interconexión de Registros (SIR) facilita el intercambio de asientos y documentación.|La remisión al destino es posterior y distinta del justificante de presentación.
+|Conectar administraciones|La red SARA interconecta redes y da acceso a servicios comunes.|La conectividad técnica permite llegar al servicio. Cada operación mantiene sus requisitos de acceso.
+@G-9/2
++Del portal de información al trámite
+El portal ofrece un punto de acceso a información y, en su caso, a la sede. El **Punto de Acceso General electrónico** facilita localizar los servicios de la Administración correspondiente. La sede identifica a su titular y pone a disposición el acto de creación, sistemas admitidos, fecha y hora y demás contenidos exigibles. Una sede asociada tiene su propia identificación y queda vinculada en los términos del acto de creación.
+El artículo 4 del RD 203/2021 incluye canales presenciales, portales y sedes, redes sociales, teléfono y correo electrónico. Por un canal de ayuda se pueden resolver dudas sobre una solicitud. Para que la solicitud llegue formalmente al registro se requiere el trámite y el canal admitidos con su justificante de entrada.
+@G-9/3
++Identificación, firma y asistencia
+|Operación|Garantía|Alcance
+|Identificación|Permite verificar quién actúa.|Regla general para realizar actuaciones en el procedimiento una vez comprobada la identidad.
+|Firma del interesado|Expresión de voluntad y consentimiento, integridad e inalterabilidad.|El artículo 11.2 exige firma para formular solicitudes, presentar declaraciones responsables o comunicaciones, interponer recursos, desistir de acciones y renunciar a derechos.
+|Asistencia de funcionario habilitado|Facilita identificación o firma cuando la persona a la que corresponde asistencia carece de medios.|Identificación ante el funcionario, consentimiento expreso y constancia. La actuación no le convierte en representante voluntario.
+|Actuación automatizada|Sello electrónico o código seguro de verificación en los términos legales.|Han de identificarse los órganos responsables del sistema y el competente para impugnar la actuación.
+%Firma de una solicitud presentada por representante|Identidad~Determinar quién actúa realmente.|Representación~Comprobar el poder y si alcanza al trámite.|Firma~Vincular al firmante con el contenido y su voluntad.
+@G-10/1
++Reconstrucción cronológica del registro
+>Envío|Asiento de entrada|Recibo|Remisión|Recepción competente
+Para una presentación en sábado a las 21 horas, si el sábado es inhábil y el lunes siguiente es hábil, el registro conserva el momento real del asiento. Para el cumplimiento por el interesado de plazos en días hábiles se considera efectuada en la primera hora del lunes, salvo norma que permita recepción en inhábil. Se conserva el orden de envíos del sábado y estos preceden a los del lunes. Para el inicio de los plazos de la Administración se atiende a la entrada en el registro electrónico de la Administración u organismo correspondiente y se comunica la fecha efectiva.
+@G-10/2
++Cuatro acontecimientos que no deben confundirse
+|Momento|Qué acredita|Consecuencia
+|Acto dictado|Existe una resolución que debe comunicarse.|Se debe cursar la notificación en diez días, ordinariamente hábiles, desde la fecha del acto.
+|Puesta a disposición|El contenido queda accesible por la vía prevista.|Satisface la obligación a efectos del artículo 40.4 en el supuesto del 43.3. Comienza la referencia para el eventual rechazo.
+|Aviso|Se informa en el dispositivo o correo comunicado.|La omisión del aviso no invalida por sí misma la notificación.
+|Acceso al contenido|Lo realiza el interesado o representante debidamente identificado.|Se entiende practicada. Si se usan varios cauces, cuenta la primera fecha en que se practique.
+En la vía obligatoria o expresamente elegida, diez días naturales sin acceso desde la puesta a disposición producen el rechazo. Si la persona accede antes, no hay que esperar al décimo día. Para recurrir se aplica después el plazo propio del recurso. Un mes se computa de fecha a fecha con las reglas sobre día inexistente e inhábil del artículo 30.
+@G-10/4
++Dimensiones del ENI y conservación
+|Dimensión|Qué acuerdan las partes|Fallo ilustrativo
+|Organizativa|Responsables, procesos, condiciones y servicios.|El receptor puede abrir el mensaje, pero carece de circuito para tramitarlo.
+|Semántica|Definiciones, modelos, códigos y significado.|Una misma fecha significa entrada en una oficina y resolución en otra.
+|Técnica|Formatos, interfaces, protocolos y condiciones de conexión.|Ambas oficinas entienden el dato, pero un sistema no interpreta el formato remitido.
+La conservación a lo largo del tiempo obliga a mantener la capacidad de interpretar y comprobar los documentos más allá de la vida de la aplicación que los creó. El índice electrónico autenticado relaciona los componentes del expediente y permite comprobar su integridad y recuperación. Los metadatos describen contexto, origen y gestión. Un código de verificación permite contrastar un documento con el conservado en la sede correspondiente.

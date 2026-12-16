@@ -1,0 +1,386 @@
+{
+ "id": "III-6",
+ "block": "III",
+ "label": "Sistemas y comunicaciones",
+ "title": "Operación y monitorización TIC",
+ "points": [
+  "Catálogo y niveles de servicio",
+  "incidencias, problemas, peticiones y cambios",
+  "métricas, registros, trazas, alertas y análisis de causas"
+ ],
+ "tables": [
+  {
+   "concept": "Gestión de servicios",
+   "pairs": [
+    [
+     "Catálogo",
+     "relación de servicios ofrecidos",
+     "fichas con prestaciones y canales de solicitud"
+    ],
+    [
+     "SLA",
+     "acuerdo de nivel de servicio",
+     "compromiso pactado de disponibilidad"
+    ],
+    [
+     "SLI",
+     "indicador cuantificado del servicio",
+     "medición efectiva del nivel prestado"
+    ],
+    [
+     "SLO",
+     "objetivo de nivel de servicio",
+     "meta numérica fijada para un indicador"
+    ],
+    [
+     "Escalado",
+     "traslado a nivel de atención superior",
+     "derivación ante límite de capacidad del equipo"
+    ]
+   ]
+  },
+  {
+   "concept": "Operación",
+   "pairs": [
+    [
+     "Incidencia",
+     "caída inesperada del portal",
+     "interrupción no planificada"
+    ],
+    [
+     "Petición",
+     "solicitud normalizada de acceso",
+     "demanda de una prestación prevista en catálogo"
+    ],
+    [
+     "Problema",
+     "causa subyacente de incidentes",
+     "origen común de fallos repetidos"
+    ],
+    [
+     "Cambio",
+     "modificación gestionada de producción",
+     "sustitución planificada de versión"
+    ],
+    [
+     "Despliegue",
+     "instalación efectiva de componentes en destino",
+     "distribución técnica de una versión a servidores"
+    ]
+   ]
+  },
+  {
+   "concept": "Observabilidad",
+   "pairs": [
+    [
+     "Métrica",
+     "serie numérica temporal",
+     "medición agregable periódica"
+    ],
+    [
+     "Registro",
+     "evento individual fechado",
+     "línea de log de una aplicación"
+    ],
+    [
+     "Traza",
+     "recorrido de una petición distribuida",
+     "conjunto relacionado de spans de una operación"
+    ],
+    [
+     "Span",
+     "segmento temporal dentro de una traza",
+     "operación individual con inicio y fin dentro de traza"
+    ],
+    [
+     "Identificador de correlación",
+     "clave compartida entre evidencias",
+     "dato que permite enlazar eventos de sistemas diferentes"
+    ]
+   ]
+  },
+  {
+   "concept": "Rendimiento",
+   "pairs": [
+    [
+     "Disponibilidad",
+     "proporción del tiempo operativo",
+     "porcentaje de tiempo accesible"
+    ],
+    [
+     "Latencia",
+     "tiempo de respuesta",
+     "demora entre solicitud y respuesta"
+    ],
+    [
+     "Tasa de errores",
+     "fracción de solicitudes fallidas",
+     "porcentaje de respuestas erróneas"
+    ],
+    [
+     "Utilización",
+     "fracción de capacidad ocupada",
+     "porcentaje de CPU en uso"
+    ],
+    [
+     "Rendimiento por unidad de tiempo",
+     "peticiones completadas por segundo",
+     "transacciones procesadas por minuto"
+    ]
+   ]
+  },
+  {
+   "concept": "Monitorización",
+   "pairs": [
+    [
+     "Umbral",
+     "valor límite de una condición",
+     "frontera numérica de activación"
+    ],
+    [
+     "Alerta",
+     "aviso generado por condición detectada",
+     "notificación operativa de degradación"
+    ],
+    [
+     "Cuadro de mando",
+     "panel visual de indicadores",
+     "vista consolidada de estado"
+    ],
+    [
+     "Línea base",
+     "patrón normal de referencia",
+     "perfil histórico esperado de carga"
+    ],
+    [
+     "Análisis de causa raíz",
+     "investigación del origen del fallo",
+     "identificación del motivo fundamental de la degradación"
+    ]
+   ]
+  }
+ ],
+ "programa": "Operación, monitorización y gestión de servicios TIC. Catálogo de servicios y niveles de servicio. Incidencias, peticiones, problemas y cambios. Métricas, registros y trazas. Disponibilidad, latencia, tasa de errores y utilización de recursos. Cuadros de mando, umbrales y alertas. Correlación de evidencias, análisis de causas, documentación y escalado.",
+ "intro": [
+  [
+   "Catálogo y niveles de servicio",
+   "Un servicio se define desde el resultado que recibe el usuario. La ficha de catálogo expresa destinatarios, alcance, horarios, responsable, requisitos de solicitud, canales de soporte y compromisos. Un componente como una base de datos puede sostener varios servicios con necesidades distintas.",
+   "Para medir el cumplimiento se fija el indicador, su fuente, la ventana temporal, las exclusiones y la población. La disponibilidad puede expresarse en tiempo o en solicitudes satisfactorias. Ambas definiciones ponderan de forma diferente una interrupción en hora punta. El acuerdo debe establecer cuál aplica.",
+   "Un objetivo de éxito del 99,9 % sobre 200.000 solicitudes válidas permite como máximo 200 fallidas. Antes de calcularlo se acuerda cómo tratar reintentos, cancelaciones y errores debidos a entradas inválidas."
+  ],
+  [
+   "Incidencias, peticiones y cambios",
+   "Una incidencia moviliza el procedimiento de recuperación. Se clasifica por servicio, impacto y urgencia. Se comunica el alcance y se coordinan especialistas. Un problema investiga la causa y puede seguir abierto una vez recuperado el servicio. Una petición estándar se tramita mediante el flujo previsto en el catálogo.",
+   "Un cambio describe motivo, alcance, riesgo, pruebas, aprobación, ventana y reversión. Un cambio urgente conserva registro y revisión posterior según el procedimiento autorizado. El despliegue ejecuta la modificación. La validación posterior comprueba servicio completo y efectos secundarios.",
+   "Solución temporal",
+   "Medida que reduce impacto o recupera actividad mientras persiste la causa. Debe quedar documentada con límites, responsable y condiciones para retirarla.",
+   "Al reiniciar una cola se restablece el reparto de solicitudes. La incidencia se valida y cierra. Si cada semana se bloquea, se investiga el problema y se prepara un cambio con pruebas de carga."
+  ],
+  [
+   "Métricas, registros y trazas",
+   "Las métricas responden cuánto, con qué frecuencia y cómo evoluciona una variable. Un contador acumulativo permite calcular incrementos por intervalo. Un indicador instantáneo representa valores que suben y bajan. Un histograma agrupa observaciones por rangos y permite aproximar percentiles.",
+   "Un registro documenta un evento y su contexto. Una traza sigue una petición a través de componentes y permite localizar dónde se consume el tiempo. Es importante sincronizar relojes, normalizar zonas horarias, evitar datos sensibles y conservar identificadores que permitan enlazar evidencias.",
+   "Un panel detecta que aumentó el percentil 95 a las 10:20. Las trazas sitúan la demora en consultas de datos. Los registros muestran esperas por bloqueo desde esa hora. Se comprueba la operación que retiene el recurso antes de actuar."
+  ],
+  [
+   "Disponibilidad y rendimiento",
+   "Para disponibilidad temporal se resta la indisponibilidad computable del tiempo comprometido y se divide por este. En una ventana de 30 días completos hay 43.200 minutos. Un objetivo de 99,9 % admite 43,2 minutos de indisponibilidad computable, equivalentes a 43 minutos y 12 segundos.",
+   "El percentil 95 aproxima el valor por debajo o en el cual se sitúa el 95 % de las observaciones. Una media puede esconder una cola de respuestas lentas. Conviene comparar latencia con volumen, errores y saturación. Una reducción del caudal también puede deberse a una bajada de demanda.",
+   "Saturación",
+   "Trabajo que espera porque un recurso no puede atenderlo de inmediato. Se observa en colas, rechazos y tiempos de espera. Utilización y espera miden fenómenos distintos.",
+   "Un portal tarda 100 ms en 90 peticiones y 3.000 ms en diez. La media es 390 ms y el percentil 95 por rango más próximo es 3.000 ms. El valor medio por sí solo oculta la experiencia del grupo lento."
+  ],
+  [
+   "Paneles y alertas",
+   "Un panel operativo muestra evolución temporal, objetivos, alcance y sucesos como despliegues. Un umbral fijo es útil para límites conocidos. Una referencia histórica permite reconocer cambios según franja y día. Una alerta accionable debe identificar servicio, síntoma, duración, gravedad y responsable.",
+   "La persistencia de varios intervalos puede reducir avisos por oscilaciones breves. Se agrupan alertas relacionadas, se documenta el escalado y se distingue apertura de recuperación. Tras el incidente se revisan falsos positivos, señales ausentes y tiempos de detección y restablecimiento.",
+   "Si falla una dependencia compartida y aparecen avisos de diez aplicaciones, se coordina una incidencia principal sin perder el impacto por servicio. Retirar diez alertas independientes sin investigar la causa común dificultaría el diagnóstico."
+  ],
+  [
+   "Degradación de una sede electrónica",
+   "A las 09:00 se instala una versión. A las 09:12 el 5 % de las peticiones de registro falla y la latencia alta se concentra en la fase de adjuntos. El equipo debe preservar los justificantes de operaciones ya confirmadas y recuperar el servicio.",
+   "Se delimita por versión, oficina y tamaño de archivo. Se compara con la línea base y se correlacionan identificadores de peticiones con trazas y registros del almacenamiento. Se informa a los responsables del servicio y se controla si quedan altas sin correspondencia documental.",
+   "Decisión de cambio",
+   "Si las evidencias vinculan el fallo con la versión y se cumple el criterio de reversión, se restaura la versión compatible mediante el procedimiento aprobado. Se comprueba que las peticiones en curso no se reenvíen como altas nuevas y se reconcilian los asientos pendientes.",
+   "Con 10.000 solicitudes y 500 fallidas se obtiene un éxito del 95 %. Tras la corrección se verifican tasa de error, latencia, cola y justificantes. Se documentan causa, responsables y fecha de seguimiento."
+  ]
+ ],
+ "extras": [
+  [
+   "Presupuesto de indisponibilidad",
+   "En un mes de 30 días con servicio continuo hay 43.200 minutos. Una disponibilidad objetivo del 99,9 % admite 43,2 minutos de indisponibilidad, equivalentes a 43 minutos y 12 segundos. Se verifica si el acuerdo excluye mantenimiento planificado y si mide tiempo disponible o proporción de solicitudes correctas."
+  ],
+  [
+   "De la incidencia al cambio",
+   "Una cola bloqueada impide emitir certificados. Recuperar la cola restablece el servicio y permite resolver la incidencia. Analizar por qué se bloquea abre una investigación del problema. Sustituir el componente defectuoso exige un cambio evaluado, con pruebas, autorización y reversión. Un mismo hecho puede generar registros vinculados de los tres tipos."
+  ],
+  [
+   "Correlación temporal",
+   "Se normalizan zona horaria y relojes antes de comparar sucesos. Una métrica señala cuándo crece la latencia. Una traza identifica el tramo más lento de la petición. El registro del componente explica qué estaba esperando. Un identificador compartido permite unir las evidencias sin almacenar el contenido personal del expediente."
+  ],
+  [
+   "Interpretar un percentil",
+   "Si se ordenan cien duraciones y se usa el criterio de rango más próximo, el percentil 95 corresponde a la observación 95. Un p95 de dos segundos indica que al menos el 95 % terminó en dos segundos o menos. La media puede parecer estable mientras empeora la cola de peticiones más lentas."
+  ],
+  [
+   "Alertas que requieren intervención",
+   "Se fija una ventana de observación y un volumen mínimo para distinguir variaciones aisladas de una degradación sostenida. La alerta indica servicio, síntoma, magnitud, instante de inicio y equipo de guardia. Un criterio de recuperación evita avisos repetidos cuando el indicador oscila alrededor del valor límite."
+  ]
+ ],
+ "case": [
+  "Volumen",
+  "De las 10.000 solicitudes se completan 9.500. Con un objetivo del 99 % se admitirían 100 fallos en ese mismo conjunto.",
+  "Desviación",
+  "Se producen 400 fallos por encima de esa referencia. El total observado multiplica por cinco el presupuesto de errores.",
+  "Seguimiento",
+  "Si el acuerdo se evalúa por mes, se acumulan éxitos e intentos de todo el mes antes de declarar un incumplimiento."
+ ],
+ "body": [
+  [
+   "Construir un servicio medible",
+   [
+    "+Catálogo y dependencias",
+    ":El servicio «presentación electrónica» tiene como resultado que una persona obtenga justificante de entrada. El catálogo describe quién puede utilizarlo, horario, canal de soporte, responsable y compromisos. El mapa técnico incorpora identidad, aplicación, base de datos, firma, almacenamiento y comunicaciones. Medir solo el servidor web puede ocultar un fallo del componente que genera el justificante.",
+    ":Un acuerdo con usuarios define el compromiso de servicio. Los acuerdos internos distribuyen responsabilidades entre equipos y los contratos externos establecen obligaciones del proveedor. Si el compromiso global exige resolver en cuatro horas, no basta con que cada equipo disponga por separado de cuatro horas. Se consideran detección, clasificación, intervención, escalado y comprobación final.",
+    "+Indicadores y objetivos",
+    ":Un SLI define la magnitud observada. Un SLO fija el objetivo sobre una ventana. Un SLA recoge compromisos acordados y sus condiciones. La misma expresión «99,9 %» puede referirse a minutos accesibles o a solicitudes correctas. Hay que fijar denominador, exclusiones, zona horaria, ventana y fuente de medida antes de calcular el cumplimiento.",
+    ":De 120.000 operaciones elegibles en una semana, 119.820 son correctas. El éxito es 99,85 %. Con objetivo de 99,9 % se admiten 120 fallos y se han producido 180. Se consumió el 150 % del presupuesto. Si un periodo tiene cien solicitudes y otro cien mil, la tasa conjunta se calcula agregando cantidades y no promediando sin ponderar sus porcentajes.",
+    "+Impacto de las dependencias",
+    ":Si dos componentes independientes son imprescindibles y cada uno alcanza el 99,9 %, la disponibilidad conjunta teórica es 0,999 × 0,999 = 0,998001. Si cualquiera de dos réplicas independientes basta para mantener servicio, la probabilidad de que fallen ambas sería 0,001 × 0,001. En una arquitectura real ambas pueden depender del mismo almacenamiento, red o configuración. La independencia es una hipótesis que se debe justificar."
+   ]
+  ],
+  [
+   "De las señales al diagnóstico",
+   [
+    "+Cuatro perspectivas",
+    ":El tráfico indica volumen de demanda. La latencia describe lo que tarda la respuesta. Los errores miden resultados incorrectos. La saturación expresa la cercanía a un límite, por ejemplo una cola creciente con todos los trabajadores ocupados. Una CPU baja y una latencia alta son compatibles si el proceso está esperando almacenamiento o una conexión a base de datos.",
+    ":Un contador acumula eventos y puede reiniciarse al arrancar. Para obtener peticiones por segundo se calcula el incremento en un intervalo teniendo en cuenta reinicios. Un indicador instantáneo representa una magnitud que sube y baja, como sesiones activas. Un histograma distribuye observaciones en intervalos y permite aproximar percentiles. Los promedios de percentiles por servidor no reconstruyen el percentil de la flota.",
+    "+Capacidad y cola",
+    ":Llegan 30 solicitudes por segundo y se completan 24. Si esas tasas se mantienen sin descartes durante cinco minutos, se acumulan 6 × 300 = 1.800 solicitudes adicionales. Cuando las entradas bajan a 15 y se siguen completando 24, la cola disminuye a razón de nueve por segundo. Volver al nivel inicial requiere 200 segundos. La recuperación de la tasa de entrada precede a la experiencia normal del usuario.",
+    ":En un sistema estable la ley de Little relaciona el número medio de trabajos en el sistema, el caudal efectivo y el tiempo medio de permanencia. Con 20 operaciones completadas por segundo y 0,4 segundos de permanencia media se esperan ocho operaciones en curso de media. Es importante usar la misma frontera en las tres medidas e incluir la espera si el recuento cuenta trabajos en cola.",
+    "+Trazas distribuidas",
+    ":Una petición dura 900 ms. Incluye una comprobación inicial de 100 ms y dos llamadas paralelas de 600 y 400 ms. Si ambas empiezan tras la comprobación, su tramo conjunto ocupa 600 ms. Quedan 200 ms por explicar. Sumar todos los tramos como si fueran consecutivos produciría 1.100 ms. El intervalo padre puede incluir a los hijos y conviene distinguir tiempo total de tiempo propio.",
+    ":Las métricas permiten localizar cuándo y en qué servicio ocurre una desviación. Las trazas muestran el recorrido y los registros detallan decisiones y errores. Se preserva un identificador de correlación evitando convertir cada identificador de usuario en etiqueta de métrica, lo que elevaría cardinalidad y exposición de datos."
+   ]
+  ],
+  [
+   "De la alerta a la mejora",
+   [
+    "+Diseño de alertas",
+    ":Un umbral absoluto detecta el incumplimiento de un límite conocido. Una comparación con la línea base puede revelar una degradación atípica aunque no alcance el límite. Se fija persistencia mínima para reducir ruido y una regla de recuperación distinta si el valor oscila. Se agrupan avisos dependientes de una misma interrupción. Un fallo de la propia recogida de medidas debe distinguirse de un servicio sin tráfico.",
+    ":Un panel de atención presenta impacto y estado de las operaciones críticas. Otro de diagnóstico desglosa por versión, oficina y dependencia. La vista de dirección resume cumplimiento a lo largo del periodo. Cada gráfico indica unidad, intervalo, zona horaria, filtros y criterio de agregación. Un cambio de escala puede alterar la percepción visual sin cambiar los datos.",
+    "+Cronología",
+    ":El primer fallo ocurre a las 10:00. Se detecta a las 10:04, se acepta a las 10:07, se restablece el servicio a las 10:32 y se confirma a las 10:40. Detección tardó cuatro minutos. La aceptación desde el aviso tardó tres. El impacto hasta restablecimiento duró 32 y la validación añadió ocho. Para un indicador medio se agregan sucesos comparables. Conviene definir si MTTR termina en restauración, reparación o resolución administrativa.",
+    "+Incidencia y causa",
+    ":El equipo recupera el servicio revirtiendo un despliegue. Ese resultado vincula la desviación con el cambio, pero aún no explica el mecanismo. Las trazas muestran que cada operación abría conexiones que no devolvía al grupo. La versión anterior libera conexiones. Se reproduce la degradación en un entorno de prueba y se verifica que la corrección mantiene estable el número de conexiones disponibles bajo carga.",
+    ":El registro del problema recoge causa técnica, condiciones facilitadoras, método de detección y medidas preventivas. El cambio corrector incluye alcance, riesgo, autorización, ventana, plan de validación y retorno. Se asigna responsable y fecha a cada acción y se comprueba su eficacia tras un periodo representativo. La comunicación a usuarios distingue el restablecimiento confirmado de una investigación todavía abierta."
+   ]
+  ],
+  [
+   "Calcular y explicar una degradación",
+   [
+    "+Disponibilidad por tiempo",
+    ":En una semana de servicio continuo hay 10.080 minutos. Una caída de 12 minutos y otra de 8 se solapan durante 3 minutos. El servicio estuvo indisponible 17 minutos si ambas afectaron al mismo recorrido y no hubo otras interrupciones. La disponibilidad es 10.063/10.080, aproximadamente 99,831 %. Sumar 20 minutos contaría dos veces el intervalo común.",
+    "+Disponibilidad por peticiones",
+    ":En ese intervalo se registraron 200.000 solicitudes y fallaron 160. El éxito por operaciones fue del 99,92 %. Frente a un objetivo del 99,9 %, la medición por tiempo falla y la de peticiones cumple. La discrepancia puede explicarse por una incidencia fuera del horario de máxima carga. La definición acordada antes del incidente determina cuál es la medida contractual.",
+    "+Alertas y decisión",
+    ":Un aviso se activa cuando el consumo de presupuesto supera el umbral durante dos ventanas. La corta permite detectar crecimiento rápido. La larga evita que un pico aislado domine el diagnóstico. Ante indisponibilidad total se prevé un criterio específico. Se comprueba que las propias sondas estén funcionando desde ubicaciones representativas y que no utilicen una ruta distinta de la aplicación real.",
+    "+Comunicación de resultados",
+    ":El informe separa impacto comprobado, hipótesis descartadas y causa demostrada. Se indica qué operaciones se han repetido o conciliado y cuáles requieren atención individual. La mejora se convierte en una acción verificable, como añadir una medida de tiempo hasta justificante y una prueba sintética sin datos personales. Un responsable comprueba que el indicador avisa cuando falla esa etapa aunque la portada siga disponible."
+   ]
+  ],
+  [
+   "Gestión de servicios y herramientas",
+   [
+    "+ITSM e ITIL",
+    ":ITSM agrupa las actividades de diseño, provisión, operación y mejora de servicios tecnológicos. ITIL reúne buenas prácticas de gestión de servicios. Una herramienta como BMC Helix ITSM puede implementar flujos de incidencias, problemas, peticiones y cambios. Un intermediario de mensajería como RabbitMQ transporta mensajes entre sistemas y un gestor como PostgreSQL almacena información. El tipo de producto y la práctica que facilita son conceptos diferentes.",
+    "+Incidencia y problema",
+    ":Se reinicia de forma controlada un componente y el servicio vuelve a funcionar. Puede resolverse la incidencia una vez comprobada la recuperación aunque quede pendiente identificar la causa de la repetición. El problema se mantiene abierto con las evidencias disponibles. Un cambio autorizado puede corregir la causa y se valida después bajo condiciones semejantes a las del fallo.",
+    "+Logs y trazas",
+    ":Un log es un registro de sucesos. Una traza sigue una operación entre componentes. Las métricas cuantifican el comportamiento agregado. El percentil 95 de 400 ms indica, bajo el método de rango más próximo, que al menos el 95 % de las observaciones tarda como máximo 400 ms. No implica que el resto tarde exactamente 400 ms ni que esa sea la media."
+   ]
+  ],
+  [
+   "Aplicación al sector público · ENS",
+   [
+    "!Anexo II del RD 311/2022 · Selección de medidas relacionadas con este tema. El apartado de aplicación de cada medida indica los refuerzos exigidos según la categoría o el nivel. La mera descripción de un refuerzo no lo convierte en obligatorio para todos los sistemas.",
+    "+4.4.1 Contratación y acuerdos de nivel de servicio [op.ext.1].",
+    "-– [op.ext.1.1] Con anterioridad a la efectiva utilización de los recursos externos se establecerá contractualmente un Acuerdo de Nivel de Servicio, que incluirá las características del servicio prestado, lo que debe entenderse como «servicio mínimo admisible», así como, la responsabilidad del prestador y las consecuencias de eventuales incumplimientos.",
+    "!Aplicación de la medida.",
+    "-– Categoría BÁSICA: no aplica.",
+    "-– Categoría MEDIA: op.ext.1.",
+    "-– Categoría ALTA: op.ext.1.",
+    "+4.4.2 Gestión diaria [op.ext.2].",
+    "-Se establecerá lo siguiente:",
+    "-– [op.ext.2.1] Un sistema rutinario para medir el cumplimiento de las obligaciones de servicio, incluyendo el procedimiento para neutralizar cualquier desviación fuera del margen de tolerancia acordado ([op.ext.1]).",
+    "-– [op.ext.2.2] El mecanismo y los procedimientos de coordinación para llevar a cabo las tareas de mantenimiento de los sistemas comprendidos en el acuerdo, que contemplarán los supuestos de incidentes y desastres (ver [op.exp.7]).",
+    "!Aplicación de la medida.",
+    "-– Categoría BÁSICA: no aplica.",
+    "-– Categoría MEDIA: op.ext.2.",
+    "-– Categoría ALTA: op.ext.2.",
+    "+4.3.7 Gestión de incidentes [op.exp.7].",
+    "-– [op.exp.7.1] Se dispondrá de un proceso integral para hacer frente a los incidentes que puedan tener un impacto en la seguridad del sistema, que incluya el informe de eventos de seguridad y debilidades, detallando los criterios de clasificación y el escalado de la notificación.",
+    "-– [op.exp.7.2] La gestión de incidentes que afecten a datos personales tendrá en cuenta lo dispuesto en el Reglamento General de Protección de Datos; la Ley Orgánica 3/2018, de 5 de diciembre, en especial su disposición adicional primera, así como el resto de normativa de aplicación, sin perjuicio de los requisitos establecidos en este real decreto.",
+    "!Refuerzo R1-Notificación.",
+    "-– [op.exp.7.r1.1] Se dispondrá de soluciones de ventanilla única para la notificación de incidentes al CCN-CERT, que permita la distribución de notificaciones a las diferentes entidades de manera federada, utilizando para ello dependencias administrativas jerárquicas.",
+    "!Refuerzo R2 –Detección y Respuesta.",
+    "-El proceso integral para hacer frente a los incidentes que puedan tener un impacto en la seguridad del sistema ([op.exp.7.1]) deberá incluir:",
+    "-– [op.exp.7.r2.1] Implantación de medidas urgentes, incluyendo la detención de servicios, el aislamiento del sistema afectado, la recogida de evidencias y protección de los registros, según convenga al caso.",
+    "-– [op.exp.7.r2.2] Asignación de recursos para investigar las causas, analizar las consecuencias y resolver el incidente.",
+    "-– [op.exp.7.r2.3] Informar del incidente a los responsables de la información y servicios afectados y de las actuaciones llevadas a cabo para su resolución.",
+    "-– [op.exp.7.r2.4] Medidas para:",
+    "-a) Prevenir que se repita el incidente.",
+    "-b) Incluir en los procedimientos de usuario la identificación y forma de tratar el incidente.",
+    "-c) Actualizar, extender, mejorar u optimizar los procedimientos de resolución de incidentes.",
+    "!Refuerzo R3-Reconfiguración dinámica.",
+    "-La reconfiguración dinámica del sistema persigue detener, desviar o limitar ataques, acotando los daños.",
+    "-– [op.exp.7.r3.1] La reconfiguración dinámica incluye, por ejemplo, cambios en las reglas de los enrutadores (routers), listas de control de acceso, parámetros del sistema de detección / prevención de intrusiones y reglas en los cortafuegos y puertas de enlace, aislamiento de elementos críticos y aislamiento de las copias de seguridad.",
+    "-– [op.exp.7.r3.2] El organismo adaptará los procedimientos de reconfiguración dinámica reaccionando a los anuncios recibidos del CCN-CERT relativos a ciberamenazas sofisticadas y campañas de ataques.",
+    "!Refuerzo R4-Prevención y Respuesta Automática.",
+    "-– [op.exp.7.r4.1] Se dispondrá de herramientas que automaticen el proceso de prevención y respuesta mediante la detección e identificación de anomalías, la segmentación dinámica de la red para reducir la superficie de ataque, el aislamiento de dispositivos críticos, etc.",
+    "!Aplicación de la medida.",
+    "-– Categoría BÁSICA: op.exp.7.",
+    "-– Categoría MEDIA: op.exp.7+ R1 + R2.",
+    "-– Categoría ALTA: op.exp.7+ R1 + R2 + R3.",
+    "+4.3.8 Registro de la actividad [op.exp.8].",
+    "-Se registrarán las actividades en el sistema, de forma que:",
+    "-– [op.exp.8.1] Se generará un registro de auditoría, que incluirá, al menos, el identificador del usuario o entidad asociado al evento, fecha y hora, sobre qué información se realiza el evento, tipo de evento y el resultado del evento (fallo o éxito), según la política de seguridad y los procedimientos asociados a la misma.",
+    "-– [op.exp.8.2] Se activarán los registros de actividad en los servidores.",
+    "!Refuerzo R1-Revisión de los registros.",
+    "-– [op.exp.8.r1.1] Se revisarán informalmente, de forma periódica, los registros de actividad, buscando patrones anormales.",
+    "!Refuerzo R2-Sincronización del reloj del sistema.",
+    "-– [op.exp.8.r2.1] El sistema deberá disponer de una referencia de tiempo (timestamp) para facilitar las funciones de registro de eventos y auditoría. La modificación de la referencia de tiempo del sistema será una función de administración y, en caso de realizarse su sincronización con otros dispositivos, deberán utilizarse mecanismos de autenticación e integridad.",
+    "!Refuerzo R3-Retención de registros.",
+    "-– [op.exp.8.r3.1] En la documentación de seguridad del sistema se deberán indicar los eventos de seguridad que serán auditados y el tiempo de retención de los registros antes de ser eliminados.",
+    "!Refuerzo R4-Control de acceso.",
+    "-– [op.exp.8.r4.1] Los registros de actividad y, en su caso, las copias de seguridad de los mismos, solamente podrán ser accedidos o eliminarse por personal debidamente autorizado.",
+    "!Refuerzo R5-Revisión automática y correlación de eventos.",
+    "-– [op.exp.8.r5.1] El sistema deberá implementar herramientas para analizar y revisar la actividad del sistema y la información de auditoría, en búsqueda de comprometimientos de la seguridad posibles o reales.",
+    "-– [op.exp.8.r5.2] Se dispondrá de un sistema automático de recolección de registros, correlación de eventos y respuesta automática ante los mismos.",
+    "!Aplicación de la medida (por trazabilidad).",
+    "-– Nivel BAJO: op.exp.8.",
+    "-– Nivel MEDIO: op.exp.8 + R1 + R2 + R3 + R4.",
+    "-– Nivel ALTO: op.exp.8 + R1 + R2 + R3 + R4 + R5.",
+    "+4.3.9 Registro de la gestión de incidentes [op.exp.9].",
+    "-Se registrarán todas las actuaciones relacionadas con la gestión de incidentes, de forma que:",
+    "-– [op.exp.9.1] Se registrarán los reportes iniciales, intermedios y finales de los incidentes, las actuaciones de emergencia y las modificaciones del sistema derivadas del incidente.",
+    "-– [op.exp.9.2] Se registrará aquella evidencia que pueda dirimirse en un ámbito jurisdiccional, especialmente cuando el incidente pueda comportar acciones disciplinarias sobre el personal interno, sobre proveedores externos o en la persecución de delitos. En la determinación de la composición y detalle de estas evidencias, se recurrirá a asesoramiento legal especializado.",
+    "-– [op.exp.9.3] Como consecuencia del análisis de los incidentes, se revisará la determinación de los eventos auditables.",
+    "!Aplicación de la medida.",
+    "-– Categoría BÁSICA: op.exp.9.",
+    "-– Categoría MEDIA: op.exp.9.",
+    "-– Categoría ALTA: op.exp.9.",
+    "+4.7.2 Sistema de métricas [op.mon.2].",
+    "-– [op.mon.2.1] Atendiendo a la categoría de seguridad del sistema, se recopilarán los datos necesarios para conocer el grado de implantación de las medidas de seguridad que resulten aplicables y, en su caso, para proveer el informe anual requerido por el artículo 32.",
+    "!Refuerzo R1-Efectividad del sistema de gestión de incidentes.",
+    "-– [op.mon.2.r1.1] Se recopilarán los datos precisos que posibiliten evaluar el comportamiento del sistema de gestión de incidentes, de acuerdo con la Instrucción Técnica de Seguridad de Notificación de Incidentes de Seguridad y con la correspondiente guía CCN-STIC.",
+    "!Refuerzo R2-Eficiencia del sistema de gestión de la seguridad.",
+    "-– [op.mon.2.r2.1] Se recopilarán los datos precisos para conocer la eficiencia del sistema de seguridad, en relación con los recursos consumidos, en términos de horas y presupuesto.",
+    "!Aplicación de la medida.",
+    "-– Categoría BÁSICA: op.mon.2.",
+    "-– Categoría MEDIA: op.mon.2 + R1+ R2.",
+    "-– Categoría ALTA: op.mon.2 + R1 + R2."
+   ]
+  ]
+ ]
+}

@@ -1,0 +1,42 @@
+@G-6/1
++Ámbito y naturaleza del vínculo
+El artículo 2 separa **aplicación directa**, regulación sectorial preferente y posibilidad de normas singulares. En el primer grupo figuran la Administración del Principado, sus entidades públicas vinculadas o dependientes en los términos del precepto, los consorcios adscritos, la Universidad de Oviedo y las entidades locales, con sus especialidades. Al personal laboral se aplica en lo procedente. Docentes y personal estatutario sanitario del SESPA se rigen prioritariamente por sus normas específicas. Para investigación caben adaptaciones singulares.
+|Situación|Fundamento del vínculo|Qué determina su duración
+|Carrera|Nombramiento legal, relación estatutaria de Derecho administrativo y servicios profesionales retribuidos permanentes.|La permanencia se refiere al vínculo. El destino concreto puede cambiar.
+|Interinidad|Necesidad y urgencia acreditadas en los supuestos tasados del artículo 6.|Vacante, sustitución, programa temporal o acumulación de tareas. La causa determina el límite.
+|Laboral|Contrato de trabajo escrito.|Puede ser fijo, indefinido o temporal. El carácter temporal no convierte al contratado en funcionario interino.
+|Eventual|Nombramiento para funciones expresamente calificadas de confianza o asesoramiento especial.|Nombramiento y cese libres. Cesa en todo caso con la autoridad a la que presta la función. Esta condición no constituye mérito de acceso o promoción.
+El programa temporal puede durar tres años y ampliarse hasta doce meses adicionales con acreditación de vigencia, necesidad y dotación presupuestaria. Una sustitución dura el tiempo estrictamente necesario. El artículo 10 trata por separado la dirección pública profesional. La denominación de un puesto directivo no añade por sí sola una quinta clase a la clasificación general.
+@G-6/2
++Carrera y promoción
+La carrera horizontal permite progresar sin cambiar de puesto. La vertical implica ascender en la estructura de puestos mediante los procedimientos de provisión. En la promoción interna vertical se accede a un cuerpo o escala de un subgrupo superior y en la horizontal a otro del mismo subgrupo. Para clasificar un movimiento conviene comprobar sucesivamente si cambia el cuerpo, el subgrupo o solo la posición dentro de la carrera.
+@G-6/5
++Tres relojes del régimen disciplinario
+|Gravedad|Prescripción de la falta|Prescripción de la sanción
+|Muy grave|Tres años|Tres años
+|Grave|Dos años|Dos años
+|Leve|Seis meses|Un año
+Para la falta, el plazo comienza con su comisión o con el cese de la conducta continuada. Para la sanción, empieza con la firmeza de la resolución. Para cancelar la anotación se vuelve a usar la duración prevista para la sanción, pero se cuenta desde su cumplimiento y se exige que no se haya impuesto una nueva en ese intervalo. La cancelación procede de oficio o a solicitud del afectado.
+Hay que separar estos plazos del **año máximo del procedimiento** del artículo 145. La paralización imputable al interesado interrumpe el cómputo para resolver y notificar. Si caduca, se archiva y el expediente caducado no interrumpe la prescripción. Solo cabe iniciar otro por los mismos hechos si la infracción sigue sin prescribir.
+%Una falta leve y una sanción firme por esa falta|Comisión~Seis meses para la prescripción de la falta.|Firmeza~Un año para la prescripción de la sanción.|Cumplimiento~Un año para cancelar la anotación si no hay nueva sanción.
+@G-7/1
++Identificar la forma de discriminación
+El artículo 2 remite a la LO 3/2007 para los conceptos de igualdad y a la LO 1/2004 para violencia de género y derechos asociados. La ley asturiana concreta cómo se integran en políticas, servicios y órganos. Se distingue qué conducta se examina, a quién perjudica y qué explicación aporta quien adopta la medida.
+|Figura|Elemento que la caracteriza|Aplicación
+|Directa|Trato menos favorable por razón de sexo en una situación comparable, real o hipotética.|Un perjuicio relacionado con embarazo o maternidad constituye discriminación directa.
+|Indirecta|Regla aparentemente neutra que sitúa a personas de un sexo en desventaja particular.|Se examina si responde a finalidad legítima y si los medios son necesarios y adecuados. Un porcentaje aislado no agota el análisis.
+|Acoso sexual|Conducta verbal o física de naturaleza sexual que persigue o produce un atentado contra la dignidad.|Puede concurrir aunque se niegue la intención cuando se produce el efecto descrito legalmente.
+|Acoso por razón de sexo|Conducta realizada en función del sexo que atenta contra la dignidad y crea un entorno intimidatorio, degradante u ofensivo.|Importa el vínculo con el sexo. La conducta puede carecer de naturaleza sexual.
+La acción positiva parte de una desigualdad de hecho patente. La medida específica ha de ser razonable y proporcionada al objetivo y durar mientras subsista la desigualdad. Una política transversal, en cambio, examina el impacto de género en toda la actuación ordinaria.
+@G-7/2
++Planificación, participación y evaluación
+|Instrumento|Órgano y momento|Finalidad
+|Informe de impacto · 4|Tramitación de proyectos de ley, proyectos de decreto y planes de especial relevancia previstos que se eleven al Consejo.|Anticipar efectos de la decisión y corregir posibles desigualdades antes de adoptarla.
+|Plan estratégico · 6|Cada legislatura, a propuesta de la consejería competente, lo aprueba el Consejo de Gobierno.|Se remite a la Junta para conocimiento y debate. La intervención parlamentaria difiere de la aprobación.
+|Unidades · 47|Cada consejería encomienda la función a uno de sus órganos centrales.|Integrar la perspectiva en planificación, gestión y evaluación departamental.
+|Consejo Asturiano de la Mujer · 48|Participación de organizaciones de mujeres y otras entidades.|Consulta y asesoramiento. No asume la aprobación del plan.
+|Informe de evaluación · 49|La consejería competente en igualdad coordina la elaboración.|A partir del conjunto de actuaciones propone criterios correctores al Consejo de Gobierno.
+%Plan estratégico del artículo 6|Propuesta~Consejería competente en materia de igualdad.|Aprobación~Consejo de Gobierno, cada legislatura.|Remisión~La Junta General lo conoce y debate.
+@G-7/4
++El denominador de una tasa
+Si se presentan 80 mujeres y 20 hombres y se seleccionan 20 mujeres y 10 hombres, las mujeres son dos tercios de las personas seleccionadas. La tasa de selección dentro de cada grupo es 20/80 = 25 % y 10/20 = 50 %. La composición del resultado y la probabilidad observada de selección describen fenómenos distintos. Hay que revisar las sucesivas fases y los criterios usados antes de establecer la causa. Para la composición de órganos colegiados, el artículo 8 excluye del cómputo a quienes forman parte por su cargo específico.

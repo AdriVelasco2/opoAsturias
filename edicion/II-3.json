@@ -1,0 +1,319 @@
+{
+ "id": "II-3",
+ "block": "II",
+ "label": "Desarrollo de sistemas",
+ "title": "Programación, scripting y automatización",
+ "points": [
+  "Tipos, control de flujo, funciones, parámetros y recursividad",
+  "ficheros y validación",
+  "RPA y excepciones"
+ ],
+ "tables": [
+  {
+   "concept": "Control de flujo",
+   "pairs": [
+    [
+     "if",
+     "alternativa condicional simple",
+     "ejecución si se cumple predicado"
+    ],
+    [
+     "for",
+     "iteración sobre colección en Python",
+     "recorrer elementos de una lista directamente"
+    ],
+    [
+     "while",
+     "repetición condicionada antes de cada vuelta",
+     "iterar mientras siga siendo verdadera una condición"
+    ],
+    [
+     "break",
+     "salida inmediata del bucle",
+     "terminación anticipada del lazo más interno"
+    ],
+    [
+     "continue",
+     "omitir resto de iteración",
+     "pasar a la siguiente vuelta sin abandonar bucle"
+    ]
+   ]
+  },
+  {
+   "concept": "Funciones",
+   "pairs": [
+    [
+     "Parámetro formal",
+     "nombre declarado en la definición",
+     "variable receptora definida en la firma"
+    ],
+    [
+     "Argumento real",
+     "valor suministrado al llamar",
+     "expresión enviada a una función"
+    ],
+    [
+     "Retorno",
+     "resultado que se devuelve al llamador",
+     "valor entregado mediante return"
+    ],
+    [
+     "Recursividad directa",
+     "función que se llama a sí misma",
+     "invocación interna de la propia rutina"
+    ],
+    [
+     "Caso base",
+     "condición terminal de recursión",
+     "rama que resuelve sin nueva llamada recursiva"
+    ]
+   ]
+  },
+  {
+   "concept": "Python · operadores",
+   "pairs": [
+    [
+     "==",
+     "comparación de igualdad",
+     "comprobar si dos valores son iguales"
+    ],
+    [
+     "!=",
+     "comparación de desigualdad",
+     "comprobar si dos valores difieren"
+    ],
+    [
+     "%",
+     "resto de división",
+     "extraer residuo entero"
+    ],
+    [
+     "//",
+     "división con redondeo hacia menos infinito",
+     "cociente entero inferior para operandos enteros"
+    ],
+    [
+     "**",
+     "potenciación",
+     "elevar una base a un exponente"
+    ]
+   ]
+  },
+  {
+   "concept": "Ficheros",
+   "pairs": [
+    [
+     "Lectura r",
+     "abrir fichero existente solo para leer",
+     "modo textual predeterminado de open en Python"
+    ],
+    [
+     "Escritura w",
+     "truncar al abrir para escribir",
+     "reemplazar desde cero creando si falta"
+    ],
+    [
+     "Anexado a",
+     "escritura al final",
+     "agregar líneas conservando contenido anterior"
+    ],
+    [
+     "Creación exclusiva x",
+     "fallar si ya existe el fichero",
+     "impedir sobrescritura al crear"
+    ],
+    [
+     "Modificador b",
+     "modo binario",
+     "lectura de bytes sin decodificación textual"
+    ]
+   ]
+  },
+  {
+   "concept": "Automatización",
+   "pairs": [
+    [
+     "RPA",
+     "robotización de tareas repetitivas de escritorio",
+     "automatizar interacción con formularios existentes"
+    ],
+    [
+     "Validación",
+     "comprobación de estructura antes de importar",
+     "verificación de rangos de entrada"
+    ],
+    [
+     "Excepción",
+     "evento anómalo que altera el flujo normal",
+     "error capturable mediante except"
+    ],
+    [
+     "Reintento limitado",
+     "repetir tras fallo transitorio con máximo",
+     "nuevo intento controlado ante indisponibilidad puntual"
+    ],
+    [
+     "Idempotencia",
+     "repetición sin efecto adicional",
+     "evitar duplicar altas al reprocesar un lote"
+    ]
+   ]
+  }
+ ],
+ "programa": "Lenguajes de programación, scripting y automatización. Variables, tipos, operadores y estructuras de control. Procedimientos, funciones, parámetros, recursividad y manejo de errores. Lectura, escritura y validación de ficheros. Nociones de automatización robótica de procesos y tratamiento de excepciones.",
+ "intro": [
+  [
+   "Lenguajes y control de flujo",
+   "Un algoritmo transforma entradas en salidas mediante pasos definidos. Se declara el dominio de los datos y qué debe cumplirse al terminar. Una variable relaciona un nombre con un valor o referencia. Los tipos determinan operaciones válidas y el modo de representar texto, números y condiciones.",
+   "Una secuencia ejecuta instrucciones en orden. Una selección elige rama según una condición. Una iteración repite mientras exista trabajo o se cumpla una condición. Un bucle debe avanzar hacia su salida. Los límites incluyen o excluyen extremos según lenguaje. En Python range(1,4) recorre 1, 2 y 3.",
+   "En un lote, continue permite registrar una fila inválida y seguir con la siguiente. break termina el bucle actual. Si se usa break para omitir una sola fila, el resto del fichero queda sin procesar."
+  ],
+  [
+   "Subprogramas y recursividad",
+   "Una función agrupa una tarea con entradas y resultado. Un procedimiento puede producir efectos sin devolver un valor significativo. La interfaz documenta parámetros, precondiciones, resultado y errores. Las variables locales reducen dependencias y permiten probar la rutina de forma aislada.",
+   "En paso por valor se copia el valor del argumento, que puede ser una referencia. Modificar el objeto compartido y reasignar el parámetro producen efectos distintos. Una llamada recursiva crea un nuevo contexto. Son imprescindibles una condición de fin y una reducción del problema en todas las ramas posibles.",
+   "Pila de llamadas",
+   "Conserva el punto de retorno y el contexto de cada invocación activa. Una profundidad excesiva puede agotar el espacio disponible.",
+   "Para sumar de 1 a n con n no negativo se define S(0)=0 y S(n)=n+S(n−1). S(3) expande 3+2+1+0. El resultado es 6. Para entradas grandes, una iteración evita acumular llamadas."
+  ],
+  [
+   "Expresiones y operadores",
+   "Los operadores aritméticos producen números y las comparaciones producen valores lógicos. En Python = vincula un nombre y == compara valores. El operador is comprueba identidad y resulta apropiado para None. En Java ^ aplicado a enteros calcula XOR bit a bit. La documentación del lenguaje determina la semántica.",
+   "La evaluación de cortocircuito permite comprobar primero que existe un valor antes de usarlo. En una conjunción se omite la segunda condición si la primera es falsa. En una disyunción se omite si la primera es verdadera. Conviene evitar efectos secundarios imprescindibles en esa segunda parte.",
+   "En Python, n != 0 and total / n > 3 evita la división si n es cero. Con total igual a 20 y n igual a 5, ambas condiciones son verdaderas. Una validación previa debe garantizar que n sea numérico."
+  ],
+  [
+   "Lectura, escritura y validación",
+   "Un script debe seleccionar explícitamente la codificación, el formato y la política ante errores. Leer por iteración evita cargar un archivo grande completo. Un gestor de contexto cierra el recurso al finalizar el bloque, incluso si se produce una excepción.",
+   "Primero se valida la estructura, después tipos y rangos y finalmente reglas de negocio. Un fichero CSV se lee con una biblioteca que respete delimitadores y comillas. Al escribir resultados se puede generar un temporal, verificar conteos y sustituir el destino de forma atómica si el sistema lo permite.",
+   "Excepción",
+   "Interrupción del flujo habitual que puede capturarse en un punto capaz de resolverla. finally sirve para tareas de cierre tanto en éxito como en error.",
+   "Una fecha imposible es un error de datos. Se identifica la fila y se deriva a corrección. Un fichero inaccesible afecta al lote completo. Tratar ambos como una simple fila omitida ocultaría la interrupción del proceso."
+  ],
+  [
+   "Automatización de tareas",
+   "Un script puede integrar servicios mediante archivos o API. La automatización robótica de procesos reproduce acciones de interfaz cuando resulta apropiado. Los selectores de controles suelen resistir mejor los cambios de resolución que las coordenadas. Un flujo desatendido necesita identidad propia, permisos y supervisión.",
+   "El flujo recibe trabajo, verifica condiciones iniciales, actúa, confirma el efecto y registra estado. Los errores transitorios admiten reintentos limitados con espera. Los errores de negocio pasan a revisión. Si se pierde la respuesta después de enviar una operación, se consulta antes si el alta ya se produjo.",
+   "Una clave externa estable permite reconocer una solicitud ya registrada. Anotar solo el último número de línea es insuficiente si el siguiente fichero puede traer las mismas solicitudes en otro orden."
+  ],
+  [
+   "Carga diaria con recuperación",
+   "Un fichero diario contiene oficina, referencia e importe. La combinación de oficina y referencia identifica la operación. Se admiten importes no negativos con dos decimales. Los duplicados no deben incrementar el total.",
+   "Para cada registro se valida la estructura y se convierte el importe a decimal. Se intenta insertar bajo una restricción única. Si la clave existe con los mismos valores se clasifica como repetición. Si difiere el importe, se señala conflicto. Se registra el motivo sin volcar datos personales innecesarios.",
+   "Interrupción a mitad de lote",
+   "Se confirma cada unidad lógica junto con su marca de proceso. Al reanudar se reutilizan las claves originales y se agregan únicamente las altas nuevas. Se conserva un resumen de procesadas, rechazadas, repetidas y conflictivas y se revisa el resultado antes de publicarlo.",
+   "Con 40 registros, dos inválidos, tres repetidos y un conflicto quedan 34 altas. Al ejecutar de nuevo el mismo fichero, esas 34 pasan a repetidas y la suma almacenada no varía."
+  ]
+ ],
+ "extras": [
+  [
+   "Recorrido con acumulador",
+   "Con importes [4, 0, 7] se inicializa total a cero antes del bucle. En cada iteración se suma el valor válido. Los totales parciales son 4, 4 y 11. Inicializar dentro del bucle perdería lo acumulado. Si la lista está vacía se conserva el cero inicial. Para calcular la media hay que comprobar por separado el número de elementos válidos."
+  ],
+  [
+   "Pila de llamadas",
+   "Si suma(0) devuelve 0 y suma(n) devuelve n + suma(n − 1) para enteros positivos, suma(3) necesita resolver sucesivamente suma(2), suma(1) y suma(0). El retorno reconstruye 0, 1, 3 y 6. Cada llamada pendiente conserva su estado. Una versión iterativa evita agotar la pila cuando la profundidad es grande."
+  ],
+  [
+   "Precedencia y cortocircuito",
+   "En Python, 2 + 3 * 4 produce 14 y (2 + 3) * 4 produce 20. En la condición n != 0 and total / n > 10, el segundo operando solo se evalúa si el primero es verdadero. Invertir el orden puede provocar una división por cero incluso cuando ambas condiciones expresan el mismo requisito matemático."
+  ],
+  [
+   "Escritura segura de resultados",
+   "Se abre la entrada con codificación explícita y se usa un lector que interprete delimitadores y comillas. Se procesan los registros de uno en uno para acotar memoria. La salida se escribe en un archivo temporal y se comprueba antes de sustituir la versión previa. Un gestor de contexto cierra los archivos incluso ante una excepción."
+  ],
+  [
+   "Errores de negocio y técnicos",
+   "Un documento caducado requiere una decisión funcional o una subsanación. Repetir la misma operación no cambia el dato. Una interrupción temporal sí puede justificar un reintento con espera y límite. Si se desconoce si el servidor confirmó el alta, primero se consulta por la referencia de operación para evitar duplicados."
+  ]
+ ],
+ "case": [
+  "A, 027, 12.50",
+  "La clave es nueva y el importe válido. Se crea una operación y se suman 12,50 euros al total.",
+  "A, 027, 12.50",
+  "Un segundo envío idéntico recupera la operación ya procesada. El incremento de la suma es cero.",
+  "A, 027, 15.00",
+  "La misma clave con otro importe se deriva a revisión. No se interpreta automáticamente como un abono adicional."
+ ],
+ "body": [
+  [
+   "Interpretar un programa paso a paso",
+   [
+    "+Valores, tipos y referencias",
+    ":Una variable vincula un nombre con un valor o referencia según el lenguaje. Un tipo restringe operaciones y representación. La cadena \"12\" concatenada con \"3\" produce \"123\". Convertir ambas a enteros y sumarlas da 15. Un número de registro como \"0012\" debe preservarse como texto cuando sus ceros son significativos. La conversión de entradas forma parte del contrato del programa.",
+    ":En Python, si a contiene [1, 2] y se ejecuta b = a, ambos nombres se refieren a la misma lista. Añadir 3 mediante b modifica el objeto visible desde a. Asignar después b = [] desvincula ese nombre sin vaciar a. Una copia superficial crea otra lista, pero los objetos mutables anidados pueden seguir compartidos. Distinguir cambio del objeto y reasignación evita errores al pasar parámetros.",
+    "+Recorrido, condición e invariante",
+    ":En un bucle que calcula el máximo de una colección no vacía se inicia el candidato con el primer elemento. Tras procesar k elementos, el candidato debe ser el mayor de los k vistos. Con valores −5, −2 y −8 se obtiene −2. Inicializar a cero habría producido un resultado inexistente. Para entrada vacía se define una excepción o un resultado que señale ausencia.",
+    ":Con range(2, 9, 3) se recorren 2, 5 y 8. El límite superior está excluido. En un while se verifica la condición antes del cuerpo, por lo que puede no ejecutarse nunca. Una estructura de comprobación final ejecuta al menos una vez. continue omite el resto de la iteración y break abandona el bucle más interno. Un continue anterior a la actualización de un contador puede impedir el progreso.",
+    "+Parámetros y resultados",
+    ":El parámetro formal pertenece a la definición. El argumento real aporta el valor de una llamada. Un procedimiento puede producir efectos, como escribir el informe. Para una función de cálculo conviene devolver un resultado y dejar presentación y persistencia a otra capa. Esa separación permite contrastar los importes sin acceder a archivos ni repetir acciones externas.",
+    ":En paso por valor se copia el valor del argumento. Si ese valor es una referencia, dos variables pueden seguir apuntando al mismo objeto. En un mecanismo de paso por referencia a variable, la rutina puede sustituir el valor de la variable del llamador. En Python se comparten objetos mediante nombres locales y en Java se pasa por valor, incluidas las referencias."
+   ]
+  ],
+  [
+   "Algoritmos y excepciones",
+   [
+    "+Recursividad con una medida decreciente",
+    ":El algoritmo de Euclides aprovecha que el máximo común divisor de a y b coincide con el de b y el resto de dividir a entre b. Para enteros no negativos con b distinto de cero, el nuevo segundo argumento es estrictamente menor. Cuando b vale cero se devuelve a. Para 84 y 30 aparecen los pares (30, 24), (24, 6), (6, 0). El resultado es 6.",
+    "!def mcd(a, b):~    while b != 0:~        a, b = b, a % b~    return a",
+    ":En la asignación simultánea se calculan ambos valores antes de modificar los nombres. Si primero se ejecuta a = b y luego b = a % b, se ha perdido el valor anterior de a. En una implementación recursiva se conserva cada llamada en la pila. La versión iterativa reutiliza dos variables.",
+    "+Gestión del fallo",
+    ":Un error de sintaxis impide interpretar correctamente el código. Un error en ejecución puede activar un manejador. Un error lógico produce un valor incorrecto sin que el entorno lo detecte. Los casos límite de entrada vacía, cero, duplicados, límites de fecha y caracteres no ASCII son útiles para revelar estos últimos.",
+    ":En Python, try delimita la operación protegida. except trata las excepciones previstas. else se ejecuta si el cuerpo protegido acaba normalmente y finally permite liberar recursos al salir. Se capturan primero excepciones específicas. Un bloque demasiado amplio podría clasificar como dato erróneo un fallo de programación. Con with se garantiza el cierre del recurso gestionado.",
+    "+Política de validación",
+    ":La validación sintáctica comprueba columnas, tamaños y formatos. La semántica verifica fechas posibles, importes y coherencia entre campos. La referencial comprueba catálogos y claves. En un lote, una fila defectuosa puede aislarse si las demás son independientes. Una cabecera incompatible puede invalidar la interpretación de todas las filas y obligar a detener la importación."
+   ]
+  ],
+  [
+   "Tratamiento de un lote y robot de oficina",
+   [
+    "+Entrada y conversión",
+    "!from decimal import Decimal, InvalidOperation~def centimos(texto):~    valor = Decimal(texto)~    if not valor.is_finite() or valor < 0:~        raise ValueError(\"Importe fuera de rango\")~    if valor != valor.quantize(Decimal(\"0.01\")):~        raise ValueError(\"Fracción de céntimo\")~    return int(valor * 100)",
+    ":El ejemplo parte de una cadena decimal ya normalizada y de un límite de tamaño previo. 12.30 devuelve 1230. El valor 12.301 se rechaza. Si el contrato exige exactamente dos caracteres decimales se comprueba antes la forma de la cadena porque 12.3 y 12.30 representan el mismo importe. Se tratan por separado ValueError e InvalidOperation.",
+    "+Publicación de la salida",
+    ":Una automatización lee desde una ubicación de entrada, mueve el lote a procesamiento mediante un mecanismo coordinado y conserva una identidad estable. Para cada fila registra número, decisión y motivo. Escribe el resultado en una ubicación temporal y solo lo publica al comprobar totales. Si el movimiento final debe ser atómico, se comprueba que la operación y el sistema de archivos ofrezcan esa garantía.",
+    "+Robot asistido y desatendido",
+    ":Un robot asistido puede completar campos mientras una persona confirma el envío. El desatendido trabaja según calendario o cola en un entorno gestionado. Se definen identidad técnica, permisos, dependencias de escritorio y separación de entornos. Una API estable ofrece un contrato explícito. Cuando solo existe interfaz gráfica se utilizan identificadores de controles y esperas por estado en lugar de coordenadas fijas y pausas arbitrarias.",
+    ":La cola distingue pendiente, en ejecución, confirmado, rechazado y pendiente de revisión. Si el robot queda sin respuesta tras pulsar enviar, consulta el registro de destino por referencia. Si existe el asiento, guarda el justificante. Si no consta y se acredita que no se procesó, puede repetir. Si persiste la incertidumbre, separa el caso para conciliación. Este diseño controla duplicados incluso si el escritorio se cierra antes de actualizar la cola."
+   ]
+  ],
+  [
+   "Un proceso completo en Python",
+   [
+    "+Contrato y decisiones",
+    ":Cada entrada es una fila CSV con oficina, referencia e importe. Oficina y referencia se tratan como cadenas. El separador es punto y coma, la codificación es UTF-8 y el decimal utiliza punto. La regla admite cero y hasta dos posiciones decimales. Se utiliza la función centimos anterior para trabajar con importes enteros. Se distingue repetición idéntica de conflicto sobre la misma clave.",
+    "!import csv~def incorporar(fila, datos):~    if len(fila) != 3:~        return \"columnas\"~    oficina, ref, texto = (v.strip() for v in fila)~    if not oficina or not ref:~        return \"identidad\"~    try:~        importe = centimos(texto)~    except (ValueError, InvalidOperation):~        return \"importe\"~    clave = (oficina, ref)~    if clave in datos:~        return \"repetida\" if datos[clave] == importe else \"conflicto\"~    datos[clave] = importe~    return \"alta\"",
+    ":La tupla sirve como clave compuesta porque sus dos elementos son cadenas inmutables. Se usa pertenencia explícita. Si se comprobaba el valor como condición lógica, un importe de cero podría confundirse con ausencia. La función devuelve un motivo estable y solo modifica datos al aceptar una nueva clave. En la aplicación real se validaría además el catálogo de oficinas y la gramática exacta del decimal antes de convertirlo.",
+    "+Separar recorrido y clasificación",
+    "!from collections import Counter~def procesar(ruta):~    datos = {}~    resumen = Counter()~    with open(ruta, encoding=\"utf-8-sig\", newline=\"\") as entrada:~        lector = csv.reader(entrada, delimiter=\";\", strict=True)~        cabecera = next(lector, None)~        if cabecera != [\"oficina\", \"referencia\", \"importe\"]:~            raise ValueError(\"Cabecera incorrecta\")~        for fila in lector:~            resumen[incorporar(fila, datos)] += 1~    return datos, resumen",
+    ":La lectura admite la marca inicial UTF-8 cuando existe. newline vacío permite que el lector CSV trate los saltos de línea. La cabecera se valida antes de las altas. Si el CSV presenta un error estructural que impide determinar dónde termina una fila, se interrumpe el lote. El llamador gestiona errores de apertura, codificación y sintaxis del archivo por separado."
+   ]
+  ],
+  [
+   "De un script local a una tarea repetible",
+   [
+    "+Traza del lote",
+    ":Las filas tras la cabecera son A;007;0, A;007;0.00, B;007;2.50, A;007;4 y A;009;texto. La primera introduce (A,007) con cero céntimos. La segunda obtiene la misma clave e importe y es repetida. La tercera usa otra oficina y añade 250 céntimos. La cuarta intenta cambiar cero por 400 y se marca conflicto. La quinta falla en la conversión.",
+    ":El resumen contiene dos altas, una repetida, un conflicto y un error de importe. La suma de los contadores es cinco y el importe aceptado es 250 céntimos. Estos dos controles detectan fallos diferentes. Contar todas las filas no detectaría haber sumado por error los 400 del conflicto.",
+    "+Límite del ejemplo en memoria",
+    ":El diccionario existe solo mientras dura la ejecución. Una segunda ejecución inicia otro diccionario vacío. Para garantizar idempotencia entre días o procesos independientes se lleva la clave compuesta a una tabla persistente con restricción de unicidad. Se registra la decisión y el alta en la misma transacción. Si otro proceso se adelanta, se vuelve a leer el valor confirmado y se aplica la regla de repetición o conflicto.",
+    ":La lectura de entrada es secuencial pero el almacenamiento de claves consume memoria proporcional al número de operaciones distintas. Para un volumen elevado se puede comprobar en un almacén persistente o clasificar previamente por clave y procesar grupos consecutivos. Si importa conservar el orden original se añade una secuencia y se restituye al exportar.",
+    "+Programación de la tarea",
+    ":Una ejecución programada puede usar un directorio de trabajo y una identidad diferentes de los de la sesión interactiva. Las rutas se resuelven desde una configuración conocida. Se comprueba que el fichero haya terminado de copiarse antes de consumirlo. El productor puede publicar mediante cambio de nombre en el mismo sistema de archivos. Se evita que dos instancias procesen simultáneamente el mismo lote.",
+    ":El proceso devuelve un código de salida documentado y un resumen sin contenido personal innecesario. Un fallo de transporte permite un número limitado de reintentos con espera. Una cabecera incompatible deja la entrada en revisión. Si se interrumpe la publicación, se comprueba primero si el destino llegó a aceptar el lote. La limpieza tiene en cuenta qué información debe conservarse para auditoría y durante cuánto tiempo."
+   ]
+  ],
+  [
+   "Operadores y control de flujo entre lenguajes",
+   [
+    "+Una misma expresión, distintos resultados",
+    ":En Java, con enteros, el operador ^ realiza XOR bit a bit. Para 10 y 6 se alinean 1010 y 0110. Difieren los dos primeros bits. El resultado 1100 es 12. En Python ^ también representa XOR entre enteros. La potencia se escribe con ** en Python. En Java se puede recurrir a Math.pow para potencias con resultado en coma flotante.",
+    ":En Java, 7 dividido por 2 con operandos enteros vale 3 y −7 dividido por 2 vale −3, ya que se trunca hacia cero. En Python 3, 7 / 2 da 3,5 y −7 // 2 da −4, al redondear hacia abajo. Para una traducción de algoritmos importa tanto el operador como el tipo de los operandos.",
+    "+Evaluación anterior y posterior",
+    ":Un while de C++ examina la condición antes de entrar. Un do…while ejecuta el cuerpo y después comprueba la condición, por lo que entra una vez aunque la primera evaluación sea falsa. Una alternativa en Python es un bucle con salida explícita tras procesar el primer elemento. Se debe definir qué sucede si falla la lectura inicial antes de disponer de datos.",
+    "+Parámetros modificables",
+    ":En C++ un parámetro de referencia a entero puede cambiar la propia variable del llamador. En Java se copia el valor de cada argumento. Si ese valor identifica un objeto modificable, el método puede cambiar su contenido. Si se reasigna el parámetro local a otro objeto, la variable original sigue apuntando al anterior. Es una distinción importante para predecir el estado tras una llamada."
+   ]
+  ]
+ ]
+}

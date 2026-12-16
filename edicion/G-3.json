@@ -1,0 +1,544 @@
+{
+ "id": "G-3",
+ "block": "General",
+ "label": "Parte general",
+ "title": "Gobierno y Administración de Asturias",
+ "points": [
+  "Presidencia y Consejo de Gobierno (Ley 6/1984)",
+  "organización administrativa (Ley 8/1991)"
+ ],
+ "tables": [
+  {
+   "concept": "Ley 8/1991 · organización",
+   "pairs": [
+    [
+     "Consejo de Gobierno",
+     "creación de comisiones delegadas",
+     "dirección colegiada de política regional"
+    ],
+    [
+     "Presidente",
+     "creación de consejerías por decreto propio",
+     "designación de los consejeros"
+    ],
+    [
+     "Vicepresidente",
+     "cargo que cesa al perder su condición de consejero de la que depende",
+     "designación facultativa entre consejeros diputados para ocupar la vicepresidencia"
+    ],
+    [
+     "Consejeros",
+     "titularidad de las consejerías",
+     "miembros designados por el presidente para dirigir departamentos"
+    ],
+    [
+     "Comisiones delegadas",
+     "examen conjunto de asuntos por delegación del Consejo",
+     "órganos internos del Consejo creados por decreto para coordinar materias"
+    ]
+   ]
+  },
+  {
+   "concept": "Ley 8/1991 · órganos",
+   "pairs": [
+    [
+     "Viceconsejería",
+     "coordinación de direcciones generales adscritas",
+     "gestión de un sector preferentemente homogéneo por encima de direcciones generales"
+    ],
+    [
+     "Secretaría General Técnica",
+     "asesoramiento y producción normativa departamental",
+     "estudios y asistencia técnica directamente bajo el consejero"
+    ],
+    [
+     "Dirección General",
+     "coordinación de los servicios dependientes",
+     "nivel del que puede depender ordinariamente una subdirección"
+    ],
+    [
+     "Intervención General",
+     "fiscalización económica y financiera",
+     "dirección de la contabilidad pública autonómica"
+    ],
+    [
+     "Subdirección General",
+     "órgano directivo para ejecutar proyectos asignados",
+     "órgano directivo cuyo titular debe ser funcionario de carrera A1"
+    ]
+   ]
+  },
+  {
+   "concept": "Ley 8/1991 · artículos",
+   "pairs": [
+    [
+     "Art. 1",
+     "enumeración de órganos superiores",
+     "dependencia de los restantes órganos administrativos"
+    ],
+    [
+     "Art. 3",
+     "integración del Consejo de Gobierno",
+     "posibilidad de nombrar vicepresidente"
+    ],
+    [
+     "Art. 4",
+     "precepto que regula la creación de comisiones delegadas",
+     "contenido del decreto que regula las comisiones delegadas"
+    ],
+    [
+     "Art. 8",
+     "modificación de consejerías",
+     "supresión de departamentos por decreto presidencial"
+    ],
+    [
+     "Art. 9",
+     "clasificación general de los órganos de las consejerías",
+     "definición de órganos desconcentrados"
+    ]
+   ]
+  },
+  {
+   "concept": "Organización · categorías",
+   "pairs": [
+    [
+     "Órgano superior",
+     "categoría atribuida al Consejo en el artículo 1",
+     "categoría del presidente en la cúspide administrativa"
+    ],
+    [
+     "Órgano central",
+     "estructura básica con competencia en toda la comunidad",
+     "categoría organizativa de una dirección general"
+    ],
+    [
+     "Órgano desconcentrado",
+     "gestión encomendada de un establecimiento concreto conforme al artículo 9",
+     "categoría administrativa de gestión territorialmente limitada"
+    ],
+    [
+     "Órgano de apoyo",
+     "asistencia a órganos centrales o desconcentrados",
+     "función auxiliar de asesoramiento del artículo 9"
+    ],
+    [
+     "Órgano directivo",
+     "categoría específica de las subdirecciones generales",
+     "ejercicio de funciones directivas legalmente definidas en el ámbito de órganos centrales"
+    ]
+   ]
+  },
+  {
+   "concept": "Presidencia · responsabilidad",
+   "pairs": [
+    [
+     "Investidura",
+     "elección del presidente por la Junta",
+     "votación parlamentaria para conferir inicialmente la Presidencia"
+    ],
+    [
+     "Dimisión",
+     "renuncia voluntaria al cargo",
+     "decisión personal de abandonar la Presidencia"
+    ],
+    [
+     "Moción de censura",
+     "iniciativa parlamentaria para exigir responsabilidad política y sustituir al presidente",
+     "propuesta de candidato alternativo por quienes censuran al ejecutivo"
+    ],
+    [
+     "Cuestión de confianza",
+     "iniciativa del presidente para verificar apoyo de la Junta",
+     "votación de confianza pedida por el ejecutivo"
+    ],
+    [
+     "Gobierno en funciones",
+     "continuidad provisional tras el cese",
+     "gestión transitoria hasta la toma de posesión del nuevo gobierno"
+    ]
+   ]
+  }
+ ],
+ "programa": "La Ley del Principado de Asturias 6/1984, de 5 de julio, del Presidente y del Consejo de Gobierno. La Ley del Principado de Asturias 8/1991, de 30 de julio, de Organización de la Administración.",
+ "intro": [
+  [
+   "Presidencia y Consejo de Gobierno",
+   "La Ley 6/1984 desarrolla la Presidencia y el Consejo. Dentro de los diez días siguientes al fin de la sesión constitutiva, el presidente de la Junta convoca al Pleno para elegir al presidente del Principado. Cada candidatura requiere propuesta ante la Mesa por al menos cinco miembros con 24 horas de antelación.",
+   "Tras la exposición de programas y el debate se exige mayoría absoluta. Si nadie la obtiene, a las 48 horas concurren los dos más votados y vence quien obtenga más votos. El límite de dos meses se cuenta desde la constitución de la Junta. Tras una nueva elección por bloqueo, el mandato cubre el periodo pendiente de la primera Cámara.",
+   "La Presidencia de la Junta comunica la elección al Rey. Se publica el real decreto de nombramiento en ambos boletines, estatal y autonómico. El elegido toma posesión dentro de los cinco días siguientes a la publicación y presta juramento o promesa."
+  ],
+  [
+   "Estructura de una consejería",
+   "La Ley 8/1991 distingue órganos superiores, estructura central, dirección, desconcentración y apoyo. La creación, modificación y supresión de consejerías corresponde al Presidente mediante decreto. El titular de cada consejería forma parte del Consejo y dirige el departamento dentro de sus atribuciones.",
+   "El Consejo de Gobierno nombra y separa por decreto a titulares de viceconsejerías y direcciones generales a propuesta de la consejería. Las secretarías generales técnicas dependen directamente del consejero. Los subdirectores generales son funcionarios de carrera A1 y se rigen por el procedimiento de empleo público aplicable.",
+   "Alto cargo",
+   "La ley atribuye esta consideración a los titulares de los órganos centrales previstos en el artículo 10. La subdirección tiene una clasificación directiva específica.",
+   "En la estructura ordinaria aparecen servicios, secciones y negociados. Una dirección general con cuatro o más unidades de rango servicio puede contar con subdirección en las condiciones legales. Hay supuestos excepcionales que requieren motivación."
+  ],
+  [
+   "Funcionamiento colegiado",
+   "El Consejo lo integran Presidente y consejeros. El Presidente puede nombrar vicepresidente a un consejero que también sea diputado autonómico. El cese como consejero implica el cese en la Vicepresidencia. Las comisiones delegadas se crean por decreto del Consejo que establece composición, atribuciones y funcionamiento.",
+   "La regla ordinaria exige convocatoria presidencial con orden del día. Puede constituirse sin convocatoria si lo decide el Presidente y están presentes todos los miembros. Para reuniones válidas se requiere Presidente y Secretario o sustitutos y al menos la mitad de los miembros de hecho. Como regla, los acuerdos se adoptan por mayoría simple y el voto presidencial puede dirimir empates.",
+   "Las deliberaciones son reservadas y las opiniones y votos están sujetos a secreto. Esta reserva se distingue de la publicidad que deba darse al acuerdo o disposición aprobada."
+  ],
+  [
+   "Distribución de funciones",
+   "La Presidencia coordina la acción ejecutiva, representa al Principado y ostenta la representación ordinaria del Estado en Asturias. Como dirección del Consejo convoca y preside reuniones e impulsa el programa. El Consejo ejerce dirección colegiada y aprueba proyectos de ley para su remisión a la Junta.",
+   "Al clasificar una unidad se atiende a su competencia real. Una dirección general dirige servicios. Una unidad desconcentrada puede gestionar un establecimiento o una función específica. Los órganos de asesoramiento prestan asistencia y preparan antecedentes. La Intervención General fiscaliza la actividad económica y dirige la contabilidad pública.",
+   "Desconcentración",
+   "Distribución de competencias entre órganos de una misma Administración. En la descentralización intervienen entidades con personalidad diferenciada.",
+   "Un informe técnico elaborado para una comisión aporta antecedentes. El autor del informe no adquiere por esa intervención competencia para aprobar el decreto que crea la comisión."
+  ],
+  [
+   "Cese y continuidad",
+   "El término de legislatura, la pérdida de confianza, una censura aprobada o la dimisión pueden determinar el cese presidencial. La continuidad evita un vacío de poder hasta la toma de posesión de quien sucede al titular. La ley prevé además sustitución para imposibilidad transitoria y supuestos en los que el presidente cesante no puede continuar.",
+   "La imposibilidad física o material transitoria se aprecia por cuatro quintos del número legal de consejeros. En los supuestos del artículo 12.1 asume funciones el vicepresidente y, si falta, el consejero según el orden establecido. El presidente en funciones tiene limitadas las facultades de confianza y censura.",
+   "Con diez consejeros legales se necesitan ocho para apreciar la imposibilidad transitoria. El cálculo se realiza sobre el número legal y no sobre los presentes en la reunión."
+  ],
+  [
+   "Reorganización de un servicio",
+   "Se pretende crear un departamento, nombrar a su titular, coordinar varias direcciones y fiscalizar un contrato. Para cada actuación interesa distinguir la decisión de organización, el nombramiento y el control financiero.",
+   "La creación de la consejería se establece por decreto presidencial. La Presidencia designa al consejero. La viceconsejería coordina las direcciones adscritas según la estructura aprobada. Las direcciones generales ordenan la actividad de sus servicios y la secretaría general técnica aporta asistencia transversal.",
+   "Tramitación interna",
+   "Una memoria justificativa explica la necesidad de la reorganización y sus efectos. La Intervención General ejerce la función fiscalizadora correspondiente. El órgano de contratación conserva la competencia para contratar según la normativa aplicable.",
+   "El expediente debe permitir identificar quién propuso, quién informó, qué órgano decidió y qué disposición atribuye la competencia. Son funciones distintas aunque todas se ejerzan en una misma Administración."
+  ]
+ ],
+ "extras": [
+  [
+   "Límites de la Presidencia interina",
+   "La interinidad del artículo 10 dura como máximo cuatro meses. Quien ejerce interinamente la Presidencia no puede definir el programa de gobierno ni nombrar o cesar consejeros. Si queda vacante una consejería, encarga el despacho a otro consejero y lo comunica por escrito a la Junta. La interinidad protege la continuidad de la actividad."
+  ],
+  [
+   "Límites de la estructura",
+   "La suma de viceconsejerías no puede superar el número de consejerías. Para crear cualquier órgano administrativo que aumente el gasto público se necesita previamente un estudio económico. Este debe justificar tanto el coste del funcionamiento como la utilidad o rendimiento de los servicios proyectados. La previsión se aplica aunque se reutilicen equipos ya inventariados."
+  ],
+  [
+   "Convocatoria excepcional",
+   "En los supuestos del capítulo quinto del título I de la Ley 6/1984, si el Presidente no convoca, pueden tomar la iniciativa cuatro quintos de los consejeros. Esta vía excepcional del artículo 27.1 debe distinguirse de la reunión sin convocatoria decidida por el Presidente con todos los miembros presentes."
+  ],
+  [
+   "De la propuesta a la ejecución",
+   "El servicio planifica, coordina y controla las unidades dependientes. Dentro del servicio, la sección ejecuta tareas, informa y eleva propuestas. La atribución de la decisión final se busca en la norma de competencia o en la delegación vigente. Una aplicación de gestión debe distinguir las acciones de preparar, informar, firmar y notificar."
+  ],
+  [
+   "Ausencia temporal y rehabilitación",
+   "Una ausencia de más de un mes necesita autorización previa de la Junta. Si hay imposibilidad transitoria formalmente apreciada, la desaparición de su causa se comunica al Consejo para acordar la rehabilitación por la mayoría prevista en el artículo 8. La sustitución temporal y el inicio de una nueva elección presidencial tienen presupuestos diferentes."
+  ]
+ ],
+ "case": [
+  "Organigrama",
+  "Comprobar el decreto que distribuye las competencias y el que regula la estructura orgánica de la consejería.",
+  "Responsabilidad",
+  "Distinguir la fecha de creación de un órgano de la de nombramiento y toma de posesión de su titular.",
+  "Continuidad",
+  "Asignar las tareas pendientes a la unidad sucesora. Actualizar responsables de firma y permisos al hacerse efectivo el cambio."
+ ],
+ "body": [
+  [
+   "Decidir quién actúa en cada fase",
+   [
+    "+Cómo cruzar las dos leyes",
+    ":La Ley 6/1984 desarrolla la elección, el estatuto personal y la acción del ejecutivo, mientras que la Ley 8/1991 permite reconstruir la estructura administrativa. Un mismo consejero participa en acuerdos del Consejo como miembro del órgano colegiado y adopta resoluciones como titular de su departamento. En el primer caso se comprueban convocatoria, constitución y acuerdo. En el segundo se busca la atribución individual y, en su caso, la delegación.",
+    "+Tres funciones de la Presidencia",
+    ":Para clasificar una actuación se identifica a quién representa el Presidente. Las relaciones institucionales del Principado parten del artículo 15. Promulgar una ley en nombre del Rey corresponde a su representación ordinaria del Estado del artículo 16. Fijar directrices de gobierno y coordinar consejerías pertenece a la dirección del Consejo del artículo 17. El artículo 18 delimita las atribuciones que adopta por decreto propio.",
+    "+Tramitación de una reorganización",
+    ":Supóngase que varias direcciones generales quieren compartir la gestión de incidencias. Un procedimiento común de trabajo puede implantarse sin crear un órgano nuevo si se mantienen las competencias existentes. En cambio, crear una unidad con potestades propias exige examinar la norma organizativa aplicable. Si se crea un órgano que aumenta el gasto, se realiza el estudio económico previo. El nombre «servicio» de un catálogo informático tampoco implica que exista un servicio con rango orgánico.",
+    "+Ausencia, interinidad y cese",
+    ":La causa determina el mecanismo. Una ausencia temporal permite sustitución. La imposibilidad transitoria apreciada formalmente abre la interinidad y sus límites. Una causa legal de cese conduce a comprobar si el titular continúa en funciones o debe asumirlas otra persona. El límite de cuatro meses de la interinidad y los dos meses de bloqueo de la elección pertenecen a procedimientos distintos y empiezan por hechos diferentes."
+   ]
+  ],
+  [
+   "Ley 6/1984 · Presidencia y Consejo de Gobierno",
+   [
+    "!Lectura del articulado seleccionado · 1-39. Se incluyen los artículos intercalados en los intervalos. Se omiten notas editoriales y enlaces.",
+    "+Artículo 1.",
+    "-El Presidente del Principado ostenta la suprema representación del Principado y la ordinaria del Estado en Asturias. Preside el Consejo de Gobierno, cuya actividad dirige, y coordina la Administración de la Comunidad Autónoma.",
+    "+Artículo 2.",
+    "-El Presidente del Principado tiene derecho a:",
+    "-a) Recibir el tratamiento de Excelencia y los honores que en razón a la dignidad del cargo le corresponden.",
+    "-b) Utilizar la bandera de la Comunidad Autónoma como guión.",
+    "-c) Percibir las retribuciones y disponer de los gastos de representación que en los Presupuestos Generales de la Comunidad Autónoma se asignen al cargo.",
+    "-d) Presidir los actos celebrados en Asturias a los que concurra, salvo que la Presidencia corresponda legalmente a otra autoridad o a representación superior del Estado presente en el acto.",
+    "+Artículo 3.",
+    "-1. El Presidente del Principado será elegido por la Junta General de entre sus miembros, de acuerdo con el siguiente procedimiento:",
+    "-1.º Dentro de los diez días siguientes al término de la sesión constitutiva de la Junta General, el Presidente de la cámara convocará al pleno para la elección del Presidente del Principado.",
+    "-2.º El Presidente de la Junta proclamará candidatos a aquellos que con una antelación de veinticuatro horas hubieran sido propuestos como tales ante la Mesa por, al menos, cinco miembros de la Junta.",
+    "-3.º El candidato o candidatos deberán exponer en una misma sesión sus respectivos programas de gobierno, sobre los que se abrirá el oportuno debate, en los términos establecidos en el Reglamento de la Junta o, en su defecto, en las disposiciones que a tal fin dicte la Presidencia de acuerdo con la Mesa y la Junta de Portavoces.",
+    "-4.º Resultará elegido Presidente y aprobado su programa de gobierno el candidato que hubiera obtenido el voto de la mayoría absoluta de los miembros de la Junta.",
+    "-5.º Si ninguno de los candidatos obtuviese dicha mayoría, se celebrará nueva votación cuarenta y ocho horas después siendo candidatos los dos más votados en la anterior. Resultará elegido el que de ellos obtenga mayor número de votos.",
+    "-6.º Si se produjese empate, el Presidente de la Junta convocará nueva votación que no podrá celebrarse hasta transcurridas al menos cuarenta y ocho horas y así, una vez realizada ésta persistiese el empate podrá reiterarse la votación o tramitarse nuevas propuestas siguiéndose el procedimiento establecido en los apartados anteriores.",
+    "-2. La votación sobre la elección del Presidente se realizará de forma pública y por llamamiento. Los Diputados responderán con el nombre de uno de los candidatos o pronunciarán «me abstengo».",
+    "+Artículo 4.",
+    "-1. Transcurrido el plazo de dos meses a partir de la constitución de la Junta sin que ninguno de los candidatos propuestos haya resultado elegido, quedará disuelta aquélla, procediéndose por el Presidente del Principado que se halle en funciones a la convocatoria de nuevas elecciones.",
+    "-2. El mandato de la nueva Junta durará, en todo caso, hasta la fecha en que hubiera de concluir el de la primera.",
+    "+Artículo 5.",
+    "-1. Elegido el Presidente del Principado por la Junta General, el Presidente de ésta lo comunicará al Rey para su nombramiento mediante Real Decreto que será publicado en el «Boletín Oficial del Estado» y el en «Boletín Oficial del Principado de Asturias» y de la Provincia.",
+    "-2. El Presidente tomará posesión de su cargo dentro de los cinco días siguientes al de la publicación del nombramiento.",
+    "+Artículo 6.",
+    "-En el acto de toma de posesión, el Presidente prestará juramento o promesa con arreglo a la siguiente fórmula:",
+    "-«Juro (o prometo) desempeñar fielmente el cargo de Presidente del Principado de Asturias, guardar y hacer guardar la Constitución, el Estatuto de Autonomía para Asturias y demás Leyes vigentes».",
+    "+Artículo 7.",
+    "-El Presidente tendrá la consideración de alto cargo a los efectos de la legislación vigente en materia de transparencia, buen gobierno y grupos de interés.",
+    "+Artículo 8.",
+    "-1. El Consejo de Gobierno podrá apreciar, por mayoría de cuatro quintos del número legal de Consejeros la imposibilidad física o material transitoria del Presidente para el desempeño de sus funciones pasando a ejercitarlas en calidad de Presidente interino, el Consejero que de conformidad con lo previsto en el artículo 12 de la presenten Ley le corresponde sustituirle, desde la fecha de publicación del acuerdo en el «Boletín Oficial del Principado de Asturias» y de la Provincia.",
+    "-2. El acuerdo a que se refiere el apartado anterior, será comunicado, en el termino de las cuarenta y ocho horas siguientes, al Presidente de la Junta con expresión de los motivos y remisión, en su caso, de los justificantes que lo fundamenten.",
+    "-3. El presidente de la Junta convocará al Pleno de la misma, el cual, en base a los motivos y justificantes que haya presentado el Consejo de Gobierno y a las informaciones que estime oportuno recabar, podrá, por mayoría absoluta, revocar el acuerdo del Consejo de Gobierno.",
+    "-4. Revocado el acuerdo del Consejo de Gobierno por la Junta, se publicará en el «Boletín Oficial del Principado de Asturias» y de la Provincia, recuperando el Presidente del Principado la plenitud del ejercicio de las funciones del cargo.",
+    "+Artículo 9.",
+    "-1. El Presidente suspendido en sus funciones, podrá ser rehabilitado cuando comunique al Consejo de Gobierno que han desaparecido las circunstancias que motivaron la suspensión, y lo acuerde éste en la forma prevista en el apartado 1 del artículo anterior.",
+    "-2. El acuerdo que adopte el Consejo de Gobierno será comunicado al Presidente de la Junta, conforme a lo establecido en el apartado 2 del artículo precedente.",
+    "-3. Si fuese acordada la rehabilitación, el Presidente de la Junta dará cuenta al pleno de la misma en la primera sesión que celebre. En otro caso, procederá en la forma que se determina en el apartado 3 del artículo anterior.",
+    "-4. El Consejo de Gobierno deberá reunirse en el plazo de cuarenta y ocho horas desde la recepción de la comunicación a que se refiere el apartado 1 del presente artículo.",
+    "-5. El acuerdo de rehabilitación se publicará en el «Boletín Oficial del Principado de Asturias» y de la Provincia.",
+    "+Artículo 10.",
+    "-1. El Presidente interino ejercerá las funciones del cargo, salvo las de definir el programa de gobierno y de nombrar y cesar Consejeros. En el caso de vacantes en la titularidad de alguna Consejería, el Presidente interino encomendará el despacho de la misma a otro Consejero, dando cuenta por escrito a la Junta.",
+    "-2. La situación de interinidad en la Presidencia no podrá ser superior a cuatro meses.",
+    "+Artículo 11.",
+    "-1. El Presidente cesará por:",
+    "-a) Renovación de la Junta general a consecuencia de la celebración de elecciones a la misma.",
+    "-b) Aprobación de una moción de censura, que se tramitará en los términos que se contienen en el Estatuto de Autonomía, en la Ley a que se refiere el artículo 34.2 del mismo Estatuto y en el Reglamento de la Junta General del Principado.",
+    "-c) Denegación de una cuestión de confianza, que se tramitará en los términos que se contienen en el Estatuto de Autonomía, en la Ley a que se refiere el artículo 34.2 del mismo Estatuto y en el Reglamento de la Junta general del Principado.",
+    "-d) Dimisión comunicada formalmente al Presidente de la Junta.",
+    "-e) Incapacidad permanente, física o mental, que le inhabilite para el ejercicio del cargo.",
+    "-f) Pérdida de la condición de Diputado Regional.",
+    "-g) Fallecimiento.",
+    "-2. La incapacidad permanente del Presidente a que se refiere el párrafo e) del apartado anterior, se producirá cuando transcurrido el plazo a que se refiere el apartado 2 del artículo 10 de la presente Ley, no haya tenido lugar la rehabilitación o cuando, sin necesidad de agotar dicho plazo, la Junta general del Principado declare dicha incapacidad mediante acuerdo adoptado por mayoría absoluta de sus miembros a propuesta del Consejo de Gobierno por acuerdo adoptado en la forma determinada en el artículo 8.1 de la presente Ley.",
+    "-3. En los supuestos previstos en los párrafos a), b), c), y d) del apartado 1 de este artículo, el Presidente continuará en el ejercicio de sus funciones hasta que su sucesor tome posesión del cargo.",
+    "+Artículo 12.",
+    "-1. Cuando el cese se produzca por alguna de las causas previstas en los párrafos e), f) y g) del apartado 1 del artículo 11 de esta Ley, ejercerá las funciones de Presidente el Vicepresidente y, en su defecto, el titular de la Consejería que corresponda, según el orden establecido en esta Ley reguladora de la Organización de la Administración del Principado de Asturias.",
+    "-2. El Presidente en funciones no podrá ser sometido a moción de censura, ni podrá plantear la cuestión de confianza.",
+    "+Artículo 13.",
+    "-El cese del Presidente en los supuestos contenidos en los párrafos c), d), e), f) y g) del apartado 1 del artículo 11 de esta Ley, abrirá el procedimiento para la elección de nuevo Presidente conforme a lo previsto en el artículo 3 de la misma.",
+    "+Artículo 14.",
+    "-1. En los casos de ausencia temporal o enfermedad que no origine incapacidad, el Presidente del Principado será sustituido en la forma prevista en el artículo 12.1 de esta Ley.",
+    "-2. Las ausencias temporales del Presidente del Principado superiores a un mes precisarán la previa autorización de la Junta.",
+    "-3. Las sustituciones del Presidente del Principado serán publicadas en el «Boletín Oficial del Principado de Asturias» y de la Provincia y comunicadas a la Junta.",
+    "+Artículo 15.",
+    "-Como supremo representante del Principado, corresponde al Presidente:",
+    "-a) Ostentar la alta representación de la Comunidad Autónoma en relación con las demás Instituciones del Estado y sus Administraciones.",
+    "-b) Firmar los convenios y acuerdos de cooperación que de conformidad con lo previsto en el artículo 21 del Estatuto de Autonomía se celebren o establezcan con otras Comunidades Autónomas.",
+    "-c) Convocar elecciones a la Junta General del Principado en los términos establecidos en el artículo 25.4 del Estatuto de Autonomía.",
+    "-d) Convocar a la Junta electa para la celebración de la sesión constitutiva.",
+    "-e) Cualquier otra facultad que le atribuya la legislación vigente.",
+    "+Artículo 16.",
+    "-Al Presidente del Principado, en su condición de representante ordinario del Estado en la Comunidad Autónoma, le corresponde:",
+    "-a) Promulgar, en nombre del Rey, las Leyes de la Junta, los Decretos legislativos y ordenar su publicación en el «Boletín Oficial del Principado de Asturias» y de la Provincia, en el plazo de quince días desde su aprobación, así como en el «Boletín Oficial del Estado».",
+    "-b) Ordenar la publicación en el «Boletín Oficial del Principado de Asturias» y de la Provincia del nombramiento de Presidente del Tribunal Superior de Justicia de Asturias, de conformidad con lo previsto en el artículo 38.1 del Estatuto de Autonomía.",
+    "-c) Promulgar, con el refrendo del Presidente de la Junta General, los Reglamentos que sean aprobados por ésta al amparo de lo dispuesto en el artículo 23.2 del Estatuto de Autonomía.",
+    "-d) Mantener relaciones con el Delegado del Gobierno en la Comunidad Autónoma a efectos de una mejor coordinación de la Administración del Estado en el territorio del Principado con la Administración propia de éste.",
+    "+Artículo 17.",
+    "-Al Presidente del Principado en su condición del Presidente del Consejo de Gobierno le corresponde ejercer las siguientes atribuciones:",
+    "-a) Establecer la línea programática de la acción del Consejo de Gobierno cuya actividad dirige, y disponer la continuidad de la misma.",
+    "-b) Nombrar y cesar en sus cargos a los Consejeros.",
+    "-c) Disponer la sustitución de los Consejeros en los supuestos de ausencia, vacante o enfermedad.",
+    "-d) Convocar, fijar el orden del día, presidir, suspender y levantar las sesiones y dirigir los debates y deliberaciones del Consejo de Gobierno y, en su caso, de las Comisiones Delegadas.",
+    "-e) Velar por el cumplimiento de las directrices generales de la acción de gobierno y de los acuerdos del Consejo de Gobierno y de las Comisiones Delegadas.",
+    "-f) Asegurar la coordinación entre las distintas Consejerías y resolver los conflictos de atribuciones entre las mismas.",
+    "-g) Coordinar el programa legislativo del Consejo de Gobierno y la elaboración de normas de carácter general.",
+    "-h) Solicitar dictamen del Consejo de Estado en los supuestos previstos en el artículo 23 de la Ley Orgánica 3/1980, de 22 de abril.",
+    "-i) Plantear ante la Junta General del Principado, previa deliberación del Consejo de Gobierno, la cuestión de confianza.",
+    "-j) Velar por la ejecución, cuando corresponda al Consejo de Gobierno o a los Consejeros, de las decisiones de la Junta general del Principado y por que sean cumplimentadas las peticiones de información de ésta les dirija.",
+    "-k) Autorizar los gastos que le correspondan, según las normas vigentes.",
+    "-l) Conferir los nombramientos para cargos de la Administración del Principado y la designación, cuando le corresponda, de representantes de la Comunidad Autónoma en Organismos e Instituciones, previa aprobación por Decreto del Consejo de Gobierno.",
+    "-m) Dar cuenta a la Junta general del Principado de los recursos de inconstitucionalidad y del planteamiento de conflictos de competencia ante el Tribunal Constitucional.",
+    "-n) Ejercitar en casos de urgencia y dando cuenta con posterioridad al Consejo de Gobierno, las acciones que correspondan en vía jurisdiccional en relación con los intereses, bienes y derechos del Principado.",
+    "-o) Cuantas facultades y atribuciones le correspondan con arreglo a la legislación vigente no recogidas en los párrafos precedentes.",
+    "+Artículo 18.",
+    "-1. El ejercicio por el Presidente de las atribuciones a que se refieren el apartado 1 del artículo 14, así como los artículos 15, párrafo d), y 17, párrafos b), c) y f), de esta Ley, se efectuará mediante Decretos que no llevarán refrendo de ningún Consejero y se denominarán Decretos del Presidente.",
+    "-2. Las demás atribuciones cuyo ejercicio requiera forma de Decreto serán refrendadas por el Consejero competente por razón de la materia y, en su defecto, por el Consejo de la Presidencia.",
+    "+Artículo 19.",
+    "-1. El Presidente del Principado durante su mandato y por los actos delictivos cometidos en el territorio de la Comunidad Autónoma, no podrá se detenido ni retenido, sino en caso de flagrante delito, correspondiendo decidir, en todo caso, sobre su inculpación, prisión, procesamiento o juicio al Tribunal Superior de Justicia. Fuera del ámbito territorial del Principado la responsabilidad penal será exigible en los mismos términos ante la Sala de lo Penal del Tribunal Supremo.",
+    "-2. La responsabilidad civil del Presidente del Principado se exigirá ante el Tribunal Superior de Justicia de Asturias.",
+    "-3. La responsabilidad política del Presidente del Principado será exigible en los términos en que se establezca en la Ley a que se refiere el artículo 34.2 del Estatuto de Autonomía.",
+    "+Artículo 20.",
+    "-El Consejo de Gobierno regulará el régimen estatutario de los Ex Presidentes, previa resolución de la Junta general del Principado en la que se fijarán los criterios al respecto, que contendrán, en todo caso, la previsión de los auxilios y medios personales y materiales que al producirse el cese se le asignen con carácter temporal, así como las precedencias que en los actos públicos que organice la Comunidad Autónoma les corresponda.",
+    "+Artículo 21.",
+    "-El Consejo de Gobierno es el Órgano colegiado que dirige la política regional y la Administración del Principado de Asturias, correspondiéndole ejercer la iniciativa legislativa, las funciones ejecutiva y administrativa y la potestad reglamentaria no reservada a la Junta general en el Estatuto de Autonomía.",
+    "+Artículo 22.",
+    "-1. El Consejo de Gobierno se integra por el Presidente y los Consejeros.",
+    "-2. El Presidente podrá nombrar, de entre los Consejeros que reúnan a su vez la condición de Diputados de la Junta General, un Vicepresidente.",
+    "+Artículo 23.",
+    "-1. El Consejo de Gobierno podrá crear en su seno Comisiones Delegadas para examinar en su conjunto las materias de carácter general que tengan relación con varias de las Consejerías que integren la Comisión; estudiar aquellos asuntos que, afectando a más de una Consejería, exijan la elaboración de una propuesta conjunta previa a la resolución por el Consejo; coordinar la acción de las Consejerías interesadas a la vista de objetivos comunes y redactar programas conjuntos de actuación; acordar los nombramientos y resolver los asuntos que, afectando a más de una Consejería de la Comisión respectiva, no requieran, atendida su importancia, ser elevadas a decisión del Consejo; y cualquier otra atribución que les confieran las disposiciones vigentes.",
+    "-2. Las Comisiones Delegadas serán creadas por acuerdo del Consejo de Gobierno que adoptará la forma de Decreto.",
+    "-El Decreto de creación regulará la composicion, atribuciones y régimen de funcionamiento de las Comisiones, que serán presididas por el Presidente del Consejo o Consejero en quien delegue. Igualmente se determinará el apoyo administrativo que precise para su funcionamiento.",
+    "+Artículo 24.",
+    "-1. El Consejo de Gobierno asume las competencias que con arreglo al Estatuto de Autonomía corresponden al Principado de Asturias, con excepción de las expresamente reservadas a la Junta General y a las que corresponde ejercer al Presidente con arreglo a lo dispuesto es el Capítulo Séptimo del Título I de esta Ley.",
+    "-2. Las competencias del Consejo de Gobierno serán ejercidas de acuerdo con la estructura orgánica y funcional de la Administración del Principado.",
+    "+Artículo 25.",
+    "-Corresponde, en todo caso, al Consejo de Gobierno:",
+    "-a) Determinar las directrices de la acción política regional, así como el desarrollo de la misma.",
+    "-b) Aprobar los Planes y Programas de inversión de la Comunidad Autónoma, así como sus modificaciones.",
+    "-c) Aprobar los Proyectos de Ley y remitirlos a la Junta general y, en su caso, acordar su retirada de la misma.",
+    "-d) Proponer a la Junta General la reforma del Estatuto de Autonomía.",
+    "-e) Solicitar la reunión en sesión extraordinaria de la Junta general del Principado.",
+    "-f) Dictar Decretos legislativos, previa delegación expresa de la Junta.",
+    "-g) Manifestar su criterio respecto a la toma en consideración y, en su caso, su conformidad o no a la tramitación de proposiciones de Ley y de enmiendas a proyectos de Ley en los supuestos previstos en el Reglamento de la Junta.",
+    "-h) Aprobar los Reglamentos para el desarrollo y ejecución de las Leyes del Principado, así como los de las Leyes del Estado cuando sea competencia de la Comunidad Autónoma y no se hubiera reservado a la Junta en virtud de lo previsto en los artículo 23.2 y 33.1 del Estatuto de Autonomía.",
+    "-i) Someter a la autorización de la Junta la celebración de convenios del Principado de Asturias con otras Comunidades Autónomas para la gestión y prestación de servicios propios de su exclusiva competencia.",
+    "-j) Aprobar el Proyecto de Presupuesto General de la Comunidad Autónoma y remitirlo a la Junta general a los efectos y de acuerdo con lo previsto en el artículo 47 del Estatuto de Autonomía, así como remitir a la misma la Cuenta General de ejecución del Presupuesto.",
+    "-k) Acordar la interposición de recursos de inconstitucionalidad y el planteamiento de conflictos de competencia ante el Tribunal Constitucional y personarse ante él, en los supuestos y términos previstos en la Constitución y en la Ley Orgánica del Tribunal Constitucional.",
+    "-l) Decidir el nombramiento y cese de los cargos de la Administración Autonómica con categoría igual o superior a Jefe de Servicio, previa propuesta del Consejero correspondiente.",
+    "-m) Designar los representantes de la Comunidad en los Organismos públicos, Instituciones y Entidades que procedan, salvo que por Ley se prevea otro modo de designación.",
+    "-n) Aprobar a propuesta del Consejero respectivo previo dictamen preceptivo de la Consejería de la Presidencia e informe de la de Hacienda y Economía, la estructura y plantilla orgánica de las diferentes Consejerías y la creación, modificación o supresión de unidades orgánicas superiores a Negociado.",
+    "-o) Autorizar la celebración de contratos cuando su cuantía exceda de la legalmente fijada como atribución del Consejero o cuando ésta fuese indeterminada.",
+    "-p) Aprobar los pliegos de cláusulas administrativas generales para la contratación de obras, servicios y suministros.",
+    "-q) Resolver los recursos que, con arreglo a la Ley, se interpongan ante el mismo.",
+    "-r) Ejercitar, en relación a los intereses bienes y derechos del Principado las acciones que correspondan en vía jurisdiccional, así como el desestimiento de las mismas, y allanarse, en su caso, a las acciones que se interpongan contra la Comunidad.",
+    "-s) Acordar la enajenación de bienes y derechos cuyo valor, según tasación pericial, no exceda del valor en que legalmente exija autorización previa de la Junta general del Principado.",
+    "-t) Autorizar aquellos gastos cuya cuantía sea competencia del Consejo de Gobierno conforme a la legislación vigente.",
+    "-u) Concertar operaciones de crédito o emisión de deuda pública en los términos previstos en el artículo 48 del Estatuto de Autonomía, previa autorización por Ley de la Junta general cuando sea precisa.",
+    "-v) Autorizar la creación de ordenaciones secundarias de pagos.",
+    "-x) Transigir sobre bienes y derechos de la Hacienda autonómica.",
+    "-y) Conceder honores y distinciones de acuerdo con el procedimiento que legalmente se establezca.",
+    "-z) Cualquier otra atribución que le venga conferida por alguna disposición legal o reglamentaria y, en general, deliberar acerca de aquellos asuntos cuya resolución deba revestir la forma de Decreto, o que, por su importancia y repercusión en la vida de la Comunidad Autónoma exijan el conocimiento o deliberación del Consejo.",
+    "+Artículo 26.",
+    "-1. El Consejo de Gobierno se reunirá en forma periódica, previa convocatoria de su Presidente que irá acompañada del orden del día de la reunión.",
+    "-2. El Consejo establecerá las normas internas que se precisen para el buen orden de sus trabajos.",
+    "-3. El Presidente, para el ejercicio de las atribuciones que se refiere el artículo 17 de esta Ley, estará asistido por el Consejero de la Presidencia que actuará como Secretario del Consejo de Gobierno.",
+    "+Artículo 27.",
+    "-1. No obstante lo previsto en el apartado 1 del artículo anterior, en los supuesto del Capítulo Quinto del Título I de esta Ley, el Consejo, cuando no sea convocado por su Presidente, podrá reunirse a iniciativa de cuatro quintos del número de Consejeros que lo integran.",
+    "-2. Quedará, asimismo, constituido el Consejo de Gobierno, sin convocatoria previa, cuando así lo decida su Presidente y estén presentes todos sus miembros.",
+    "+Artículo 28.",
+    "-1. Para la validez de las reuniones del Consejo de Gobierno se requerirá la asistencia del Presidente y del Secretario, o de quienes los sustituyan, y, al menos, la mitad de miembros de hecho del mismo.",
+    "-2. Los acuerdos del Consejo de Gobierno, salvo en los supuestos previstos en el Capítulo V del Título I de esta Ley, se adoptarán por mayoría simple, pudiendo ser dirimente el voto del Presidente en los casos de empate.",
+    "+Artículo 29.",
+    "-Las deliberaciones del Consejo de Gobierno tendrán carácter reservado, estando sus miembros obligados a guardar secreto sobre las opiniones y votos emitidos en el transcurso de las reuniones del mismo.",
+    "+Artículo 30.",
+    "-1. Los acuerdos del Consejo de Gobierno deberán constar en acta, que extenderá el Consejero de la Presidencia en su calidad de Secretario del Consejo de Gobierno.",
+    "-2. En los supuestos en que con arreglo a lo previsto en esta Ley corresponda al Consejero de la Presidencia ejercer las funciones de Presidente del Principado o cuando por cualquier causa no asista a las reuniones del Consejo de Gobierno, actuará como Secretario el Consejero al que corresponda según el orden establecido en la Ley que regule la organización de la Administración de la Comunidad Autónoma.",
+    "-3. El Secretario dará fe de los acuerdos que adopte el Consejo de Gobierno.",
+    "+Artículo 31.",
+    "-Los Consejeros son miembros del Consejo de Gobierno y ejercen la titularidad de las Consejerías que integran la Administración del Principado de Asturias, correspondiéndoles respecto a las mismas ejercer las competencias que, conforme a la estructura orgánica y funcional de aquélla las fueran atribuidas por razón de la materia salvo las expresamente reservadas al Presidente y al Consejo de Gobierno.",
+    "+Artículo 32.",
+    "-Los Consejeros, en razón de su cargo, tienen derecho a:",
+    "-a) Recibir el tratamiento de ilustrísimo.",
+    "-b) Percibir las retribuciones en la cuantía que establezca la Ley de Presupuestos Generales de la Comunidad Autónoma.",
+    "-c) Recibir los honores y ocupar las precedencias que les corresponda de acuerdo con lo que se establezca en las correspondientes normas legales.",
+    "+Artículo 33.",
+    "-Los Consejeros serán nombrados por el Presidente, mediante decretos de la Presidencia, en los que deberá consignar la Consejería cuya titularidad les sea asignada.",
+    "+Artículo 34.",
+    "-1. Se producirá el cese de los Consejeros por las siguientes causas:",
+    "-a) Cuando se produzca el cese del Presidente.",
+    "-b) Dimisión aceptada por el Presidente.",
+    "-c) Revocación del nombramiento decretada por el Presidente.",
+    "-d) Incapacidad permanente física o mental.",
+    "-e) Fallecimiento.",
+    "-2. En el supuesto previsto en el párrafo a) del apartado anterior, los Consejeros continuarán en el ejercicio de sus funciones hasta la toma de posesión de quienes hayan de sustituirles.",
+    "+Artículo 35.",
+    "-1. En los casos de ausencia, enfermedad o impedimento temporal de un Consejero, será sustituido por el Consejero que designe el Presidente.",
+    "-2. En caso de vacante y en tanto el Presidente no dé posesión al nuevo Consejero nombrado, encargará transitoriamente la Consejería a otro miembro del Consejo de Gobierno.",
+    "-3. Las sustituciones serán objeto de publicación en el «Boletín Oficial del Principado de Asturias» y de la Provincia.",
+    "+Artículo 36.",
+    "-El nombramiento y cese de los Consejeros será comunicado de forma inmediata por el Presidente a la Junta General.",
+    "+Artículo 37.",
+    "-(Derogado)",
+    "+Artículo 38.",
+    "-Serán atribuidos de los Consejeros:",
+    "-a) Ejercer la representación, dirección, gestión e inspección de la Consejería de la que sean titulares en las competencias que les están atribuidas.",
+    "-b) Ejercer la superior inspección y demás funciones que le correspondan respecto a la Administración Institucional adscrita a la Consejería.",
+    "-c) Velar por el exacto cumplimiento de las Leyes y, en su caso, reglamentos y resoluciones de la Junta en lo que concierne a su Consejería.",
+    "-d) Presentar y proponer al Consejo de Gobierno los proyectos de ley y de decreto relativos a las cuestiones atribuidas a la Consejería y refrendar estos últimos una vez aprobados.",
+    "-e) Proponer al Consejo de Gobierno los nombramientos y ceses de los cargos de sus Consejerías que requieran la forma de decreto.",
+    "-f) Elaborar y proponer Consejo de Gobierno el programa de actuación de su Consejería dentro del marco del programa del Consejo de Gobierno.",
+    "-g) Formular el anteproyecto de presupuesto de su Consejería.",
+    "-h) Proponer al Consejo de Gobierno para su aprobación la estructura u organización de su Consejería en los niveles superiores a Negociado.",
+    "-i) Ejercer la potestad reglamentaria en las materias propias de su Consejería y dictar Instrucciones y Circulares.",
+    "-j) Ejercer la Jefatura Superior de Personal de su Consejería, sin perjuicio de las facultades que en la materia correspondan a la Consejería de la Presidencia y de Hacienda y Economía.",
+    "-k) Resolver los conflictos de atribuciones entre los titulares de los órganos dependientes de su Consejería.",
+    "-l) Resolver, cuando legalmente proceda, los recursos y reclamaciones que se promuevan contra las resoluciones de los organismos de la Consejería.",
+    "-m) Ordenar los gastos propios de los Servicios de su Consejería cuando no correspondan al Consejo de Gobierno, dentro de los créditos autorizados, e interesar de la Consejería de Hacienda y Economía la ordenación de los pagos correspondientes.",
+    "-n) Contratar obras, servicios y suministros relativos a las materias propias de su Consejería, previa la autorización, cuando legalmente corresponda, del Consejo de Gobierno, así como firmas las escrituras públicas o documentos administrativos, según proceda, en relación a dicha contratación.",
+    "-o) Cuantas otras facultades les atribuya la legislación vigente.",
+    "+Artículo 39.",
+    "-(Anulado)",
+    "+Primera.",
+    "-El Consejo de Gobierno, en el período de sesiones de la Junta General siguiente a la aprobación de esta Ley, presentará a la misma un plan detallado sobre el régimen asistencial para los miembros del Consejo de Gobierno.",
+    "+Segunda.",
+    "-La presente Ley entrará en vigor el día siguiente al de su publicación en el «Boletín Oficial del Principado de Asturias» y de la Provincia."
+   ]
+  ],
+  [
+   "Ley 8/1991 · Organización administrativa",
+   [
+    "!Lectura del articulado seleccionado · 1-14. Se incluyen los artículos intercalados en los intervalos. Se omiten notas editoriales y enlaces.",
+    "+Artículo 1.",
+    "-1. Los órganos superiores de la Administración del Principado de Asturias son el Consejo de Gobierno, su Presidente y los Consejeros.",
+    "-2. Los demás órganos de la Administración del Principado de Asturias se hallan bajo la dependencia del Presidente del Consejo de Gobierno o del Consejero correspondiente.",
+    "+Artículo 2.",
+    "-El Consejo de Gobierno es el órgano colegiado que dirige la política regional y la Administración del Principado de Asturias, correspondiéndole ejercer la iniciativa legislativa, las funciones ejecutiva y administrativa y la potestad reglamentaria no reservada a la Junta General en el Estatuto de Autonomía para Asturias.",
+    "+Artículo 3.",
+    "-1. El Consejo de Gobierno se integra por el Presidente y los Consejeros por él designados.",
+    "-2. El Presidente podrá nombrar, de entre los Consejeros que reúnan a su vez la condición de Diputados de la Junta general, un Vicepresidente.",
+    "+Artículo 4.",
+    "-1. El Consejo de Gobierno podrá crear en su seno Comisiones Delegadas para examinar en su conjunto las materias de carácter general que tengan relación con varias de las Consejerías que integren la Comisión; estudiar aquellos asuntos que, afectando a más de una Consejería, exijan la elaboración de una propuesta conjunta previa a la resolución por el Consejo; coordinar la acción de las Consejerías interesadas, a la vista de objetivos comunes, y redactar programas conjuntos de actuación; acordar los nombramientos y resolver los asuntos que, afectando a más de una Consejería de la Comisión respectiva, no requieran, atendida su importancia, ser elevadas a decisión del Consejo, y cualquier otra atribución que les confieran las disposiciones vigentes.",
+    "-2. Las Comisiones Delegadas serán creadas por acuerdo del Consejo de Gobierno, que adoptará la forma de Decreto.",
+    "-El Decreto de creación regulará la composición, atribuciones y régimen de funcionamiento de las Comisiones, que serán presididas por el Presidente del Consejo o Consejero en quien delegue. Igualmente se determinará el apoyo administrativo que precisen para su funcionamiento, que será cubierto con medios y personal de la Administración del Principado.",
+    "+Artículo 5.",
+    "-El Presidente del Principado preside el Consejo de Gobierno, cuya actividad dirige, coordina la Administración de la Comunidad Autónoma y designa y separa a los Consejeros, correspondiéndole resolver los conflictos de atribuciones entre las distintas Consejerías.",
+    "+Artículo 6.",
+    "-1. El Vicepresidente, además del ejercicio de las competencias que le correspondan como titular de su Consejería, asumirá las funciones de Presidente en los casos de fallecimiento o enfermedad de éste, o de ausencia, sin perjuicio de las demás que pudiera delegarle.",
+    "-2. El cese, como Consejero, de quien haya sido designado Vicepresidente, llevará aparejado el cese en la Vicepresidencia.",
+    "+Artículo 7.",
+    "-1. Los Consejeros son miembros del Consejo de Gobierno y ejercen la titularidad de las Consejerías que integran la Administración del Principado, correspondiéndoles respecto a las mismas ejercer las competencias que, conforme a la estructura orgánica y funcional de aquélla, les fueren atribuidas por razón de la materia, salvo las expresamente reservadas al Presidente y al Consejo de Gobierno.",
+    "-2. Actuará de Secretario de las reuniones del Consejo de Gobierno el Consejero de Interior y Administraciones Públicas.",
+    "+Artículo 8.",
+    "-La creación, modificación y supresión de las Consejerías se establecerán por Decreto del Presidente del Principado de Asturias",
+    "+Artículo 9.",
+    "-1. La estructura de la Administración del Principado se podrá integrar en cada Consejería por órganos centrales, órganos directivos, órganos desconcentrados y órganos de asesoramiento y apoyo.",
+    "-2. Tendrán la consideración de órganos centrales aquellos que integran la estructura básica de cada Consejería cuya competencia se extiende a todo el ámbito de la Comunidad Autónoma.",
+    "-3. Serán órganos directivos aquellos que, en el ámbito de los órganos centrales que establece esta ley, tengan atribuido el ejercicio de funciones directivas definidas como tales en la legislación de empleo público.",
+    "-4. Se considerarán órganos desconcentrados aquellos que tengan atribuida la competencia de gestión de un establecimiento, de un servicio público o el ejercicio de una función específica o esté referida aquella a un área territorial determinada de la Comunidad Autónoma.",
+    "-5. Serán órganos de asesoramiento y apoyo los que tengan encomendadas funciones de esta naturaleza con relación a los órganos centrales y desconcentrados.",
+    "+Artículo 10.",
+    "-1. Son órganos centrales de las consejerías la Secretaría General Técnica, las direcciones generales y la Intervención General, cuyos titulares tendrán la consideración de altos cargos. Con la naturaleza de órgano central y consideración para sus titulares de alto cargo podrán crearse viceconsejerías. El número de viceconsejerías no podrá ser superior al de consejerías.",
+    "-2. A las Viceconsejerías les corresponde la gestión de un determinado sector de actividad administrativa en materias preferentemente homogéneas, así como la dirección y coordinación de las Direcciones Generales que estén bajo su dependencia directa, respondiendo ante el titular de la Consejería.",
+    "-3. A las Secretarías Generales Técnicas, directamente dependientes de los titulares de las Consejerías, les corresponde el desarrollo de funciones de asesoramiento, estudio, producción normativa y dirección de los servicios comunes de la Consejería respectiva.",
+    "-4. A las Direcciones Generales les competerá la dirección y coordinación de los servicios que estén bajo su dependencia, respondiendo ante el titular de la Consejería y, en su caso, ante el titular de la Viceconsejería.",
+    "-5. El Interventor General es el órgano fiscalizador de la actividad económica y financiera de la Administración del Principado y de sus organismos autónomos y el centro directivo de la contabilidad pública de la Comunidad Autónoma.",
+    "-6. Los titulares de las Viceconsejerías y de las Direcciones Generales serán nombrados y separados por decreto del Consejo de Gobierno, a propuesta de los respectivos titulares de las Consejerías. Para su nombramiento se atenderá a criterios de competencia profesional y experiencia.",
+    "-7. Los titulares de las Secretarías Generales Técnicas, así como el de la Intervención General, serán nombrados y separados por decreto del Consejo de Gobierno, a propuesta de los respectivos titulares de las Consejerías entre funcionarios de carrera de cualquiera de las Administraciones Públicas pertenecientes a cuerpos o escalas clasificadas dentro del grupo A, subgrupo A1.",
+    "-8. Son órganos directivos las Subdirecciones Generales, a las que corresponde la ejecución de proyectos, actividades, programas, planes o la gestión de las áreas funcionales que les sean asignadas, de acuerdo con los criterios e instrucciones de quien dependan, con autonomía funcional, sujeción al programa anual de objetivos y siempre que conlleven el desarrollo de funciones directivas.",
+    "-9. Los Subdirectores Generales serán funcionarios de carrera del grupo A, subgrupo A1 nombrados por el procedimiento que establezca la legislación aplicable en materia de empleo público.",
+    "+Artículo 11.",
+    "-1. Los órganos centrales se estructurarán orgánicamente, con carácter ordinario, en servicios, secciones y negociados.",
+    "-2. Los órganos desconcentrados y los de asesoramiento y apoyo adoptarán la estructura que corresponda más adecuadamente a sus respectivas peculiaridades.",
+    "-3. En el ámbito de cada Dirección General que tenga cuatro o más unidades orgánicas con rango de Servicio, podrá haber una Subdirección General, siempre que su desempeño conlleve el ejercicio de funciones directivas. Se podrán crear Subdirecciones Generales adicionales manteniendo esa proporción.",
+    "-Los nombramientos realizados en virtud de lo dispuesto en el presente apartado tendrán una vigencia temporal máxima de cuatro años, prorrogables de forma motivada.",
+    "-4. Fuera del supuesto definido en el apartado anterior, se podrán crear de forma motivada Subdirecciones Generales con carácter excepcional directamente dependientes de los Consejeros y Viceconsejeros, y siempre que se justifique por la necesidad de dirigir, desarrollar e implantar un proyecto en el marco de la acción gubernativa, que exija el ejercicio de funciones directivas, y las notas de especialidad, responsabilidad y confianza». En este supuesto, será posible la exención del requisito de tener la condición de funcionario de carrera del grupo A, subgrupo A1 para ser Subdirector General, en los términos que establezca la legislación aplicable en materia de empleo público.",
+    "-Las Subdirecciones Generales creadas en virtud de lo dispuesto en el presente apartado tendrán un carácter temporal definido y determinado, y por lo tanto quedarán sujetas al plazo de duración de las circunstancias excepcionales que hayan dado lugar a su creación.",
+    "+Artículo 12.",
+    "-1. Los servicios son las unidades orgánicas a las que corresponden, además de las competencias específicas que tengan atribuidas, las funciones de planificación, coordinación, dirección y control de las secciones u otras unidades orgánicas de ellos dependientes.",
+    "-2. Las secciones son unidades orgánicas internas de los servicios y les corresponden las funciones de ejecución, informe y propuesta al superior jerárquico de las cuestiones pertenecientes al área funcional que tienen atribuida, así como la coordinación, dirección y control de las actividades desarrolladas por los negociados o unidades de ellas dependientes.",
+    "-3. Los negociados son unidades orgánicas internas de las secciones y se les atribuyen las funciones de tramitación, inventario, si procede, y archivo de los asuntos que tengan asignados.",
+    "+Artículo 13.",
+    "-1. Sin perjuicio de la estructura organizativa, regulada en los artículos precedentes, se podrán crear Agencias que serán estructuradas orgánicamente en la forma más adecuada a los fines para los que sean creadas, de acuerdo con lo establecido en el artículo 11.2 de la presente Ley.",
+    "-2. Al frente de cada Agencia habrá un Director que será nombrado y separado por decreto del Consejo de Gobierno, a propuesta del titular de la Consejería respectiva. Para su nombramiento se atenderá a criterios de competencia profesional y experiencia.",
+    "-3. La dotación de los restantes puestos de trabajo de las Agencias se efectuará mediante la adscripción a las mismas de personal de la Administración del Principado. Las necesidades transitorias de personal de las Agencias podrán ser objeto de contratación temporal, dentro de los límites de las consignaciones presupuestarias, a través de la Consejería de Interior y Administraciones Públicas.",
+    "-4. El Decreto de creación de las Agencias determinará necesariamente:",
+    "-a) La Consejería a la que quedarán adscritas.",
+    "-b) Las atribuciones propias del Director, así como las facultades que ejercerá por delegación.",
+    "-c) El régimen económico de las mismas y, en su caso, las dotaciones presupuestarias que afecten al cumplimiento de sus fines.",
+    "-d) La estructura organizativa, así como los medios personales y materiales que se les adscriban.",
+    "-e) La extinción de las Agencias al cumplir la finalidad para la que fueron creadas.",
+    "+Artículo 14.",
+    "-La creación de todo órgano administrativo que suponga un incremento del gasto público irá precedida por un estudio económico del coste de su funcionamiento y del rendimiento o utilidad de sus servicios.",
+    "+Disposición adicional primera.",
+    "-Sin perjuicio de lo establecido en la presente Ley, la Presidencia del Principado podrá estructurarse en la forma organizativa que considere más adecuada, teniendo, en todo caso, el personal que asista a la misma la consideración de personal eventual, en los términos y con los límites que se establezcan por la Junta en la correspondiente normativa presupuestaria, y de acuerdo con lo regulado en la Ley de Ordenación de la Función Pública de la Administración del Principado de Asturias.",
+    "+Disposición adicional segunda.",
+    "-Se modifican los siguientes preceptos de la Ley del Principado 6/1984, de 5 de julio, del Presidente y del Consejo de Gobierno del Principado de Asturias, los cuales quedan redactados del siguente modo:",
+    "-Artículo 12, apartado 1:",
+    "-«1. Cuando el cese se produzca por alguna de las causas previstas en los párrafos e), f) y g) del apartado 1 del artículo 11 de esta Ley, ejercerá las funciones de Presidente el Vicepresidente y, en su defecto, el titular de la Consejería que corresponda, según el orden establecido en esta Ley reguladora de la Organización de la Administración del Principado de Asturias.»",
+    "-Artículo 14, apartado 1:",
+    "-«1. En los casos de ausencia temporal o enfermedad que no origine incapacidad, el Presidente del Principado será sustituido en la forma prevista en el artículo 12.1 de esta Ley.»",
+    "-Artículo 22:",
+    "-«1. El Consejo de Gobierno se integra por el Presidente y los Consejeros, cuyo número no podrá exceder de diez.",
+    "-2. El Presidente podrá nombrar, de entre los Consejeros que reúnan a su vez la condición de Diputados de la Junta General, un Vicepresidente.»",
+    "+Disposición adicional tercera.",
+    "-Las referencias contenidas en la Ley 1/1982, de 24 de mayo, de Organización y Funcionamiento de la Administración del Principado de Asturias, convalidada y modificada parcialmente por la Ley 9/1983, de 12 de diciembre, y en la Ley 6/1984, de 5 de julio, del Presidente y del Consejo de Gobierno del Principado de Asturias, al Consejero de la Presidencia, a la Consejería de la Presidencia, al Consejero de Hacienda y Economía y a la Consejería de Hacienda y Economía, deben entenderse efectuadas al Consejero de Interior y Administraciones Públicas; a la Consejería de Interior y Administraciones Públicas; al Consejero de Hacienda, Economía y Planificación, y a la Consejería de Hacienda, Economía y Planificación, respectivamente.",
+    "+Disposición derogatoria.",
+    "-Quedan expresamente derogados los artículos que comprenden la sección primera, excepto el artículo 6; la sección segunda y la sección cuarta, excepto el apartado 3 del artículo 12, de la Ley 1/1982, de 24 de mayo, de Organización y Funcionamiento de la Administración del Principado de Asturias, convalidada y modificada parcialmente por la Ley 9/1983, de 12 de diciembre."
+   ]
+  ]
+ ]
+}
