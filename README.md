@@ -4,9 +4,21 @@ Web personal para el turno libre del Cuerpo Técnico de Informática de Asturias
 
 Abre index.html en un navegador o sirve la carpeta con un servidor HTTP estático. No hay dependencias ni instalación. Para conservar el historial, utiliza siempre la misma dirección y el mismo navegador. El almacenamiento es local.
 
+## Estudio personal
+
+En **Inicio** puedes empezar con 20 preguntas aleatorias de teoría o cambiar la cantidad y el temario. El lápiz de «Mi semana» cambia la meta inicial de 100 respuestas semanales. La racha cuenta días consecutivos con al menos una respuesta computable en un test entregado. El temporizador de estudio es independiente del límite de un test.
+
+En **Tests y simulacros** pulsa «Quitar todos», despliega uno o varios bloques y selecciona los temas. «Guardar grupo de temas» permite reutilizar esa combinación también desde Inicio. Escribe una cantidad en «Otra» o selecciona «Todas». Si pides más de las disponibles, el contador muestra cuántas vas a recibir. El reparto por igual sortea una pregunta de cada tema en cada ronda hasta completar el test. Puedes desactivarlo para sortear sobre el conjunto. Si activas el límite de tiempo, el test se entrega al vencer el plazo aunque hayas salido de la pantalla. El simulacro conserva su formato fijo.
+
+**Repaso de fallos** distingue los últimos fallos, las dudas marcadas, los conceptos fallados en dos o más tests y el repaso espaciado. Las dudas se retiran al responder de nuevo sin marcarlas. En el repaso espaciado se vuelve a preguntar tras 1, 3, 7, 14 y 30 días según los aciertos en días distintos. Un fallo reinicia el intervalo. Las preguntas en blanco y las reservas del simulacro quedan fuera. Los intervalos son orientativos.
+
+En **Métodos de estudio** encontrarás ejemplos del temario, enlaces a las revisiones científicas y rutinas para sesiones de 15, 30 o 60 minutos. El historial, los grupos y las preferencias siguen guardados localmente en el mismo navegador.
+
+Para comprobar la selección y el calendario con datos de prueba, ejecuta `node verificar-entrenamiento.cjs`.
+
 ## Entrenamiento TAI
 
-En **Tests** puedes filtrar por tema de Asturias, examen, turno, teoría, supuestos, reservas y preguntas pendientes. El modo predeterminado usa teoría de ejercicios con plantilla definitiva. Para ampliar la selección, activa el archivo y las adaptaciones de ForjaTIC. El [inventario de fuentes y cobertura](tai/FUENTES.md) detalla las cifras por tema y examen.
+En **Tests y simulacros → Exámenes TAI** puedes filtrar por temas de Asturias, examen, turno, teoría, supuestos, reservas y preguntas pendientes. El modo predeterminado usa teoría de ejercicios con plantilla definitiva. Para ampliar la selección, activa el archivo y las adaptaciones de ForjaTIC. El [inventario de fuentes y cobertura](tai/FUENTES.md) detalla las cifras por tema y examen.
 
 La selección completa contiene 1.648 preguntas y adaptaciones. Una instalación nueva incluye 670 directamente y necesita conexión en la primera apertura para obtener las 978 entradas históricas de OpoTAI. Se verifican mediante SHA-256 y se guardan en IndexedDB. Para que el navegador permita esa verificación, usa el archivo local, localhost o HTTPS. El archivo de estudio personal y los adjuntos quedan fuera de Git.
 

@@ -21,8 +21,9 @@ function persist() {
   catch { storageFailed = true; }
 }
 const navigation = [
- ['inicio','⌂','Inicio'],['temario','▤','Temario'],['tests','▦','Tests'],
- ['practico','▧','Supuestos prácticos'],['progreso','◴','Estadísticas'],['repaso','↻','Repaso de fallos']
+ ['inicio','Inicio','Mi espacio'],['temario','Temario'],['tests','Tests y simulacros'],
+ ['practico','Supuestos prácticos'],['progreso','Estadísticas','Seguimiento'],['repaso','Repaso de fallos'],
+ ['metodos','Métodos de estudio','Recursos']
 ];
 const href = (path,label,kind='button') => '<a class="'+kind+'" href="#'+path+'">'+escapeHtml(label)+'</a>';
 const escapeHtml = value => String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -54,14 +55,7 @@ function stats() {
   }
   return {topics,correct,answered,misses:Object.values(misses).sort((a,b)=>b.attempts.size-a.attempts.size || b.count-a.count || a.concept.localeCompare(b.concept,'es'))};
 }
-function home() {
-  const s = stats();
-  return '<section class="hero"><div><p class="eyebrow"><span class="work-dot"></span> PRINCIPADO DE ASTURIAS · TURNO LIBRE</p><h1>Tu preparación<br>empieza aquí<span>.</span></h1><p>El programa oficial, los tests y los supuestos prácticos del Cuerpo Técnico de Informática en un solo sitio.</p><div class="actions">'+href('temario','Explorar temario →','button primary')+href('tests','Hacer un test','button ghost')+'</div></div><div class="hero-art" aria-hidden="true"><div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit o3"></div><div class="art-center">B</div><i></i><b></b></div></section>'+
-    '<div class="metrics">'+metric('Temas oficiales',program.length,'Anexo II del BOPA')+metric('Preguntas en el banco',bank.length,taiFinal.length+' del TAI con plantilla definitiva')+metric('Tests completados',state.history.length,s.answered ? fmt.format(s.correct/s.answered*100)+' % de aciertos sobre respondidas' : 'Tu progreso aparecerá aquí')+'</div>'+
-    '<div class="section-title"><h2>Continúa tu preparación</h2></div><div class="shortcuts">'+shortcut('▤','Temario oficial','Consulta los puntos clave y practica por tema.','temario')+shortcut('▦','Tests y simulacros','Entrena con cuatro opciones y penalización de un tercio.','tests')+shortcut('▧','Supuesto práctico','Estudia resoluciones y descarga ejercicios para entregar.','practico')+'</div>';
-}
 const metric = (label,value,detail) => '<section class="card metric"><p>'+label+'</p><strong>'+value+'</strong><small>'+detail+'</small></section>';
-const shortcut = (icon,title,desc,path) => '<a class="card shortcut" href="#'+path+'"><span class="tile-icon" aria-hidden="true">'+icon+'</span><h3>'+title+'</h3><p>'+desc+'</p><span class="arrow" aria-hidden="true">→</span></a>';
 const normalize = value => value.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase();
 function topicList(filter='') {
   const s=stats();
@@ -72,10 +66,11 @@ function topicList(filter='') {
     return '<section class="topic-group"><h2>'+(block==='General' ? 'Parte general' : 'Bloque '+block+' · '+topics[0].label)+'</h2><div class="card rows">'+topics.map(t=>'<a class="row" href="#tema/'+t.id+'"><span class="code">'+t.id+'</span><strong>'+escapeHtml(t.title)+'</strong><span class="muted count">'+count(t.id)+' preguntas'+(s.topics[t.id] ? ' · practicado' : '')+'</span><span class="arrow" aria-hidden="true">→</span></a>').join('')+'</div></section>';
   }).join('');
 }
-function syllabus() {
+function syllabus(block) {
+  const filter=groups.find(g=>g[0]===block)?.[1]||'';
   return header('PROGRAMA OFICIAL','Temario','Consulta los 10 temas generales y los 18 específicos del Anexo II.')+
     '<p><a href="output/pdf/Temario-Grupo-B.pdf" target="_blank" rel="noopener">Abrir el temario completo con índice ↗</a> · <a href="output/pdf/Temas-por-separado.zip" download>Descargar los 28 PDF en ZIP</a></p>'+
-    '<label class="sr-only" for="topic-search">Buscar un tema</label><input id="topic-search" type="search" placeholder="Buscar por tema, código o concepto…"><div id="topic-list">'+topicList()+'</div>';
+    '<label class="sr-only" for="topic-search">Buscar un tema</label><input id="topic-search" type="search" value="'+escapeHtml(filter)+'" placeholder="Buscar por tema, código o concepto…"><div id="topic-list">'+topicList(filter)+'</div>';
 }
 function studyLinks(id) {
   const links = window.studySources.filter(([topics]) => topics.split(' ').includes(id));
@@ -95,8 +90,8 @@ function topicPage(id) {
       '<li><a target="_blank" rel="noopener" href="'+escapeHtml(t.pdf)+'#page='+n+'">'+escapeHtml(label)+' · pág. '+n+'</a></li>').join('')+'</ol></details>'+
     '<p>'+escapeHtml(window.studyReview.scope[id])+'</p><p class="source">'+
     (t.block==='General'||id==='III-7'?'Pendiente de cotejo en la fecha de corte del BOPA.':'Contraste técnico realizado. Las versiones indicadas son referencias de estudio.')+'</p>'+
-    '</section><section class="card panel"><h2>Test del tema</h2><p>'+count(id)+' preguntas disponibles.</p><button class="button primary" data-start="'+id+'">Empezar test</button>'+
-    (taiPool.some(q=>q.topic===id)?'<p>'+href('tests/'+id,'Practicar solo TAI · '+taiFinal.filter(q=>q.topic===id).length+' con plantilla definitiva','inline')+'</p>':'')+
+    '</section><section class="card panel"><h2>Test del tema</h2><p>'+count(id)+' preguntas disponibles.</p>'+href('tests/'+id,'Configurar test','button primary')+
+    (taiPool.some(q=>q.topic===id)?'<p>'+href('tests/tai/'+id,'Practicar solo TAI · '+taiFinal.filter(q=>q.topic===id).length+' con plantilla definitiva','inline')+'</p>':'')+
     (['II-2','II-3','II-4','II-6'].includes(id) ? '<p><a href="https://www.w3schools.com/quiztest/" target="_blank" rel="noopener">Cuestionarios de práctica en W3Schools ↗</a></p>' : '')+
     '</section></div></div>';
 }
@@ -105,22 +100,6 @@ const modes = {
   oficial:['Exámenes reales',32,'32 preguntas de teoría seleccionadas entre el TAI con plantilla definitiva y las adaptaciones de Informática de Andalucía.'],
  simulacro:['Simulacro de turno libre',70,'50 específicas, 10 generales y 10 de reserva. Tiempo máximo de 70 minutos.']
 };
-function tests(topic) {
-  return header('PRIMER EJERCICIO','Tests y simulacros','Practica por tema, haz un test mixto o reproduce la estructura del primer ejercicio.')+
-    (state.active ? '<div class="notice">Tienes un test en curso. '+href('sesion','Continuar test →','inline')+'</div>' : '')+
-    taiPanel(topic)+
-    '<div class="shortcuts space">'+Object.entries(modes).map(([id,[label,,desc]])=>'<section class="card panel"><h2>'+label+'</h2><p>'+desc+'</p><button class="button '+(id==='simulacro'?'primary':'')+'" data-start="'+id+'">Empezar</button></section>').join('')+'</div>'+
-    '<section class="card panel space"><h2>Test por tema</h2><div class="actions"><label class="sr-only" for="test-topic">Tema del test</label><select id="test-topic">'+program.map(t=>'<option value="'+t.id+'">'+t.id+' · '+escapeHtml(t.title)+'</option>').join('')+'</select><button class="button" data-action="chosen">Practicar tema</button></div></section>'+
-    '<section class="card panel space"><h2>Procedencia de las preguntas</h2><p>Cada pregunta está vinculada al programa asturiano. Se priorizan exámenes reales, después preguntas pertinentes de bancos o libros verificables y, cuando no hay una referencia adecuada, preguntas de elaboración propia identificadas como tales.</p></section>';
-}
-function shuffle(items) {
-  const result=[...items];
-  for(let i=result.length-1;i>0;i--) {
-    const j=Math.floor(Math.random()*(i+1));
-    [result[i],result[j]]=[result[j],result[i]];
-  }
-  return result;
-}
 function mixedPool(pool) {
   const seen = new Set();
   return shuffle(pool).filter(question => {
@@ -133,17 +112,10 @@ function mixedPool(pool) {
 const theoryBank = bank.filter(q=>!q.tai || !tai.sections[q.tai.section].context);
 function start(mode, onlyId) {
   if (mode==='repetir' && state.history.find(x=>x.id===onlyId)?.mode==='simulacro') return start('simulacro');
-  if (state.active && !confirm('Ya tienes un test en curso. ¿Quieres sustituirlo por uno nuevo?')) return;
   const general=q=>byTopic[q.topic].block==='General';
   const refs = new Map();
   let items=[], label=byTopic[mode]?.title || modes[mode]?.[0] || 'Test de repaso';
-  if(mode==='tai') {
-    const selection=taiSelection();
-    const picked=shuffle(selection.pool).slice(0,selection.n);
-    for(const {q,ref} of picked) refs.set(q.id,{section:ref.section,number:ref.number,reserve:!!ref.reserve});
-    items=picked.map(x=>x.q);
-    label=selection.label;
-  } else if(mode==='simulacro') {
+  if(mode==='simulacro') {
     const tech=mixedPool(theoryBank.filter(q=>!general(q)));
     const gen=mixedPool(theoryBank.filter(general));
     if(tech.length<60 || gen.length<10) return;
@@ -152,11 +124,6 @@ function start(mode, onlyId) {
     items=shuffle([...mixedPool(theoryBank.filter(general)).slice(0,2),...mixedPool(theoryBank.filter(q=>!general(q))).slice(0,10)]);
   } else if(mode==='oficial') {
     items=shuffle(theoryBank.filter(q=>q.source)).slice(0,modes.oficial[1]);
-  } else if(mode==='fallos') {
-    const keys=new Set(stats().misses.filter(m=>m.attempts.size>=2).map(m=>m.topic+'|'+m.concept));
-    const ids=new Set(stats().misses.filter(m=>m.attempts.size>=2).flatMap(m=>[...m.ids].map(id=>tai.replaced[id]||id)));
-    items=shuffle([...bank,...taiPool.filter(q=>examFor(q.tai).status!=='definitiva' && ids.has(q.id))]
-      .filter(q=>ids.has(q.id) || keys.has(q.topic+'|'+(q.reviewConcept || q.concept))));
   } else if(mode==='repetir') {
     const attempt=state.history.find(x=>x.id===onlyId);
     if (!attempt) return;
@@ -166,9 +133,14 @@ function start(mode, onlyId) {
   } else {
     items=shuffle(bank.filter(q=>q.topic===mode));
   }
+  const previous=mode==='repetir'?state.history.find(x=>x.id===onlyId)?.config:null;
+  openTest(mode,label,items,refs,mode==='simulacro'?70:previous?.minutes,previous);
+}
+function openTest(mode,label,items,refs,minutes,config) {
   if(!items.length) return;
+  if (state.active && !confirm('Ya tienes un test en curso. ¿Quieres sustituirlo por uno nuevo?')) return;
   const now=Date.now();
-  state.active={id:String(now)+'-'+Math.random().toString(36).slice(2,8),label,mode,index:0,deadline:mode==='simulacro'?now+70*60000:null,
+  state.active={id:String(now)+'-'+Math.random().toString(36).slice(2,8),label,mode,config,index:0,deadline:minutes?now+minutes*60000:null,
     items:items.map((q,i)=>({id:q.id,order:q.order||shuffle([0,1,2,3]),ref:refs.get(q.id),selected:null,reserve:mode==='simulacro' && i>=60}))};
   persist();
   go('sesion');
@@ -182,11 +154,11 @@ function session() {
   const total=a.items.length;
   const answered=a.items.filter(x=>x.selected!==null).length;
   return header('PREGUNTA '+(a.index+1)+' DE '+total,escapeHtml(a.label),answered+' de '+total+' respondidas'+(item.reserve?' · Pregunta de reserva':'')+(a.deadline?' · <span id="timer"></span>':''))+
-    '<div class="columns session"><section class="card panel"><p class="eyebrow">'+q.topic+' · '+(q.tai?'TAI · '+(tai.sections[(item.ref||q.tai).section].context?'Supuesto':'Teoría'):escapeHtml(q.concept))+'</p>'+taiContext(q,item)+'<fieldset><legend class="tai-text">'+(q.tai?examText(q.prompt):escapeHtml(q.prompt))+'</legend>'+
+    '<progress class="session-progress" max="'+total+'" value="'+answered+'" aria-label="Preguntas respondidas"></progress><div class="columns session"><section class="card panel"><p class="eyebrow">'+q.topic+' · '+(q.tai?'TAI · '+(tai.sections[(item.ref||q.tai).section].context?'Supuesto':'Teoría'):escapeHtml(q.concept))+'</p>'+taiContext(q,item)+'<fieldset><legend class="tai-text">'+(q.tai?examText(q.prompt):escapeHtml(q.prompt))+'</legend>'+
     item.order.map((option,i)=>'<label class="answer"><input name="answer" type="radio" value="'+option+'" '+(item.selected===option?'checked':'')+'><span class="choice">'+String.fromCharCode(65+i)+'</span><span class="tai-text">'+(q.tai?examText(q.options[option]):escapeHtml(q.options[option]))+'</span></label>').join('')+'</fieldset>'+
-    '<div class="actions quiz-actions"><button class="button" data-step="'+(a.index-1)+'" '+(a.index===0?'disabled':'')+'>Anterior</button><button class="button" data-action="clear">Dejar en blanco</button>'+
+    '<label class="mark-question"><input type="checkbox" id="mark-question" '+(item.marked?'checked':'')+'> Marcar como duda</label><div class="actions quiz-actions"><button class="button" data-step="'+(a.index-1)+'" '+(a.index===0?'disabled':'')+'>Anterior</button><button class="button" data-action="clear">Dejar en blanco</button>'+
     (a.index<total-1?'<button class="button primary" data-step="'+(a.index+1)+'">Siguiente →</button>':'<button class="button primary" data-action="finish">Entregar test</button>')+'</div></section>'+
-    '<aside class="card panel"><h2>Preguntas</h2><div class="question-grid">'+a.items.map((x,i)=>'<button data-step="'+i+'" class="'+(x.selected!==null?'answered ':'')+(i===a.index?'current':'')+'" aria-label="Pregunta '+(i+1)+(x.selected!==null?', respondida':'')+'" '+(i===a.index?'aria-current="step"':'')+'>'+(i+1)+'</button>').join('')+'</div><button class="button space" data-action="finish">Entregar test</button></aside></div>';
+    '<aside class="card panel"><h2>Preguntas</h2><div class="question-grid">'+a.items.map((x,i)=>'<button data-step="'+i+'" class="'+(x.marked?'marked ':'')+(x.selected!==null?'answered ':'')+(i===a.index?'current':'')+'" aria-label="Pregunta '+(i+1)+(x.selected!==null?', respondida':'')+(x.marked?', duda':'')+'" '+(i===a.index?'aria-current="step"':'')+'>'+(i+1)+'</button>').join('')+'</div><button class="button space" data-action="finish">Entregar test</button></aside></div>';
 }
 function tally(items) {
   const scored=items.filter(x=>!x.reserve);
@@ -198,7 +170,7 @@ function tally(items) {
 function finish() {
   if (!state.active) return;
   const a=state.active;
-  state.history.unshift({id:a.id,label:a.label,mode:a.mode,items:a.items,date:Date.now()});
+  state.history.unshift({id:a.id,label:a.label,mode:a.mode,config:a.config,items:a.items,date:Math.min(Date.now(),a.deadline||Infinity)});
   state.active=null;
   persist();
   go('resultado/'+a.id);
@@ -214,7 +186,7 @@ function result(id) {
   return header('RESULTADO',escapeHtml(a.label),'Puntuación directa: '+fmt.format(t.net)+' aciertos netos de '+t.total+'. Cada fallo resta un tercio.')+
     '<div class="metrics">'+metric('Aciertos',t.right,'Preguntas computables')+metric('Fallos',t.wrong,'Preguntas computables')+metric('En blanco',t.blank,'Sin penalización')+'</div>'+
     (a.mode==='simulacro'?'<p class="notice">Las 10 preguntas de reserva se corrigen por separado. La calificación oficial depende del corte del tribunal.</p>':'')+
-    '<div class="actions space"><button class="button primary" data-repeat="'+id+'">'+(a.mode==='simulacro'?'Nuevo simulacro':'Repetir test')+'</button>'+href('repaso','Ver repaso de fallos')+'</div><h2 class="section-title">Corrección</h2>'+
+    '<div class="actions space"><button class="button primary" data-repeat="'+id+'">'+(a.mode==='simulacro'?'Nuevo simulacro':'Repetir test')+'</button>'+(a.config?'<button class="button" data-fresh="'+a.id+'">Nueva selección aleatoria</button>':'')+href('repaso','Ver repaso de fallos')+'</div><h2 class="section-title">Corrección</h2>'+
     '<div class="stack">'+a.items.map((item,i)=>{
       const q=byQuestion[item.id];
       const label=item.selected===null?'En blanco':item.selected===0?'Acierto':'Fallo';
@@ -222,7 +194,7 @@ function result(id) {
       const page = studyPage(q);
       const review = '<a target="_blank" rel="noopener" href="'+escapeHtml(byTopic[q.topic].pdf)+(page?'#page='+page:'')+'">Repasar '+q.topic+(page?' · página '+page:'')+' ↗</a>';
       const text = q.tai ? examText : escapeHtml;
-      return '<details class="card panel correction" '+(item.selected!==0 && !item.reserve?'open':'')+'><summary class="tai-text"><span class="chip '+(item.selected===0?'good':item.selected===null?'':'bad')+'">'+label+'</span> '+(i+1)+'. '+text(q.prompt)+(item.reserve?' · Reserva':'')+'</summary>'+taiContext(q,item)+'<p class="tai-text">Tu respuesta · '+(item.selected===null?'En blanco':text(q.options[item.selected]))+'</p><p class="tai-text"><strong>Respuesta correcta · '+text(q.options[0])+'</strong></p><p class="tai-text">'+text(q.explanation)+'</p>'+review+source+'</details>';
+      return '<details class="card panel correction" '+((item.marked || item.selected!==0) && !item.reserve?'open':'')+'><summary class="tai-text"><span class="chip '+(item.selected===0?'good':item.selected===null?'':'bad')+'">'+label+(item.marked?' · Duda':'')+'</span> '+(i+1)+'. '+text(q.prompt)+(item.reserve?' · Reserva':'')+'</summary>'+taiContext(q,item)+'<p class="tai-text">Tu respuesta · '+(item.selected===null?'En blanco':text(q.options[item.selected]))+'</p><p class="tai-text"><strong>Respuesta correcta · '+text(q.options[0])+'</strong></p><p class="tai-text">'+text(q.explanation)+'</p>'+review+source+'</details>';
     }).join('')+'</div>';
 }
 function progress() {
@@ -237,9 +209,10 @@ function progress() {
 }
 const repeatMisses = () => stats().misses.filter(x=>x.attempts.size>=2);
 function review() {
-  const repeated=repeatMisses();
+  const repeated=repeatMisses(), schedule=reviewSchedule();
   return header('REPASO PERSONALIZADO','Repaso de fallos','El minitemario reúne conceptos fallados en al menos dos tests distintos, ordenados por recurrencia.')+
-    (repeated.length?'<div class="actions"><button class="button primary" data-start="fallos">Practicar estos conceptos</button><button class="button" data-action="download-review">Descargar minitemario</button></div><div class="stack space">'+repeated.map(m=>'<section class="card panel"><p class="eyebrow">'+m.topic+' · '+m.count+' fallos en '+m.attempts.size+' tests</p><h2>'+escapeHtml(m.concept)+'</h2>'+bullets([...new Set([...m.ids].map(id=>byQuestion[id].explanation))])+href('tema/'+m.topic,'Consultar tema →','inline')+'</section>').join('')+'</div>':
+    '<div class="actions">'+href('tests/fallos','Practicar últimos fallos')+href('tests/dudas','Mis dudas · '+schedule.marked.size)+href('tests/hoy','Repaso espaciado · '+schedule.due.size+' pendientes')+'</div>'+
+    (repeated.length?'<div class="actions space">'+href('tests/repetidos','Practicar estos conceptos','button primary')+'<button class="button" data-action="download-review">Descargar minitemario</button></div><div class="stack space">'+repeated.map(m=>'<section class="card panel"><p class="eyebrow">'+m.topic+' · '+m.count+' fallos en '+m.attempts.size+' tests</p><h2>'+escapeHtml(m.concept)+'</h2>'+bullets([...new Set([...m.ids].map(id=>byQuestion[id].explanation))])+href('tema/'+m.topic,'Consultar tema →','inline')+'</section>').join('')+'</div>':
     empty('Todavía no hay conceptos fallados en más de un test.')+href('tests','Ir a tests →','button primary'));
 }
 function practical() {
@@ -287,15 +260,24 @@ function tick() {
   if(seconds===0) finish();
 }
 function render(moveFocus=true) {
-  const [page,id]=(location.hash.slice(1)||'inicio').split('/');
+  const [page,id,subpage]=(location.hash.slice(1)||'inicio').split('/');
   if(page==='content') return;
   const section=({tema:'temario',caso:'practico',sesion:'tests',resultado:'tests'})[page]||page;
-  nav.innerHTML=navigation.map(([route,icon,label])=>'<a href="#'+route+'" '+(route===section?'aria-current="page"':'')+'><span aria-hidden="true">'+icon+'</span>'+label+'</a>').join('');
-  const routes={inicio:home,temario:syllabus,tema:topicPage,tests,sesion:session,resultado:result,practico:practical,caso:casePage,progreso:progress,repaso:review};
+  frame(section);
+  const routes={inicio:dashboard,metodos:methods,temario:syllabus,tema:topicPage,tests:testBuilder,sesion:session,resultado:result,practico:practical,caso:casePage,progreso:progress,repaso:review};
   const view=Object.hasOwn(routes,page)?routes[page]:missing;
-  main.innerHTML=(storageFailed?'<p class="notice" role="status">No se puede guardar el progreso en este navegador. Los resultados estarán disponibles durante esta sesión.</p>':'')+view(id);
+  main.innerHTML=(storageFailed?'<p class="notice" role="status">No se puede guardar el progreso en este navegador. Los resultados estarán disponibles durante esta sesión.</p>':'')+view(id,subpage);
   const a=state.active;
-  if(page==='tests') bindTaiFilters();
+  if(page==='tests') bindBuilder(id,subpage);
+  if(page==='inicio') bindDashboard();
+  if(page==='metodos') bindMethods();
+  if(page==='sesion' && a) document.querySelector('#mark-question')?.addEventListener('change',e=>{
+    a.items[a.index].marked=e.target.checked;
+    persist();
+    const current=main.querySelector('.question-grid .current');
+    current.classList.toggle('marked',e.target.checked);
+    current.setAttribute('aria-label',current.getAttribute('aria-label').replace(', duda','')+(e.target.checked?', duda':''));
+  });
   if(page==='sesion' && a) document.querySelectorAll('input[name="answer"]').forEach(x=>x.addEventListener('change',()=>{
     a.items[a.index].selected=Number(x.value);
     persist();
@@ -304,8 +286,9 @@ function render(moveFocus=true) {
       const current=document.querySelector('.question-grid .current');
       if(current) {
         current.classList.add('answered');
-        current.setAttribute('aria-label','Pregunta '+(a.index+1)+', respondida');
+        current.setAttribute('aria-label','Pregunta '+(a.index+1)+', respondida'+(a.items[a.index].marked?', duda':''));
       }
+      main.querySelector('.session-progress').value=a.items.filter(y=>y.selected!==null).length;
       const sub=main.querySelector('.page-head > p:last-child');
       if(sub?.firstChild) sub.firstChild.textContent=sub.firstChild.textContent.replace(/^\d+ de/,a.items.filter(y=>y.selected!==null).length+' de');
     }
@@ -324,6 +307,12 @@ document.addEventListener('click',event=>{
   const button=event.target.closest('button');
   if(!button) return;
   if(button.dataset.start) return start(button.dataset.start);
+  if(button.dataset.fresh) {
+    const config=state.history.find(a=>a.id===button.dataset.fresh)?.config;
+    if(config && filterQuestions(config,reviewSchedule()).length) launchTest(config);
+    else {alert('Ya no quedan preguntas para estos filtros. Elige otra combinación.');go('tests');}
+    return;
+  }
   if(button.dataset.repeat) return start('repetir',button.dataset.repeat);
   if(button.dataset.download) return downloadCase(button.dataset.download);
   if(button.dataset.step!==undefined && state.active) {
@@ -332,8 +321,6 @@ document.addEventListener('click',event=>{
     render();
   }
   switch(button.dataset.action) {
-    case 'tai': start('tai'); break;
-    case 'chosen': start(document.querySelector('#test-topic').value); break;
     case 'clear':
       if (state.active) { state.active.items[state.active.index].selected=null; persist(); render(); }
       break;
@@ -344,5 +331,5 @@ document.addEventListener('click',event=>{
   }
 });
 window.addEventListener('hashchange',()=>render());
-setInterval(tick,1000);
+setInterval(()=>{tick();updateClock();},1000);
 render(false);

@@ -20,30 +20,28 @@ const legacyBank = window.bank;
 const loadedIds = new Set(taiPool.map(q=>q.id));
 window.bank = [...legacyBank.filter(q=>!loadedIds.has(tai.replaced[q.id])), ...taiFinal];
 
-function taiPanel(topic) {
-  const options = (values) => values.map(([value,label]) =>
-    '<option value="'+escapeHtml(value)+'">'+escapeHtml(label)+'</option>').join('');
-  const topics = program.filter(t => taiPool.some(q=>q.topic===t.id));
+function taiFilters() {
   const available = new Set(taiPool.flatMap(q=>taiRefs(q).map(r=>tai.sections[r.section].exam)));
   const exams = Object.entries(tai.exams).filter(([id])=>available.has(id)).sort(([a],[b]) => Number(b.slice(3,7))-Number(a.slice(3,7)));
-  const selectedTopic = topics.some(t=>t.id===topic) ? topic : '';
-  return `<section class="card panel tai-panel" id="tai-panel">
-    <p class="eyebrow">EXÁMENES TAI · INAP</p>
-    <h2>Practicar preguntas de examen</h2>
-    <p>${fmt.format(taiFinal.length)} preguntas y adaptaciones con plantilla definitiva en ${topics.length} temas del BOPA. Puedes añadir ${taiPool.length-taiFinal.length} preguntas de archivo y de práctica. Las reservas puntúan igual que las demás en este modo.</p>
-    ${tai.missing?'<p class="notice">Falta el archivo de 2016 a 2021. Recarga con conexión para recuperar sus preguntas y los resultados asociados.</p>':''}
-    ${tai.cacheFailed?'<p class="notice">El navegador no ha podido guardar el archivo para su uso sin conexión.</p>':''}
-    <div class="tai-controls">
-      <label>Tema de Asturias<select id="tai-topic" data-topic="${selectedTopic}"><option value="">Todos los temas compatibles</option>${options(topics.map(t=>[t.id,t.id+' · '+t.title]))}</select></label>
-      <label>Examen y turno<select id="tai-exam"><option value="">Todos los exámenes</option><option value="li">Solo acceso libre</option><option value="pi">Solo promoción interna</option>${options(exams.map(([key,e])=>[key,e.label+(e.status==='definitiva'?'':' · '+e.status)]))}</select></label>
-      <label>Parte<select id="tai-part"><option value="theory">Teoría</option><option value="case">Supuestos</option><option value="">Teoría y supuestos</option><option value="reserve">Solo reservas</option></select></label>
-      <label>Preguntas por test<select id="tai-limit">${options([10,20,30,50,80].map(n=>[n,'Hasta '+n]))}<option value="0">Todas las seleccionadas</option></select></label>
-    </div>
-    <div class="tai-checks">
-      <label><input id="tai-pending" type="checkbox"> Solo sin contestar</label>
-      <label><input id="tai-archive" type="checkbox"> Incluir archivo y adaptaciones de ForjaTIC</label>
-    </div>
-    <div class="actions"><button id="tai-start" class="button primary" data-action="tai">Empezar TAI</button><span id="tai-count" aria-live="polite"></span></div>
+  return `<div id="tai-panel" hidden>
+    <label>Examen y turno<select id="tai-exam"><option value="">Todos los exámenes</option><option value="li">Solo acceso libre</option><option value="pi">Solo promoción interna</option>
+    ${exams.map(([key,e])=>'<option value="'+escapeHtml(key)+'">'+escapeHtml(e.label+(e.status==='definitiva'?'':' · '+e.status))+'</option>').join('')}</select></label>
+    <label class="check"><input id="tai-archive" type="checkbox">Incluir archivo y adaptaciones de ForjaTIC</label>
+    <small>Las reservas puntúan igual que el resto. Algunos temas autonómicos carecen de preguntas TAI.</small>
+  </div>`;
+}
+function taiReference(q,exam,part,archive) {
+  return taiRefs(q).find(r=>{
+    const sec=tai.sections[r.section];
+    if (!archive && examFor(r).status!=='definitiva') return false;
+    if (exam && exam!==sec.exam && !(exam.length===2 && sec.exam.startsWith(exam+'-'))) return false;
+    return !part || (part==='reserve' ? r.reserve : part==='case' ? !!sec.context : !sec.context);
+  });
+}
+function taiCredits() {
+  return `<section class="card panel space">
+    <h2>Procedencia de las preguntas</h2>
+    <p>El banco habitual incluye preguntas propias, adaptaciones y ${fmt.format(taiFinal.length)} preguntas TAI con plantilla definitiva. En «Solo TAI» puedes añadir ${taiPool.length-taiFinal.length} de archivo y de práctica. Cada corrección identifica su fuente.</p>
     <details class="space"><summary>Procedencia, criterios y otros tests TAI</summary>
       <p>Las transcripciones mantienen el orden de las opciones. Las adaptaciones se identifican en la corrección, junto al enlace a la fuente. Cada respuesta se refiere a la versión o fecha del examen. El simulacro asturiano usa solo preguntas TAI con plantilla definitiva.</p>
       <p>Las explicaciones son didácticas. Las transcripciones, figuras y comentarios de exámenes desde 2016 proceden de <a href="https://github.com/AcidClawX41/OpoTAI-Entrenador-Oposicion-TAI" target="_blank" rel="noopener">OpoTAI · Eric Valls Gramunt</a>. Las adaptaciones de 2006 a 2008 y las basadas en ForjaTIC llevan explicación propia. El archivo opcional incluye claves históricas y provisionales que se identifican al practicar.</p>
@@ -51,41 +49,6 @@ function taiPanel(topic) {
       <p>Más práctica externa en <a href="https://oposiciontai.es/tests/" target="_blank" rel="noopener">Oposición TAI</a>, <a href="https://opotai.es/examenes/tai/" target="_blank" rel="noopener">OpoTAI</a> y <a href="https://www.hacertest.com/oposiciones-tecnicos-auxiliares-informatica-estado/" target="_blank" rel="noopener">HacerTest</a>. Estos sitios siguen el programa estatal completo.</p>
     </details>
   </section>`;
-}
-function taiSelection() {
-  const get = name => document.querySelector('#tai-'+name);
-  const exam = get('exam').value, topic = get('topic').value, part = get('part').value;
-  const archive = get('archive').checked;
-  const answered = new Set(state.history.flatMap(a=>a.items.filter(x=>x.selected!==null).map(x=>tai.replaced[x.id]||x.id)));
-  const pending = get('pending').checked;
-  const pool = [];
-  for (const q of taiPool) {
-    if ((topic && topic!==q.topic) || (pending && answered.has(q.id))) continue;
-    const ref = taiRefs(q).find(r=>{
-      const sec = tai.sections[r.section];
-      if (!archive && examFor(r).status!=='definitiva') return false;
-      if (exam && exam!==sec.exam && !(exam.length===2 && sec.exam.startsWith(exam+'-'))) return false;
-      return !part || (part==='reserve' ? r.reserve : part==='case' ? !!sec.context : !sec.context);
-    });
-    if (ref) pool.push({q,ref});
-  }
-  const total = pool.length;
-  const n = Math.min(total,Number(get('limit').value)||total);
-  get('start').disabled = n===0;
-  const count = get('count');
-  const extra = tai.exams[exam]?.status;
-  count.textContent = total ? n+' de '+total+' disponibles · '+pool.filter(x=>!answered.has(x.q.id)).length+' sin contestar'
-    : (!archive && extra && extra!=='definitiva' ? 'Activa el archivo y las adaptaciones para practicar esta selección.' : 'Sin preguntas para estos filtros.');
-  return {pool,n,label:['TAI',topic,get('part').selectedOptions[0].textContent,exam && get('exam').selectedOptions[0].textContent].filter(Boolean).join(' · ')};
-}
-function bindTaiFilters() {
-  const panel = document.querySelector('#tai-panel');
-  if (!panel) return;
-  const topic = document.querySelector('#tai-topic');
-  topic.value = topic.dataset.topic;
-  document.querySelector('#tai-limit').value = '20';
-  panel.addEventListener('change',taiSelection);
-  taiSelection();
 }
 // Solo se interpretan fragmentos de código, énfasis y las imágenes locales
 // referenciadas por nombre. Los ejemplos de HTML son siempre texto.
