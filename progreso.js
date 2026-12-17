@@ -78,7 +78,8 @@ function progressSummary(records) {
 }
 function progressPage() {
   return header('Seguimiento','Progreso','Marca los temas que has estudiado y compara tu valoración con los resultados de los tests.')+
-    `<div id="study-summary"></div>
+    `<section class="card panel split cloud-panel"><div><h2>Mi cuenta y mis datos</h2><p id="cloud-status" role="status">${cloud.status}</p></div><button class="button" id="cloud-open">Sincronizar o gestionar copias</button></section>
+    <div id="study-summary"></div>
     <div class="split space"><h2>Estado por tema</h2>${href('estadisticas','Ver estadísticas →','text-link')}</div>
     <div class="study-filters">
       <select id="study-block" aria-label="Filtrar por bloque"><option value="">Todos los bloques</option>
@@ -125,6 +126,7 @@ function progressRows(records) {
 function bindStudy(page) {
   const records=page==='progreso'?topicRecords():null;
   if(records) {
+    byId('cloud-open').onclick=cloud.show;
     byId('study-summary').innerHTML=progressSummary(records);
     progressRows(records);
   }

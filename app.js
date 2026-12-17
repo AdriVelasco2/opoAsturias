@@ -16,9 +16,10 @@ function readState() {
   }
 }
 const state = readState();
-function persist() {
+function persist(sync=true) {
   try { localStorage.setItem(storageKey,JSON.stringify(state)); }
   catch { storageFailed = true; }
+  if(sync) cloud.queue();
 }
 const navigation = [
  ['inicio','Inicio','Mi espacio'],['temario','Temario'],['tests','Tests y simulacros'],
@@ -230,8 +231,8 @@ function casePage(id) {
     '<section class="card panel"><h2>Cuestiones importantes</h2>'+bullets(c.points)+
     (c.answers?'':'<p>Completa la plantilla y adjúntala al chat para pedir una corrección.</p><button class="button primary" data-download="'+c.id+'">Descargar plantilla Markdown</button>')+'</section></div>';
 }
-function download(name,content) {
-  const url=URL.createObjectURL(new Blob([content],{type:'text/markdown;charset=utf-8'}));
+function download(name,content,type='text/markdown;charset=utf-8') {
+  const url=URL.createObjectURL(new Blob([content],{type}));
   const link=document.createElement('a');
   link.href=url;
   link.download=name;
@@ -338,3 +339,4 @@ document.addEventListener('click',event=>{
 window.addEventListener('hashchange',()=>render());
 setInterval(()=>{tick();updateClock();},1000);
 render(false);
+cloud.start();

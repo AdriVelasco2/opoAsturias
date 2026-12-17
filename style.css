@@ -276,6 +276,8 @@ dialog::backdrop{background:#10231f66;backdrop-filter:blur(3px)}
   .sizes{gap:3px}.dashboard-card{padding:14px}.blocks{grid-template-columns:1fr}
 }
 /* Seguimiento de los temas */
+.cloud-panel{margin-bottom:16px}
+.cloud-panel .button{margin-top:0}
 .study-editor,.study-editor label,.attempts a,.study-total,.study-filters,.study-row label,.study-row>a:first-child{display:flex;align-items:center;gap:12px}
 .study-editor{padding:16px 21px;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap}
 .study-editor label{font-size:.92rem;font-weight:600;gap:10px}

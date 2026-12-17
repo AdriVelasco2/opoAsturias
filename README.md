@@ -6,6 +6,12 @@ Abre index.html en un navegador o sirve la carpeta con un servidor HTTP estátic
 
 ## Estudio personal
 
+En **Progreso → Sincronizar o gestionar copias** puedes activar la sincronización e importar o exportar el progreso en JSON. La primera sincronización incorpora el historial del navegador actual. Los identificadores de los tests se usan para evitar duplicados. Conviene conservar una copia JSON en una ubicación independiente.
+
+La API de Vercel usa `DATABASE_URL` (o `POSTGRES_URL`) desde la integración Neon y la variable sensible `OPO_ACCESS_KEY`, que debe contener una clave aleatoria de al menos 32 caracteres. Usa un gestor de contraseñas para generarla y guardarla. Introdúcela en la web para iniciar sesión. La sesión dura 30 días. Cambiar la clave invalida las sesiones existentes tras redesplegar. La API crea su tabla en el primer acceso autorizado. Usa una base de datos distinta para los despliegues de prueba.
+
+Si prefieres usar la web local, el mismo diálogo permite hacer copias JSON. Para pasar datos de una dirección a otra, exporta en la dirección anterior, restaura en la nueva y espera a que se indique «Sincronizado con Neon».
+
 En cada ficha del **Temario** puedes marcar si has estudiado el tema y valorar tus conocimientos del 1 al 5. Ambos datos se guardan por separado en el navegador. El historial incluye los tests individuales y mixtos, con puntuación y corrección de las preguntas de ese tema. Excluye las reservas del simulacro.
 
 **Progreso** muestra el porcentaje de temas marcados como estudiados, el avance de cada bloque y las respuestas por tema. Puedes editar tus valoraciones desde esta vista y filtrar por bloque, estudio, nivel bajo o falta de práctica. **Estadísticas** mantiene el historial de tests completos.
