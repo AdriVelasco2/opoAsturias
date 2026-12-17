@@ -164,37 +164,37 @@
  "programa": "Informática básica, puesto de trabajo digital y entorno Microsoft 365. Arquitectura de ordenadores: procesador, memoria, almacenamiento y componentes internos. Periféricos de impresión, visualización, digitalización y videoconferencia. Conectividad, controladores e inventario de equipos.",
  "intro": [
   [
-   "Arquitectura del puesto digital",
-   "Al abrir una hoja de cálculo, el sistema lee el fichero del almacenamiento, coloca en memoria las páginas necesarias y entrega tiempo de procesador a la aplicación. La unidad de control busca y decodifica instrucciones. La unidad aritmético-lógica opera sobre datos y los registros guardan operandos y resultados inmediatos.",
-   "La caché mantiene copias de datos cercanos al procesador. Los niveles L1, L2 y L3 equilibran capacidad y latencia. Un núcleo ejecuta instrucciones, un hilo lógico representa un contexto de ejecución y la frecuencia mide ciclos por segundo. El rendimiento también depende de instrucciones por ciclo, paralelismo, memoria y entrada/salida.",
+   "Cómo trabaja un ordenador",
+   "Un puesto digital es el conjunto que usas para trabajar: el ordenador, los dispositivos que conectas, el sistema operativo, las aplicaciones y los servicios de red. En una oficina, ese conjunto permite redactar un informe, tramitar un expediente, imprimirlo o participar en una reunión. El mismo documento puede pasar por varias piezas antes de que lo veas en pantalla.",
+   "Para entender la arquitectura, sigue un archivo desde que se guarda hasta que lo abres. Ese recorrido muestra qué función cumple cada componente y te da un método para interpretar una ficha técnica o localizar una avería.",
    "Un equipo con CPU al 20 %, memoria casi llena y paginación sostenida puede mejorar al reducir aplicaciones residentes o ampliar RAM. Se comprueba antes y después con la misma carga y se evita atribuir toda lentitud al procesador."
   ],
   [
-   "Periféricos y calidad de captura",
-   "La resolución de pantalla indica píxeles horizontales y verticales. La frecuencia de refresco expresa actualizaciones por segundo. El escalado modifica el tamaño aparente. En digitalización los puntos por pulgada determinan las muestras obtenidas de cada dimensión física y la profundidad de color determina bits por píxel.",
-   "La impresión láser utiliza tóner y un proceso electrofotográfico. La inyección deposita tinta. En un equipo compartido se revisan controlador, cola, estado físico y consumibles. Un alimentador automático facilita lotes y el dúplex permite trabajar con ambas caras. En videoconferencia se comprueban dispositivos seleccionados, permisos de aplicación y prueba de retorno de audio.",
+   "Imprimir, ver, digitalizar y comunicarse",
+   "Cuando escaneas un documento en papel, lo conviertes en datos que el ordenador puede almacenar. Cuando lo imprimes, haces el recorrido contrario y produces una salida física. En una videollamada también se producen ambos recorridos: tu equipo capta imagen y sonido a la vez que presenta lo que llega de los demás participantes.",
+   "Cada dispositivo tiene sus propias medidas de calidad. Para leerlas, pregúntate qué se está midiendo: el detalle de una captura, el número de imágenes por segundo, el tamaño del archivo o el tiempo hasta que el resultado está disponible.",
    "OCR",
    "Reconocimiento óptico de caracteres. Convierte la imagen de un texto en contenido buscable. Los nombres, cifras e identificadores requieren verificación.",
    "Una imagen de 2.000 por 3.000 píxeles con color de 24 bits ocupa 18.000.000 bytes sin compresión ni cabeceras. Duplicar la resolución lineal multiplica aproximadamente por cuatro el número de píxeles."
   ],
   [
-   "Almacenamiento e interfaces",
-   "Un disco magnético debe posicionar el cabezal y esperar el giro. Una unidad de estado sólido utiliza memoria no volátil y reduce esas esperas. En accesos aleatorios importan latencia y operaciones por segundo. En una copia grande interesa el caudal sostenido de extremo a extremo.",
-   "Hay que separar forma física, bus y protocolo. M.2 define un formato y conexiones posibles. Una unidad M.2 puede utilizar SATA o PCIe según el modelo y la placa. NVMe es un protocolo orientado a almacenamiento no volátil que habitualmente funciona sobre PCIe. En USB se verifican equipo, puerto, cable, alimentación y modos de vídeo admitidos.",
+   "Dónde quedan guardados los datos",
+   "Un archivo guardado debe seguir disponible cuando el equipo se apaga. Para eso se usa almacenamiento persistente. Las unidades más habituales son el disco duro magnético y la unidad de estado sólido. Ambas permiten conservar archivos, pero tienen mecanismos físicos diferentes y por eso responden de forma distinta al mismo trabajo.",
+   "Al comprar o sustituir una unidad, conviene partir de dos preguntas: si puede conectarse al equipo y qué mejora aportará. Para responderlas vas a leer tres tipos de datos: cómo encaja, cómo se comunica y cuánto tarda con la carga de trabajo que te interesa.",
    "Un puerto de 5 Gbit/s tiene un máximo aritmético de 625 MB/s antes de sobrecargas. Si el disco origen entrega 110 MB/s, sustituir únicamente el cable por otro más rápido no supera ese límite."
   ],
   [
-   "Trabajo compartido en Microsoft 365",
-   "La ubicación del archivo determina su gobierno. OneDrive permite trabajar con archivos de la cuenta individual y compartirlos. Para documentos de continuidad departamental interesa una biblioteca de SharePoint con propietarios de equipo, permisos revisables e historial de versiones. Teams integra conversación, reuniones y acceso a archivos.",
-   "Los archivos habituales de un canal se guardan en SharePoint. Los compartidos directamente desde un chat suelen quedar en el OneDrive de quien los aporta. La coautoría requiere formato y aplicaciones compatibles. Antes de remitir un vínculo se comprueba quién puede abrirlo, si permite editar y si el destinatario necesita descargar.",
+   "Trabajar con documentos en Microsoft 365",
+   "Imagina que preparas un informe mensual. Lo escribes, lo compartes con quien debe revisarlo y lo dejas disponible para el equipo cuando se aprueba. En Microsoft 365, cada paso puede verse desde varias aplicaciones y cada archivo tiene una ubicación que determina cómo se gestiona.",
+   "Para seguir el recorrido del informe, distingue la aplicación que usas para verlo, el lugar donde se guarda y el permiso con el que accedes. Con esas tres piezas puedes explicar por qué la misma persona puede ver un archivo en Teams y carecer de permiso para editarlo.",
    "Sincronización",
    "Mantiene cambios entre ubicaciones. Una eliminación puede propagarse. El historial, la retención y las copias recuperables atienden a necesidades distintas.",
    "Si un informe debe quedar disponible tras una baja, se traslada a la biblioteca del equipo, se actualizan enlaces y se valida la lectura desde una cuenta del grupo antes de cerrar la anterior."
   ],
   [
-   "Controladores e inventario",
-   "El firmware inicia componentes y ofrece servicios de bajo nivel. El controlador traduce las operaciones del sistema al dispositivo. Tras detectar un periférico se identifica el modelo y se elige un controlador compatible con arquitectura y versión del sistema, obtenido del canal autorizado.",
-   "El inventario relaciona activo, sede, usuario o unidad, modelo, serie, CPU, RAM, almacenamiento, sistema, versiones, garantía y estado. Se actualiza tras altas, reasignaciones, reparaciones y retirada. Los identificadores se contrastan con el equipo físico antes de modificar el registro.",
+   "Conectar, mantener e inventariar el equipo",
+   "Supón que una oficina recibe una impresora nueva. Antes de que pueda usarse, alguien comprueba su alimentación y cómo se conecta. A continuación el sistema la identifica y prepara la comunicación. Se imprime una página de prueba y se actualiza el inventario con el equipo entregado.",
+   "Estas tareas corresponden a capas distintas. El puerto y el cable transportan la señal. El controlador permite que el sistema use el dispositivo. El inventario documenta qué pieza está instalada, dónde se encuentra y quién se responsabiliza de ella. Si se estropea, esa distinción ayuda a elegir la primera comprobación.",
    "Si falla una impresora tras una actualización, se registra la versión anterior, se compara con otro equipo equivalente y se ensaya la versión admitida en un puesto piloto. Se confirma impresión de prueba y de un documento de la aplicación afectada."
   ],
   [
