@@ -1,4 +1,5 @@
 """Agrupa los temas y el articulado con numeración continua e índice enlazado."""
+from cuaderno import stroke, picture
 from pathlib import Path
 from io import BytesIO
 from json import loads
@@ -15,7 +16,7 @@ D=Path(__file__).resolve().parent
 root=D.parent
 target=root/'output/pdf'
 target.mkdir(exist_ok=True,parents=True)
-for font,f in [('B','calibrib'),('S','constanb'),('R','calibri')]:
+for font,f in [('B','calibrib'),('S','segoeprb'),('R','calibri')]:
     fm.registerFont(TTFont(font,'C:/Windows/Fonts/'+f+'.ttf'))
 nav=loads((root/'revision.js').read_text('utf8').split('  contents: ')[1].split(',\n  pages: ')[0])
 topics=sorted(nav,key=lambda k: (['G','I','II','III'].index(k.split('-')[0]),int(k.split('-')[1])))
@@ -34,14 +35,16 @@ for appendix in (False,True):
             lookup[k,i]=len(plan)+1
             plan.append((k,i))
 W,H=A4
-pine='#184F48';clay='#934524'
+pine='#322747';clay='#27625B'
 def text(x,y,s,font='R',size=11,co=pine):
     c.setFillColor(HexColor(co));c.setFont(font,size);c.drawString(x,y,s)
 def band(x,y,w,h,co):
     c.setFillColor(HexColor(co));c.rect(x,y,w,h,fill=1,stroke=0)
 buf=BytesIO();c=Canvas(buf,pagesize=A4,invariant=1)
 text(44,799,'OPOASTURIAS     /     TURNO LIBRE      •      GRUPO B','B',10,clay)
-text(44,763,'Cuerpo Técnico de Informática','S',23)
+picture(c,410,806,141)
+stroke(c,44,761,338,10)
+text(44,763,'Cuerpo Técnico de Informática','S',19)
 text(44,740,'Principado de Asturias     /     Temario de estudio     /     Diciembre de 2026','R',12)
 text(44,713,'Elige una página para abrir el tema o su selección de artículos. El número central del pie vuelve al índice.','R',10.7)
 text(44,690,'PROGRAMA','B',9,clay);text(420,690,'ESTUDIO','B',9,clay);text(491,690,'ARTICULADO','B',9,clay)
@@ -89,4 +92,8 @@ with ZipFile(target/'Temas-por-separado.zip','w',compression=ZIP_DEFLATED) as z:
     for k in topics:
         f=root/('III-5-identidades.pdf' if k=='III-5' else 'temas/'+k+'.pdf')
         z.write(f,k+' - '+names[k]+'.pdf')
+sample=PdfWriter()
+sample.append(docs['I-1'],pages=(0,3),import_outline=False)
+sample.add_metadata({'/Title':'I-1 · Bullet RPG'})
+sample.write(target/'muestras-I-1/I-1-bullet-rpg.pdf')
 print('Desarrollo',sum(ranges.values()),'Total',len(plan)+1)

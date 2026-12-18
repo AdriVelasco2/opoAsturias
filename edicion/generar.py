@@ -1,4 +1,5 @@
 """Edición impresa. Ejecutar desde el directorio raíz con Python y ReportLab."""
+from cuaderno import picture, stroke, MINT, INK
 import sys, json, re, math
 from pathlib import Path
 from html import escape
@@ -13,17 +14,17 @@ D=Path(__file__).resolve().parent
 ROOT=D.parent
 def read(p):return p.read_text(encoding="utf-8-sig")
 def data(p):return json.loads(read(p))
-for key,name in [('R','calibri'),('B','calibrib'),('S','constanb'),('M','consola')]:
+for key,name in [('R','calibri'),('B','calibrib'),('S','segoeprb'),('M','consola')]:
     fm.registerFont(TTFont(key,'C:/Windows/Fonts/'+name+'.ttf'))
 fm.registerFontFamily('R',normal='R',bold='B',italic='R',boldItalic='B')
 W,H=A4
 X=45
 L=W-2*X
-ink='#263735'
+ink='#2A293A'
 pine='#184F48'
-russet='#934524'
-light='#F1F5EF'
-sand='#FAF1E5'
+russet='#624478'
+light='#ECF7F2'
+sand='#FFF5DA'
 grey='#51645E'
 def color(s):return HexColor(s)
 def box(x,y,w,h,fill,r=0):
@@ -32,16 +33,26 @@ def box(x,y,w,h,fill,r=0):
 def txt(x,y,s,font='B',size=10,col=ink):
     assert x+fm.stringWidth(s,font,size)<=W-27,(key,s)
     c.setFillColor(color(col));c.setFont(font,size);c.drawString(x,y,s)
-def hills(x,y):
-    c.setFillColor(color('#DE9059'));c.circle(x+42,y+16,8,fill=1,stroke=0)
-    for coords,fill in [([(0,0),(17,12),(23,9),(31,19),(53,4),(67,10),(77,0)],'#B3CAB4'), ([(0,0),(17,5),(27,3),(43,9),(52,8),(63,15),(77,0)],'#467565')]:
-        p=c.beginPath();p.moveTo(x,y)
-        for dx,dy in coords:p.lineTo(x+dx,y+dy)
-        p.close();c.setFillColor(color(fill));c.drawPath(p,fill=1,stroke=0)
-    for off,h in [(8,10),(13,14),(18,9),(65,12),(71,9)]:
-        for dy in [0,h*.27]:
-            p=c.beginPath();p.moveTo(x+off-3,y+1+dy);p.lineTo(x+off,y+dy+h*.73);p.lineTo(x+off+3,y+1+dy);p.close()
-            c.setFillColor(color(pine));c.drawPath(p,fill=1,stroke=0)
+def lettering(s,size,width,highlight):
+    lines=[]
+    for word in s.split():
+        if lines and fm.stringWidth(lines[-1]+' '+word,'S',size)<=width:
+            lines[-1]+=' '+word
+        else:lines.append(word)
+    if size>18 and len(lines)>1:
+        for i in range(len(lines)-1,0,-1):
+            while ' ' in lines[i-1]:
+                a,b=lines[i-1].rsplit(' ',1)
+                candidate=b+' '+lines[i]
+                if fm.stringWidth(candidate,'S',size)>=fm.stringWidth(lines[i-1],'S',size):break
+                lines[i-1],lines[i]=a,candidate
+    def draw(x,y):
+        for line in lines:
+            fs=min(size,width/fm.stringWidth(line,'S',1))
+            stroke(c,x,y-size-1,fm.stringWidth(line,'S',fs),fs*.46,highlight)
+            txt(x,y-size,line,'S',fs,'#'+INK)
+            y-=size*1.43
+    return len(lines)*size*1.43,draw
 def para(s,f='R',size=11.45,co=ink,w=L,leading=1.23):
     html=re.sub(r'\*\*(.+?)\*\*',r'<b>\1</b>',escape(s,quote=False)).replace('\n','<br/>')
     p=Paragraph(html,ParagraphStyle('p',fontName=f,fontSize=size,leading=size*leading,textColor=color(co),splitLongWords=True))
@@ -93,8 +104,8 @@ def body(s,kind=':',anchor=''):
     if kind=='^':
         k,v=s.split('|',1);s='**'+k+'**  ·  '+v
     if kind=='+':
-        p=para(s,'B',12.6,pine)
-        block(p.height+10,lambda y:paint(p,X,y-5),1,anchor,s if s.startswith('Artículo ') else '',1)
+        h,write=lettering(s,12.4,L,MINT)
+        block(h+10,lambda y:write(X,y-4),1,anchor,s if s.startswith('Artículo ') else '',1)
     elif kind=='=':
         p=para(s,'R',11,ink,L-21)
         def draw(y):
@@ -108,10 +119,10 @@ def table(rows,anchors=None):
     cols=len(rows[0]);ws=[.285,.715] if cols==2 else [.225,.345,.43]
     for i,row in enumerate(rows):
         assert len(row)==cols,(key,row)
-        ps=[para(v.strip(),'B' if i==0 or j==0 else 'R',10.6,'#FFFFFF' if not i else pine if not j else ink,L*ws[j]-14,1.17) for j,v in enumerate(row)]
+        ps=[para(v.strip(),'B' if i==0 or j==0 else 'R',10.6,'#'+INK if not i else pine if not j else ink,L*ws[j]-14,1.17) for j,v in enumerate(row)]
         h=max(p.height for p in ps)+9
         def draw(y,ps=ps,h=h,i=i):
-            box(X,y,L,h,pine if not i else light if i%2 else '#F9F8F3')
+            box(X,y,L,h,'#E7E1F7' if not i else light if i%2 else '#F9F8F3')
             x=X
             for p,w in zip(ps,ws):
                 paint(p,x+7,y-4);x+=w*L
@@ -120,19 +131,24 @@ def chapter(s,anchor):
     global number
     number+=1
     n=f'{number:02d}'
-    p=para(s,'S',16.5,pine,L-36)
+    h,write=lettering(s,14.4,L-37,'FCE4A7')
     def draw(y):
-        box(X,y-8,26,19,sand,5);txt(X+6,y-21.7,n,'B',11,russet)
-        paint(p,X+34,y-8)
-    block(p.height+16,draw,1,anchor,n+'   '+s)
+        box(X,y-6,26,19,'#'+INK)
+        box(X+3,y-25,20,2,'#E8AC44')
+        txt(X+6,y-19.5,n,'M',11,'#FFFFFF')
+        write(X+35,y-5)
+    block(h+14,draw,1,anchor,n+'   '+s)
 def title(t):
-    p=para(t['title'],'S',23.5,pine,L-80)
+    h,write=lettering(t['title'],21.5,L-186,'FCE4A7')
+    h=max(h,66)
     q=para(t['programa'],'R',10.95,ink,L-20)
     def draw(y):
-        hills(W-X-77,y-26);paint(p,X,y)
-        box(X,y-p.height-8,L,q.height+16,sand,6)
-        paint(q,X+10,y-p.height-15)
-    block(p.height+q.height+28,draw,1)
+        picture(c,W-X-178,y-(h-66)/2,178)
+        write(X,y-4)
+        box(X,y-h-8,L,q.height+16,light,4)
+        box(X,y-h-8,3,q.height+16,pine)
+        paint(q,X+10,y-h-15)
+    block(h+q.height+28,draw,1)
 def expand(s):
     seq=bonus.get(key+'/'+str(s),[])
     j=0
@@ -234,12 +250,19 @@ def render(t):
     c.setTitle(key+' · '+t['title']);c.setAuthor('OpoAsturias')
     if key in refuerzo_tai:
         c.setSubject('Apuntes de estudio. Ampliación con anotaciones adaptadas de OpoTAI © 2026 Eric Valls Gramunt, GPL-3.0, y desarrollo propio.')
+    c.beginForm('Dots')
+    c.setFillColor(color('#DFDAE8'))
+    for x in (20,30,W-30,W-20):
+        for y in range(52,785,10):c.circle(x,y,.73,stroke=0,fill=1)
+    c.endForm()
     anchors={}
     for n,page in enumerate(pages,1):
-        box(X,811,42,18,pine,5);txt(X+6,798,key,'B',11,'#ffffff')
+        c.doForm('Dots')
+        box(X,811,42,18,'#'+INK);txt(X+6,798,key,'B',11,'#ffffff')
         tag=' Y '.join(dict.fromkeys(z[-1].upper() for z in page))
         txt(X+51,799,t['label'].upper()+'    /    '+tag,'B',9.4,russet)
-        txt(W-X-122,799,'ASTURIAS    ·    GRUPO B','B',10,pine)
+        for j in range(14):
+            box(W-X-111+j*8,805,6,6,pine if j<math.ceil(n*14/len(pages)) else '#E4DEEF')
         box(X,785,L,.7,'#B7C7B9')
         y=776
         for i,(h,fn,keep,a,head,lvl,ph) in enumerate(page):

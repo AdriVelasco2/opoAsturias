@@ -124,15 +124,20 @@ function dashboard() {
   for(let d=today-(days.has(today)?0:1);days.has(d);d--) streak++;
   const active=state.active;
   const due=reviewSchedule().due.size;
+  const studied=program.filter(t=>topicStatus(t.id).studied);
   const overview=[
-    ['temario','Temas estudiados',program.filter(t=>topicStatus(t.id).studied).length+' <small>/ '+program.length+'</small>'],
+    ['temario','Temas estudiados',studied.length+' <small>/ '+program.length+'</small>'],
     ['tests','Tests completados',state.history.length],
     ['target','Aciertos',s.answered?Math.round(s.correct*100/s.answered)+' %':'—'],
     ['fire','Racha actual',streak+' <small>'+(streak===1?'día':'días')+'</small>']
   ];
   return `<section class="hero">
     <p class="eyebrow">Informática · Grupo B · Turno libre</p>
-    <h1>Mi espacio de estudio</h1>
+    <h1>Mi cuaderno de estudio</h1>
+    <a class="journey" href="#progreso" aria-label="Ver progreso. ${studied.length} de ${program.length} temas estudiados">
+      <span aria-hidden="true">${program.map((t,i)=>`<i class="${i<studied.length?'filled':''}"></i>`).join('')}</span>
+      ${studied.length}/${program.length} temas
+    </a>
     <div class="actions"><a class="button primary" href="#${active?'sesion':'tests'}">${icon(active?'play':'plus',18)}${active?'Continuar test':'Crear test'}</a>
     <a class="button" href="#temario">${icon('temario',18)}Ver temario</a></div>
   </section>
@@ -149,7 +154,8 @@ function dashboard() {
     ${weekCard(days,today)}
   </div>
   <div class="split section-title"><h2>Bloques del temario</h2><a class="text-link" href="#temario">Ver todos ${icon('arrow',16)}</a></div>
-  <div class="blocks">${groups.map(([id,label,topics],i)=>`<a href="#temario/${id}" class="card"><div class="split"><span class="code">${i?'Bloque '+id:'General'}</span>${icon('arrow',17)}</div><h3>${label}</h3><span class="muted">${topics.length} temas</span></a>`).join('')}</div>`;
+  <div class="blocks">${groups.map(([id,label,topics],i)=>`<a href="#temario/${id}" class="card"><div class="split"><span class="code">${i?'Bloque '+id:'General'}</span>${icon('arrow',17)}</div><h3>${label}</h3><div class="trail">${program.filter(t=>t.block===id).map(t=>`<span class="${topicStatus(t.id).studied?'filled':''}"></span>`).join('')}</div>
+    <span class="muted">${studied.filter(t=>t.block===id).length} de ${topics.length} estudiados</span></a>`).join('')}</div>`;
 }
 function bindDashboard() {
   document.querySelector('#edit-goal').onclick=()=>{
