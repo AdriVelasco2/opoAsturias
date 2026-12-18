@@ -8,7 +8,7 @@ Abre index.html en un navegador o sirve la carpeta con un servidor HTTP estátic
 
 En **Progreso → Sincronizar o gestionar copias** puedes activar la sincronización e importar o exportar el progreso en JSON. La primera sincronización incorpora el historial del navegador actual. Los identificadores de los tests se usan para evitar duplicados. Conviene conservar una copia JSON en una ubicación independiente.
 
-La API de Vercel usa `DATABASE_URL` (o `POSTGRES_URL`) desde la integración Neon y la variable sensible `OPO_ACCESS_KEY`, que debe contener una clave aleatoria de al menos 32 caracteres. Usa un gestor de contraseñas para generarla y guardarla. Introdúcela en la web para iniciar sesión. La sesión dura 30 días. Cambiar la clave invalida las sesiones existentes tras redesplegar. La API crea su tabla en el primer acceso autorizado. Usa una base de datos distinta para los despliegues de prueba.
+La API de Vercel usa `DATABASE_URL` (o `POSTGRES_URL`) desde la integración Neon y la variable sensible `OPO_ACCESS_KEY`. La clave no puede estar vacía ni contener solo espacios. Se recomienda una clave larga, aleatoria y exclusiva. Introdúcela en la web para iniciar sesión. La sesión dura 30 días. Cambiar la clave invalida las sesiones existentes tras redesplegar. La API crea su tabla en el primer acceso autorizado. Usa una base de datos distinta para los despliegues de prueba.
 
 Si prefieres usar la web local, el mismo diálogo permite hacer copias JSON. Para pasar datos de una dirección a otra, exporta en la dirección anterior, restaura en la nueva y espera a que se indique «Sincronizado con Neon».
 

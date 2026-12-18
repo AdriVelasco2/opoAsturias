@@ -3,7 +3,7 @@ import {neonConfig} from '@neondatabase/serverless';
 import api from './api/progreso.mjs';
 import progress from './datos-progreso.js';
 
-process.env.OPO_ACCESS_KEY='clave-exclusiva-de-pruebas-y-sin-acceso-real';
+process.env.OPO_ACCESS_KEY='clave-de-prueba';
 process.env.DATABASE_URL='postgresql://test:test@db.invalid/test';
 let row=null;
 neonConfig.fetchFunction=async(_url,options)=>{
@@ -51,6 +51,10 @@ assert.equal((await send('PUT',{revision:0,data:a},cookie)).status,200);
 assert.equal((await send('PUT',{revision:0,data:b},cookie)).status,409);
 assert.equal((await send('PUT',{revision:1,data:merged},cookie)).status,200);
 assert.deepEqual((await (await send('GET',null,await login())).json()).data,merged);
+for (const key of ['', '   ']) {
+  process.env.OPO_ACCESS_KEY=key;
+  assert.equal((await send('POST',{key})).status,503);
+}
 delete process.env.OPO_ACCESS_KEY;
 assert.equal((await send('GET',null,cookie)).status,503);
 console.log('Acceso privado, revisión concurrente y recuperación probados con transporte Neon simulado.');

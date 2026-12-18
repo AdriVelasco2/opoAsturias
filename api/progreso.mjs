@@ -14,7 +14,7 @@ const sign = (time,key) => createHmac('sha256',key).update('opoasturias:'+time).
 export default {async fetch(request) {
   const key = process.env.OPO_ACCESS_KEY;
   const url = process.env.DATABASE_URL || process.env.POSTGRES_URL;
-  if (!key || key.length < 32 || !url) return reply(503,{error:'Sin configurar'});
+  if (!key?.trim() || !url) return reply(503,{error:'Sin configurar'});
   const method=request.method;
   if (method !== 'GET' && request.headers.get('sec-fetch-site') !== 'same-origin' &&
       request.headers.get('origin') !== new URL(request.url).origin) return reply(403,{error:'Origen no permitido'});
