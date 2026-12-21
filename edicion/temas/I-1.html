@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>I-1 · Informática básica y puesto digital</title>
+  <link rel="stylesheet" href="../editorial.css">
+</head>
+<body>
+
+  <!-- ==================== PORTADA / CABECERA LIMPIA ==================== -->
+  <header class="cover-header" data-code="I-1" data-block="Bloque I · Tecnología básica" data-title="I-1 · Informática básica y puesto digital">
+    <p class="eyebrow">OpoAsturias · Cuerpo Técnico de Informática (Grupo B) · Turno libre</p>
+    <div class="title-row">
+      <span class="topic-badge">I-1</span>
+      <h1 class="doc-title">Informática básica y puesto digital</h1>
+    </div>
+    <p class="meta-strip">
+      <span>Bloque I · Tecnología básica</span>
+      <span>Principado de Asturias · Convocatoria BOPA 11/12/2026 (2026-10112)</span>
+      <span>Referencia técnica y ENS: diciembre de 2026</span>
+    </p>
+  </header>
+
+  <section class="epigrafe-box">
+    <p class="epigrafe-label">Epígrafe oficial (Anexo II · BOPA)</p>
+    <p class="epigrafe-text">Informática básica, puesto de trabajo digital y entorno Microsoft 365. Arquitectura de ordenadores: procesador, memoria, almacenamiento y componentes internos. Periféricos de impresión, visualización, digitalización y videoconferencia. Conectividad, controladores e inventario de equipos.</p>
+  </section>
+
+  <!-- Mapa visual del tema (SVG editorial limpio) -->
+  <section class="topic-map">
+    <p class="topic-map-title">Mapa visual del tema · Cómo encajan las 5 piezas del puesto digital</p>
+    <svg viewBox="0 0 680 128" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa de bloques del tema I-1">
+      <defs>
+        <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,1 L7,4 L0,7 z" fill="#4a5568"/>
+        </marker>
+      </defs>
+      <!-- Bloques -->
+      <rect x="4" y="10" width="124" height="74" rx="4" fill="#f8fafc" stroke="#0f2942" stroke-width="1.2"/>
+      <rect x="4" y="10" width="124" height="19" rx="4" fill="#0f2942"/>
+      <text x="66" y="23" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="8.2" font-weight="700" fill="#ffffff">1 · ARQUITECTURA</text>
+      <text x="66" y="42" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.6" fill="#1a202c">Von Neumann / Harvard</text>
+      <text x="66" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.6" fill="#1a202c">CPU, registros, Amdahl</text>
+      <text x="66" y="66" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.6" fill="#1a202c">Caché, RAM, placa, UEFI</text>
+
+      <line x1="128" y1="47" x2="141" y2="47" stroke="#4a5568" stroke-width="1.1" marker-end="url(#arr)"/>
+
+      <rect x="143" y="10" width="124" height="74" rx="4" fill="#f8fafc" stroke="#1e3a5f" stroke-width="1.1"/>
+      <rect x="143" y="10" width="124" height="19" rx="4" fill="#1e3a5f"/>
+      <text x="205" y="23" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="8.2" font-weight="700" fill="#ffffff">2 · ALMACENAMIENTO</text>
+      <text x="205" y="42" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.6" fill="#1a202c">HDD vs SSD (NAND, FTL)</text>
+      <text x="205" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.6" fill="#1a202c">M.2, SATA/SAS, PCIe/NVMe</text>
+      <text x="205" y="66" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.6" fill="#1a202c">MBR/GPT y niveles RAID</text>
+
+      <line x1="267" y1="47" x2="280" y2="47" stroke="#4a5568" stroke-width="1.1" marker-end="url(#arr)"/>
+
+      <rect x="282" y="10" width="124" height="74" rx="4" fill="#f8fafc" stroke="#1e3a5f" stroke-width="1.1"/>
+      <rect x="282" y="10" width="124" height="19" rx="4" fill="#1e3a5f"/>
+      <text x="344" y="23" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="8.2" font-weight="700" fill="#ffffff">3 · PERIFÉRICOS</text>
+      <text x="344" y="42" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.6" fill="#1a202c">Impresión y protocolos</text>
+      <text x="344" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.6" fill="#1a202c">Pantallas y digitalización</text>
+      <text x="344" y="66" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.6" fill="#1a202c">OCR y videoconferencia</text>
+
+      <line x1="406" y1="47" x2="419" y2="47" stroke="#4a5568" stroke-width="1.1" marker-end="url(#arr)"/>
+
+      <rect x="421" y="10" width="124" height="74" rx="4" fill="#f8fafc" stroke="#2c7a7b" stroke-width="1.1"/>
+      <rect x="421" y="10" width="124" height="19" rx="4" fill="#2c7a7b"/>
+      <text x="483" y="23" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="8.2" font-weight="700" fill="#ffffff">4 · CONEXIÓN Y CONTROL</text>
+      <text x="483" y="42" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.6" fill="#1a202c">USB, TB, HDMI, DP, S/PDIF</text>
+      <text x="483" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.6" fill="#1a202c">E/S: sondeo, IRQ, DMA</text>
+      <text x="483" y="66" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.6" fill="#1a202c">Drivers, inventario y ENS</text>
+
+      <line x1="545" y1="47" x2="558" y2="47" stroke="#4a5568" stroke-width="1.1" marker-end="url(#arr)"/>
+
+      <rect x="560" y="10" width="116" height="74" rx="4" fill="#f8fafc" stroke="#2b6cb0" stroke-width="1.1"/>
+      <rect x="560" y="10" width="116" height="19" rx="4" fill="#2b6cb0"/>
+      <text x="618" y="23" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="8.2" font-weight="700" fill="#ffffff">5 · MICROSOFT 365</text>
+      <text x="618" y="42" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.6" fill="#1a202c">OneDrive vs SharePoint</text>
+      <text x="618" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.6" fill="#1a202c">Teams, estados y copias</text>
+      <text x="618" y="66" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.6" fill="#1a202c">Word, Excel y Outlook</text>
+
+      <!-- Barra inferior transversal -->
+      <rect x="4" y="96" width="672" height="24" rx="3" fill="#edf2f7" stroke="#cbd5e1" stroke-width="0.8"/>
+      <text x="340" y="111" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.9" font-weight="600" fill="#0f2942">Transversal: Diagnóstico por capas · Cálculos de capacidad, rendimiento y latencia · Entrenamiento práctico · Chuleta final</text>
+    </svg>
+  </section>
+
+  <!-- Índice estructurado con números de página automáticos -->
+  <nav class="toc" aria-label="Índice del tema">
+    <p class="toc-title">Índice estructurado</p>
+    <ul class="toc-list">
+      <li class="toc-main"><a href="#b1">1. Arquitectura de ordenadores y componentes</a></li>
+      <li class="toc-sub"><a href="#b1-1">1.1 Puesto digital, Von Neumann, Harvard y buses</a></li>
+      <li class="toc-sub"><a href="#b1-2">1.2 CPU: UC, ALU, registros, ciclo y lógica</a></li>
+      <li class="toc-sub"><a href="#b1-3">1.3 Rendimiento, paralelismo, RISC/CISC y Amdahl</a></li>
+      <li class="toc-sub"><a href="#b1-4">1.4 Jerarquía de memoria, placa base y arranque</a></li>
+
+      <li class="toc-main"><a href="#b2">2. Almacenamiento persistente</a></li>
+      <li class="toc-sub"><a href="#b2-1">2.1 Discos duros magnéticos (HDD) y latencia</a></li>
+      <li class="toc-sub"><a href="#b2-2">2.2 Unidades de estado sólido (SSD y NAND)</a></li>
+      <li class="toc-sub"><a href="#b2-3">2.3 Formato, interfaz, protocolo y particiones</a></li>
+      <li class="toc-sub"><a href="#b2-4">2.4 Niveles RAID y tolerancia a fallos</a></li>
+
+      <li class="toc-main"><a href="#b3">3. Periféricos del puesto digital</a></li>
+      <li class="toc-sub"><a href="#b3-1">3.1 Clasificación de periféricos y teclados</a></li>
+      <li class="toc-sub"><a href="#b3-2">3.2 Impresión: tecnologías, colas y protocolos</a></li>
+      <li class="toc-sub"><a href="#b3-3">3.3 Visualización: paneles, ppi y color</a></li>
+      <li class="toc-sub"><a href="#b3-4">3.4 Digitalización, adquisición, formatos y OCR</a></li>
+      <li class="toc-sub"><a href="#b3-5">3.5 Videoconferencia: pila de protocolos y audio</a></li>
+
+      <li class="toc-main"><a href="#b4">4. Conectividad, controladores, inventario y ENS</a></li>
+      <li class="toc-sub"><a href="#b4-1">4.1 Estándares de conexión, tasas y potencia</a></li>
+      <li class="toc-sub"><a href="#b4-2">4.2 Mecanismos de E/S, drivers y firmware</a></li>
+      <li class="toc-sub"><a href="#b4-3">4.3 Inventario, ciclo de vida y medidas del ENS</a></li>
+
+      <li class="toc-main"><a href="#b5">5. Entorno Microsoft 365 en el puesto público</a></li>
+      <li class="toc-sub"><a href="#b5-1">5.1 Dónde viven los archivos: OneDrive, SharePoint y Teams</a></li>
+      <li class="toc-sub"><a href="#b5-2">5.2 Sincronización a petición y recuperación</a></li>
+      <li class="toc-sub"><a href="#b5-3">5.3 Word, Excel, PowerPoint y Outlook en oficina</a></li>
+
+      <li class="toc-main"><a href="#b6">6. Entrenamiento práctico y ejercicios</a></li>
+      <li class="toc-main"><a href="#b7">7. Soluciones paso a paso</a></li>
+      <li class="toc-main"><a href="#b8">8. Hoja de referencia rápida (chuleta)</a></li>
+    </ul>
+  </nav>
+
+  <!-- ==================== BLOQUE 1 ==================== -->
+  <h2 id="b1" class="section-heading page-break" data-toc="1. Arquitectura de ordenadores y componentes" data-running="1. Arquitectura de ordenadores">
+    <span class="sec-num">01</span>Arquitectura de ordenadores y componentes internos
+  </h2>
+
+  <h3 id="b1-1" class="sub-heading" data-anchors="tai-li-2021-p1-r1 tai-li-2016-p1-021 tai-li-2025-p1-024 tai-li-2006-0-34">
+    1.1 Puesto digital, modelos de arquitectura y buses
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Un <strong>puesto de trabajo digital</strong> reúne el ordenador, los periféricos, el sistema operativo, las aplicaciones y los servicios de red con los que un empleado público tramita un expediente. Para entender qué hace cada pieza física (<strong>hardware</strong>) y cada programa (<strong>software</strong>), imagina una mesa de despacho junto a un archivador: el <strong>almacenamiento</strong> (SSD/HDD) es el archivador que guarda carpetas aunque cierres la oficina; la <strong>memoria principal (RAM)</strong> es la superficie de la mesa donde despliegas el expediente abierto; la <strong>CPU</strong> es la persona que lee y modifica ese expediente; y el <strong>sistema operativo</strong> actúa como conserje que trae carpetas del archivador a la mesa sin que cada aplicación deba conocer el modelo exacto del disco.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Qué ocurre al abrir un documento y cuánto direcciona un bus</p>
+    <ol>
+      <li><strong>Carga del archivo:</strong> haces doble clic en un informe guardado en el SSD. El sistema operativo localiza los bloques en almacenamiento no volátil y copia el programa y los datos necesarios a la RAM (memoria de trabajo activa; si falta espacio, parte del espacio virtual permanece en disco).</li>
+      <li><strong>Ejecución y salida:</strong> la CPU trae instrucciones desde la RAM, las interpreta y transforma los datos; el subsistema gráfico compone la imagen en memoria de vídeo y la envía al monitor. Al guardar, el cambio vuelve al almacenamiento persistente (y a la nube si está sincronizado).</li>
+      <li><strong>Cálculo del límite de direcciones:</strong> supón un bus de direcciones de <code>32</code> bits en una arquitectura que direcciona por byte. Cada hilo puede valer <code>0</code> o <code>1</code>, así que existen <code>2³² = 4.294.967.680</code> direcciones distintas. Como cada dirección identifica 1 byte, la memoria direccionable máxima es <code>4.294.967.680 B / 1024³ = 4 GiB</code>. Con <code>20</code> bits sería <code>2²⁰ B = 1 MiB</code>.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>Un ordenador digital responde a un modelo de organización entre memoria, procesador, entrada/salida y buses:</p>
+    <ul>
+      <li><strong>Arquitectura de Von Neumann:</strong> instrucciones y datos comparten una <strong>única memoria principal</strong> y un mismo bus de acceso. La CPU se divide en <strong>unidad de control (UC)</strong> y <strong>unidad aritmético-lógica (ALU)</strong>, completadas por memoria, unidades de E/S y buses. Su limitación clásica es el <strong>cuello de botella de Von Neumann</strong>: no es posible captar una instrucción y leer/escribir un dato en la misma memoria simultáneamente por el mismo canal.</li>
+      <li><strong>Arquitectura Harvard:</strong> separa físicamente la memoria y los buses de instrucciones de los de datos, permitiendo leer una instrucción y acceder a un operando en paralelo (habitual en microcontroladores y DSP).</li>
+      <li><strong>Harvard modificada (equipos actuales):</strong> combina una memoria principal unificada (Von Neumann) con <strong>cachés L1 separadas</strong> para instrucciones (L1i) y datos (L1d) dentro de cada núcleo, eliminando el cuello de botella en el acceso inmediato.</li>
+    </ul>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 640 132" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arquitectura Von Neumann y buses del sistema">
+        <rect x="8" y="10" width="188" height="72" rx="3" fill="#f5f8fc" stroke="#0f2942" stroke-width="1.2"/>
+        <text x="102" y="25" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="8.5" font-weight="700" fill="#0f2942">CPU (Procesador)</text>
+        <rect x="18" y="33" width="52" height="39" rx="2" fill="#ffffff" stroke="#1e3a5f" stroke-width="0.9"/>
+        <text x="44" y="51" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.8" font-weight="600" fill="#1a202c">UC</text>
+        <text x="44" y="62" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#4a5568">Decodifica</text>
+        <rect x="76" y="33" width="52" height="39" rx="2" fill="#ffffff" stroke="#1e3a5f" stroke-width="0.9"/>
+        <text x="102" y="51" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.8" font-weight="600" fill="#1a202c">ALU</text>
+        <text x="102" y="62" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#4a5568">Calcula</text>
+        <rect x="134" y="33" width="52" height="39" rx="2" fill="#ffffff" stroke="#1e3a5f" stroke-width="0.9"/>
+        <text x="160" y="51" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.8" font-weight="600" fill="#1a202c">Registros</text>
+        <text x="160" y="62" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#4a5568">PC · IR · PSW</text>
+
+        <rect x="234" y="10" width="172" height="72" rx="3" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1.2"/>
+        <text x="320" y="27" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="8.5" font-weight="700" fill="#2c7a7b">Memoria Principal (RAM)</text>
+        <text x="320" y="45" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.6" fill="#1a202c">Instrucciones y datos (Von Neumann)</text>
+        <text x="320" y="60" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.3" fill="#4a5568">Cachés L1i / L1d separadas (Harvard mod.)</text>
+
+        <rect x="444" y="10" width="188" height="72" rx="3" fill="#fafbfd" stroke="#4a5568" stroke-width="1.1"/>
+        <text x="538" y="27" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="8.5" font-weight="700" fill="#1a202c">Subsistema de E/S</text>
+        <text x="538" y="45" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.6" fill="#1a202c">Controladores · DMA · Periféricos</text>
+        <text x="538" y="60" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.3" fill="#4a5568">SSD/HDD · Red · Pantalla · Impresión</text>
+
+        <!-- Buses -->
+        <line x1="102" y1="82" x2="102" y2="122" stroke="#0f2942" stroke-width="1.1"/>
+        <line x1="320" y1="82" x2="320" y2="122" stroke="#0f2942" stroke-width="1.1"/>
+        <line x1="538" y1="82" x2="538" y2="122" stroke="#0f2942" stroke-width="1.1"/>
+
+        <rect x="8" y="92" width="624" height="10" fill="#edf2f7" stroke="#1e3a5f" stroke-width="0.7"/>
+        <text x="320" y="99.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" font-weight="600" fill="#0f2942">BUS DE DIRECCIONES (unidireccional desde iniciador · fija espacio direccionable 2ⁿ)</text>
+
+        <rect x="8" y="104" width="624" height="10" fill="#f4fafa" stroke="#2c7a7b" stroke-width="0.7"/>
+        <text x="320" y="111.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" font-weight="600" fill="#2c7a7b">BUS DE DATOS (bidireccional · anchura en bits × transferencias/s = ancho de banda)</text>
+
+        <rect x="8" y="116" width="624" height="10" fill="#fdfaf2" stroke="#b7791f" stroke-width="0.7"/>
+        <text x="320" y="123.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" font-weight="600" fill="#8c5a11">BUS DE CONTROL (lectura/escritura, reloj, arbitraje, interrupciones IRQ, ACK)</text>
+      </svg>
+      <figcaption>Figura 1. Esquema funcional de Von Neumann y los tres buses del sistema.</figcaption>
+    </figure>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:19%">Bus del sistema</th>
+          <th style="width:39%">Qué transporta y sentido</th>
+          <th style="width:42%">Consecuencia práctica de su anchura</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Direcciones</strong></td>
+          <td>Identificador de la posición de memoria o puerto E/S seleccionado por el iniciador (unidireccional).</td>
+          <td>Con <code>n</code> líneas hay <code>2ⁿ</code> posiciones. Si la unidad direccionable es el byte, 32 bits → 4 GiB; 36 bits → 64 GiB.</td>
+        </tr>
+        <tr>
+          <td><strong>Datos</strong></td>
+          <td>Instrucciones, operandos y resultados entre CPU, memoria y E/S (bidireccional).</td>
+          <td>Un bus de 64 bits mueve 8 bytes por transferencia. El caudal depende de la anchura y de la tasa de transferencias.</td>
+        </tr>
+        <tr>
+          <td><strong>Control</strong></td>
+          <td>Órdenes de lectura/escritura, señal de reloj, confirmación (ACK), arbitraje de bus e interrupciones.</td>
+          <td>Cada línea cumple una función de coordinación; nunca se usa para calcular memoria direccionable.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas de tribunal</p>
+    <ul>
+      <li><strong>No confundas bus de datos con bus de direcciones:</strong> un procesador de «64 bits» (ancho de registro/bus de datos) no implementa necesariamente 64 líneas físicas de dirección (las CPU x86-64 actuales suelen implementar 48–52 bits físicos).</li>
+      <li><strong>Von Neumann vs Harvard hoy:</strong> si preguntan qué arquitectura emplea una memoria única con cuello de botella, es <em>Von Neumann</em>; si mencionan cachés L1 separadas de instrucciones y datos sobre RAM común, es <em>Harvard modificada</em>.</li>
+    </ul>
+  </div>
+
+  <!-- 1.2 -->
+  <h3 id="b1-2" class="sub-heading" data-anchors="repaso1-I-1-0-0 tai-2025-libre-extraordinario-21 tai-li-2025-ext-p1-021 tai-pi-2024-p1-038 tai-li-2015-p1-021 tai-li-2018-p1-019 tai-li-2006-0-35 tai-li-2008-0-21 tai-li-2023-p1-024 tai-li-2015-p1-022 tai-pi-2018-p1-013 tai-li-2019-p1-021 tai-pi-2019-p1-012">
+    1.2 La CPU por dentro: UC, ALU, registros, ciclo de instrucción y lógica
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Imagina a un cocinero siguiendo una receta paso a paso. El dedo que señala qué línea toca leer a continuación es el <strong>contador de programa (PC)</strong>; la frase concreta que está leyendo ahora mismo en su cabeza es el <strong>registro de instrucción (IR)</strong>; su cerebro interpretando la orden y moviendo utensilios es la <strong>unidad de control (UC)</strong>; sus manos cortando y pesando ingredientes son la <strong>ALU</strong>; y los cuencos pequeños sobre la tabla donde deja lo que usa al segundo son los <strong>registros</strong>.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Acarreo (C) frente a desbordamiento (V) en 8 bits</p>
+    <p>La ALU opera sobre bits y actualiza banderas de estado (<em>flags</em>) sin saber por sí sola si el programa interpreta esos bits como enteros sin signo o con signo (complemento a dos, rango −128 a +127):</p>
+    <ol>
+      <li><strong>Caso A:</strong> <code>11111111 + 00000001 = (1) 00000000</code>.
+        <br>• <em>Sin signo:</em> <code>255 + 1 = 256</code>, que no cabe en 8 bits → se activa el <strong>acarreo (C = 1)</strong> y hay error sin signo.
+        <br>• <em>Con signo (C2):</em> <code>−1 + 1 = 0</code>, resultado exacto → el <strong>desbordamiento de signo (V = 0)</strong> no se activa (sumar operandos de distinto signo nunca desborda).</li>
+      <li><strong>Caso B:</strong> <code>01111111 + 00000001 = (0) 10000000</code>.
+        <br>• <em>Sin signo:</em> <code>127 + 1 = 128</code>, cabe perfectamente → <strong>C = 0</strong>.
+        <br>• <em>Con signo (C2):</em> <code>+127 + 1</code> da <code>10000000</code> (<code>−128</code>), cambia el signo al sumar dos positivos → se activa <strong>V = 1</strong> sin que exista acarreo de salida.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>La <strong>CPU</strong> (procesador de propósito general) ejecuta el <strong>ciclo de instrucción</strong> en cuatro etapas fundamentales: <strong>1) Captación (<em>fetch</em>)</strong> → <strong>2) Decodificación (<em>decode</em>)</strong> → <strong>3) Ejecución (<em>execute</em>)</strong> → <strong>4) Escritura de resultado (<em>write-back</em>)</strong>.</p>
+    <ul>
+      <li><strong>Unidad de control (UC):</strong> decodifica la instrucción alojada en el IR y genera las señales de control que activan buses, memoria, registros y ALU.</li>
+      <li><strong>Registros esenciales:</strong>
+        <strong>PC</strong> (<em>Program Counter</em>) guarda la <em>dirección</em> de la siguiente instrucción que se va a buscar (se incrementa tras el <em>fetch</em> o cambia al ejecutar un salto);
+        <strong>IR</strong> (<em>Instruction Register</em>) retiene el <em>código binario de la instrucción actual</em> que se decodifica;
+        <strong>MAR</strong> (<em>Memory Address Register</em>) almacena la dirección de memoria del acceso en curso;
+        <strong>MDR / MBR</strong> (<em>Memory Data/Buffer Register</em>) recibe o envía el dato/instrucción leído o escrito;
+        <strong>Acumulador / registros de propósito general</strong> guardan operandos y resultados inmediatos;
+        <strong>PSW / registro de estado</strong> reúne indicadores (<em>flags</em>: cero Z, signo S, acarreo C, desbordamiento V, interrupciones).</li>
+      <li><strong>Instrucciones de control de flujo vs ALU:</strong> los <strong>saltos</strong> condicionales, incondicionales y llamadas/retornos de subrutina (<code>CALL/RET</code>) modifican directamente el PC. En cambio, los <strong>desplazamientos (<em>shift</em>)</strong> y rotaciones mueven bits dentro de un registro y pertenecen a las instrucciones aritmético-lógicas, <em>no</em> de salto.</li>
+      <li><strong>Unidad aritmético-lógica (ALU) y operaciones lógicas:</strong> realiza sumas, restas, comparaciones y operaciones lógicas bit a bit sobre operandos de entrada (procedentes de registros o memoria). Conviene dominar las puertas lógicas básicas que implementa su circuitería:
+        <code>AND</code> vale 1 solo si todas las entradas son 1;
+        <code>OR</code> vale 1 si alguna entrada es 1;
+        <code>NAND = NOT(a AND b)</code> solo vale 0 si todas las entradas son 1;
+        <code>NOR = NOT(a OR b)</code> solo vale 1 si todas las entradas son 0;
+        <code>XOR</code> (o exclusiva) vale 1 si las entradas son <em>distintas</em>;
+        <code>XNOR</code> (equivalencia) vale 1 si las entradas son <em>iguales</em>.</li>
+    </ul>
+
+    <table>
+      <thead>
+        <tr>
+          <th class="num">a</th><th class="num">b</th><th class="num">AND</th><th class="num">OR</th><th class="num">NAND</th><th class="num">NOR</th><th class="num">XOR</th><th class="num">XNOR</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">1</td></tr>
+        <tr><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">0</td></tr>
+        <tr><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">0</td></tr>
+        <tr><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">1</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas de tribunal</p>
+    <ul>
+      <li><strong>PC frente a IR (clásico de TAI):</strong> el <strong>PC</strong> guarda la <em>dirección</em> de la siguiente instrucción; el <strong>IR</strong> guarda la <em>instrucción actual</em> ya leída de memoria. Nunca los intercambies.</li>
+      <li><strong>Desplazamiento (<em>shift</em>) no es salto:</strong> solo saltos y <code>CALL/RET</code> son instrucciones de transferencia de control que alteran el PC.</li>
+      <li><strong>Atajo mental de puertas:</strong> <code>NAND</code> solo da 0 con todo unos; <code>NOR</code> solo da 1 con todo ceros; <code>XOR</code> detecta diferencia y <code>XNOR</code> igualdad.</li>
+    </ul>
+  </div>
+
+  <!-- 1.3 -->
+  <h3 id="b1-3" class="sub-heading" data-anchors="repaso1-I-1-0-3 tai-li-2016-p1-024 tai-li-2024-p1-019 tai-2019-libre-25 tai-li-2023-p1-025 tai-li-2021-p1-025 tai-pi-2023-p1-011 tai-li-2018-p1-021">
+    1.3 Rendimiento, paralelismo, RISC/CISC, GPU y ley de Amdahl
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Para lavar cuatro coladas, una lavandería puede hacerlo en serie (lavar, secar y doblar una entera antes de empezar la siguiente) o en <strong>cadena de montaje (segmentación / <em>pipeline</em>)</strong>: mientras se seca la primera, ya se lava la segunda. No reduce lo que tarda una colada aislada, pero multiplica cuántas terminan por hora. Ahora bien, si planchar una camisa siempre tarda 20 minutos y no se puede paralelizar, por muchas lavadoras que compres el proceso total jamás bajará de esos 20 minutos: esa es la esencia de la <strong>ley de Amdahl</strong>.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Ley de Amdahl aplicada a un lote de oficina</p>
+    <p>Una oficina tarda <code>100 s</code> en tramitar un lote de documentos: <code>20 s</code> corresponden al arrastre mecánico del escáner (fase secuencial fija) y <code>80 s</code> al tratamiento digital de imágenes (fase mejorable). Si cuadruplicamos la velocidad del tratamiento (<code>k = 4</code>):</p>
+    <ol>
+      <li><strong>Identifica la fracción mejorable:</strong> <code>p = 80 / 100 = 0,80</code>; la parte fija es <code>1 − p = 0,20</code>.</li>
+      <li><strong>Calcula el tiempo nuevo:</strong> la captura sigue en <code>20 s</code>; el tratamiento pasa a <code>80 / 4 = 20 s</code>; total <code>40 s</code> (reducción del 60 %).</li>
+      <li><strong>Calcula la aceleración global (<em>speedup</em>):</strong> <code>S = T_inicial / T_nuevo = 100 / 40 = 2,5×</code>. Con la fórmula: <code>1 / (0,20 + 0,80 / 4) = 1 / 0,40 = 2,5×</code>.</li>
+      <li><strong>Calcula el límite teórico (<code>k → ∞</code>):</strong> aunque el tratamiento tardara 0 s, quedarían los <code>20 s</code> de captura → <code>S_máx = 1 / (1 − 0,80) = 5×</code>.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <div class="formula">Aceleración global (Ley de Amdahl):  S = 1 / [ (1 − p) + p / k ]   ·   Límite (k → ∞):  S_máx = 1 / (1 − p)</div>
+    <ul>
+      <li><strong>Segmentación (<em>pipelining</em>) y riesgos:</strong> solapa etapas de instrucciones distintas para elevar la productividad (instrucciones/s). Sufre <em>riesgos estructurales</em> (conflicto por un recurso), <em>de datos</em> (espera de un resultado previo) y <em>de control</em> (una predicción de salto fallida obliga a vaciar trabajo especulativo). Un procesador <strong>superescalar</strong> despacha varias instrucciones por ciclo en múltiples unidades funcionales.</li>
+      <li><strong>Núcleos físicos, SMT y GPU:</strong> cada <strong>núcleo</strong> posee recursos propios de ejecución, registros y control (en un mismo silicio o repartidos en <em>chiplets</em> dentro del encapsulado), compartiendo RAM y habitualmente caché L3. El <strong>multihilo simultáneo (SMT / Hyper-Threading)</strong> expone varios hilos lógicos sobre un mismo núcleo compartiendo parte de sus unidades: 4 núcleos / 8 hilos no equivalen a 8 núcleos físicos completos. La <strong>GPU</strong> integra miles de unidades paralelas más sencillas optimizadas para aplicar la misma operación a grandes volúmenes de datos (gráficos, vídeo, cálculo vectorial e IA).</li>
+      <li><strong>Métricas de rendimiento:</strong> la <strong>frecuencia (GHz)</strong> mide solo ciclos/s y nunca basta por sí sola para comparar arquitecturas distintas, porque el rendimiento real depende también de las <strong>IPC</strong> (instrucciones por ciclo) y las esperas de memoria. <strong>MIPS</strong> mide millones de instrucciones/s; <strong>FLOPS</strong> (<em>Floating-Point Operations Per Second</em>) mide operaciones en coma flotante/s y es la referencia en supercomputación (TOP500 en petaFLOPS y exaFLOPS).</li>
+    </ul>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:20%">Taxonomía / ISA</th>
+          <th style="width:28%">Categoría</th>
+          <th style="width:52%">Rasgo técnico y ejemplo real</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Flynn (1966)</strong></td>
+          <td><strong>SISD</strong> (1 I, 1 D)</td>
+          <td>Monoprocesador secuencial clásico (un flujo de instrucciones sobre un flujo de datos).</td>
+        </tr>
+        <tr>
+          <td><strong>Flynn (1966)</strong></td>
+          <td><strong>SIMD</strong> (1 I, N D)</td>
+          <td>Una misma operación simultánea sobre muchos datos: procesadores vectoriales, extensiones AVX y <strong>GPU</strong>.</td>
+        </tr>
+        <tr>
+          <td><strong>Flynn (1966)</strong></td>
+          <td><strong>MISD</strong> (N I, 1 D)</td>
+          <td>Apenas usada en la práctica (sistemas muy específicos tolerantes a fallos por redundancia).</td>
+        </tr>
+        <tr>
+          <td><strong>Flynn (1966)</strong></td>
+          <td><strong>MIMD</strong> (N I, N D)</td>
+          <td>Múltiples núcleos/procesadores independientes sobre datos propios: PC multinúcleo, servidores y clústeres.</td>
+        </tr>
+        <tr>
+          <td><strong>Repertorio (ISA)</strong></td>
+          <td><strong>CISC</strong> (<em>Complex</em>)</td>
+          <td>Muchas instrucciones complejas de longitud variable y ricos modos de direccionamiento; unidad de control históricamente <strong>microprogramada (microcódigo)</strong>. Ej.: <strong>x86 / x86-64</strong>.</td>
+        </tr>
+        <tr>
+          <td><strong>Repertorio (ISA)</strong></td>
+          <td><strong>RISC</strong> (<em>Reduced</em>)</td>
+          <td>Pocas instrucciones simples de longitud fija, arquitectura <em>load/store</em> (solo carga/almacena accede a RAM), muchos registros y control cableado. Ej.: <strong>ARM</strong> (licencia diseños, no fabrica chips; domina móviles, IoT y portátiles Apple M) y <strong>RISC-V</strong>.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas de tribunal</p>
+    <ul>
+      <li><strong>RISC no implica «siempre más rápido»:</strong> CISC y RISC describen el repertorio visible para el programador; las CPU x86 modernas traducen internamente instrucciones complejas a microoperaciones simples tipo RISC.</li>
+      <li><strong>Ley de Amdahl con núcleos:</strong> sustituir <code>k</code> por el número de núcleos solo es válido con paralelización ideal y sin sobrecostes de sincronización ni contención de memoria.</li>
+      <li><strong>Microcódigo = CISC:</strong> si una pregunta de test asocia unidad de control microprogramada a un repertorio, apunta a CISC.</li>
+    </ul>
+  </div>
+
+  <!-- 1.4 -->
+  <h3 id="b1-4" class="sub-heading" data-anchors="repaso1-I-1-0-1 repaso1-I-1-0-4 tai-pi-2019-p1-010 tai-li-2025-p1-023 tai-pi-2015-p1-013 tai-pi-2015-p1-016 tai-pi-2010-test-1-5 tai-pi-2021-p1-011 tai-li-2016-p1-022 tai-li-2018-p1-020 tai-li-2018-p1-r1 tai-li-2019-p1-024 tai-li-2007-0-31 tai-li-2016-p1-025">
+    1.4 Jerarquía de memoria, placa base y arranque
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Si una CPU pudiera tener toda la memoria ultrarrápida y enorme a la vez, no habría niveles; pero la memoria más rápida es carísima y consume mucho silicio. Por eso el ordenador organiza una <strong>pirámide de memoria</strong> apoyada en dos hábitos reales de los programas: la <strong>localidad temporal</strong> (si acabas de usar un dato, probablemente lo volverás a necesitar pronto) y la <strong>localidad espacial</strong> (si lees una celda de un vector, probablemente leerás enseguida las contiguas). Acercar copias pequeñas de los datos activos a la CPU permite que el equipo se comporte casi como si toda la memoria fuera igual de veloz.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Capacidad por palabras y tiempo medio de acceso (AMAT)</p>
+    <ol>
+      <li><strong>Capacidad de una memoria por palabras:</strong> una memoria tiene <code>2.048</code> palabras de <code>16</code> bits cada una. ¿Cuántos kibibytes ocupa?
+        <br>Paso 1: cada palabra ocupa <code>16 bits / 8 = 2 bytes</code>.
+        <br>Paso 2: <code>2.048 palabras × 2 bytes = 4.096 bytes</code> (<code>32.768 bits</code>).
+        <br>Paso 3: <code>4.096 / 1.024 = 4 KiB</code> (en enunciados clásicos TAI suele expresarse como <code>4 KB</code> binarios).</li>
+      <li><strong>Tiempo medio de acceso a memoria (AMAT):</strong> consultar la caché cuesta <code>1 ns</code> y cada fallo de caché añade una penalización de <code>80 ns</code> al ir a RAM.
+        <br>• Con una tasa de aciertos del <strong>95 %</strong> (tasa de fallos <code>0,05</code>): <code>AMAT = 1 + 0,05 × 80 = 5,0 ns</code>.
+        <br>• Subiendo los aciertos al <strong>99 %</strong> (fallos <code>0,01</code>): <code>AMAT = 1 + 0,01 × 80 = 1,8 ns</code>. La penalización se multiplica solo por la probabilidad de fallo.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>Cuanto más cerca de la CPU está un nivel, menor es su latencia, mayor su coste por bit y menor su capacidad: <strong>Registros → Caché (L1, L2, L3) → RAM principal (DRAM) → Almacenamiento secundario (SSD, HDD) → Cintas</strong>.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:17%">Nivel / tipo</th>
+          <th style="width:24%">Tecnología física</th>
+          <th style="width:14%">Volatilidad</th>
+          <th style="width:45%">Función, características y matices de examen</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Registros</strong></td>
+          <td>Biestables internos en CPU</td>
+          <td>Volátil</td>
+          <td>Acceso en ~1 ciclo; almacenan operandos inmediatos, PC, IR y flags.</td>
+        </tr>
+        <tr>
+          <td><strong>Caché (L1–L3)</strong></td>
+          <td><strong>SRAM</strong> (biestables)</td>
+          <td>Volátil</td>
+          <td>No requiere refresco periódico; más rápida y cara que DRAM. L1 (decenas de KiB por núcleo, dividida en L1i/L1d), L2 (por núcleo), L3 (compartida, decenas de MiB; L4 eDRAM rara).</td>
+        </tr>
+        <tr>
+          <td><strong>Memoria principal</strong></td>
+          <td><strong>DRAM</strong> (condensadores: DDR4/DDR5, SDRAM síncrona)</td>
+          <td>Volátil</td>
+          <td>Requiere <strong>refresco periódico</strong> porque los condensadores se descargan. Aloja procesos y páginas activas. Variantes históricas DRAM: FPM (asíncrona años 90), RDRAM y XDR (Rambus).</td>
+        </tr>
+        <tr>
+          <td><strong>ROM / Flash</strong></td>
+          <td>Máscara, PROM, EPROM, EEPROM, Flash</td>
+          <td>No volátil</td>
+          <td><strong>ROM máscara</strong> (fábrica), <strong>PROM</strong> (1 grabación), <strong>EPROM</strong> (borrado luz UV), <strong>EEPROM</strong> (borrado eléctrico byte a byte), <strong>Flash</strong> (evolución EEPROM que borra por bloques).</td>
+        </tr>
+        <tr>
+          <td><strong>NVRAM / CMOS</strong></td>
+          <td>SRAM con pila / variables flash UEFI</td>
+          <td>No volátil (con pila o flash)</td>
+          <td>Conserva configuración del <em>setup</em> de BIOS y el reloj de tiempo real (RTC); si se agota la pila CMOS se pierden ajustes en BIOS clásicas.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <ul>
+      <li><strong>Módulos, canales y fiabilidad:</strong> en un antiguo módulo <strong>SIMM</strong> los contactos opuestos están unidos eléctricamente; en un <strong>DIMM</strong> (equipos actuales) son independientes. Varios <strong>canales de memoria</strong> aumentan el ancho de banda, mientras que aumentar capacidad evita la paginación excesiva en disco (un equipo con CPU al 20 % y RAM saturada paginando mejora ampliando RAM o cerrando residentes, no cambiando la CPU). La memoria <strong>ECC</strong> añade bits de paridad/código (<strong>SECDED</strong> corrige 1 bit y detecta 2 bits por palabra) y requiere soporte conjunto de CPU, placa y módulos.</li>
+      <li><strong>Políticas de caché (Grupo B):</strong> en escritura, <em>write-through</em> actualiza caché y RAM a la vez (más simple, más tráfico); <em>write-back</em> escribe en RAM solo al expulsar la línea modificada (<em>dirty bit</em>). En correspondencia de líneas: directa, completamente asociativa o <strong>asociativa por conjuntos</strong> (la habitual).</li>
+      <li><strong>Placa base y componentes internos:</strong> integra el <strong>zócalo</strong> de CPU (cuenta encaje físico, generación, entrega de potencia VRM y firmware), el <strong>chipset</strong> (conectividad E/S), ranuras <strong>DIMM</strong> y <strong>PCIe</strong> (una ranura física x16 puede cablear menos carriles eléctricos), la <strong>fuente de alimentación</strong> (CA → CC) y la <strong>refrigeración</strong> (ante exceso térmico la CPU reduce frecuencia: <em>thermal throttling</em>). Factores de forma de referencia: <strong>ATX</strong> (305 × 244 mm; 12 × 9,6"), <strong>microATX</strong> (244 × 244 mm; 9,6 × 9,6", Intel 1997, compatible con cajas/fuentes ATX pero menos ranuras) y <strong>Mini-ITX</strong> (170 × 170 mm; 6,7 × 6,7").</li>
+      <li><strong>Arranque, BIOS/UEFI, Secure Boot y TPM:</strong> la <strong>BIOS</strong> clásica inicializa hardware y cede control al cargador (MBR); <strong>UEFI</strong> carga aplicaciones desde la partición de sistema EFI (ESP) y admite GPT. <strong>Secure Boot</strong> verifica firmas digitales de los componentes de arranque frente a claves autorizadas y revocaciones. El <strong>TPM</strong> (<em>Trusted Platform Module</em>) protege claves criptográficas y registra mediciones del arranque para condicionar el descifrado de volumen. <em>Verificar firma (Secure Boot), medir integridad (TPM) y cifrar el disco son funciones distintas.</em></li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas de tribunal</p>
+    <ul>
+      <li><strong>La «S» de SRAM vs SDRAM:</strong> en <strong>SRAM</strong> significa <em>Static</em> (biestables, sin refresco, caché); en <strong>SDRAM</strong> significa <em>Synchronous</em> (DRAM sincronizada con el reloj del sistema).</li>
+      <li><strong>BIOS (programa) vs CMOS (ajustes):</strong> el firmware reside en flash/ROM; los ajustes clásicos (fecha, orden de arranque) iban en RAM CMOS alimentada por pila (hoy UEFI guarda parte como variables NVRAM en flash).</li>
+      <li><strong>Descartar en tests de RAM:</strong> FPM, RDRAM y XDR son variantes de <em>DRAM</em> (volátiles con refresco); solo <em>NVRAM</em> conserva datos sin corriente.</li>
+    </ul>
+  </div>
+
+  <!-- ==================== BLOQUE 2 ==================== -->
+  <h2 id="b2" class="section-heading" data-toc="2. Almacenamiento persistente" data-running="2. Almacenamiento persistente">
+    <span class="sec-num">02</span>Almacenamiento persistente
+  </h2>
+
+  <h3 id="b2-1" class="sub-heading" data-anchors="tai-li-2018-p1-023 tai-li-2025-ext-p1-023 tai-li-2008-0-23">
+    2.1 Discos duros magnéticos (HDD) y cálculo de latencia
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Un disco duro magnético (<strong>HDD</strong>) funciona de forma parecida a un tocadiscos con varios vinilos apilados que giran sin parar. Para leer un dato pequeño, primero hay que mover el brazo hasta el surco correcto (<strong>búsqueda</strong>) y después esperar a que el trozo de vinilo deseado pase exactamente bajo la aguja (<strong>latencia rotacional</strong>). Si lees una película entera continua, el giro ayuda; pero si abres cientos de archivos pequeños dispersos (como al arrancar Windows), el brazo se pasa el tiempo saltando y esperando.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Latencia rotacional media a 7.200 rpm</p>
+    <ol>
+      <li><strong>Pasa revoluciones por minuto a revoluciones por segundo:</strong> <code>7.200 rpm / 60 s = 120 vueltas/s</code>.</li>
+      <li><strong>Calcula el tiempo de una vuelta completa:</strong> <code>1.000 ms / 120 = 8,33 ms</code> (fórmula directa: <code>60.000 / rpm</code>).</li>
+      <li><strong>Calcula la espera media (media vuelta):</strong> en un acceso aleatorio, el sector buscado estará en promedio a media vuelta → <code>8,33 / 2 = 4,17 ms</code> (<code>30.000 / 7.200</code>).</li>
+      <li><strong>Suma el resto del acceso:</strong> el tiempo total de acceso es <code>t_búsqueda (seek) + t_latencia_rotacional</code>; a continuación se suma el <code>t_transferencia</code> de los bytes leídos.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <ul>
+      <li><strong>Geometría física y lógica:</strong> un HDD consta de uno o más <strong>platos</strong>; cada plato tiene dos <strong>caras</strong>; cada cara se divide en circunferencias concéntricas llamadas <strong>pistas</strong>; y cada pista en <strong>sectores</strong> (unidad mínima de lectura/escritura del disco: 512 B clásicos o 4.096 B en <em>Advanced Format</em>). El conjunto de pistas situadas en el mismo radio en todas las caras forma un <strong>cilindro</strong>. El sistema de archivos agrupa varios sectores contiguos en un <strong>clúster</strong> (unidad de asignación).</li>
+      <li><strong>LBA, 512e y 4Kn:</strong> el controlador oculta la geometría física exponiendo direcciones lógicas lineales (<strong>LBA</strong>, <em>Logical Block Addressing</em>). Un disco <strong>512e</strong> emula sectores lógicos de 512 B sobre sectores físicos de 4.096 B (si una partición está desalineada sufre penalización de lectura-modificación-escritura); en <strong>4Kn</strong> ambos son nativamente de 4.096 B.</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas de tribunal</p>
+    <ul>
+      <li><strong>Cara ≠ sector ≠ clúster:</strong> un lado del plato es una <em>cara</em> (no un sector). El <em>sector</em> es la unidad mínima física del disco; el <em>clúster</em> es la unidad mínima lógica que asigna el sistema de archivos.</li>
+      <li><strong>Orden de fases:</strong> <em>seek</em> (posicionar cabezal en pista/cilindro) + <em>latencia rotacional</em> (esperar el sector) = <em>tiempo de acceso</em>; después ocurre la <em>transferencia</em>.</li>
+    </ul>
+  </div>
+
+  <!-- 2.2 -->
+  <h3 id="b2-2" class="sub-heading" data-anchors="I-1-0 tai-2019-libre-28 repaso1-I-1-0-2 tai-li-2025-p1-025 tai-li-2021-p1-028 tai-li-2016-p1-031 tai-pi-2018-p1-012 tai-li-2015-p1-031 tai-pi-2015-p1-019">
+    2.2 Unidades de estado sólido (SSD) y memoria flash NAND
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Una unidad <strong>SSD</strong> (<em>Solid State Drive</em>) elimina por completo los platos giratorios y brazos mecánicos: guarda los datos en chips de memoria <strong>flash NAND</strong> no volátil. Por eso no pierde el contenido al apagar, resiste golpes, es silenciosa y ofrece latencias drásticamente menores que un HDD tanto en lectura/escritura como, sobre todo, en accesos aleatorios pequeños. Su contrapartida histórica frente al HDD es un mayor coste por gigabyte y el desgaste finito de las celdas por ciclos de escritura.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Convertir IOPS a caudal en MiB/s</p>
+    <p>Una ficha técnica indica que un SSD alcanza <code>10.000 IOPS</code> (operaciones de entrada/salida por segundo) con bloques aleatorios de <code>4 KiB</code>. ¿A qué caudal equivale?</p>
+    <ol>
+      <li><strong>Multiplica operaciones por tamaño de bloque:</strong> <code>10.000 op/s × 4 KiB/op = 40.000 KiB/s</code>.</li>
+      <li><strong>Convierte KiB a MiB (divide por 1.024):</strong> <code>40.000 / 1.024 = 39,06 MiB/s</code> (en decimal: <code>10.000 × 4.096 B = 40,96 MB/s</code>).</li>
+      <li><strong>Interpretación:</strong> sin conocer el tamaño de bloque no es posible comparar IOPS con MB/s; un disco puede anunciar 3.000 MB/s secuenciales y rendir ~40 MiB/s en lectura aleatoria de 4 KiB.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <ul>
+      <li><strong>Páginas, bloques y FTL:</strong> en flash NAND se lee y programa por <strong>páginas</strong> (p. ej. 4–16 KiB), pero solo se puede borrar por <strong>bloques</strong> completos (decenas o cientos de páginas). Por ello el controlador del SSD mantiene una capa de traducción lógica-física (<strong>FTL</strong>, <em>Flash Translation Layer</em>): al modificar un archivo, escribe en páginas nuevas libres y marca las antiguas como inválidas.</li>
+      <li><strong>Mantenimiento interno:</strong> la <strong>recolección de basura (<em>garbage collection</em>)</strong> reubica páginas válidas para borrar bloques enteros; el <strong>reparto de desgaste (<em>wear leveling</em>)</strong> distribuye escrituras para no agotar siempre las mismas celdas; y el comando <strong>TRIM</strong> (SATA) / <strong>Deallocate</strong> (NVMe) avisa al SSD desde el sistema operativo de qué bloques lógicos ya no contienen datos válidos para mantener el rendimiento.</li>
+      <li><strong>Densidad de celdas y durabilidad:</strong> <strong>3D NAND</strong> apila celdas verticalmente para multiplicar capacidad. <strong>TBW</strong> (<em>Terabytes Written</em>) estima el volumen total de escrituras garantizado durante la vida útil.</li>
+    </ul>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:16%">Tipo de celda</th>
+          <th style="width:20%">Bits / estados</th>
+          <th style="width:64%">Comportamiento y uso habitual</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>SLC</strong></td><td>1 bit · 2 estados</td><td>Mayor margen eléctrico entre niveles; mayor resistencia a ciclos y velocidad; coste alto (cachés internas y uso crítico).</td></tr>
+        <tr><td><strong>MLC</strong></td><td>2 bits · 4 estados</td><td>En sentido estricto multinivel; en catálogo comercial designa 2 bits/celda. Equilibrio coste/resistencia.</td></tr>
+        <tr><td><strong>TLC</strong></td><td>3 bits · 8 estados</td><td>Estándar predominante en puestos y servidores; depende mucho de caché SLC dinámica y sobreaprovisionamiento.</td></tr>
+        <tr><td><strong>QLC</strong></td><td>4 bits · 16 estados</td><td>Máxima densidad y menor coste por GB, menor resistencia y escritura sostenida más lenta; orientado a lectura intensiva.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas de tribunal</p>
+    <ul>
+      <li><strong>TRIM no equivale a borrado seguro certificable:</strong> TRIM es una pista de rendimiento para el controlador; para retirar un equipo con datos sensibles (ENS <code>mp.si.5</code> / <code>mp.eq.4</code>) se requiere borrado criptográfico o comando <em>Sanitize / Secure Erase</em> verificado.</li>
+      <li><strong>HDD sigue vigente en CPDs:</strong> pese a la superioridad en latencia del SSD, los HDD conservan ventaja de coste por terabyte para grandes volúmenes de archivo frío o copias masivas.</li>
+    </ul>
+  </div>
+
+  <!-- 2.3 -->
+  <h3 id="b2-3" class="sub-heading" data-anchors="repaso1-I-1-2-3 repaso1-I-1-2-4 tai-li-2024-p1-021 tai-li-2019-p1-027 tai-li-2023-p1-027 tai-li-2016-p1-028 tai-pi-2021-p1-r4">
+    2.3 Formato físico, interfaz, protocolo y tablas de particiones
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Una de las confusiones más frecuentes al ampliar un portátil es comprar un SSD «M.2» que encaja físicamente en la placa y, sin embargo, el equipo no lo detecta. El motivo es que se mezclan tres capas independientes: <strong>cómo encaja</strong> (el enchufe físico), <strong>por qué carretera viajan los datos</strong> (el bus eléctrico) y <strong>qué idioma hablan</strong> (el protocolo de órdenes). Igual que un mismo sobre postal puede viajar por carretera o avión y llevar una carta en español o en inglés, una tarjeta M.2 puede hablar SATA o NVMe sobre PCIe.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Validar una ampliación M.2 antes de comprar</p>
+    <ol>
+      <li><strong>Comprueba el formato físico:</strong> una tarjeta <code>M.2 2280</code> mide <code>22 mm</code> de ancho y <code>80 mm</code> de largo; comprueba si el tornillo separador de la placa admite 80 mm (o solo 2242/2230) y la llave del conector (B, M o B+M).</li>
+      <li><strong>Comprueba el enlace eléctrico y protocolo:</strong> si la ranura del portátil solo cablea carriles <strong>PCIe</strong> (NVMe), un SSD M.2 que use enlace <strong>SATA</strong> no funcionará aunque encaje mecánicamente.</li>
+      <li><strong>Comprueba arranque y disipación:</strong> si va a alojar el sistema operativo, verifica soporte de arranque NVMe en UEFI y espacio para disipador térmico.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%">Capa</th>
+          <th style="width:32%">Ejemplos habituales</th>
+          <th style="width:50%">Definición precisa y compatibilidad</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Formato físico</strong></td>
+          <td><code>2,5"</code>, <code>3,5"</code>, <code>M.2</code> (2280…), <code>U.2</code>, tarjeta <code>PCIe AIC</code></td>
+          <td>Dimensiones mecánicas y conector físico. Por sí solo no indica si la unidad es SATA o NVMe.</td>
+        </tr>
+        <tr>
+          <td><strong>Interfaz / bus</strong></td>
+          <td><strong>SATA</strong> (serie, hasta 6 Gbit/s en SATA III), <strong>SAS</strong> (serie), <strong>PCIe</strong> (carriles), heredados <strong>PATA/IDE</strong> y <strong>SCSI</strong> paralelo</td>
+          <td><strong>SATA</strong> (<em>Serial ATA</em>, cable fino de 7 hilos) sustituyó al bus paralelo <strong>PATA/IDE</strong>. <strong>SAS</strong> (<em>Serial Attached SCSI</em>, 3/6/12/22,5 Gbit/s en SAS-4, doble puerto redundante) sustituyó al <strong>SCSI clásico paralelo</strong> (SCSI-1/2/Ultra320). <em>Las controladoras SAS aceptan discos SATA, pero una controladora SATA no acepta discos SAS.</em> <strong>PCIe</strong> conecta dispositivos por carriles (x1, x4, x16).</td>
+        </tr>
+        <tr>
+          <td><strong>Protocolo</strong></td>
+          <td><strong>AHCI</strong> (SATA) · <strong>NVMe</strong> (sobre PCIe) · juego de órdenes <strong>SCSI</strong> (SAS)</td>
+          <td><strong>AHCI</strong> se diseñó para discos giratorios (1 cola de 32 comandos). <strong>NVMe</strong> (<em>Non-Volatile Memory Express</em>) se optimizó para flash sobre PCIe con hasta 64K colas paralelas y baja latencia.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p><strong>Tablas de particiones y sistemas de archivos (enlace con I-3):</strong> <strong>MBR</strong> usa direccionamiento de 32 bits (límite <strong>2 TiB</strong> con sectores de 512 B) y 4 entradas primarias; <strong>GPT</strong> (asociada a UEFI) supera 2 TiB, incluye identificadores únicos (GUID), comprobación CRC y copia de respaldo de la tabla al final del disco. Sobre cada partición se crea el sistema de archivos: <strong>FAT32</strong> (límite de fichero 4 GiB − 1 byte), <strong>exFAT</strong> (medios extraíbles sin ese límite), <strong>NTFS</strong> y <strong>ext4</strong> (con diario/<em>journaling</em>; permisos y montaje se desarrollan en I-3).</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas de tribunal</p>
+    <ul>
+      <li><strong>Regla de la «S» inicial:</strong> <strong>S</strong>ATA y <strong>S</strong>AS son buses <em>serie</em>; PATA/IDE y SCSI clásico son <em>paralelos</em>. DLT (<em>Digital Linear Tape</em>) es tecnología de cinta, no un bus de disco; DVI es vídeo, no almacenamiento.</li>
+      <li><strong>Compatibilidad asimétrica SAS/SATA:</strong> controladora SAS + disco SATA = funciona; controladora SATA + disco SAS = incompatible.</li>
+      <li><strong>SSD vs NVMe:</strong> <em>SSD</em> describe la tecnología (estado sólido), <em>M.2</em> el formato, <em>PCIe</em> el bus y <em>NVMe</em> el protocolo. Un SSD puede ser SATA (2,5" o M.2) o NVMe (M.2/U.2/PCIe).</li>
+    </ul>
+  </div>
+
+  <!-- 2.4 -->
+  <h3 id="b2-4" class="sub-heading">
+    2.4 Niveles RAID y tolerancia a fallos
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Un único disco puede averiarse en cualquier momento. <strong>RAID</strong> (<em>Redundant Array of Independent Disks</em>) combina varios discos para que el sistema los vea como una sola unidad más rápida, más tolerante a fallos físicos o ambas cosas. Es como repartir fotocopias de un archivo en varias estanterías: si se cae una estantería sigues trabajando, <em>pero</em> si alguien borra por error un documento, ese borrado se replica al instante en las copias del espejo.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · 4 discos iguales de 4 TB</p>
+    <p>Con <code>N = 4</code> discos de tamaño <code>S = 4 TB</code>:</p>
+    <ul>
+      <li><strong>RAID 0 (bandas):</strong> <code>4 × 4 = 16 TB</code> útiles, pero perder <em>un solo</em> disco destruye todos los datos.</li>
+      <li><strong>RAID 5 (paridad simple distribuida):</strong> <code>(4 − 1) × 4 = 12 TB</code> útiles; resiste el fallo de 1 disco.</li>
+      <li><strong>RAID 6 (doble paridad):</strong> <code>(4 − 2) × 4 = 8 TB</code> útiles; resiste el fallo simultáneo de 2 discos cualesquiera.</li>
+      <li><strong>RAID 10 (dos parejas en espejo + bandas):</strong> <code>(4 / 2) × 4 = 8 TB</code> útiles; resiste 1 fallo garantizado y hasta 2 si pertenecen a parejas distintas (perder los dos de la misma pareja rompe el volumen).</li>
+    </ul>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:15%">Nivel RAID</th>
+          <th style="width:13%">Mín. discos</th>
+          <th style="width:19%">Capacidad útil</th>
+          <th style="width:23%">Tolerancia a fallos</th>
+          <th style="width:30%">Mecanismo y coste operativo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>RAID 0</strong></td><td>2</td><td><code>N × S</code></td><td>0 discos</td><td><em>Striping</em> (bandas) sin redundancia. Máxima velocidad, riesgo multiplicado.</td></tr>
+        <tr><td><strong>RAID 1</strong></td><td>2</td><td><code>S</code></td><td>Hasta <code>N − 1</code></td><td><em>Mirroring</em> (espejo íntegro). Excelente lectura; el espacio útil equivale a un disco.</td></tr>
+        <tr><td><strong>RAID 5</strong></td><td>3</td><td><code>(N − 1) × S</code></td><td>1 disco</td><td>Paridad XOR distribuida entre todos los discos. Penalización en escritura pequeña (leer-modificar-escribir).</td></tr>
+        <tr><td><strong>RAID 6</strong></td><td>4</td><td><code>(N − 2) × S</code></td><td>2 discos cualesquiera</td><td>Doble paridad independiente distribuida. Recomendado con discos de gran capacidad (alto riesgo durante reconstrucción).</td></tr>
+        <tr><td><strong>RAID 10 (1+0)</strong></td><td>4 (par)</td><td><code>(N / 2) × S</code></td><td>1 garantizado; hasta 1 por pareja</td><td>Bandas sobre espejos. Reconstrucción rápida y mejor escritura aleatoria que RAID 5/6.</td></tr>
+      </tbody>
+    </table>
+    <p class="note-small">Si los discos tienen tamaños distintos, un RAID estándar toma como referencia el tamaño del disco más pequeño (<code>S = mín</code>). La administración avanzada de volúmenes y políticas de copias se desarrolla en I-3 y III-2.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas de tribunal</p>
+    <ul>
+      <li><strong>RAID no es copia de seguridad:</strong> protege frente al fallo físico de discos (disponibilidad), no frente a borrado accidental, corrupción lógica, <em>ransomware</em> o incendio del servidor.</li>
+      <li><strong>Discos heterogéneos:</strong> en RAID 5 con cuatro discos de 2 TB y uno de 4 TB, el disco de 4 TB se limita a 2 TB → capacidad útil <code>(5 − 1) × 2 = 8 TB</code>.</li>
+    </ul>
+  </div>
+
+  <!-- ==================== BLOQUE 3 ==================== -->
+  <h2 id="b3" class="section-heading" data-toc="3. Periféricos del puesto digital" data-running="3. Periféricos del puesto digital">
+    <span class="sec-num">03</span>Periféricos: impresión, visualización, digitalización y videoconferencia
+  </h2>
+
+  <h3 id="b3-1" class="sub-heading" data-anchors="tai-li-2016-p1-034 tai-li-2015-p1-026">
+    3.1 Clasificación de periféricos y distribuciones de teclado
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Un ordenador aislado sin periféricos sería una caja cerrada incapaz de comunicarse con las personas o el exterior. Los periféricos se clasifican siempre atendiendo al <strong>sentido del flujo de información respecto a la CPU</strong>: lo que introduce datos al equipo es de <em>entrada</em>, lo que los presenta fuera es de <em>salida</em> y lo que hace ambos sentidos es <em>mixto (E/S)</em>.</p>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <ul>
+      <li><strong>Entrada:</strong> teclado, ratón, escáner, micrófono, webcam, lector de códigos de barras o DNIe.</li>
+      <li><strong>Salida:</strong> monitor, proyector, impresora (simple), altavoces/auriculares (convierten la señal enviada por el equipo en sonido).</li>
+      <li><strong>Entrada/Salida (mixtos):</strong> pantalla táctil (muestra imagen y capta pulsaciones), impresora multifunción (imprime y escanea), unidades de almacenamiento externo, tarjeta de red.</li>
+      <li><strong>Distribuciones de teclado:</strong> <strong>QWERTY</strong> es la más extendida (con variantes nacionales, como la <code>Ñ</code> en España); <strong>QWERTZ</strong> es el estándar en Alemania, Austria y Suiza (intercambia Y y Z por frecuencia del alemán, añade <code>Ä, Ö, Ü, ß</code>); <strong>AZERTY</strong> en Francia y Bélgica; <strong>HCESAR</strong> fue la distribución histórica de máquinas de escribir portuguesas.</li>
+    </ul>
+  </div>
+
+  <!-- 3.2 -->
+  <h3 id="b3-2" class="sub-heading" data-anchors="repaso1-I-1-1-3 tai-li-2016-p1-027 tai-li-2016-p1-029 tai-pi-2018-p1-010 tai-li-2025-p1-028 tai-li-2007-0-35">
+    3.2 Impresión: tecnologías, ciclo láser, colas y protocolos
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Cuando pulsas «Imprimir» en un informe de 50 páginas, el procesador no se queda congelado esperando a que salgan las hojas. El sistema empaqueta el documento en un <strong>trabajo de impresión</strong> y lo deposita en una <strong>cola (<em>spooler</em>)</strong> para desacoplar la rapidez del ordenador de la lentitud mecánica del papel. A partir de ahí, un protocolo lo envía al equipo y el motor físico deposita tinta, tóner o calor sobre el soporte.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Diagnóstico de impresión en tres niveles</p>
+    <p>Un funcionario avisa de que un expediente sale con caracteres corruptos o no se imprime. En lugar de reinstalar todo a ciegas, aísla la capa afectada:</p>
+    <ol>
+      <li><strong>Prueba local desde el panel físico de la impresora:</strong> si la página interna sale correcta, quedan validados la mecánica, el tóner/tinta y el fusor. Si sale con rayas periódicas o tóner que se desprende al rozarlo, el fallo es físico (pieza rotatoria como el tambor, o falta de calor en el fusor).</li>
+      <li><strong>Página de prueba del sistema operativo:</strong> valida conectividad de red/puerto, cola y controlador (driver).</li>
+      <li><strong>Imprimir desde otra aplicación:</strong> si el SO imprime bien y el Bloc de notas también, pero falla solo el gestor documental o el PDF, el fallo está en la aplicación, las fuentes incrustadas o el lenguaje de página.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:17%">Tecnología</th>
+          <th style="width:13%">Impacto</th>
+          <th style="width:35%">Mecanismo físico</th>
+          <th style="width:35%">Rasgo distintivo y aplicación</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Matricial / margarita / bola</strong></td><td>Con impacto</td><td>Agujas (matricial), pétalos (margarita) o esfera (bola) golpean cinta entintada contra papel.</td><td>Permite <strong>papel autocopiativo</strong> (copias múltiples simultáneas). Ritmo en <code>cps</code> (caracteres/s).</td></tr>
+        <tr><td><strong>Inyección de tinta</strong></td><td>Sin impacto</td><td>Boquillas expulsan gotas mediante resistencia térmica o cristal piezoeléctrico.</td><td>Buen color y bajo coste inicial; la inactividad obstruye cabezales. Velocidad en <code>ppm</code>.</td></tr>
+        <tr><td><strong>Láser / LED</strong></td><td>Sin impacto</td><td>Imagen electrostática en tambor fotosensible atrae tóner en polvo que se funde con calor y presión.</td><td>Alto volumen en oficina y texto nítido. Tambor y fusor son piezas distintas del cartucho de tóner.</td></tr>
+        <tr><td><strong>Térmica directa / transferencia</strong></td><td>Sin impacto</td><td>La directa oscurece papel termosensible; la de transferencia funde cera/resina de una cinta (<em>ribbon</em>).</td><td>Directa: recibos y tickets de corta vida. Transferencia: etiquetas duraderas de inventario.</td></tr>
+        <tr><td><strong>Sublimación de tinta</strong></td><td>Sin impacto</td><td>Cabezal térmico volatiliza tintes sólidos (pasan de sólido a gas) que penetran y solidifican en el soporte.</td><td>Tonos continuos de alta calidad (fotografía, tarjetas identificativas y textiles).</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>Ciclo electrofotográfico (impresora láser):</strong> <code>1. Carga</code> (el tambor recibe carga uniforme) → <code>2. Exposición</code> (el láser/LED dibuja la imagen cambiando carga) → <code>3. Revelado</code> (el tóner se adhiere a la imagen latente) → <code>4. Transferencia</code> (el tóner pasa al papel) → <code>5. Fusión</code> (rodillos calientes fijan el polvo) → <code>6. Limpieza</code> (retirada de tóner residual y descarga). El color impreso usa mezcla sustractiva <strong>CMYK</strong> (cian, magenta, amarillo y negro <em>key</em>).</p>
+
+    <ul>
+      <li><strong>Gestión, protocolos y puertos de impresión:</strong> <strong>CUPS</strong> (<em>Common UNIX Printing System</em>) gestiona colas en Linux/Unix y macOS. <strong>IPP</strong> (<em>Internet Printing Protocol</em>, RFC 8011 / PWG) funciona sobre HTTP por <strong>TCP 631</strong>, permite enviar trabajos, consultar estado y gestionar colas, y sustenta <strong>IPP Everywhere</strong> (impresión sin controladores específicos). Protocolos heredados: <strong>LPR/LPD</strong> usa <strong>TCP 515</strong>; impresión directa en bruto (<em>RAW / JetDirect</em>) usa <strong>TCP 9100</strong>.</li>
+      <li><strong>Lenguajes de descripción de páginas (PDL) frente a impresión basada en host:</strong> <strong>PCL</strong> (HP), <strong>PostScript</strong> (Adobe) y <strong>PDF</strong> describen la página para que la impresora la rasterice internamente. En la <strong>impresión basada en host (GDI)</strong>, es el ordenador quien rasteriza la página completa y envía el mapa de bits listo para imprimir (impresoras económicas dependientes del SO).</li>
+      <li><strong>Nota de fabricación aditiva (impresión 3D, ISO/ASTM 52900):</strong> aunque es periférico especializado, ha aparecido en pruebas TAI; la norma agrupa siete familias, entre ellas extrusión de material (<strong>FDM</strong>), fotopolimerización en cuba (<strong>SLA</strong>), fusión de lecho de polvo (<strong>SLS</strong>) e inyección de aglutinante (<strong><em>binder jetting</em></strong>, depósito de aglutinante líquido sobre capas de polvo).</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas de tribunal</p>
+    <ul>
+      <li><strong>IPP no es un lenguaje de descripción de páginas:</strong> IPP (TCP 631) es el <em>protocolo de transporte/gestión</em>; PCL, PostScript y PDF son los <em>formatos/lenguajes de página</em>.</li>
+      <li><strong>Sublimación ≠ térmica directa:</strong> sublimación pasa tinte sólido a gas para tonos fotográficos continuos; térmica directa ennegrece papel sensible al calor (tickets).</li>
+      <li><strong>Puerto 631 (IPP) vs 515 (LPD) vs 9100 (RAW):</strong> acceder a la web de administración de una impresora (HTTP 80/443) no demuestra que el puerto de impresión ni el controlador funcionen.</li>
+    </ul>
+  </div>
+
+  <!-- 3.3 -->
+  <h3 id="b3-3" class="sub-heading" data-anchors="repaso1-I-1-1-4 tai-li-2024-p1-r2 tai-li-2024-p1-r1 tai-pi-2015-p1-014 tai-li-2006-0-42">
+    3.3 Visualización: paneles, resolución, densidad, barrido y color
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Una pantalla es una cuadrícula de puntos luminosos (<strong>píxeles</strong>). Dos monitores pueden tener exactamente el mismo número de píxeles (por ejemplo, Full HD) y verse muy distintos: si repartes esos puntos sobre un panel mucho más grande, los píxeles son más gruesos y el texto pierde nitidez (menor <strong>densidad en ppi</strong>). Por otra parte, el <strong>escalado del escritorio</strong> (p. ej. 125 % en Windows) hace más grandes los iconos y letras usando los mismos píxeles físicos, sin «bajar la resolución» del panel.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Densidad (ppi), intervalo de refresco y búfer de vídeo</p>
+    <ol>
+      <li><strong>Densidad de un monitor de 24" Full HD (1920 × 1080):</strong>
+        <br>Paso 1: calcula la diagonal en píxeles por Pitágoras: <code>√(1920² + 1080²) = √4.852.800 ≈ 2.202,9 píxeles</code>.
+        <br>Paso 2: divide entre la diagonal en pulgadas: <code>2.202,9 / 24 ≈ 91,8 ppi</code>. En 27" con los mismos píxeles baja a <code>81,6 ppi</code>; para recuperar nitidez en 27" se usa QHD/WQHD (<code>2560 × 1440 → 108,8 ppi</code>).</li>
+      <li><strong>Búfer de imagen (<em>framebuffer</em>):</strong> <code>1920 × 1080 = 2.073.600 píxeles</code>. Con 4 bytes/píxel (RGBA 32 bits) ocupa <code>8.294.400 bytes</code> (~7,91 MiB). Pasar a 4K UHD (<code>3840 × 2160</code>) duplica cada eje y <strong>cuadruplica</strong> el búfer.</li>
+      <li><strong>Intervalo de refresco:</strong> a <code>60 Hz</code>, la pantalla actualiza cada <code>1.000 ms / 60 = 16,7 ms</code>. Si una cámara entrega <code>30 fps</code>, el monitor muestra cada fotograma repetido dos veces: <em>Hz del panel y fps de la fuente son magnitudes independientes</em>.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:19%">Tecnología</th>
+          <th style="width:33%">Principio de emisión / modulación</th>
+          <th style="width:48%">Ventajas, límites y uso</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>LCD (TN / VA / IPS)</strong></td><td>Cristal líquido modula una retroiluminación (habitualmente LED).</td><td><strong>TN</strong> (<em>Twisted Nematic</em>): rápido y barato, peores ángulos. <strong>VA</strong> (<em>Vertical Alignment</em>): alto contraste nativo. <strong>IPS</strong> (<em>In-Plane Switching</em>): mejores ángulos y fidelidad cromática (referencia en oficina).</td></tr>
+        <tr><td><strong>OLED</strong></td><td>Cada píxel orgánico emite su propia luz (sin retroiluminación).</td><td>Negros puros al apagar píxeles individuales y respuesta rapidísima; imágenes fijas prolongadas pueden provocar desgaste desigual (<em>burn-in</em>).</td></tr>
+        <tr><td><strong>Tinta electrónica</strong></td><td>Microcápsulas reflejan luz ambiente y mantienen estado sin refresco.</td><td>Lectura estática sin fatiga y consumo mínimo al mantener imagen; refresco lento (el resto del equipo sí consume energía).</td></tr>
+        <tr><td><strong>Proyección DLP</strong></td><td>Matriz de microespejos basculantes dirige la luz de una lámpara o láser.</td><td>Flujo luminoso medido en <strong>lúmenes</strong> (la luz ambiente condiciona el contraste percibido).</td></tr>
+      </tbody>
+    </table>
+
+    <ul>
+      <li><strong>Resoluciones de referencia (16:9):</strong> <strong>HD</strong> <code>1280 × 720</code>; <strong>Full HD</strong> <code>1920 × 1080</code>; <strong>QHD / WQHD</strong> <code>2560 × 1440</code> (4× los píxeles de HD); <strong>4K UHD</strong> <code>3840 × 2160</code> (4× Full HD); <strong>8K UHD</strong> <code>7680 × 4320</code>.</li>
+      <li><strong>Barrido progresivo vs entrelazado:</strong> en <strong>1080p</strong> (<em>progressive</em>) cada refresco dibuja las 1080 líneas completas (a 60 Hz, 60 cuadros completos/s); en <strong>1080i</strong> (<em>interlaced</em>) alterna un campo de líneas impares y otro de pares (30 campos de cada tipo → 30 cuadros completos/s).</li>
+      <li><strong>Modelos de color y métricas:</strong> las pantallas usan mezcla aditiva <strong>RGB</strong>; con 8 bits por canal (24 bits en total, «color verdadero») representan <code>2²⁴ = 16.777.216</code> colores (un canal alfa adicional de 8 bits añade transparencia, sin aumentar las combinaciones RGB). <strong>HSB/HSV</strong> expresa tono (<em>hue</em>), saturación y brillo. La luminancia se mide en <strong>cd/m² (nits)</strong> y el tiempo de respuesta en <strong>ms</strong> (transición de píxel).</li>
+    </ul>
+  </div>
+
+  <!-- 3.4 -->
+  <h3 id="b3-4" class="sub-heading" data-anchors="serie1-I-1-1 repaso1-I-1-1-0 tai-li-2006-0-36 tai-li-2015-p1-027 tai-pi-2024-p1-012 tai-li-2019-p1-026 tai-li-2008-0-24 tai-pi-2015-p1-015">
+    3.4 Digitalización, adquisición de imágenes, formatos y OCR
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Escanear un expediente en papel produce una <strong>fotografía</strong> de la página: el ordenador ve una cuadrícula de píxeles, no letras. Aunque lo guardes en PDF y lo leas perfectamente con tus ojos, si pulsas <code>Ctrl+F</code> para buscar un NIF no encontrará nada salvo que apliques <strong>OCR</strong> (<em>Optical Character Recognition</em>), que analiza las formas dibujadas y añade una capa de texto reconocible y buscable.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Tamaño bruto de una digitalización y efecto de duplicar ppp</p>
+    <p>Digitalizamos una hoja de <code>8 × 10 pulgadas</code> a <code>300 ppp</code> (puntos por pulgada):</p>
+    <ol>
+      <li><strong>Calcula las dimensiones en píxeles:</strong> <code>(8 × 300) × (10 × 300) = 2.400 × 3.000 = 7.200.000 píxeles</code>.</li>
+      <li><strong>Aplica la profundidad de color (bits/píxel ÷ 8):</strong>
+        <br>• <em>Blanco y negro (1 bit = 2 tonos):</em> <code>7.200.000 / 8 = 900.000 B</code> (0,90 MB).
+        <br>• <em>Escala de grises (8 bits = 256 tonos):</em> <code>7.200.000 × 1 B = 7.200.000 B</code> (7,20 MB sin comprimir).
+        <br>• <em>Color RGB (24 bits = 16,7 M colores):</em> <code>7.200.000 × 3 B = 21.600.000 B</code> (21,60 MB sin comprimir).</li>
+      <li><strong>Qué pasa al subir de 300 a 600 ppp:</strong> se duplica el ancho y se duplica el alto → los píxeles y el tamaño bruto se multiplican por <strong>4</strong> (<code>86,40 MB</code> en RGB 24 bits).</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <div class="formula">Tamaño bruto (bytes) = (Ancho_pulg × ppp) × (Alto_pulg × ppp) × (Profundidad_bits / 8)</div>
+    <ul>
+      <li><strong>Sensores ópticos:</strong> <strong>CCD</strong> (<em>Charge-Coupled Device</em>) usa sistema óptico de lentes y espejos con mayor profundidad de campo (tolera mejor el lomo curvo de libros encuadernados); <strong>CIS</strong> (<em>Contact Image Sensor</em>) usa sensores en contacto muy próximo al cristal (más compacto y económico, exige papel plano). En preimpresión de altísima resolución se emplea el <strong>escáner de tambor</strong> con tubos fotomultiplicadores.</li>
+      <li><strong>Resolución óptica vs interpolada y captura masiva:</strong> la <strong>óptica</strong> es la captura física real del sensor; la <strong>interpolada</strong> inventa píxeles intermedios por software y nunca recupera trazos finos perdidos. Un <strong>ADF</strong> (alimentador automático de documentos) procesa lotes; el escaneo <strong>dúplex</strong> captura ambas caras (30 hojas/min en dúplex simultáneo producen 60 imágenes/min; hay que configurar descarte de páginas en blanco si no se desean conservar).</li>
+      <li><strong>Interfaces de adquisición:</strong> <strong>TWAIN</strong> (la más extendida en escritorio), <strong>WIA</strong> (<em>Windows Image Acquisition</em>), <strong>SANE</strong> (Unix/Linux) e <strong>ISIS</strong> (<em>Image and Scanner Interface Specification</em>, escáneres de producción). <em>Nota de descarte TAI:</em> <strong>OASIS</strong> es un consorcio de estándares abiertos (ODF, SAML, DocBook), no un controlador de escáner.</li>
+      <li><strong>Formatos y conservación documental:</strong> <strong>JPEG</strong> emplea compresión <em>con pérdida</em> (puede degradar trazos finos y sellos); <strong>PNG</strong> es <em>sin pérdida</em>; <strong>TIFF</strong> admite varias compresiones y multipágina. <strong>PDF/A</strong> (ISO 19005) garantiza preservación a largo plazo incrustando fuentes y perfiles, pero ser PDF/A <em>no</em> garantiza tener texto OCR. El <strong>OCR</strong> puede confundir <code>0</code> con <code>O</code> o <code>1</code> con <code>l</code>, por lo que NIFs, importes e identificadores requieren verificación manual y conservación del original visual.</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas de tribunal</p>
+    <ul>
+      <li><strong>Resolución vs profundidad de color:</strong> la resolución (ppp/píxeles) mide el detalle espacial; la profundidad de bits (<code>n</code> bits → <code>2ⁿ</code> tonos) mide la riqueza cromática de cada píxel.</li>
+      <li><strong>Duplicar ppp = ×4 tamaño (no ×2):</strong> porque afecta a los dos ejes (ancho y alto). Válido para datos sin comprimir, misma profundidad y sin contar cabeceras.</li>
+    </ul>
+  </div>
+
+  <!-- 3.5 -->
+  <h3 id="b3-5" class="sub-heading" data-anchors="repaso1-I-1-1-1 repaso1-I-1-1-2">
+    3.5 Videoconferencia: pila de protocolos, audio y diagnóstico
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Una videollamada es una comunicación bidireccional en tiempo real: tu cámara y micrófono capturan, un códec comprime, la red transporta paquetes atravesando cortafuegos y el equipo remoto descodifica y reproduce en milisegundos. A diferencia de descargar un PDF (donde si se pierde un paquete se reenvía sin que importe esperar 2 segundos), en una reunión un paquete que llega tarde ya no sirve; importa más la <strong>continuidad y baja latencia</strong> que la perfección bit a bit.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Aislar eco y cortes en una sala administrativa</p>
+    <ol>
+      <li><strong>Eco en la llamada:</strong> aparece cuando el micrófono capta el sonido de los altavoces de la sala (realimentación acústica). Prueba inmediata: conectar auriculares a un extremo y silenciar el resto de portátiles con micrófono abierto en la misma sala.</li>
+      <li><strong>Cámara en negro solo en Teams:</strong> si la cámara funciona en la app de prueba del sistema, el hardware está sano; se revisan el dispositivo seleccionado dentro de Teams y los permisos de privacidad de cámara del SO.</li>
+      <li><strong>Vista previa fluida pero todos ven cortes:</strong> tu cámara captura bien; el cuello de botella está en tu ancho de banda de subida, pérdida de paquetes/<em>jitter</em> de red o saturación de CPU al codificar vídeo.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:19%">Capa / función</th>
+          <th style="width:27%">Tecnologías / RFC</th>
+          <th style="width:54%">Responsabilidad exacta</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Captura</strong></td><td><strong>UVC</strong>, <strong>UAC</strong>, <strong>PTZ</strong></td><td>Clases USB estándar de vídeo y audio (interoperables sin driver propietario). PTZ controla giro (<em>pan</em>), inclinación (<em>tilt</em>) y <em>zoom</em>.</td></tr>
+        <tr><td><strong>Señalización</strong></td><td><strong>SIP</strong> · señalización propia en <strong>WebRTC</strong></td><td>Localiza extremos, inicia/cierra la llamada y negocia parámetros (SDP). WebRTC deja la señalización a elección de la aplicación.</td></tr>
+        <tr><td><strong>Travesía NAT</strong></td><td><strong>ICE</strong> (RFC 8445), <strong>STUN</strong>, <strong>TURN</strong></td><td><strong>ICE</strong> evalúa rutas candidatas; <strong>STUN</strong> descubre la IP/puerto público tras NAT; <strong>TURN</strong> retransmite el tráfico cuando un cortafuegos bloquea la conexión directa.</td></tr>
+        <tr><td><strong>Transporte y medios</strong></td><td><strong>RTP</strong>, <strong>RTCP</strong> (RFC 3550), <strong>SRTP</strong> · <strong>Opus</strong>, <strong>H.264</strong></td><td><strong>RTP</strong> transporta audio/vídeo temporizado (habitualmente sobre UDP); <strong>RTCP</strong> envía métricas de calidad; <strong>SRTP</strong> cifra y autentica los flujos. Códecs habituales: Opus (audio) y H.264/VP9/AV1 (vídeo).</td></tr>
+        <tr><td><strong>Distribución multipunto</strong></td><td><strong>MCU</strong> vs <strong>SFU</strong></td><td><strong>MCU</strong> descodifica, mezcla y recodifica un flujo compuesto (alto coste en servidor); <strong>SFU</strong> (<em>Selective Forwarding Unit</em>) selecciona y reenvía flujos sin recodificar (menor latencia y escalable, usada por Teams/WebRTC).</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Calidad de audio:</strong> la variación irregular del retardo entre paquetes se llama <strong>jitter</strong>; un <strong>búfer de fluctuación</strong> la absorbe suavizando el audio a costa de añadir latencia (si se agranda demasiado, dificulta la conversación fluida). La <strong>cancelación de eco acústico (AEC)</strong> resta de la entrada del micrófono la señal que se está enviando al altavoz; la <strong>reducción de ruido</strong> filtra sonidos ambientales constantes (ventiladores, tráfico); la <strong>ganancia</strong> ajusta el nivel de sensibilidad del micrófono.</p>
+  </div>
+
+  <!-- ==================== BLOQUE 4 ==================== -->
+  <h2 id="b4" class="section-heading" data-toc="4. Conectividad, controladores, inventario y ENS" data-running="4. Conectividad, controladores e inventario">
+    <span class="sec-num">04</span>Conectividad, controladores, inventario y ENS del puesto
+  </h2>
+
+  <h3 id="b4-1" class="sub-heading" data-anchors="repaso1-I-1-2-0 tai-li-2025-p1-026 repaso1-I-1-2-1 tai-li-2023-p1-028 tai-li-2008-0-26 tai-pi-2019-p1-011 tai-li-2015-p1-030 tai-2019-libre-27 tai-li-2021-p1-027 tai-li-2019-p1-028 tai-li-2015-p1-029 repaso1-I-1-2-2 tai-li-2023-p1-021 tai-li-2019-p1-025 tai-pi-2018-p1-r2">
+    4.1 Estándares de conectividad, tasas nominales y alimentación
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Que un cable <strong>USB-C</strong> encaje en un portátil y cargue la batería no garantiza que saque vídeo a dos monitores ni que transfiera datos a 40 Gbit/s. <strong>USB-C define únicamente la forma física del conector reversible (24 pines)</strong>; las prestaciones reales dependen de lo que soporten y negocien los cuatro eslabones de la cadena: el puerto del equipo, el cable, la base (<em>dock</em>) y el periférico.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Pasar de bits/s a bytes/s y calcular potencia USB-PD</p>
+    <ol>
+      <li><strong>Límite aritmético de enlace vs cuello de botella del disco:</strong>
+        <br>• Enlace <strong>USB 2.0 High Speed</strong> (<code>480 Mbit/s</code>): <code>480 / 8 = 60 MB/s</code> teóricos (antes de cabeceras y codificación).
+        <br>• Enlace <strong>1 Gbit/s</strong>: <code>1.000 / 8 = 125 MB/s</code> → transferir <code>500 MB</code> requiere <em>al menos</em> <code>500 / 125 = 4 s</code>.
+        <br>• Puerto <strong>5 Gbit/s</strong>: <code>5.000 / 8 = 625 MB/s</code> teóricos. Si el disco origen entrega solo <code>110 MB/s</code>, cambiar el cable por otro de 20 Gbit/s <em>no</em> acelerará la copia.</li>
+      <li><strong>Potencia negociada por USB Power Delivery (USB-PD):</strong> <code>Potencia (W) = Voltaje (V) × Intensidad (A)</code>. Si portátil y cargador negocian <code>20 V × 3 A</code>, la entrega máxima es <code>60 W</code> (con <code>20 V × 5 A = 100 W</code>; USB-PD 3.1 EPR llega a <code>48 V × 5 A = 240 W</code>).</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:19%">Familia</th>
+          <th style="width:36%">Versiones y tasas nominales</th>
+          <th style="width:45%">Conector, prestaciones y matices clave</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>USB</strong><br><span class="note-small">(USB-IF)</span></td>
+          <td>USB 1.1: <code>12 Mbit/s</code> · USB 2.0: <code>480 Mbit/s</code><br>USB 3.0 / 3.1 Gen 1 / 3.2 Gen 1: <code>5 Gbit/s</code><br>USB 3.1 Gen 2 / 3.2 Gen 2: <code>10 Gbit/s</code><br>USB 3.2 Gen 2×2: <code>20 Gbit/s</code> (multicarril)<br>USB4: <code>40 Gbit/s</code> · USB4 v2: <code>80 Gbit/s</code> sim.</td>
+          <td><strong>USB-C</strong> es conector físico (reversible, 24 pines), no versión de velocidad (un USB 3.1 puede usar tipo A y un USB-C puede ser solo USB 2.0). Vídeo por <em>DP Alt Mode</em> y energía por <strong>USB-PD</strong> se negocian aparte.</td>
+        </tr>
+        <tr>
+          <td><strong>Thunderbolt</strong><br><span class="note-small">(Intel / Apple)</span></td>
+          <td>TB 1: <code>10 Gbit/s</code>/canal · TB 2: <code>20 Gbit/s</code> (agrega 2 canales)<br>TB 3 y 4: <code>40 Gbit/s</code><br>TB 5 (2023): <code>80 Gbit/s</code> (hasta 120 asimétrico)</td>
+          <td>Combina <strong>PCIe</strong>, <strong>DisplayPort</strong> y alimentación en un cable. TB 1–2 usaban Mini DisplayPort; desde <strong>TB 3</strong> utiliza el conector <strong>USB-C</strong>.</td>
+        </tr>
+        <tr>
+          <td><strong>HDMI</strong></td>
+          <td>HDMI 1.4: <code>10,2 Gbit/s</code> · HDMI 2.0: <code>18 Gbit/s</code><br>HDMI 2.1 (FRL): <code>48 Gbit/s</code> (4K@120 / 8K@60, VRR, eARC)<br>HDMI 2.2 (2025): hasta <code>96 Gbit/s</code></td>
+          <td>Transmite <strong>vídeo y audio digitales</strong> (conector habitual tipo A de 19 pines). No es analógico.</td>
+        </tr>
+        <tr>
+          <td><strong>DisplayPort</strong></td>
+          <td>DP 1.4 (HBR3): <code>4 × 8,1 = 32,4 Gbit/s</code> brutos<br>DP 2.1 (UHBR20): hasta <code>80 Gbit/s</code></td>
+          <td>Vídeo y audio digitales; soporta <strong>MST</strong> (<em>Multi-Stream Transport</em>) para encadenar varios monitores en un puerto.</td>
+        </tr>
+        <tr>
+          <td><strong>Red e inalámbricos</strong></td>
+          <td>Ethernet (100M / 1G / 2,5G / 10G)<br>Wi-Fi (IEEE 802.11) · Bluetooth (corto alcance)</td>
+          <td><strong>RJ45 (8P8C)</strong> es el conector modular de par trenzado en LAN; conviene distinguir el conector de la tarjeta de red (NIC). Enlace físico activo ≠ acceso a servicio.</td>
+        </tr>
+        <tr>
+          <td><strong>Audio, heredados y otros</strong></td>
+          <td><strong>VGA</strong> (analógico) · <strong>DVI-D</strong> (digital) / <strong>DVI-I</strong> (digital+analógico) · <strong>S/PDIF</strong> (solo audio digital) · <strong>FireWire</strong> (IEEE 1394) · <strong>Lightning</strong> (Apple, 8 pines)</td>
+          <td>Un adaptador pasivo exige que la señal objetivo ya exista en origen; convertir digital↔analógico requiere conversor <strong>activo</strong>. <strong>S/PDIF</strong> lleva solo audio digital (coaxial RCA u óptico TOSLINK). <strong>FireWire</strong> (i.LINK en Sony) era bus serie de videocámaras/discos. Apple adoptó USB-C desde iPhone 15 por Directiva (UE) 2022/2380.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 4.2 -->
+  <h3 id="b4-2" class="sub-heading" data-anchors="serie1-I-1-2 repaso1-I-1-4-2 repaso1-I-1-4-3">
+    4.2 Mecanismos de entrada/salida, controladores y firmware
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Imagina esperar un paquete importante mientras trabajas. Tienes tres opciones: asomarte a la ventana cada diez segundos a ver si llegó el repartidor (<strong>sondeo / <em>polling</em></strong>, desperdicia tu tiempo); seguir trabajando hasta que suene el timbre (<strong>interrupción</strong>); o contratar a un conserje para que reciba toda la mudanza, la coloque en el almacén y solo te avise al acabar (<strong>DMA</strong>, acceso directo a memoria).</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Diagnosticar un periférico que deja de funcionar tras una actualización</p>
+    <ol>
+      <li><strong>Capa física:</strong> si el sistema ni siquiera enumera el dispositivo, se comprueban alimentación, cable y puerto (prueba directa sin <em>dock</em>).</li>
+      <li><strong>Capa de controlador (driver):</strong> si Windows lo muestra como «Dispositivo desconocido» o con error, se consulta su identificador de hardware (<code>VEN/DEV</code> o <code>VID/PID</code>), se registra la versión anterior del driver y se ensaya un paquete firmado y validado en un puesto piloto.</li>
+      <li><strong>Capa de aplicación / perfil:</strong> si la utilidad del fabricante funciona, el problema está en la aplicación o perfil de usuario. Tras cada cambio se repite exactamente la misma prueba para atribuir causa y efecto.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <ul>
+      <li><strong>Mecanismos de coordinación E/S:</strong>
+        en <strong>sondeo (<em>polling</em>)</strong> la CPU consulta activamente un registro de estado en bucle;
+        con <strong>interrupciones (IRQ)</strong> el dispositivo avisa a la CPU, esta guarda contexto y ejecuta una <strong>rutina de servicio de interrupción (ISR)</strong>;
+        con <strong>DMA</strong> (<em>Direct Memory Access</em>) la CPU programa origen, destino y tamaño, un controlador DMA transfiere el bloque completo entre periférico y RAM sin intervención byte a byte de la CPU y lanza una <strong>interrupción al finalizar</strong> (DMA e interrupciones se complementan).</li>
+      <li><strong>Tres capas que no deben confundirse:</strong>
+        el <strong>controlador físico</strong> es la electrónica integrada en placa o periférico;
+        el <strong>controlador de dispositivo (<em>driver</em>)</strong> es software del sistema operativo que traduce llamadas estándar del SO a órdenes del hardware (su versión se inventaría para comparar instalaciones);
+        el <strong>firmware</strong> es software residente en memoria no volátil del <em>propio dispositivo</em> (placa, escáner, impresora) que gobierna su electrónica interna.</li>
+      <li><strong>Plug and Play vs Hot Plug:</strong> <em>Plug and Play (PnP)</em> es el descubrimiento y configuración automática del dispositivo por el SO; <em>Hot Plug</em> es la capacidad eléctrica y lógica de conectar o desconectar en caliente sin apagar el equipo (si hay caché de escritura diferida sigue siendo necesaria la extracción segura).</li>
+    </ul>
+  </div>
+
+  <!-- 4.3 -->
+  <h3 id="b4-3" class="sub-heading" data-anchors="serie1-I-1-3 repaso1-I-1-4-0 repaso1-I-1-4-1 repaso1-I-1-4-4">
+    4.3 Inventario, ciclo de vida del activo y requisitos operativos del ENS
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>En una consejería con cientos de portátiles idénticos, apuntar solo «Portátil HP en Secretaría» no sirve para nada el día que hay que aplicar un parche crítico de firmware, tramitar una garantía o responder ante un robo. Un inventario útil actúa como el historial clínico de cada máquina: identifica de forma unívoca cada ejemplar físico, quién responde de él, dónde está y qué configuración lleva.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Tres identificadores distintos en un traslado de puesto</p>
+    <p>Un portátil pasa de la unidad de Registro a Contratación y se reinstala con nueva imagen corporativa:</p>
+    <ol>
+      <li><strong>Número de serie (fabricante):</strong> identificador físico inmutable grabado en chasis y BIOS/UEFI; sirve para garantía y distingue dos unidades idénticas del mismo modelo.</li>
+      <li><strong>Etiqueta patrimonial (organización):</strong> código interno contable/patrimonial del Principado; acompaña al activo durante toda su vida útil.</li>
+      <li><strong>Nombre de equipo (<em>hostname</em>) y ubicación:</strong> datos lógicos/operativos que <em>sí cambian</em> al reinstalar o trasladar el equipo; la ficha de inventario conserva el historial de cambios (también si se sustituye una base USB-C o un disco).</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B · Requisitos operativos del ENS (RD 311/2022)</p>
+    <p>En la entrega de un puesto se levanta un <strong>acta de aceptación</strong> con pruebas individuales (videollamada bidireccional, impresión dúplex, digitalización y verificación en repositorio desde otra estación). Al retirar el equipo se ejecuta borrado seguro de soportes y se registra la baja. El <strong>Anexo II del RD 311/2022 (Esquema Nacional de Seguridad)</strong> fija cinco medidas directamente aplicables al puesto digital:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:15%">Código ENS</th>
+          <th style="width:23%">Medida</th>
+          <th style="width:36%">Requisitos operativos esenciales</th>
+          <th style="width:26%">Exigencia y refuerzos (Anexo II)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>op.exp.1</code></td>
+          <td><strong>Inventario de activos</strong></td>
+          <td>Inventario actualizado de todos los elementos detallando naturaleza y <strong>responsable</strong> (quien decide sobre el activo).</td>
+          <td><strong>Básica / Media / Alta:</strong> medida base (R1 etiquetado, R2 detección en red, R3 críticos y R4 lista software solo si los exige un perfil de cumplimiento).</td>
+        </tr>
+        <tr>
+          <td><code>mp.eq.1</code></td>
+          <td><strong>Puesto despejado</strong></td>
+          <td>Sin material distinto del necesario en cada momento. <strong>R1:</strong> almacenar material en lugar cerrado tras su uso <em>siempre que sea factible</em>.</td>
+          <td><strong>Básica:</strong> base.<br><strong>Media y Alta:</strong> base + <strong>R1</strong>.</td>
+        </tr>
+        <tr>
+          <td><code>mp.eq.2</code></td>
+          <td><strong>Bloqueo de puesto</strong></td>
+          <td>Bloqueo automático tras inactividad prudencial exigiendo reautenticación. <strong>R1:</strong> cierre/cancelación de sesiones tras un tiempo superior.</td>
+          <td><em>Por autenticidad:</em><br><strong>Bajo:</strong> no aplica · <strong>Medio:</strong> base · <strong>Alto:</strong> base + <strong>R1</strong>.</td>
+        </tr>
+        <tr>
+          <td><code>mp.eq.3</code></td>
+          <td><strong>Dispositivos portátiles</strong></td>
+          <td>Inventario específico + responsable y control regular, procedimiento de notificación de pérdida/robo, acceso remoto mínimo autorizado, evitar claves de acceso remoto no imprescindibles. <strong>R1:</strong> cifrado de disco si confidencialidad ≥ Medio; <strong>R2:</strong> uso solo en entornos protegidos.</td>
+          <td><strong>Básica y Media:</strong> base.<br><strong>Alta:</strong> base + <strong>R1 + R2</strong>.</td>
+        </tr>
+        <tr>
+          <td><code>mp.eq.4</code></td>
+          <td><strong>Otros dispositivos en red</strong></td>
+          <td>Impresoras multifunción, proyectores, IoT y BYOD con configuración segura de flujo de entrada/salida y borrado seguro si tienen memoria interna (ver <code>mp.si.5</code>). <strong>R1:</strong> productos certificados cuando sea posible; <strong>R2:</strong> control de conexión/desconexión en red.</td>
+          <td><em>Por confidencialidad:</em><br><strong>Bajo:</strong> base · <strong>Medio y Alto:</strong> base + <strong>R1</strong> (R2 según perfil).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas de tribunal</p>
+    <ul>
+      <li><strong>Los refuerzos ENS no son automáticamente obligatorios en todos los niveles:</strong> que el Anexo II describa R1–R4 en <code>op.exp.1</code> no significa que apliquen por defecto a categoría Alta; hay que comprobar el apartado «Aplicación de la medida».</li>
+      <li><strong>Matiz legal de <code>mp.eq.1.r1</code>:</strong> exige guardar el material en lugar cerrado <em>«siempre que sea factible»</em>, no de forma incondicional en cualquier circunstancia.</li>
+      <li><strong><code>mp.eq.2</code> va por nivel de Autenticidad</strong> (no aplica en Bajo); <strong><code>mp.eq.4</code> va por nivel de Confidencialidad</strong>.</li>
+    </ul>
+  </div>
+
+  <!-- ==================== BLOQUE 5 ==================== -->
+  <h2 id="b5" class="section-heading" data-toc="5. Entorno Microsoft 365 en el puesto público" data-running="5. Entorno Microsoft 365">
+    <span class="sec-num">05</span>Entorno Microsoft 365 en el puesto de trabajo digital
+  </h2>
+
+  <h3 id="b5-1" class="sub-heading" data-anchors="I-1-1 repaso1-I-1-3-3 repaso1-I-1-3-4">
+    5.1 Dónde vive realmente cada archivo: OneDrive, SharePoint y Teams
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>En Microsoft 365, la aplicación desde la que ves un documento (Teams, navegador o Word de escritorio) no siempre es el lugar físico donde ese archivo está almacenado. Piensa en <strong>OneDrive para el trabajo</strong> como el cajón de tu mesa personal (vinculado a tu cuenta de empleado) y en una biblioteca de <strong>SharePoint</strong> como el archivo común del servicio (vinculado al equipo, que sobrevive aunque tú cambies de destino). <strong>Teams</strong> es la ventana colaborativa que da acceso a ambos según desde dónde subas el fichero.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Traspaso de documentación ante la baja de un empleado</p>
+    <p>Un técnico mantenía un manual de procedimiento en su OneDrive y lo compartió por enlace en un chat de Teams. Antes de causar baja:</p>
+    <ol>
+      <li><strong>Identifica la ubicación real:</strong> el archivo sigue en el OneDrive personal del empleado; al desactivar su cuenta tras el periodo de retención, el enlace del chat se romperá.</li>
+      <li><strong>Traslada a repositorio de unidad:</strong> se mueve el documento a la biblioteca de <strong>SharePoint</strong> del equipo (o al canal estándar correspondiente de Teams).</li>
+      <li><strong>Valida permisos efectivos:</strong> se actualizan enlaces, se comprueba que no queden vínculos abiertos innecesarios y se verifica la apertura y edición desde otra cuenta autorizada del grupo antes de cerrar la anterior.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 640 108" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa de almacenamiento de archivos en Microsoft 365">
+        <rect x="6" y="8" width="200" height="90" rx="3" fill="#f5f8fc" stroke="#2b6cb0" stroke-width="1.1"/>
+        <text x="106" y="23" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="8.3" font-weight="700" fill="#2b6cb0">OneDrive para el trabajo</text>
+        <text x="106" y="38" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.5" fill="#1a202c">• Espacio ligado a la cuenta personal</text>
+        <text x="106" y="51" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.5" fill="#1a202c">• Borradores y trabajo individual</text>
+        <text x="106" y="64" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.5" fill="#1a202c">• Archivos subidos en un CHAT de Teams</text>
+        <text x="106" y="79" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.3" font-weight="600" fill="#8c5a11">Riesgo: depende del ciclo de esa cuenta</text>
+
+        <rect x="220" y="8" width="202" height="90" rx="3" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1.1"/>
+        <text x="321" y="23" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="8.3" font-weight="700" fill="#2c7a7b">SharePoint (Sitio de equipo)</text>
+        <text x="321" y="38" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.5" fill="#1a202c">• Biblioteca documental de unidad</text>
+        <text x="321" y="51" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.5" fill="#1a202c">• Archivos de CANALES ESTÁNDAR Teams</text>
+        <text x="321" y="64" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.5" fill="#1a202c">• Permisos de equipo, metadatos y versiones</text>
+        <text x="321" y="79" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.3" font-weight="600" fill="#2c7a7b">Sobrevive a traslados y bajas de personal</text>
+
+        <rect x="436" y="8" width="198" height="90" rx="3" fill="#fafbfd" stroke="#1e3a5f" stroke-width="1.1"/>
+        <text x="535" y="23" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="8.3" font-weight="700" fill="#1e3a5f">Canales privados / compartidos</text>
+        <text x="535" y="38" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.5" fill="#1a202c">• Cada canal privado o compartido crea</text>
+        <text x="535" y="50" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.5" fill="#1a202c">  su propio sitio de SharePoint aislado</text>
+        <text x="535" y="64" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.5" fill="#1a202c">• Evita filtración de permisos al resto</text>
+        <text x="535" y="79" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.3" font-weight="600" fill="#1e3a5f">Pegar un enlace mantiene la ruta original</text>
+      </svg>
+      <figcaption>Figura 2. Ubicación real de los documentos compartidos desde OneDrive, SharePoint y Microsoft Teams.</figcaption>
+    </figure>
+    <p><strong>Coautoría y permisos efectivos:</strong> almacenar en OneDrive o SharePoint permite la <strong>coautoría</strong> simultánea sobre una única fuente de verdad (frente a enviar copias adjuntas por correo que generan versiones divergentes). Al diagnosticar por qué un usuario ve un archivo en Teams pero no puede editarlo, se comprueban por orden: la ubicación real, la pertenencia al equipo/grupo y los permisos específicos del archivo o enlace compartido.</p>
+  </div>
+
+  <!-- 5.2 -->
+  <h3 id="b5-2" class="sub-heading">
+    5.2 Sincronización (Archivos a petición) y mecanismos de recuperación
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Sincronizar una biblioteca de 200 GB en un portátil con SSD pequeño llenaría el disco al instante. <strong>Archivos a petición (<em>Files On-Demand</em>)</strong> de OneDrive resuelve esto mostrando el listado completo de carpetas en el Explorador como si estuvieran en local, pero descargando el contenido real solo cuando abres o fijas un archivo concreto.</p>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:22%">Estado en OneDrive</th>
+          <th style="width:16%">Espacio local</th>
+          <th style="width:22%">Uso sin conexión</th>
+          <th style="width:40%">Cómo se cambia de estado (acciones del usuario)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Solo en línea</strong> (nube)</td><td>Mínimo (metadatos)</td><td>No (requiere descarga)</td><td>Abrir el archivo con conexión lo pasa automáticamente a <em>Disponible localmente</em>.</td></tr>
+        <tr><td><strong>Disponible localmente</strong> (check verde hueco)</td><td>Ocupa disco</td><td>Sí, mientras siga en local</td><td>La acción <strong>«Liberar espacio»</strong> retira la copia local y lo devuelve a <em>Solo en línea</em> sin borrarlo de la nube.</td></tr>
+        <tr><td><strong>Siempre disponible</strong> (check verde sólido)</td><td>Ocupa disco</td><td>Sí, garantizado</td><td>Se activa con «Mantener siempre en este dispositivo».</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Sincronización ≠ copia de seguridad:</strong> eliminar o cifrar (<em>ransomware</em>) un archivo dentro de una carpeta sincronizada <strong>propaga el cambio a la nube</strong>. Conviene distinguir cuatro mecanismos de alcance diferente: (1) <strong>Historial de versiones</strong> (retrocede a estados previos del mismo archivo), (2) <strong>Papelera de reciclaje</strong> (recupera borrados durante el periodo configurado en 1.ª y 2.ª fase), (3) <strong>Directivas de retención</strong> (preservan contenido por cumplimiento legal aunque el usuario borre) y (4) <strong>Copia de seguridad independiente</strong> (permite restaurar incluso ante pérdida de acceso o compromiso del inquilino).</p>
+    <p><strong>Diagnóstico de desincronización:</strong> si dos empleados ven contenido distinto, se contrasta primero cuenta/organización activa, URL exacta de la biblioteca y versión en el navegador web; después estado del cliente de sincronización, espacio en disco, caracteres o rutas largas incompatibles y conflictos pendientes —<em>preservando siempre cualquier edición local no cargada antes de reiniciar la sincronización</em>.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas de tribunal</p>
+    <ul>
+      <li><strong>«Liberar espacio» es una acción, no un cuarto estado:</strong> los tres estados son <em>Solo en línea</em>, <em>Disponible localmente</em> y <em>Siempre disponible</em>. Liberar espacio conserva el archivo intacto en la nube; <em>Eliminar</em> lo borra y propaga el borrado.</li>
+    </ul>
+  </div>
+
+  <!-- 5.3 -->
+  <h3 id="b5-3" class="sub-heading" data-anchors="repaso1-I-1-3-0 repaso1-I-1-3-1 repaso1-I-1-3-2">
+    5.3 Productividad de oficina: Word, Excel, PowerPoint y Outlook
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>En la Administración, gran parte de las incidencias ofimáticas no son fallos del programa sino mal uso de sus estructuras: tablas de contenido rotas en Word por poner negritas manuales en lugar de estilos, presupuestos erróneos en Excel al arrastrar fórmulas sin fijar una celda de IVA, o fugas de direcciones en Outlook al confundir <code>CC</code> con <code>CCO</code>.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Referencias en Excel y valor real vs formato</p>
+    <p>Una hoja tiene cantidades en <code>B2:B20</code>, precios unitarios en <code>C2:C20</code> y un tipo de IVA del <code>21 %</code> (almacenado internamente como <code>0,21</code>) en la celda fija <code>$F$1</code>:</p>
+    <ol>
+      <li><strong>Referencia relativa:</strong> en <code>D2</code> escribes <code>=B2*C2</code>. Al copiar a <code>D3</code>, Excel desplaza fila y escribe <code>=B3*C3</code>.</li>
+      <li><strong>Referencia absoluta:</strong> para el IVA en <code>E2</code> escribes <code>=D2*$F$1</code>. Al copiar a <code>E3</code> queda <code>=D3*$F$1</code> (el signo <code>$</code> sujeta exactamente lo que tiene inmediatamente a su derecha).</li>
+      <li><strong>Referencias mixtas:</strong> <code>$F1</code> fija solo la columna F (la fila varía); <code>F$1</code> fija solo la fila 1 (la columna varía).</li>
+      <li><strong>Formato vs valor:</strong> mostrar <code>10,334 €</code> con dos decimales (<code>10,33 €</code>) solo cambia la presentación visual; las fórmulas posteriores siguen operando con <code>10,334</code> salvo que uses funciones explícitas como <code>REDONDEAR</code>.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:17%">Aplicación</th>
+          <th style="width:16%">Formato nativo</th>
+          <th style="width:67%">Conceptos clave de examen en el puesto administrativo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Word</strong></td><td><code>.docx</code></td><td>Separa estructura y formato con <strong>estilos</strong> (<code>Título 1/2</code> generan navegación y tabla de contenido automática). <strong>Salto de página</strong> inicia página; <strong>salto de sección</strong> permite cambiar orientación, márgenes, encabezados o numeración en un tramo. En <strong>control de cambios</strong>, ocultar marcas en pantalla <em>no</em> las elimina del documento entregado (hay que aceptar/rechazar). Admite <strong>combinación de correspondencia</strong> para notificaciones masivas.</td></tr>
+        <tr><td><strong>Excel</strong></td><td><code>.xlsx</code></td><td>Fórmulas (<code>=</code>), referencias relativas/absolutas/mixtas, filtros (ocultan filas sin agregar) y <strong>tablas dinámicas</strong> (agrupan y resumen; antes de interpretar un recuento hay que definir qué representa cada fila —p. ej. actuaciones vs expedientes distintos— y <em>actualizar</em> la tabla si cambia el origen).</td></tr>
+        <tr><td><strong>PowerPoint</strong></td><td><code>.pptx</code></td><td>Presentaciones basadas en <strong>patrón de diapositivas</strong> (coherencia de diseño, tipografía y accesibilidad).</td></tr>
+        <tr><td><strong>Outlook</strong></td><td>Correo y calendario</td><td><strong>Para</strong> (destinatarios principales), <strong>CC</strong> (copia visible), <strong>CCO</strong> (copia oculta: imprescindible en envíos a ciudadanía para no divulgar direcciones ajenas). «Responder a todos» puede filtrar información innecesaria. Preferir <strong>vínculo de acceso restringido</strong> (copia común revocable) frente a <strong>adjunto</strong> (copia desconectada que el receptor conserva).</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas de tribunal</p>
+    <ul>
+      <li><strong>Word (control de cambios):</strong> ocultar las marcas en pantalla («Sin revisiones») <em>no</em> borra el historial de cambios del archivo; antes de remitir un documento oficial hay que aceptar o rechazar las revisiones.</li>
+      <li><strong>Excel (formato vs valor y tablas dinámicas):</strong> reducir decimales visibles no redondea el valor usado en cálculos posteriores; y una tabla dinámica no refleja ediciones nuevas en el origen hasta que se actualiza explícitamente.</li>
+      <li><strong>Outlook (privacidad en envíos masivos):</strong> usar <code>CC</code> en lugar de <code>CCO</code> al escribir a ciudadanos expone sus direcciones de correo (posible brecha de confidencialidad RGPD).</li>
+    </ul>
+  </div>
+
+  <!-- ==================== BLOQUE 6 · ENTRENAMIENTO ==================== -->
+  <h2 id="b6" class="section-heading page-break" data-toc="6. Entrenamiento práctico y ejercicios" data-running="6. Entrenamiento práctico">
+    <span class="sec-num">06</span>Entrenamiento práctico · Qué saber hacer a mano y ejercicios
+  </h2>
+
+  <div class="box tecnica">
+    <p class="box-label">Guía · Qué hay que saber calcular o razonar en papel el día del examen</p>
+    <ol>
+      <li><strong>Memoria direccionable y capacidad:</strong> <code>2ⁿ</code> posiciones (bus de <code>n</code> bits); <code>palabras × bits/palabra ÷ 8</code> bytes; distinguir múltiplos binarios (<code>KiB = 1.024</code>) de decimales (<code>kB = 1.000</code>).</li>
+      <li><strong>Amdahl y AMAT:</strong> <code>S = 1 / [(1 − p) + p/k]</code>, límite <code>1/(1 − p)</code>; <code>AMAT = t_hit + tasa_fallo × penalización</code>.</li>
+      <li><strong>Almacenamiento:</strong> latencia rotacional media <code>= 30.000 / rpm</code> ms; conversión <code>IOPS × tamaño_bloque</code> a MiB/s; capacidad útil RAID <code>0 / 1 / 5 / 6 / 10</code> (con ojo a discos heterogéneos).</li>
+      <li><strong>Imagen y vídeo:</strong> <code>(ancho × ppp) × (alto × ppp) × (bpp / 8)</code>; duplicar ppp cuadruplica píxeles; densidad <code>√(w² + h²) / diagonal"</code>.</li>
+      <li><strong>Enlaces y puesto:</strong> pasar <code>bit/s → B/s</code> dividiendo entre 8; potencia USB-PD <code>W = V × A</code>; dimensionar RAM dejando margen libre (<code>RAM_mín = consumo_pico / (1 − margen)</code>).</li>
+    </ol>
+  </div>
+
+  <div class="exercise-card">
+    <div class="exercise-head">
+      <span class="exercise-title">Ejercicio 1 · Tamaño de digitalización y carga anual de oficina</span>
+      <span class="level-tag">Básico</span>
+    </div>
+    <p>Una unidad de registro escanea un documento de <code>8 × 11 pulgadas</code> a <code>300 ppp</code> en color RGB de <code>24 bits</code> sin compresión. Calcula su tamaño bruto en bytes, MB decimales y MiB binarios. Por otra parte, si tras compresión cada cara promedia <code>300 kB</code> (decimales) y la oficina digitaliza <code>600 caras/día</code> durante <code>220 días/año</code>, ¿cuántos GB anuales produce?</p>
+  </div>
+
+  <div class="exercise-card">
+    <div class="exercise-head">
+      <span class="exercise-title">Ejercicio 2 · Latencia rotacional HDD y conversión IOPS</span>
+      <span class="level-tag">Básico</span>
+    </div>
+    <p>Calcula la latencia rotacional media de un disco duro de <code>5.400 rpm</code> frente a otro de <code>10.000 rpm</code>. Si se sustituyen por un SSD capaz de sostener <code>10.000 IOPS</code> con bloques de <code>4 KiB</code>, ¿qué caudal aleatorio equivale en <code>MiB/s</code>?</p>
+  </div>
+
+  <div class="exercise-card">
+    <div class="exercise-head">
+      <span class="exercise-title">Ejercicio 3 · Ley de Amdahl y jerarquía de caché de dos niveles</span>
+      <span class="level-tag">Intermedio</span>
+    </div>
+    <p><strong>a)</strong> Un proceso de digitalización y reconocimiento dura <code>120 s</code>: <code>30 s</code> corresponden a captura mecánica secuencial y <code>90 s</code> al motor OCR. Si aceleramos el OCR por un factor <code>k = 6</code>, ¿cuál será el nuevo tiempo total, la aceleración global obtenida y el límite teórico si el OCR fuera instantáneo?<br>
+    <strong>b)</strong> Un procesador tiene L1 con tiempo de acceso <code>1 ns</code> (90 % de aciertos), L2 con <code>10 ns</code> (80 % de aciertos locales sobre los fallos de L1) y RAM con <code>80 ns</code>. Calcula el tiempo medio de acceso (AMAT).</p>
+  </div>
+
+  <div class="exercise-card">
+    <div class="exercise-head">
+      <span class="exercise-title">Ejercicio 4 · Dimensionamiento de memoria RAM y enlace de transferencia</span>
+      <span class="level-tag">Intermedio</span>
+    </div>
+    <p>En un puesto administrativo, el sistema operativo consume <code>4 GiB</code>, el navegador <code>3 GiB</code>, el gestor de expedientes <code>2 GiB</code>, la videoconferencia <code>1,5 GiB</code> y el tratamiento puntual de lotes escaneados <code>3 GiB</code> adicionales. Si el criterio técnico exige mantener libre al menos una cuarta parte (25 %) de la RAM instalada en el pico de carga, ¿cuál es la capacidad mínima teórica necesaria y qué configuración comercial elegirías?</p>
+  </div>
+
+  <div class="exercise-card">
+    <div class="exercise-head">
+      <span class="exercise-title">Ejercicio 5 · RAID heterogéneo y trampa de copias</span>
+      <span class="level-tag">Trampa examen</span>
+    </div>
+    <p>Un servidor departamental monta <strong>4 discos de 2 TB y 1 disco de 4 TB</strong> en un único arreglo <strong>RAID 5</strong>. Un compañero afirma que dispone de <code>10 TB</code> útiles y que ya no hace falta copia de seguridad frente a borrados accidentales porque el arreglo tolera un fallo. Identifica los dos errores de su razonamiento y calcula la capacidad útil real.</p>
+  </div>
+
+  <div class="exercise-card">
+    <div class="exercise-head">
+      <span class="exercise-title">Ejercicio 6 · Mini-supuesto práctico: renovación de un puesto de registro</span>
+      <span class="level-tag">Trampa examen</span>
+    </div>
+    <p>Un puesto de registro digitaliza lotes de <strong>25 hojas a doble cara</strong> (2 MB/cara tras compresión), consulta expedientes en SharePoint y atiende videollamadas. El equipo se congela y el gestor documental «pierde» páginas del escáner, aunque la utilidad del fabricante conserva las 50 caras. Además, al conectar el portátil nuevo a una base USB-C, el portátil carga (<code>20 V, 3 A</code>) pero el monitor conectado a la base no recibe imagen. Describe el diagnóstico paso a paso, los cálculos relevantes del lote y los criterios de aceptación del puesto piloto.</p>
+  </div>
+
+  <!-- ==================== BLOQUE 7 · SOLUCIONES ==================== -->
+  <h2 id="b7" class="section-heading page-break" data-toc="7. Soluciones paso a paso" data-running="7. Soluciones paso a paso">
+    <span class="sec-num">07</span>Soluciones detalladas paso a paso
+  </h2>
+
+  <div class="solution-item">
+    <h4>Solución 1 · Tamaño de digitalización y carga anual</h4>
+    <p><strong>Imagen bruta:</strong> dimensiones en píxeles = <code>(8 × 300) × (11 × 300) = 2.400 × 3.300 = 7.920.000 píxeles</code>. Con 24 bits/píxel (3 bytes/píxel): <code>7.920.000 × 3 = 23.760.000 bytes</code> = <strong>23,76 MB</strong> decimales = <code>23.760.000 / 1.048.576 =</code> <strong>22,66 MiB</strong>.<br>
+    <strong>Producción anual:</strong> diaria = <code>600 caras × 300 kB = 180.000 kB = 180 MB/día</code>. Anual = <code>180 MB × 220 días = 39.600 MB =</code> <strong>39,6 GB decimales/año</strong> (a lo que se sumarían anexos, historial de versiones, crecimiento y copias independientes).</p>
+  </div>
+
+  <div class="solution-item">
+    <h4>Solución 2 · Latencia rotacional HDD y caudal IOPS</h4>
+    <p><strong>HDD 5.400 rpm:</strong> vuelta = <code>60.000 / 5.400 = 11,11 ms</code> → latencia media (media vuelta) = <strong>5,56 ms</strong>.<br>
+    <strong>HDD 10.000 rpm:</strong> vuelta = <code>60.000 / 10.000 = 6,00 ms</code> → latencia media = <strong>3,00 ms</strong>.<br>
+    <strong>SSD 10.000 IOPS × 4 KiB:</strong> <code>10.000 × 4 KiB/s = 40.000 KiB/s</code>; dividiendo por 1.024 → <strong>39,06 MiB/s</strong> (40,96 MB/s decimales).</p>
+  </div>
+
+  <div class="solution-item">
+    <h4>Solución 3 · Ley de Amdahl y AMAT multinivel</h4>
+    <p><strong>a) Amdahl:</strong> fracción mejorable <code>p = 90 / 120 = 0,75</code>; parte fija <code>1 − p = 0,25</code>. Tiempo nuevo = <code>30 + 90 / 6 = 30 + 15 =</code> <strong>45 s</strong>. Aceleración global <code>S = 120 / 45 =</code> <strong>2,67×</strong> (comprobación: <code>1 / (0,25 + 0,75 / 6) = 1 / 0,375 = 2,67×</code>). Límite teórico (<code>k → ∞</code>): <code>1 / 0,25 =</code> <strong>4,0×</strong> (nunca bajará de los 30 s mecánicos).<br>
+    <strong>b) AMAT en 2 niveles:</strong> tasa de fallo de L1 = <code>0,10</code>; tasa de fallo local de L2 = <code>0,20</code>. Penalización media al fallar L1 = <code>10 + 0,20 × 80 = 26 ns</code>. Total: <code>AMAT = 1 + 0,10 × 26 =</code> <strong>3,60 ns</strong>.</p>
+  </div>
+
+  <div class="solution-item">
+    <h4>Solución 4 · Dimensionamiento de memoria RAM</h4>
+    <p>Consumo de pico simultáneo = <code>4 + 3 + 2 + 1,5 + 3 = 13,5 GiB</code>. Si el 25 % debe quedar libre, ese pico representa como máximo el 75 % (<code>0,75</code>) de la memoria instalada: <code>RAM_mín = 13,5 / 0,75 =</code> <strong>18 GiB</strong>. Con 16 GiB solo quedarían 2,5 GiB (15,6 % libre, insuficiente y más aún si la gráfica integrada reserva RAM). Por tanto, se elige la siguiente configuración comercial compatible (habitualmente <strong>32 GiB</strong> en doble canal, o 24 GiB si la arquitectura de módulos lo admite) tras verificar ranuras, generación DDR y límite de placa/CPU.</p>
+  </div>
+
+  <div class="solution-item">
+    <h4>Solución 5 · RAID 5 heterogéneo</h4>
+    <p><strong>Error 1 (capacidad):</strong> en RAID 5 estándar todos los discos se igualan al tamaño del menor (<code>2 TB</code>), desperdiciando 2 TB del disco de 4 TB. Con 5 discos, la capacidad útil es <code>(5 − 1) × 2 TB =</code> <strong>8 TB</strong> (no 10 TB).<br>
+    <strong>Error 2 (copias):</strong> RAID 5 tolera el fallo físico de un disco, pero un borrado accidental o un cifrado por <em>ransomware</em> se replica de inmediato en la paridad; sigue siendo imprescindible una copia de seguridad independiente y probada.</p>
+  </div>
+
+  <div class="solution-item">
+    <h4>Solución 6 · Diagnóstico y aceptación del puesto de registro</h4>
+    <p><strong>1) Lote de prueba:</strong> 25 hojas a doble cara numeradas = <strong>50 imágenes</strong>; a 2 MB/cara supone un lote de <strong>100 MB</strong>. Como la utilidad del fabricante captura las 50 caras, el alimentador físico del escáner está sano: el fallo está en la integración con el gestor documental (límite de tamaño de subida, <em>timeout</em> del servicio o formato/compresión). Se separa tiempo de captura local de tiempo de envío en red.<br>
+    <strong>2) USB-C:</strong> <code>20 V × 3 A = 60 W</code> demuestra ruta de alimentación USB-PD, pero no transporte de vídeo. Se prueba el monitor conectado directamente al portátil y después se comprueba compatibilidad DP Alt Mode/Thunderbolt de puerto, cable y base uno a uno.<br>
+    <strong>3) Acta de aceptación:</strong> conservar las 50 caras en orden con OCR verificado en identificadores, abrir y editar el documento en la biblioteca SharePoint desde <em>otra</em> estación autorizada (comprobando historial de versiones), validar audio bidireccional y cámara simultáneos en videollamada, imprimir prueba dúplex y registrar serie, etiqueta patrimonial, ubicación, versiones de driver/firmware y medidas ENS (<code>op.exp.1</code>, <code>mp.eq.1–3</code>).</p>
+  </div>
+
+  <!-- ==================== BLOQUE 8 · CHULETA FINAL ==================== -->
+  <h2 id="b8" class="section-heading page-break" data-toc="8. Hoja de referencia rápida (chuleta)" data-running="8. Hoja de referencia rápida">
+    <span class="sec-num">08</span>Hoja de referencia rápida (chuleta de examen)
+  </h2>
+
+  <div class="chuleta">
+    <div class="chuleta-grid">
+      <div class="chuleta-col">
+        <div class="chuleta-box">
+          <h4>Fórmulas imprescindibles</h4>
+          <ul>
+            <li><strong>Memoria direccionable:</strong> <code>2ⁿ × tamaño_unidad</code> (32 b × 1 B = 4 GiB)</li>
+            <li><strong>Capacidad:</strong> <code>palabras × (ancho_bits / 8)</code></li>
+            <li><strong>Ley de Amdahl:</strong> <code>S = 1 / [(1 − p) + p/k]</code>; <code>S_máx = 1/(1 − p)</code></li>
+            <li><strong>AMAT:</strong> <code>t_hit + tasa_fallo × penalización</code></li>
+            <li><strong>Latencia media HDD:</strong> <code>30.000 / rpm</code> ms (7200 → 4,17 ms)</li>
+            <li><strong>IOPS → MiB/s:</strong> <code>(IOPS × KiB_bloque) / 1.024</code></li>
+            <li><strong>Imagen bruta (B):</strong> <code>(w × ppp) × (h × ppp) × (bpp / 8)</code></li>
+            <li><strong>Densidad (ppi):</strong> <code>√(ancho_px² + alto_px²) / diagonal"</code></li>
+            <li><strong>Potencia USB-PD:</strong> <code>W = V × A</code> · <strong>Tasa:</strong> <code>B/s = bit/s ÷ 8</code></li>
+          </ul>
+        </div>
+
+        <div class="chuleta-box">
+          <h4>CPU, memorias y arquitectura</h4>
+          <ul>
+            <li><strong>PC:</strong> dirección de <em>siguiente</em> instrucción · <strong>IR:</strong> instrucción <em>actual</em>.</li>
+            <li><strong>MAR:</strong> dirección memoria · <strong>MDR/MBR:</strong> dato · <strong>PSW:</strong> flags (Z, S, C, V).</li>
+            <li><strong>Von Neumann:</strong> 1 memoria (cuello botella) · <strong>Harvard:</strong> separadas · <strong>Mod.:</strong> L1i/L1d.</li>
+            <li><strong>Flynn:</strong> SISD (mono), SIMD (GPU/vector), MISD (raro), MIMD (multinúcleo).</li>
+            <li><strong>CISC:</strong> x86, long. variable, microcódigo · <strong>RISC:</strong> ARM/RISC-V, load/store, fija.</li>
+            <li><strong>SRAM:</strong> biestables, sin refresco (caché) · <strong>DRAM:</strong> condensadores, refresco (RAM).</li>
+            <li><strong>ROM:</strong> máscara → PROM (1×) → EPROM (UV) → EEPROM (byte) → Flash (bloque).</li>
+            <li><strong>Placas:</strong> ATX 305×244 · microATX 244×244 · Mini-ITX 170×170 mm.</li>
+          </ul>
+        </div>
+
+        <div class="chuleta-box">
+          <h4>Almacenamiento y RAID</h4>
+          <table>
+            <thead><tr><th>RAID</th><th>Mín.</th><th>Capacidad útil</th><th>Fallos</th></tr></thead>
+            <tbody>
+              <tr><td><strong>0</strong></td><td>2</td><td><code>N × S</code></td><td>0</td></tr>
+              <tr><td><strong>1</strong></td><td>2</td><td><code>S</code></td><td><code>N − 1</code></td></tr>
+              <tr><td><strong>5</strong></td><td>3</td><td><code>(N − 1) × S</code></td><td>1</td></tr>
+              <tr><td><strong>6</strong></td><td>4</td><td><code>(N − 2) × S</code></td><td>2</td></tr>
+              <tr><td><strong>10</strong></td><td>4</td><td><code>(N / 2) × S</code></td><td>1 (hasta 1/par)</td></tr>
+            </tbody>
+          </table>
+          <p class="note-small">Serie: SATA (6 Gbit/s), SAS (hasta 22,5 Gbit/s, acepta discos SATA). Paralelo: PATA/IDE, SCSI clásico. MBR ≤ 2 TiB (4 primarias); GPT &gt; 2 TiB + CRC. FAT32 fichero ≤ 4 GiB − 1 B.</p>
+        </div>
+      </div>
+
+      <div class="chuleta-col">
+        <div class="chuleta-box">
+          <h4>Velocidades de conectividad</h4>
+          <table>
+            <thead><tr><th>Estándar</th><th>Tasa nominal</th><th>Nota clave</th></tr></thead>
+            <tbody>
+              <tr><td><strong>USB 1.1 / 2.0</strong></td><td>12 / 480 Mbit/s</td><td>2.0 = 60 MB/s máx. aritm.</td></tr>
+              <tr><td><strong>USB 3.2 Gen 1 / 2 / 2×2</strong></td><td>5 / 10 / 20 Gbit/s</td><td>Gen 2×2 multicarril USB-C</td></tr>
+              <tr><td><strong>USB4 / USB4 v2</strong></td><td>40 / 80 Gbit/s</td><td>USB-C es solo forma (24 pines)</td></tr>
+              <tr><td><strong>Thunderbolt 1 / 2 / 3–4 / 5</strong></td><td>10 / 20 / 40 / 80</td><td>Desde TB3 usa USB-C (PCIe+DP)</td></tr>
+              <tr><td><strong>HDMI 1.4 / 2.0 / 2.1 / 2.2</strong></td><td>10,2 / 18 / 48 / 96</td><td>2.1 FRL: 4K@120 / 8K@60</td></tr>
+              <tr><td><strong>DisplayPort 1.4 (HBR3)</strong></td><td>32,4 Gbit/s (4×8,1)</td><td>Soporta MST (múltiples pantallas)</td></tr>
+            </tbody>
+          </table>
+          <p class="note-small">VGA: analógico · DVI-D: digital · DVI-I: ambos · S/PDIF: solo audio digital · FireWire: IEEE 1394.</p>
+        </div>
+
+        <div class="chuleta-box">
+          <h4>Periféricos, puertos y protocolos</h4>
+          <ul>
+            <li><strong>Impresión:</strong> IPP = <code>TCP 631</code> (CUPS, IPP Everywhere); LPR/LPD = <code>TCP 515</code>; RAW = <code>TCP 9100</code>. PDL: PCL, PostScript, PDF (vs host/GDI).</li>
+            <li><strong>Láser (6 fases):</strong> Carga → Exposición → Revelado → Transferencia → Fusión → Limpieza.</li>
+            <li><strong>Pantallas:</strong> LCD (TN rápido, VA contraste, IPS ángulos/color) · OLED (autoemisión). WQHD 2560×1440 · 1080p progresivo vs 1080i entrelazado.</li>
+            <li><strong>Escáner:</strong> CCD (libros/óptica) vs CIS (contacto/plano). APIs: TWAIN, WIA, SANE, ISIS (OASIS es consorcio, no API).</li>
+            <li><strong>Videoconferencia:</strong> UVC/UAC/PTZ · SIP/WebRTC · ICE/STUN/TURN · RTP/RTCP/SRTP · Opus/H.264 · SFU (reenvía) vs MCU (mezcla).</li>
+          </ul>
+        </div>
+
+        <div class="chuleta-box">
+          <h4>Microsoft 365 y ENS del puesto</h4>
+          <ul>
+            <li><strong>Archivos:</strong> borrador/chat Teams → <strong>OneDrive</strong>; canal estándar Teams → <strong>SharePoint</strong> del equipo; canal privado/compartido → sitio SharePoint aparte.</li>
+            <li><strong>OneDrive (3 estados):</strong> Solo en línea · Disponible localmente · Siempre disponible. <em>Liberar espacio</em> es una acción (conserva nube).</li>
+            <li><strong>Excel:</strong> <code>$F$1</code> absoluta · <code>$F1</code> fija col · <code>F$1</code> fija fila.</li>
+            <li><strong>ENS (RD 311/2022):</strong> <code>op.exp.1</code> inventario (base B/M/A) · <code>mp.eq.1</code> despejado (+R1 en M/A, «siempre que sea factible») · <code>mp.eq.2</code> bloqueo (autenticidad: no Bajo, M base, A +R1) · <code>mp.eq.3</code> portátiles (+R1+R2 en A) · <code>mp.eq.4</code> otros en red (confidencialidad: B base, M/A +R1).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

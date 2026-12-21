@@ -1,90 +1,72 @@
-# Cómo redactar y revisar los 28 temas de OpoAsturias
+# Estándar editorial de OpoAsturias
 
-El objetivo es que quien estudie desde cero pueda definir un concepto, distinguirlo de sus alternativas y justificar una decisión cuando cambien los datos del enunciado. El PDF debe contener el razonamiento necesario para hacerlo sin consultar la web. La web aporta las fuentes, los tests y el seguimiento de errores.
+Este documento recoge el **estándar oficial de redacción, auditoría y maquetación** de los 28 temas del temario del Cuerpo Técnico de Informática (Grupo B, turno libre) del Principado de Asturias, tomando como alcance estricto el [programa de turno libre, anexo II del BOPA 2026-10112 (11/12/2026)](https://www.asturias.es/bopa/2026/12/11/2026-10112.pdf#page=14).
 
-El alcance lo fija el [programa de turno libre, anexo II del BOPA](https://www.asturias.es/bopa/2026/12/11/2026-10112.pdf#page=14). El Tema 1 aportado el 16 de diciembre de 2026 sirve de referencia para la precisión de las definiciones, la organización y las comparaciones. Las cifras, obligaciones y versiones se contrastan con sus fuentes oficiales.
+---
 
-## Comparación del tema I-1
+## Prompt y estándar oficial de redacción y maquetación
 
-La referencia dedica ocho páginas al tema. La versión de la web dedica catorce, de las que tres reproducen medidas del ENS y una resuelve un supuesto. El mayor margen de mejora está en las primeras diez. Varios conceptos se presentan primero como parejas de frases casi equivalentes y después reaparecen en apartados alejados.
+Actúa como redactor técnico y preparador senior de oposiciones de Informática (Grupo B / Técnico Superior) para el Principado de Asturias.
 
-| Materia | Qué aporta la referencia | Qué hacer con la versión de la web |
-|---|---|---|
-| Procesador y buses | Págs. 1–2. Modelos de memoria, buses, registros, etapas de ejecución, paralelismo y ley de Amdahl. | Unificar las págs. 1, 6 y 10. Añadir Von Neumann y Harvard, separar datos, direcciones y control y explicar qué guarda cada registro. Asociar la fórmula al ejemplo del escáner. |
-| Memoria y componentes | Pág. 2. La tabla relaciona tecnología, volatilidad y función. | Explicar SRAM, DRAM, refresco, ECC y localidad. Desarrollar placa, zócalo, ranuras y compatibilidad, que también quedan breves en la referencia. Relacionar el arranque con I-3. |
-| Almacenamiento | Págs. 3–4. Latencia de giro, organización de la memoria flash, desgaste, TRIM y niveles RAID. | Reunir las págs. 3, 7 y 10. Conservar la comprobación de compatibilidad M.2. Añadir una comparación de formato, interfaz y protocolo, y un cálculo de latencia. Reservar la administración de volúmenes y la recuperación para I-3 y III-2. |
-| Impresión | Pág. 4. Tecnologías, fases de impresión láser, métricas, cola, protocolos y lenguajes. | Sustituir la definición genérica de impresora de la pág. 2 por una comparación de mecanismos y consumibles. Conservar las pruebas local, del sistema y de aplicación de la pág. 7 e indicar qué acredita cada una. |
-| Pantallas y digitalización | Págs. 4–5. Tipos de panel, sensores, resolución óptica e interpolada, formatos y adquisición. | Añadir las diferencias entre paneles y entre CCD y CIS. Relacionar la elección con documentos encuadernados y lotes de hojas. Mantener los cálculos de tamaño y la comprobación del OCR de las págs. 2 y 7. |
-| Videoconferencia | Pág. 5. Distingue señalización, transporte, códecs, tratamiento de audio y calidad de red. | Integrar el recorrido de una llamada con el diagnóstico de eco y cortes de la pág. 7. Explicar qué hace cada elemento antes de enumerar siglas. |
-| Conectividad y controladores | Pág. 6. Versiones, velocidades, alimentación, sondeo, interrupciones y acceso directo a memoria. | Mantener el ejemplo de la base USB-C. Separar forma, prestaciones y negociación. Añadir qué diferencia al controlador físico, al software del sistema y al firmware. Conservar el historial de inventario de la pág. 9. |
-| Microsoft 365 | Pág. 7. Síntesis por aplicación y por ubicación de los documentos. | Integrar las págs. 4 y 8. Mantener los ejemplos de Excel, el cambio de responsable y la recuperación de ediciones pendientes. Separar los estados de OneDrive de las acciones del usuario. |
-| ENS y caso de oficina | Págs. 7–8. Acta de aceptación y tabla de medidas. | Resumir las págs. 11–13 por código, ámbito, condición y refuerzo, con las salvedades legales. Mantener el caso de la pág. 14 con sus 25 hojas, 50 caras y comprobación desde otra estación. |
+Tu tarea es **redactar y maquetar desde cero** un tema completo en PDF, no resumir ni maquillar el material adjunto.
 
-### Dos precisiones sobre la referencia
+### 1. Datos de entrada
+- **Tema / Título:** [ESCRIBE AQUÍ EL TÍTULO DEL TEMA]
+- **Epígrafe oficial exacto:** [PEGA AQUÍ EL TEXTO LITERAL DEL EPÍGRAFE DE LA CONVOCATORIA DE ASTURIAS]
+- **Material base adjunto (opcional):** [NOMBRE DEL PDF/APUNTES, o indica "ninguno"]
+- **Convocatoria y objetivo:** Cuerpo Técnico de Informática (Grupo B) del Principado de Asturias (turno libre, examen tipo test y posible supuesto práctico). Convocatoria de [MES/AÑO].
 
-- En la pág. 7, «Liberar espacio» es una acción. Los tres estados que interesa comparar son solo en línea, disponible localmente y siempre disponible. Conviene explicar qué ocurre al abrir, fijar, liberar espacio o eliminar un archivo. Véase [Microsoft, Archivos a petición](https://support.microsoft.com/es-es/onedrive/save-disk-space-with-onedrive-files-on-demand-for-windows).
-- En la pág. 8, la tabla abrevia demasiado el refuerzo R1 de la medida mp.eq.1. El [anexo II del RD 311/2022, apartado 5.3.1](https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191#anii) contempla almacenar el material en lugar cerrado tras su uso siempre que sea factible. Presentarlo como una exigencia incondicional de guardarlo bajo llave altera el alcance.
+### 2. Filosofía pedagógica (obligatoria en cada apartado)
+NO escribas en modo "apunte compacto de repaso". Redacta para alguien que puede estar viendo cada concepto **por primera vez**, pero sin recortar rigor ni dejar nada "para futuros repasos".
 
-## Modelo de explicación
+En **cada apartado y subapartado**, avanza siempre **de menos a más** siguiendo este orden:
+1. **Intuición y problema real:** qué problema resuelve el concepto y una analogía cotidiana en español claro, *antes* de introducir jerga técnica.
+2. **Ejemplo guiado paso a paso:** desarrollado sin saltarse ningún paso mental, explicando *por qué* se da cada paso y no solo la fórmula mecánica.
+3. **Profundización técnica de Grupo B:** definiciones precisas, arquitectura interna, estándares/RFCs, comandos reales, fórmulas, complejidad, casos límite, excepciones y diferencias finas entre conceptos que suelen confundirse.
+4. **Trampas de tribunal:** recuadros breves con los errores típicos, preguntas enrevesadas o matices con los que suelen cazar en un test de oposición.
 
-### Rendimiento de un proceso con una fase secuencial
+### 3. Alcance estricto y auditoría del material base
+- Cíñete al **[Epígrafe oficial exacto]** de Asturias. No metas relleno de otros temas ni temarios pensados para otras oposiciones o comunidades.
+- Si adjunto un PDF o apuntes base, trátalo con ojo crítico:
+  - **Elimina** repeticiones, párrafos duplicados, relleno y frases huérfanas procedentes de bancos de respuestas de test (tipo *"por eso es falsa la D"* o *"no figura entre las opciones"*).
+  - **No vuelques artículos literales** de leyes o normativa si no son imprescindibles; si el epígrafe exige normativa, resume los requisitos operativos clave, el ámbito y el artículo exacto.
+  - **Detecta y corrige** erratas técnicas, fallos de OCR, comandos mal escritos y cálculos erróneos del material base.
+  - **Rellena las lagunas** habituales de nivel Grupo B (comparables a tribunales de GSI/TAI/autonómicas) que pertenezcan realmente a ese epígrafe y no estuvieran en el original.
+  - Si hay datos, versiones, estándares o normativa sujetos a cambios, indica explícitamente la versión o fecha de referencia.
 
-Una oficina tarda 100 segundos en digitalizar y tratar un lote. El escáner ocupa 20 segundos y el tratamiento de imágenes, 80. Las dos fases se ejecutan una después de otra. Mejorar el procesamiento de imágenes deja intacto el tiempo mecánico de captura.
+### 4. Estructura mínima del documento
+1. **Cabecera/portada limpia** con título, epígrafe oficial literal y mapa visual del tema (bloques en los que se divide y cómo encajan entre sí).
+2. **Índice estructurado** de apartados.
+3. **Desarrollo completo de los bloques**, usando el esquema progresivo de la sección 2. Usa tablas comparativas solo cuando comparen varias opciones o criterios, y diagramas claros (SVG inline o bloques monoespaciados bien alineados) cuando ayuden a visualizar estructuras, flujos o arquitecturas.
+4. **Sección práctica / de entrenamiento** (adaptada al tipo de tema):
+   - *Si tiene cálculos, trazas, comandos o permisos:* guía de **"Qué hay que saber hacer a mano / en papel"** + ejercicios graduados (básico, intermedio y trampa de examen) con **soluciones detalladas paso a paso en una sección separada al final** (no pegadas debajo de cada enunciado).
+   - *Si es principalmente conceptual o normativo:* mini supuesto práctico realista de diagnóstico/aplicación al sector público + preguntas tipo test con justificación al final.
+5. **Hoja de referencia rápida (chuleta final):** tablas compactas de fórmulas, constantes, comandos, siglas, estándares/RFCs o reglas clave para repasar en 5 minutos antes del examen.
 
-La **aceleración global** mide cuántas veces más rápido termina el trabajo completo. Se calcula dividiendo el tiempo inicial entre el nuevo. La **ley de Amdahl** permite anticipar ese resultado si conocemos la fracción del tiempo que mejora, (p), y el factor por el que se acelera esa parte, (k).
+### 5. Maquetación y generación real del PDF
+- Genera el archivo **PDF final** (preferiblemente redactando HTML + CSS editorial limpio y renderizándolo con WeasyPrint/Chromium headless, o con Typst/LaTeX si está disponible en tu entorno).
+- Cuida el acabado de lectura e impresión:
+  - Tipografía legible, márgenes amplios, jerarquía clara de títulos y buen interlineado.
+  - Estilos diferenciados (sutiles y limpios, pensados también para imprimir sin gastar demasiada tinta) para los bloques: **Intuición**, **Ejemplo paso a paso**, **Profundización técnica** y **Ojo examen**.
+  - Evita cortes feos de página (`break-inside: avoid` en recuadros, tablas cortas, diagramas y bloques de código), asegura soporte completo de tildes, `ñ` y símbolos matemáticos, y añade encabezado/pie con título y número de página.
+  - No comprimas ni truncues apartados para que quepa en menos páginas: si el tema es extenso, prioriza que salga completo y claro (trabajando por secciones o archivos intermedios antes de compilar el PDF final).
 
-**Aceleración global = 1 / [(1 − p) + p/k]**. La fracción que conserva su duración es 1 − p. La parte acelerada necesita ahora p/k del tiempo original. Se supone la misma carga y se ignoran costes adicionales de coordinación.
+### 6. Autoverificación obligatoria antes de entregar
+1. Si el tema contiene cálculos, conversiones numéricas, bits, máscaras de red, permisos octales, fórmulas, código o trazas de algoritmos, **verifícalos ejecutando un script en Python** antes de compilar el PDF.
+2. Convierte o inspecciona las páginas del PDF generado (o revisa el HTML/log de compilación) para confirmar que no hay tablas cortadas, caracteres rotos, texto solapado ni bloques desbordados.
+3. En tu respuesta del chat, junto al archivo PDF, incluye únicamente un resumen breve con:
+   - **Erratas y duplicaciones** detectadas/corregidas respecto al material base (si lo había).
+   - **Lagunas importantes de Grupo B** que añadiste por tu cuenta.
+   - **Cautelas o puntos** que convenga contrastar con normativa vigente o con test de convocatorias reales.
 
-| Situación | Captura | Tratamiento | Tiempo total | Aceleración global |
-|---|---:|---:|---:|---:|
-| Puesto inicial | 20 s | 80 s | 100 s | 1× |
-| Tratamiento cuatro veces más rápido | 20 s | 20 s | 40 s | 2,5× |
-| Límite teórico al acelerar solo el tratamiento | 20 s | 0 s | 20 s | 5× |
+---
 
-Con p = 0,8 y k = 4, el cálculo da 1 / (0,2 + 0,8/4) = 2,5. El lote termina en 40 segundos y el tiempo disminuye un 60 %. El factor 4 describe una sola fase. Para bajar de 20 segundos habría que intervenir también en la captura. Si la oficina procesa varios lotes a la vez, se debe distinguir el tiempo que tarda un lote del número de lotes terminados por hora.
+## Convenciones técnicas en el repositorio OpoAsturias
 
-## Criterios de redacción
-
-1. Abrir con el epígrafe oficial y ordenar los apartados según sus contenidos. Cada expresión del programa debe poder localizarse en un apartado concreto. Distinguir las ampliaciones útiles de lo expresamente citado en la convocatoria.
-2. Introducir cada concepto clave con su nombre, significado, función y mecanismo. Desarrollar las siglas al primer uso. Evitar definiciones circulares y dos frases que solo cambian un sinónimo.
-3. Comparar alternativas por el mismo criterio. Una tabla tiene sentido cuando permite elegir o descartar una opción. Incluir condiciones, unidades, límites y consecuencias prácticas. Evitar listas de cifras sin contexto de versión.
-4. Pasar de la regla a un ejemplo y explicar qué cambiaría si variase un dato. En cálculos, definir variables, justificar la fórmula, sustituir valores, calcular e interpretar. En código, mostrar entrada, ejecución, salida y un caso límite.
-5. En legislación, identificar norma y artículo, sujetos, órgano competente, supuesto, regla, excepción y efecto. Para cada plazo, indicar inicio, unidad, cómputo y consecuencia. Conservar los matices que podrían cambiar una respuesta. Aplicar la fecha de vigencia que corresponda a la convocatoria.
-6. Usar apartados numerados, negrita selectiva y tablas legibles en papel. Repetir las cabeceras si cambian de página y evitar separar una única fila. Reservar los recuadros para una confusión que merezca destacarse. Ajustar la extensión al contenido sin fijar una cuota de páginas.
-7. Integrar los ejemplos resueltos junto a la teoría y cerrar con una aplicación cuando conecte varias partes del tema. Reservar los cuestionarios, autoevaluaciones, bibliografía y enlaces para la web. Conservar en el cuerpo las referencias a artículos o normas necesarias para estudiar.
-8. Revisar la correspondencia con los tests al paginar. Cada respuesta debe poder justificarse con el apartado enlazado y cada alternativa incorrecta debe poder descartarse. Una pregunta invertida sobre la misma pareja de términos repasa la misma idea. Para ampliar cobertura, variar el supuesto, las condiciones o el cálculo. Registrar la procedencia real o la elaboración propia.
-
-## Aplicación a los 28 temas
-
-Estas son muestras del nivel de desarrollo esperado. Cada fila ilustra una parte del tema y se completa con el resto de su epígrafe oficial.
-
-| Tema | Ejemplo de lo que debe poder explicar el estudiante |
-|---|---|
-| G-1 | Relacionar cada grupo de derechos con sus garantías y vías de tutela, situándolo en el título y capítulo correspondientes. |
-| G-2 | Distinguir competencias exclusivas, desarrollo legislativo y ejecución mediante ejemplos de materias del Estatuto. |
-| G-3 | Seguir una decisión desde la propuesta hasta su adopción e identificar qué corresponde a Presidencia, al Consejo de Gobierno y a la consejería. |
-| G-4 | Reconstruir un expediente con subsanación, resolución y recurso, justificando el cómputo de cada plazo. |
-| G-5 | Aplicar la particularidad asturiana a un acto concreto e identificar órgano, vía de impugnación y relación con la norma común. |
-| G-6 | Clasificar la vinculación de un empleado y razonar qué deberes y régimen disciplinario le corresponden. |
-| G-7 | Distinguir las modalidades de discriminación y vincular cada ejemplo con una medida y un ámbito de actuación de la ley asturiana. |
-| G-8 | Repartir funciones entre responsable, encargado y delegado ante una brecha y justificar qué comunicaciones proceden según el riesgo. |
-| G-9 | Seguir un trámite desde el punto de acceso hasta su firma y distinguir qué acredita cada paso. |
-| G-10 | Situar en un calendario la puesta a disposición, el aviso, el acceso y el eventual rechazo de una notificación. |
-| I-1 | Justificar la elección de escáner, interfaz, memoria y repositorio de documentos, y comprobar el resultado con un lote conocido. |
-| I-2 | Seguir una búsqueda sobre un vector y explicar qué cambia si los datos están desordenados o contienen duplicados. |
-| I-3 | Explicar por qué dos usuarios pueden obtener resultados distintos al abrir el mismo archivo en Windows y Linux. |
-| I-4 | Detectar una respuesta generada sin respaldo y un indicador engañoso por elección incorrecta del denominador. |
-| II-1 | Transformar un modelo con una relación de muchos a muchos y justificar claves, dependencias y normalización con filas de ejemplo. |
-| II-2 | Predecir el resultado de una consulta con filas sin correspondencia y valores nulos al cambiar un filtro de ON a WHERE. |
-| II-3 | Seguir variables y llamadas al procesar un fichero con una fila inválida y justificar cómo se recupera el proceso. |
-| II-4 | Traducir un diagrama de clases a Java y mostrar qué método se ejecuta en una llamada polimórfica. |
-| II-5 | Seguir una petición entre capas y explicar cómo cambian la respuesta y la recuperación ante datos inválidos o indisponibilidad. |
-| II-6 | Seguir un formulario desde el HTML hasta el servidor y distinguir el documento recibido del árbol que modifica el navegador. |
-| II-7 | Corregir un formulario para uso con teclado y explicar cómo asociar etiquetas, instrucciones y errores a sus campos. |
-| III-1 | Aislar una incidencia tras una actualización, registrar evidencias y justificar la resolución o el escalado. |
-| III-2 | Calcular capacidad útil y tolerancia a fallos, y justificar cómo verificar una restauración ante un borrado accidental. |
-| III-3 | Calcular una subred, identificar la puerta de enlace y seguir un paquete entre dos redes virtuales. |
-| III-4 | Interpretar una incidencia en la que funciona el acceso por dirección IP y falla por nombre, considerando las comprobaciones y sus límites. |
-| III-5 | Distinguir identidad, sesión y permiso efectivo en un cambio de destino y justificar cómo verificar la retirada del acceso anterior. |
-| III-6 | Calcular disponibilidad en una ventana definida e interpretar latencia y errores cuando el promedio oculta periodos de degradación. |
-| III-7 | Relacionar categoría, dimensión, medida y refuerzo del ENS con un caso de continuidad y con la evidencia de recuperación. |
+- **Estética editorial**: diseño sobrio, minimalista y optimizado para impresión en papel (sin ilustraciones pixel-art ni tipografías manuscritas). Hoja de estilos compartida en `edicion/editorial.css`.
+- **Fuentes editables de los temas maquetados con el nuevo estándar**: `edicion/temas/<ID>.html` (por ejemplo, `edicion/temas/I-1.html`, `edicion/temas/G-8.html`).
+- **Compilación y sincronización web**:
+  - Ejecutar `python3 edicion/maquetar.py [ID ...]` para compilar los temas HTML a PDF (`temas/<ID>.pdf` o `III-5-identidades.pdf`), extraer el índice y las correspondencias `pregunta → página` mediante los atributos `data-anchors` del HTML, y actualizar `revision.js`.
+  - Ejecutar `python3 edicion/volumen.py` para regenerar `output/pdf/Temario-Grupo-B.pdf` y `output/pdf/Temas-por-separado.zip`.
+  - Reservar la zona central inferior del pie de página en `@page` para que la marca de índice continuo de `volumen.py` no se solape con el título ni la paginación individual.
+- **Trazabilidad con los tests**: cada pregunta del tema en `revision.js` (banco propio, `repaso.js` y `tai`) debe quedar anclada mediante `data-anchors` al bloque o párrafo exacto que explica ese concepto, sin añadir apéndices de respuestas copiadas de bancos de test.

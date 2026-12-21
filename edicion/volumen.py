@@ -16,8 +16,21 @@ D=Path(__file__).resolve().parent
 root=D.parent
 target=root/'output/pdf'
 target.mkdir(exist_ok=True,parents=True)
-for font,f in [('B','calibrib'),('S','segoeprb'),('R','calibri')]:
-    fm.registerFont(TTFont(font,'C:/Windows/Fonts/'+f+'.ttf'))
+def _font_path(win_name, linux_candidates):
+    win = Path('C:/Windows/Fonts') / (win_name + '.ttf')
+    if win.exists():
+        return str(win)
+    for cand in linux_candidates:
+        if Path(cand).exists():
+            return cand
+    raise FileNotFoundError(f'No se encontró fuente para {win_name}')
+
+for font, win_name, linux_cands in [
+    ('B', 'calibrib', ['/usr/share/fonts/truetype/ibm-plex/IBMPlexSans-Bold.ttf', '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf']),
+    ('S', 'segoeprb', ['/usr/share/fonts/truetype/ibm-plex/IBMPlexSans-SemiBold.ttf', '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf']),
+    ('R', 'calibri', ['/usr/share/fonts/truetype/ibm-plex/IBMPlexSans-Regular.ttf', '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf']),
+]:
+    fm.registerFont(TTFont(font, _font_path(win_name, linux_cands)))
 nav=loads((root/'revision.js').read_text('utf8').split('  contents: ')[1].split(',\n  pages: ')[0])
 topics=sorted(nav,key=lambda k: (['G','I','II','III'].index(k.split('-')[0]),int(k.split('-')[1])))
 docs={};ranges={};lookup={};names={}
@@ -70,7 +83,7 @@ c.showPage();c.save()
 w=PdfWriter()
 w.add_metadata({'/Title':'Informática · Asturias · Grupo B · Temario de turno libre','/Author':'OpoAsturias'})
 w.add_page(PdfReader(buf).pages[0])
-top=w.add_outline_item('Índice general',0)
+top=w.add_outline_item(title='Índice general',page_number=0)
 for num,(k,i) in enumerate(plan,1):
     page=w.add_page(docs[k].pages[i])
     # La numeración exterior conserva la referencia al cuaderno de cada tema.
@@ -80,20 +93,24 @@ for num,(k,i) in enumerate(plan,1):
     page.compress_content_streams()
     w.add_annotation(num,Link(rect=(305,13,408,35),target_page_index=0))
     if num in [1,sum(ranges.values())+1]:
-        group=w.add_outline_item('Desarrollo y ejemplos' if num==1 else 'Articulado de consulta',num)
+        group=w.add_outline_item(title='Desarrollo y ejemplos' if num==1 else 'Articulado de consulta',page_number=num)
     if i==0 or i==ranges[k]:
-        topic=w.add_outline_item(k+'   '+names[k],num,parent=group,is_open=False)
+        topic=w.add_outline_item(title=k+'   '+names[k],page_number=num,parent=group,is_open=False)
     for section,p in nav[k]:
-        if i+1==p:w.add_outline_item(section,num,parent=topic)
+        if i+1==p:w.add_outline_item(title=section,page_number=num,parent=topic)
 for rect,index in links:w.add_annotation(0,Link(rect=rect,target_page_index=index))
-w.compress_identical_objects(remove_identicals=True,remove_orphans=True)
+try:
+    w.compress_identical_objects(remove_duplicates=True,remove_unreferenced=True)
+except TypeError:
+    w.compress_identical_objects(remove_identicals=True,remove_orphans=True)
 w.write(target/'Temario-Grupo-B.pdf')
 with ZipFile(target/'Temas-por-separado.zip','w',compression=ZIP_DEFLATED) as z:
     for k in topics:
         f=root/('III-5-identidades.pdf' if k=='III-5' else 'temas/'+k+'.pdf')
         z.write(f,k+' - '+names[k]+'.pdf')
-sample=PdfWriter()
-sample.append(docs['I-1'],pages=(0,3),import_outline=False)
-sample.add_metadata({'/Title':'I-1 · Bullet RPG'})
-sample.write(target/'muestras-I-1/I-1-bullet-rpg.pdf')
+if not (D/'temas/I-1.html').exists():
+    sample=PdfWriter()
+    sample.append(docs['I-1'],pages=(0,3),import_outline=False)
+    sample.add_metadata({'/Title':'I-1 · Bullet RPG'})
+    sample.write(target/'muestras-I-1/I-1-bullet-rpg.pdf')
 print('Desarrollo',sum(ranges.values()),'Total',len(plan)+1)
