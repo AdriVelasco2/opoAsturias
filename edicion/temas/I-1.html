@@ -75,9 +75,9 @@
       <rect x="560" y="10" width="116" height="74" rx="4" fill="#f8fafc" stroke="#2b6cb0" stroke-width="1.1"/>
       <rect x="560" y="10" width="116" height="19" rx="4" fill="#2b6cb0"/>
       <text x="618" y="23" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="8.2" font-weight="700" fill="#ffffff">5 · MICROSOFT 365</text>
-      <text x="618" y="42" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.6" fill="#1a202c">OneDrive vs SharePoint</text>
-      <text x="618" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.6" fill="#1a202c">Teams, estados y copias</text>
-      <text x="618" y="66" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.6" fill="#1a202c">Word, Excel y Outlook</text>
+      <text x="618" y="42" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.5" fill="#1a202c">OneDrive, SharePoint, Teams</text>
+      <text x="618" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.5" fill="#1a202c">Word, Excel y Outlook</text>
+      <text x="618" y="66" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.5" fill="#1a202c">Entra, Intune, Purview</text>
 
       <!-- Barra inferior transversal -->
       <rect x="4" y="96" width="672" height="24" rx="3" fill="#edf2f7" stroke="#cbd5e1" stroke-width="0.8"/>
@@ -93,7 +93,7 @@
       <li class="toc-sub"><a href="#b1-1">1.1 Puesto digital, Von Neumann, Harvard y buses</a></li>
       <li class="toc-sub"><a href="#b1-2">1.2 CPU: UC, ALU, registros, ciclo y lógica</a></li>
       <li class="toc-sub"><a href="#b1-3">1.3 Rendimiento, paralelismo, RISC/CISC y Amdahl</a></li>
-      <li class="toc-sub"><a href="#b1-4">1.4 Jerarquía de memoria, placa base y arranque</a></li>
+      <li class="toc-sub"><a href="#b1-4">1.4 Jerarquía de memoria, DDR/PCIe, placa y arranque</a></li>
 
       <li class="toc-main"><a href="#b2">2. Almacenamiento persistente</a></li>
       <li class="toc-sub"><a href="#b2-1">2.1 Discos duros magnéticos (HDD) y latencia</a></li>
@@ -116,7 +116,8 @@
       <li class="toc-main"><a href="#b5">5. Entorno Microsoft 365 en el puesto público</a></li>
       <li class="toc-sub"><a href="#b5-1">5.1 Dónde viven los archivos: OneDrive, SharePoint y Teams</a></li>
       <li class="toc-sub"><a href="#b5-2">5.2 Sincronización a petición y recuperación</a></li>
-      <li class="toc-sub"><a href="#b5-3">5.3 Word, Excel, PowerPoint y Outlook en oficina</a></li>
+      <li class="toc-sub"><a href="#b5-3">5.3 Word, Excel (funciones/errores), PowerPoint y Outlook</a></li>
+      <li class="toc-sub"><a href="#b5-4">5.4 Gobierno del puesto: Entra ID, Intune, Exchange y Purview</a></li>
 
       <li class="toc-main"><a href="#b6">6. Entrenamiento práctico y ejercicios</a></li>
       <li class="toc-main"><a href="#b7">7. Soluciones paso a paso</a></li>
@@ -386,7 +387,7 @@
 
   <!-- 1.4 -->
   <h3 id="b1-4" class="sub-heading" data-anchors="repaso1-I-1-0-1 repaso1-I-1-0-4 tai-pi-2019-p1-010 tai-li-2025-p1-023 tai-pi-2015-p1-013 tai-pi-2015-p1-016 tai-pi-2010-test-1-5 tai-pi-2021-p1-011 tai-li-2016-p1-022 tai-li-2018-p1-020 tai-li-2018-p1-r1 tai-li-2019-p1-024 tai-li-2007-0-31 tai-li-2016-p1-025">
-    1.4 Jerarquía de memoria, placa base y arranque
+    1.4 Jerarquía de memoria, DDR/PCIe, placa base y arranque
   </h3>
 
   <div class="box intuicion">
@@ -435,7 +436,7 @@
         </tr>
         <tr>
           <td><strong>Memoria principal</strong></td>
-          <td><strong>DRAM</strong> (condensadores: DDR4/DDR5, SDRAM síncrona)</td>
+          <td><strong>DRAM</strong> (condensadores: DDR3/DDR4/DDR5, SDRAM síncrona)</td>
           <td>Volátil</td>
           <td>Requiere <strong>refresco periódico</strong> porque los condensadores se descargan. Aloja procesos y páginas activas. Variantes históricas DRAM: FPM (asíncrona años 90), RDRAM y XDR (Rambus).</td>
         </tr>
@@ -455,11 +456,30 @@
     </table>
 
     <ul>
-      <li><strong>Módulos, canales y fiabilidad:</strong> en un antiguo módulo <strong>SIMM</strong> los contactos opuestos están unidos eléctricamente; en un <strong>DIMM</strong> (equipos actuales) son independientes. Varios <strong>canales de memoria</strong> aumentan el ancho de banda, mientras que aumentar capacidad evita la paginación excesiva en disco (un equipo con CPU al 20 % y RAM saturada paginando mejora ampliando RAM o cerrando residentes, no cambiando la CPU). La memoria <strong>ECC</strong> añade bits de paridad/código (<strong>SECDED</strong> corrige 1 bit y detecta 2 bits por palabra) y requiere soporte conjunto de CPU, placa y módulos.</li>
+      <li><strong>Módulos, generaciones DDR y fiabilidad:</strong> en un antiguo <strong>SIMM</strong> los contactos opuestos están unidos eléctricamente; en un <strong>DIMM</strong> (sobremesa) y <strong>SO-DIMM</strong> (portátil) son independientes. Las generaciones <strong>DDR</strong> (<em>Double Data Rate</em>, transfieren datos en flanco de subida y bajada del reloj) han reducido tensión y elevado ancho de banda: <strong>DDR3</strong> (1,5 V / 1,35 V), <strong>DDR4</strong> (1,2 V, 288 pines) y <strong>DDR5</strong> (1,1 V, 288 pines con muesca distinta, dos subcanales independientes de 32 bits por módulo y regulación de potencia PMIC integrada en el módulo). La memoria <strong>ECC de sistema</strong> añade bits extra en bus y módulo (<strong>SECDED</strong> corrige 1 bit y detecta 2 bits por palabra) y requiere soporte conjunto de CPU, placa y módulos; no confundirla con el <em>on-die ECC</em> interno de DDR5, que protege errores dentro del chip pero no errores en el bus hacia la CPU.</li>
+      <li><strong>Memoria virtual aplicada al puesto:</strong> el SO y la <strong>MMU</strong> (unidad de gestión de memoria) traducen direcciones virtuales a físicas usando tablas de páginas aceleradas por una caché específica llamada <strong>TLB</strong> (<em>Translation Lookaside Buffer</em>). Si la RAM física se queda corta y el equipo vuelca páginas constantemente al disco (<em>swap / archivo de paginación</em>), entra en <strong>hiperpaginación (<em>thrashing</em>)</strong>: el disco llega al 100 % mientras la CPU apenas trabaja al 15–20 %. En ese caso la solución es ampliar RAM o reducir procesos residentes, no cambiar la CPU.</li>
       <li><strong>Políticas de caché (Grupo B):</strong> en escritura, <em>write-through</em> actualiza caché y RAM a la vez (más simple, más tráfico); <em>write-back</em> escribe en RAM solo al expulsar la línea modificada (<em>dirty bit</em>). En correspondencia de líneas: directa, completamente asociativa o <strong>asociativa por conjuntos</strong> (la habitual).</li>
-      <li><strong>Placa base y componentes internos:</strong> integra el <strong>zócalo</strong> de CPU (cuenta encaje físico, generación, entrega de potencia VRM y firmware), el <strong>chipset</strong> (conectividad E/S), ranuras <strong>DIMM</strong> y <strong>PCIe</strong> (una ranura física x16 puede cablear menos carriles eléctricos), la <strong>fuente de alimentación</strong> (CA → CC) y la <strong>refrigeración</strong> (ante exceso térmico la CPU reduce frecuencia: <em>thermal throttling</em>). Factores de forma de referencia: <strong>ATX</strong> (305 × 244 mm; 12 × 9,6"), <strong>microATX</strong> (244 × 244 mm; 9,6 × 9,6", Intel 1997, compatible con cajas/fuentes ATX pero menos ranuras) y <strong>Mini-ITX</strong> (170 × 170 mm; 6,7 × 6,7").</li>
-      <li><strong>Arranque, BIOS/UEFI, Secure Boot y TPM:</strong> la <strong>BIOS</strong> clásica inicializa hardware y cede control al cargador (MBR); <strong>UEFI</strong> carga aplicaciones desde la partición de sistema EFI (ESP) y admite GPT. <strong>Secure Boot</strong> verifica firmas digitales de los componentes de arranque frente a claves autorizadas y revocaciones. El <strong>TPM</strong> (<em>Trusted Platform Module</em>) protege claves criptográficas y registra mediciones del arranque para condicionar el descifrado de volumen. <em>Verificar firma (Secure Boot), medir integridad (TPM) y cifrar el disco son funciones distintas.</em></li>
+      <li><strong>Placa base, evolución del chipset y buses PCIe:</strong> la placa integra el <strong>zócalo</strong> de CPU (cuenta encaje físico, generación, fase de potencia <strong>VRM</strong> y soporte firmware), ranuras <strong>DIMM</strong> y <strong>PCIe</strong>, la <strong>fuente de alimentación</strong> (CA → CC) y la <strong>refrigeración</strong> (acorde al <strong>TDP</strong> del procesador; ante exceso térmico la CPU baja frecuencia: <em>thermal throttling</em>). Históricamente existían dos puentes: <em>Northbridge</em> (RAM y gráfica) y <em>Southbridge</em> (E/S lenta); hoy el controlador de memoria y los carriles PCIe primarios viven <strong>dentro de la propia CPU</strong> y un único chipset (<strong>PCH</strong>) concentra USB, SATA y E/S secundaria. Factores de forma: <strong>ATX</strong> (305 × 244 mm; 12 × 9,6"), <strong>microATX</strong> (244 × 244 mm; 9,6 × 9,6", Intel 1997, compatible con cajas/fuentes ATX) y <strong>Mini-ITX</strong> (170 × 170 mm; 6,7 × 6,7").</li>
+      <li><strong>Arranque, BIOS/UEFI, Secure Boot y TPM:</strong> la <strong>BIOS</strong> clásica ejecuta el <strong>POST</strong> (autocomprobación de arranque) y cede control al cargador (MBR); <strong>UEFI</strong> carga aplicaciones desde la partición de sistema EFI (ESP) y admite GPT. <strong>Secure Boot</strong> verifica firmas digitales de los componentes de arranque frente a claves autorizadas y revocaciones. El <strong>TPM 2.0</strong> (<em>Trusted Platform Module</em>) protege claves criptográficas y registra mediciones del arranque para condicionar el descifrado del volumen (p. ej. BitLocker). <em>Verificar firma (Secure Boot), medir integridad (TPM) y cifrar el disco son funciones distintas.</em></li>
     </ul>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:20%">Bus interno PCIe</th>
+          <th style="width:22%">Velocidad / codificación</th>
+          <th style="width:19%">1 carril (<code>x1</code>)</th>
+          <th style="width:19%"><code>x4</code> (NVMe M.2)</th>
+          <th style="width:20%"><code>x16</code> (GPU / expansión)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>PCIe 3.0</strong></td><td><code>8 GT/s</code> · <code>128b/130b</code></td><td><code>0,985 GB/s</code></td><td><code>3,94 GB/s</code></td><td><code>15,75 GB/s</code></td></tr>
+        <tr><td><strong>PCIe 4.0</strong></td><td><code>16 GT/s</code> · <code>128b/130b</code></td><td><code>1,969 GB/s</code></td><td><code>7,88 GB/s</code></td><td><code>31,51 GB/s</code></td></tr>
+        <tr><td><strong>PCIe 5.0</strong></td><td><code>32 GT/s</code> · <code>128b/130b</code></td><td><code>3,938 GB/s</code></td><td><code>15,75 GB/s</code></td><td><code>63,02 GB/s</code></td></tr>
+      </tbody>
+    </table>
+    <p class="note-small"><em>Nota técnica:</em> tasas unidireccionales máximas útiles por enlace serie dúplex completo (fórmula: <code>GT/s × (128/130) ÷ 8 × carriles</code>). Una ranura física <code>x16</code> puede tener cableados eléctricamente solo <code>x8</code> o <code>x4</code> carriles.</p>
   </div>
 
   <div class="box examen">
@@ -467,6 +487,7 @@
     <ul>
       <li><strong>La «S» de SRAM vs SDRAM:</strong> en <strong>SRAM</strong> significa <em>Static</em> (biestables, sin refresco, caché); en <strong>SDRAM</strong> significa <em>Synchronous</em> (DRAM sincronizada con el reloj del sistema).</li>
       <li><strong>BIOS (programa) vs CMOS (ajustes):</strong> el firmware reside en flash/ROM; los ajustes clásicos (fecha, orden de arranque) iban en RAM CMOS alimentada por pila (hoy UEFI guarda parte como variables NVRAM en flash).</li>
+      <li><strong>DDR5 on-die ECC ≠ memoria ECC de servidor:</strong> el on-die ECC corrige errores internos del chip de memoria, pero sin líneas adicionales hasta el controlador de CPU no detecta ni corrige errores en el bus.</li>
       <li><strong>Descartar en tests de RAM:</strong> FPM, RDRAM y XDR son variantes de <em>DRAM</em> (volátiles con refresco); solo <em>NVRAM</em> conserva datos sin corriente.</li>
     </ul>
   </div>
@@ -1011,8 +1032,8 @@
   </div>
 
   <div class="box tecnica">
-    <p class="box-label">Profundización técnica · Grupo B · Requisitos operativos del ENS (RD 311/2022)</p>
-    <p>En la entrega de un puesto se levanta un <strong>acta de aceptación</strong> con pruebas individuales (videollamada bidireccional, impresión dúplex, digitalización y verificación en repositorio desde otra estación). Al retirar el equipo se ejecuta borrado seguro de soportes y se registra la baja. El <strong>Anexo II del RD 311/2022 (Esquema Nacional de Seguridad)</strong> fija cinco medidas directamente aplicables al puesto digital:</p>
+    <p class="box-label">Profundización técnica · Grupo B · Ciclo de vida, descubrimiento y requisitos ENS (RD 311/2022)</p>
+    <p>En la entrega de un puesto se levanta un <strong>acta de aceptación</strong> con pruebas individuales (videollamada bidireccional, impresión dúplex, digitalización y verificación en repositorio desde otra estación). El inventario técnico automatizado (<strong>CMDB</strong>) se alimenta leyendo tablas <strong>SMBIOS/DMI</strong> del firmware (número de serie, placa, RAM), consultas <strong>WMI/CIM</strong> en Windows, agentes <strong>MDM</strong> (como Intune) y consultas <strong>SNMP</strong> en impresoras y periféricos de red. Al retirar el equipo se ejecuta borrado seguro de soportes y se registra la baja. El <strong>Anexo II del RD 311/2022 (Esquema Nacional de Seguridad)</strong> fija cinco medidas directamente aplicables al puesto digital:</p>
 
     <table>
       <thead>
@@ -1161,7 +1182,7 @@
 
   <!-- 5.3 -->
   <h3 id="b5-3" class="sub-heading" data-anchors="repaso1-I-1-3-0 repaso1-I-1-3-1 repaso1-I-1-3-2">
-    5.3 Productividad de oficina: Word, Excel, PowerPoint y Outlook
+    5.3 Productividad de oficina: Word, Excel (funciones/errores), PowerPoint y Outlook
   </h3>
 
   <div class="box intuicion">
@@ -1181,30 +1202,96 @@
   </div>
 
   <div class="box tecnica">
-    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p class="box-label">Profundización técnica · Grupo B · Suite ofimática, OOXML y funciones/errores Excel</p>
     <table>
       <thead>
         <tr>
-          <th style="width:17%">Aplicación</th>
-          <th style="width:16%">Formato nativo</th>
-          <th style="width:67%">Conceptos clave de examen en el puesto administrativo</th>
+          <th style="width:16%">Aplicación</th>
+          <th style="width:19%">Formatos OOXML</th>
+          <th style="width:65%">Conceptos clave de examen en el puesto administrativo</th>
         </tr>
       </thead>
       <tbody>
-        <tr><td><strong>Word</strong></td><td><code>.docx</code></td><td>Separa estructura y formato con <strong>estilos</strong> (<code>Título 1/2</code> generan navegación y tabla de contenido automática). <strong>Salto de página</strong> inicia página; <strong>salto de sección</strong> permite cambiar orientación, márgenes, encabezados o numeración en un tramo. En <strong>control de cambios</strong>, ocultar marcas en pantalla <em>no</em> las elimina del documento entregado (hay que aceptar/rechazar). Admite <strong>combinación de correspondencia</strong> para notificaciones masivas.</td></tr>
-        <tr><td><strong>Excel</strong></td><td><code>.xlsx</code></td><td>Fórmulas (<code>=</code>), referencias relativas/absolutas/mixtas, filtros (ocultan filas sin agregar) y <strong>tablas dinámicas</strong> (agrupan y resumen; antes de interpretar un recuento hay que definir qué representa cada fila —p. ej. actuaciones vs expedientes distintos— y <em>actualizar</em> la tabla si cambia el origen).</td></tr>
-        <tr><td><strong>PowerPoint</strong></td><td><code>.pptx</code></td><td>Presentaciones basadas en <strong>patrón de diapositivas</strong> (coherencia de diseño, tipografía y accesibilidad).</td></tr>
-        <tr><td><strong>Outlook</strong></td><td>Correo y calendario</td><td><strong>Para</strong> (destinatarios principales), <strong>CC</strong> (copia visible), <strong>CCO</strong> (copia oculta: imprescindible en envíos a ciudadanía para no divulgar direcciones ajenas). «Responder a todos» puede filtrar información innecesaria. Preferir <strong>vínculo de acceso restringido</strong> (copia común revocable) frente a <strong>adjunto</strong> (copia desconectada que el receptor conserva).</td></tr>
+        <tr><td><strong>Word</strong></td><td><code>.docx</code> · <code>.dotx</code> (plantilla) · <code>.docm</code> (macros)</td><td>Separa estructura y formato con <strong>estilos</strong> (<code>Título 1/2</code> generan navegación, accesibilidad y tabla de contenido automática). <strong>Salto de página</strong> inicia página; <strong>salto de sección</strong> permite cambiar orientación, márgenes, encabezados o numeración en un tramo. En <strong>control de cambios</strong>, ocultar marcas en pantalla <em>no</em> las elimina (hay que aceptar/rechazar). <strong>Inspector de documento</strong> retira metadatos ocultos y comentarios antes de publicar. Admite <strong>combinación de correspondencia</strong> (<em>mail merge</em>) para notificaciones masivas.</td></tr>
+        <tr><td><strong>Excel</strong></td><td><code>.xlsx</code> · <code>.xltx</code> (plantilla) · <code>.xlsm</code> (macros)</td><td>Fórmulas (<code>=</code>), referencias relativas/absolutas/mixtas, validación de datos, filtros (ocultan filas sin agregar) y <strong>tablas dinámicas</strong> (agrupan y resumen; antes de interpretar un recuento hay que definir qué representa cada fila —p. ej. actuaciones vs expedientes distintos— y <em>actualizar</em> la tabla si cambia el origen).</td></tr>
+        <tr><td><strong>PowerPoint</strong></td><td><code>.pptx</code> · <code>.potx</code> · <code>.ppsx</code></td><td>Presentaciones basadas en <strong>patrón de diapositivas</strong> (coherencia de diseño, tipografía y comprobador de accesibilidad).</td></tr>
+        <tr><td><strong>Outlook</strong></td><td>Correo, calendario y contactos</td><td><strong>Para</strong> (destinatarios principales), <strong>CC</strong> (copia visible), <strong>CCO</strong> (copia oculta: imprescindible en envíos a ciudadanía para no divulgar direcciones ajenas). «Responder a todos» puede filtrar información innecesaria. Preferir <strong>vínculo de acceso restringido</strong> (copia común revocable) frente a <strong>adjunto</strong> (copia desconectada que el receptor conserva).</td></tr>
+      </tbody>
+    </table>
+    <p class="note-small"><em>Arquitectura OOXML (ISO/IEC 29500):</em> los archivos <code>.docx</code>, <code>.xlsx</code> y <code>.pptx</code> son contenedores <strong>ZIP</strong> con archivos XML internos; las variantes terminadas en <code>m</code> (<code>.docm</code>/<code>.xlsm</code>) contienen macros VBA y exigen bloqueo/firma corporativa por ser vector habitual de malware.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:27%">Función Excel de examen</th>
+          <th style="width:35%">Uso y sintaxis clave</th>
+          <th style="width:15%">Código error</th>
+          <th style="width:23%">Causa exacta</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>SI(cond; v; f)</code> / <code>SI.ERROR(exp; alt)</code></td><td>Evalúa condición lógica o intercepta errores devolviendo valor alternativo limpio.</td><td><code>#¡DIV/0!</code></td><td>División por cero o celda vacía.</td></tr>
+        <tr><td><code>CONTAR.SI</code> / <code>SUMAR.SI.CONJUNTO</code></td><td>Cuenta o suma celdas que cumplen una o varias condiciones simultáneas.</td><td><code>#N/A</code></td><td>Valor no encontrado en búsqueda (<code>BUSCARV</code>/<code>COINCIDIR</code>).</td></tr>
+        <tr><td><code>BUSCARV(val; matriz; col; FALSO)</code></td><td>Busca solo en la <em>primera columna</em> hacia la derecha; <code>FALSO</code> (0) exige coincidencia exacta.</td><td><code>#¿NOMBRE?</code></td><td>Nombre de función o rango mal escrito / texto sin comillas.</td></tr>
+        <tr><td><code>BUSCARX</code> / <code>INDICE</code>+<code>COINCIDIR</code></td><td>Superan a <code>BUSCARV</code>: buscan a izquierda o derecha, no se rompen al insertar columnas y admiten valor si no se encuentra.</td><td><code>#¡VALOR!</code></td><td>Tipo de dato incorrecto (p. ej. sumar texto con número).</td></tr>
+        <tr><td><code>REDONDEAR</code> / <code>CONCAT</code> / <code>EXTRAE</code></td><td>Redondea el valor real (no solo formato); une o extrae subcadenas (p. ej. códigos de expediente).</td><td><code>#¡REF!</code> / <code>#¡NUM!</code></td><td>Celda referenciada eliminada / cálculo numérico inválido.</td></tr>
       </tbody>
     </table>
   </div>
 
   <div class="box examen">
-    <p class="box-label">Ojo examen · Trampas de tribunal</p>
+    <p class="box-label">Ojo examen · Trampas de tribunal en ofimática</p>
     <ul>
-      <li><strong>Word (control de cambios):</strong> ocultar las marcas en pantalla («Sin revisiones») <em>no</em> borra el historial de cambios del archivo; antes de remitir un documento oficial hay que aceptar o rechazar las revisiones.</li>
-      <li><strong>Excel (formato vs valor y tablas dinámicas):</strong> reducir decimales visibles no redondea el valor usado en cálculos posteriores; y una tabla dinámica no refleja ediciones nuevas en el origen hasta que se actualiza explícitamente.</li>
-      <li><strong>Outlook (privacidad en envíos masivos):</strong> usar <code>CC</code> en lugar de <code>CCO</code> al escribir a ciudadanos expone sus direcciones de correo (posible brecha de confidencialidad RGPD).</li>
+      <li><strong>Word (control de cambios y metadatos):</strong> ocultar las marcas en pantalla («Sin revisiones») <em>no</em> borra el historial ni los comentarios ocultos; hay que aceptar/rechazar y pasar el Inspector de documento.</li>
+      <li><strong>Excel (<code>BUSCARV</code> sin 4.º argumento y formato vs valor):</strong> omitir <code>FALSO</code> en <code>BUSCARV</code> asume coincidencia aproximada sobre tabla ordenada y devuelve datos erróneos; reducir decimales visibles no redondea el valor interno; y las tablas dinámicas requieren actualización explícita.</li>
+      <li><strong>Outlook (privacidad en envíos masivos):</strong> usar <code>CC</code> en lugar de <code>CCO</code> al escribir a ciudadanos expone sus direcciones de correo (brecha de confidencialidad RGPD).</li>
+    </ul>
+  </div>
+
+  <!-- 5.4 -->
+  <h3 id="b5-4" class="sub-heading">
+    5.4 Gobierno y administración del puesto Microsoft 365: Entra ID, Intune, Exchange y Purview
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Un puesto de trabajo en la Administración no es solo «instalar Office en un portátil». Hay que dar de alta la identidad del empleado, entregar el equipo cifrado y configurado automáticamente, separar los buzones de servicio de los correos personales, impedir que un fichero con NIFs salga por error a una cuenta privada y poder borrar remotamente el portátil si se pierde en un tren. Esas piezas forman el plano de gobierno de Microsoft 365.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Robo de un portátil corporativo en una consejería</p>
+    <ol>
+      <li><strong>Revocación de identidad (Microsoft Entra ID):</strong> se bloquea la cuenta o se revocan los tokens de sesión activos para cortar al instante el acceso a correo, Teams y SharePoint.</li>
+      <li><strong>Protección del soporte físico (BitLocker + Intune):</strong> como el disco estaba cifrado con <strong>BitLocker</strong> respaldado por TPM 2.0 y clave custodiada en Entra ID/Intune (<code>mp.eq.3.r1</code>), los datos en reposo no son legibles sin credenciales. Además, desde <strong>Intune</strong> se ordena un <strong>borrado remoto (<em>wipe</em>)</strong> en cuanto el equipo toque red.</li>
+      <li><strong>Evaluación RGPD/ENS:</strong> el cifrado fuerte verificado reduce drásticamente el riesgo de exposición de datos personales al evaluar los arts. 33–34 RGPD y cumplir el procedimiento de notificación de pérdida/robo de <code>mp.eq.3</code>.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B · Cuatro piezas clave de gobierno en Microsoft 365</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:21%">Servicio M365</th>
+          <th style="width:36%">Función principal en el puesto público</th>
+          <th style="width:43%">Conceptos y diferencias de examen</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Microsoft Entra ID</strong><br><span class="note-small">(antes Azure AD)</span></td><td>Identidad única corporativa (<strong>SSO</strong>), autenticación multifactor (<strong>MFA</strong>) y <strong>Acceso Condicional</strong>.</td><td>Permite exigir que el usuario se autentique con MFA <em>y</em> desde un dispositivo conforme/gestionado antes de acceder a SharePoint o Exchange.</td></tr>
+        <tr><td><strong>Microsoft Intune</strong><br><span class="note-small">(MDM / MAM)</span></td><td>Gestión centralizada de dispositivos y aplicaciones del puesto (portátiles Windows, móviles).</td><td><strong>Windows Autopilot</strong> aprovisiona equipos nuevos sin maquetación manual de imágenes; despliega software/drivers, verifica cumplimiento, aplica <strong>BitLocker</strong> y ejecuta <strong>borrado selectivo</strong> (solo datos corporativos, típico BYOD/MAM) o <strong>borrado completo (<em>wipe</em>)</strong>.</td></tr>
+        <tr><td><strong>Exchange Online</strong></td><td>Correo corporativo, calendarios y políticas de retención/buzones de unidad.</td><td><strong>Buzón compartido</strong> (varios empleados atienden un correo de servicio sin licencia propia hasta 50 GB, con trazabilidad), <strong>lista de distribución</strong> (solo reenvía correos, sin buzón propio) y <strong>Grupo de Microsoft 365</strong> (crea buzón, calendario, sitio SharePoint y opcionalmente equipo Teams).</td></tr>
+        <tr><td><strong>Microsoft Purview y Copilot</strong></td><td>Gobierno del dato, cumplimiento normativo (RGPD/ENS) e IA integrada en el puesto.</td><td><strong>Etiquetas de sensibilidad</strong> (clasifican y cifran documentos incluso fuera de la red), <strong>DLP</strong> (prevención de pérdida de datos: bloquea envío de NIF/IBAN/salud) y directivas de retención. <strong>Copilot corporativo</strong> opera dentro del límite del inquilino sin entrenar el modelo fundacional con datos públicos, pero <strong>hereda todos los permisos de SharePoint/OneDrive</strong> del usuario: una mala higiene de permisos (<em>oversharing</em>) hace visibles al instante documentos que antes pasaban inadvertidos.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas de tribunal en gobierno M365</p>
+    <ul>
+      <li><strong>Buzón compartido ≠ lista de distribución:</strong> la lista de distribución solo reenvía correos a cada buzón individual; el <strong>buzón compartido</strong> almacena el correo en un único espacio común de unidad para que varios técnicos gestionen y respondan coordinadamente.</li>
+      <li><strong>Retirada selectiva (<em>retire</em>) vs borrado completo (<em>wipe</em>) en Intune:</strong> <em>retire</em> elimina únicamente datos y perfiles corporativos manteniendo los personales (BYOD); <em>wipe</em> restablece de fábrica el dispositivo completo (equipo corporativo robado o reasignado).</li>
+      <li><strong>Riesgo real de Copilot en una Administración:</strong> Copilot no «salta» permisos de SharePoint, pero indexa todo aquello a lo que el usuario ya tenía acceso; por eso antes de desplegarlo hay que auditar enlaces abiertos y aplicar etiquetas de sensibilidad (<strong>principio de mínimo privilegio</strong>).</li>
     </ul>
   </div>
 
@@ -1218,9 +1305,9 @@
     <ol>
       <li><strong>Memoria direccionable y capacidad:</strong> <code>2ⁿ</code> posiciones (bus de <code>n</code> bits); <code>palabras × bits/palabra ÷ 8</code> bytes; distinguir múltiplos binarios (<code>KiB = 1.024</code>) de decimales (<code>kB = 1.000</code>).</li>
       <li><strong>Amdahl y AMAT:</strong> <code>S = 1 / [(1 − p) + p/k]</code>, límite <code>1/(1 − p)</code>; <code>AMAT = t_hit + tasa_fallo × penalización</code>.</li>
-      <li><strong>Almacenamiento:</strong> latencia rotacional media <code>= 30.000 / rpm</code> ms; conversión <code>IOPS × tamaño_bloque</code> a MiB/s; capacidad útil RAID <code>0 / 1 / 5 / 6 / 10</code> (con ojo a discos heterogéneos).</li>
+      <li><strong>Almacenamiento y PCIe:</strong> latencia rotacional media <code>= 30.000 / rpm</code> ms; conversión <code>IOPS × tamaño_bloque</code> a MiB/s; capacidad útil RAID <code>0 / 1 / 5 / 6 / 10</code> (ojo a discos heterogéneos); PCIe útil <code>GT/s × (128/130) ÷ 8 × carriles</code>.</li>
       <li><strong>Imagen y vídeo:</strong> <code>(ancho × ppp) × (alto × ppp) × (bpp / 8)</code>; duplicar ppp cuadruplica píxeles; densidad <code>√(w² + h²) / diagonal"</code>.</li>
-      <li><strong>Enlaces y puesto:</strong> pasar <code>bit/s → B/s</code> dividiendo entre 8; potencia USB-PD <code>W = V × A</code>; dimensionar RAM dejando margen libre (<code>RAM_mín = consumo_pico / (1 − margen)</code>).</li>
+      <li><strong>Enlaces, puesto y Excel:</strong> pasar <code>bit/s → B/s</code> dividiendo entre 8; potencia USB-PD <code>W = V × A</code>; dimensionar RAM dejando margen libre (<code>RAM_mín = consumo_pico / (1 − margen)</code>); distinguir referencias <code>$F$1</code>, <code>BUSCARV(..., FALSO)</code> y errores <code>#N/A</code>/<code>#¡REF!</code>.</li>
     </ol>
   </div>
 
@@ -1273,6 +1360,23 @@
     <p>Un puesto de registro digitaliza lotes de <strong>25 hojas a doble cara</strong> (2 MB/cara tras compresión), consulta expedientes en SharePoint y atiende videollamadas. El equipo se congela y el gestor documental «pierde» páginas del escáner, aunque la utilidad del fabricante conserva las 50 caras. Además, al conectar el portátil nuevo a una base USB-C, el portátil carga (<code>20 V, 3 A</code>) pero el monitor conectado a la base no recibe imagen. Describe el diagnóstico paso a paso, los cálculos relevantes del lote y los criterios de aceptación del puesto piloto.</p>
   </div>
 
+  <div class="exercise-card">
+    <div class="exercise-head">
+      <span class="exercise-title">Ejercicio 7 · Ancho de banda PCIe NVMe y diagnóstico de fórmula Excel</span>
+      <span class="level-tag">Intermedio</span>
+    </div>
+    <p><strong>a)</strong> Un SSD NVMe comercial anuncia <code>5.600 MB/s</code> de lectura secuencial y se instala en una ranura M.2 <strong>PCIe 4.0 x4</strong> (<code>16 GT/s</code>, codificación <code>128b/130b</code>). Calcula el techo teórico del enlace y comprueba si el bus hace cuello de botella —y qué ocurriría si se pinchara en una ranura <strong>PCIe 3.0 x4</strong>.<br>
+    <strong>b)</strong> En una hoja Excel de subvenciones, la fórmula <code>=BUSCARV(A2;B2:D50;3)</code> devuelve importes equivocados cuando falta un NIF o la tabla no está ordenada, y al borrar la columna D en otra hoja aparece <code>#¡REF!</code>. Corrige la fórmula para búsqueda exacta tolerante a ausencias y explica el origen de ambos errores.</p>
+  </div>
+
+  <div class="exercise-card">
+    <div class="exercise-head">
+      <span class="exercise-title">Ejercicio 8 · Gobierno del puesto Microsoft 365: pérdida de portátil, buzón y permisos</span>
+      <span class="level-tag">Trampa examen</span>
+    </div>
+    <p>Un servicio de contratación tiene tres incidencias en su entorno Microsoft 365: (1) un técnico pierde un portátil corporativo en un desplazamiento; (2) quieren crear una dirección común <code>contratacion@...</code> para que cinco personas atiendan y respondan correos compartiendo el histórico sin pagar una licencia individual adicional; y (3) al probar Copilot, un empleado recién incorporado obtiene resúmenes de borradores internos de otra unidad que nadie le había enviado. Explica qué herramienta/acción procede en cada punto y por qué ocurrió el tercero.</p>
+  </div>
+
   <!-- ==================== BLOQUE 7 · SOLUCIONES ==================== -->
   <h2 id="b7" class="section-heading page-break" data-toc="7. Soluciones paso a paso" data-running="7. Soluciones paso a paso">
     <span class="sec-num">07</span>Soluciones detalladas paso a paso
@@ -1315,6 +1419,19 @@
     <strong>3) Acta de aceptación:</strong> conservar las 50 caras en orden con OCR verificado en identificadores, abrir y editar el documento en la biblioteca SharePoint desde <em>otra</em> estación autorizada (comprobando historial de versiones), validar audio bidireccional y cámara simultáneos en videollamada, imprimir prueba dúplex y registrar serie, etiqueta patrimonial, ubicación, versiones de driver/firmware y medidas ENS (<code>op.exp.1</code>, <code>mp.eq.1–3</code>).</p>
   </div>
 
+  <div class="solution-item">
+    <h4>Solución 7 · PCIe 4.0 vs 3.0 y fórmulas Excel</h4>
+    <p><strong>a) PCIe 4.0 x4:</strong> por carril = <code>16 GT/s × (128/130) ÷ 8 = 1,969 GB/s</code>; con 4 carriles = <strong>7,88 GB/s</strong> (<code>7.877 MB/s</code>). El SSD de <code>5.600 MB/s</code> ocupa el <strong>71,1 %</strong> del enlace: <em>no hace cuello de botella</em>. En <strong>PCIe 3.0 x4</strong> (<code>3,94 GB/s</code> = <code>3.938 MB/s</code>), el bus sí limitaría al disco por debajo de los ~3.500–3.900 MB/s reales.<br>
+    <strong>b) Excel:</strong> al omitir el 4.º argumento en <code>BUSCARV</code>, Excel asume <code>VERDADERO</code> (coincidencia aproximada) y, además, al copiar la fórmula el rango <code>B2:D50</code> se desplaza por ser relativo. Corrección: <code>=SI.ERROR(BUSCARV(A2;$B$2:$D$50;3;FALSO);"No encontrado")</code> (o mejor <code>=BUSCARX(A2;$B$2:$B$50;$D$2:$D$50;"No encontrado")</code>). El error <code>#¡REF!</code> aparece al eliminar filas/columnas a las que apuntaba la fórmula (distinto de <code>#N/A</code>, que indica valor ausente).</p>
+  </div>
+
+  <div class="solution-item">
+    <h4>Solución 8 · Gobierno del puesto Microsoft 365</h4>
+    <p><strong>1) Portátil perdido:</strong> revocar sesiones activas y bloquear credenciales en <strong>Microsoft Entra ID</strong>, verificar que <strong>BitLocker</strong> (TPM + clave custodiada) estaba activo conforme a <code>mp.eq.3.r1</code>, lanzar un <strong>borrado completo (<em>wipe</em>)</strong> desde <strong>Microsoft Intune</strong> (no solo <em>retire</em>, al ser dispositivo corporativo) y abrir el protocolo de notificación de pérdida/robo y evaluación de brecha (arts. 33–34 RGPD).<br>
+    <strong>2) Dirección de servicio:</strong> crear un <strong>buzón compartido</strong> en <strong>Exchange Online</strong> (no requiere licencia propia hasta 50 GB, conserva buzón común y trazabilidad de envío; una lista de distribución solo reenviaría correos a los buzones personales sin historial único).<br>
+    <strong>3) Exposición en Copilot:</strong> Copilot no se saltó permisos: los borradores estaban en un sitio SharePoint con enlaces amplios o grupo «Todos excepto externos» (<em>oversharing</em>). La solución es aplicar <strong>mínimo privilegio</strong> en bibliotecas SharePoint, revisar vínculos compartidos y clasificar/cifrar con <strong>etiquetas de sensibilidad y DLP de Microsoft Purview</strong>.</p>
+  </div>
+
   <!-- ==================== BLOQUE 8 · CHULETA FINAL ==================== -->
   <h2 id="b8" class="section-heading page-break" data-toc="8. Hoja de referencia rápida (chuleta)" data-running="8. Hoja de referencia rápida">
     <span class="sec-num">08</span>Hoja de referencia rápida (chuleta de examen)
@@ -1330,6 +1447,7 @@
             <li><strong>Capacidad:</strong> <code>palabras × (ancho_bits / 8)</code></li>
             <li><strong>Ley de Amdahl:</strong> <code>S = 1 / [(1 − p) + p/k]</code>; <code>S_máx = 1/(1 − p)</code></li>
             <li><strong>AMAT:</strong> <code>t_hit + tasa_fallo × penalización</code></li>
+            <li><strong>PCIe (128b/130b):</strong> Gen3 <code>0,985</code> · Gen4 <code>1,97</code> · Gen5 <code>3,94 GB/s</code> por carril (<code>×4</code> NVMe: 3,94 / 7,88 / 15,75 GB/s)</li>
             <li><strong>Latencia media HDD:</strong> <code>30.000 / rpm</code> ms (7200 → 4,17 ms)</li>
             <li><strong>IOPS → MiB/s:</strong> <code>(IOPS × KiB_bloque) / 1.024</code></li>
             <li><strong>Imagen bruta (B):</strong> <code>(w × ppp) × (h × ppp) × (bpp / 8)</code></li>
@@ -1341,14 +1459,13 @@
         <div class="chuleta-box">
           <h4>CPU, memorias y arquitectura</h4>
           <ul>
-            <li><strong>PC:</strong> dirección de <em>siguiente</em> instrucción · <strong>IR:</strong> instrucción <em>actual</em>.</li>
-            <li><strong>MAR:</strong> dirección memoria · <strong>MDR/MBR:</strong> dato · <strong>PSW:</strong> flags (Z, S, C, V).</li>
-            <li><strong>Von Neumann:</strong> 1 memoria (cuello botella) · <strong>Harvard:</strong> separadas · <strong>Mod.:</strong> L1i/L1d.</li>
-            <li><strong>Flynn:</strong> SISD (mono), SIMD (GPU/vector), MISD (raro), MIMD (multinúcleo).</li>
-            <li><strong>CISC:</strong> x86, long. variable, microcódigo · <strong>RISC:</strong> ARM/RISC-V, load/store, fija.</li>
-            <li><strong>SRAM:</strong> biestables, sin refresco (caché) · <strong>DRAM:</strong> condensadores, refresco (RAM).</li>
-            <li><strong>ROM:</strong> máscara → PROM (1×) → EPROM (UV) → EEPROM (byte) → Flash (bloque).</li>
-            <li><strong>Placas:</strong> ATX 305×244 · microATX 244×244 · Mini-ITX 170×170 mm.</li>
+            <li><strong>PC:</strong> dirección <em>siguiente</em> instrucción · <strong>IR:</strong> instrucción <em>actual</em> · <strong>MAR/MDR/PSW</strong>.</li>
+            <li><strong>Von Neumann / Harvard / Mod.:</strong> 1 memoria / separadas / L1i+L1d.</li>
+            <li><strong>Flynn:</strong> SISD, SIMD (GPU), MISD, MIMD · <strong>CISC</strong> (microcódigo, x86) vs <strong>RISC</strong> (load/store, ARM/RISC-V).</li>
+            <li><strong>SRAM</strong> (biestables, caché) vs <strong>DRAM</strong> (condensadores, refresco; DDR3 1,5V → DDR4 1,2V → DDR5 1,1V, 2 subcanales; on-die ECC ≠ ECC bus).</li>
+            <li><strong>Memoria virtual:</strong> MMU + tabla páginas + <strong>TLB</strong>; RAM saturada → <em>thrashing</em>.</li>
+            <li><strong>ROM:</strong> máscara → PROM → EPROM (UV) → EEPROM (byte) → Flash (bloque).</li>
+            <li><strong>Placa:</strong> CPU integra IMC/PCIe primarios + <strong>PCH</strong> (E/S). ATX 305×244 · microATX 244×244 · Mini-ITX 170×170 mm.</li>
           </ul>
         </div>
 
@@ -1364,7 +1481,7 @@
               <tr><td><strong>10</strong></td><td>4</td><td><code>(N / 2) × S</code></td><td>1 (hasta 1/par)</td></tr>
             </tbody>
           </table>
-          <p class="note-small">Serie: SATA (6 Gbit/s), SAS (hasta 22,5 Gbit/s, acepta discos SATA). Paralelo: PATA/IDE, SCSI clásico. MBR ≤ 2 TiB (4 primarias); GPT &gt; 2 TiB + CRC. FAT32 fichero ≤ 4 GiB − 1 B.</p>
+          <p class="note-small">Serie: SATA (6 Gbit/s), SAS (hasta 22,5 Gbit/s). Paralelo: PATA, SCSI clásico. MBR ≤ 2 TiB (4 primarias); GPT &gt; 2 TiB + CRC. FAT32 ≤ 4 GiB − 1 B.</p>
         </div>
       </div>
 
@@ -1376,33 +1493,32 @@
             <tbody>
               <tr><td><strong>USB 1.1 / 2.0</strong></td><td>12 / 480 Mbit/s</td><td>2.0 = 60 MB/s máx. aritm.</td></tr>
               <tr><td><strong>USB 3.2 Gen 1 / 2 / 2×2</strong></td><td>5 / 10 / 20 Gbit/s</td><td>Gen 2×2 multicarril USB-C</td></tr>
-              <tr><td><strong>USB4 / USB4 v2</strong></td><td>40 / 80 Gbit/s</td><td>USB-C es solo forma (24 pines)</td></tr>
+              <tr><td><strong>USB4 / USB4 v2</strong></td><td>40 / 80<br>Gbit/s</td><td>USB-C es solo forma (24 pines)</td></tr>
               <tr><td><strong>Thunderbolt 1 / 2 / 3–4 / 5</strong></td><td>10 / 20 / 40 / 80</td><td>Desde TB3 usa USB-C (PCIe+DP)</td></tr>
               <tr><td><strong>HDMI 1.4 / 2.0 / 2.1 / 2.2</strong></td><td>10,2 / 18 / 48 / 96</td><td>2.1 FRL: 4K@120 / 8K@60</td></tr>
-              <tr><td><strong>DisplayPort 1.4 (HBR3)</strong></td><td>32,4 Gbit/s (4×8,1)</td><td>Soporta MST (múltiples pantallas)</td></tr>
+              <tr><td><strong>DisplayPort 1.4 / 2.1</strong></td><td>32,4 / 80 Gbit/s</td><td>Soporta MST (múltiples pantallas)</td></tr>
             </tbody>
           </table>
-          <p class="note-small">VGA: analógico · DVI-D: digital · DVI-I: ambos · S/PDIF: solo audio digital · FireWire: IEEE 1394.</p>
+          <p class="note-small">VGA: analógico · DVI-D: digital · DVI-I: ambos · S/PDIF: solo audio digital · FireWire: IEEE 1394 · Inventario: SMBIOS/DMI, WMI/CIM, SNMP.</p>
         </div>
 
         <div class="chuleta-box">
           <h4>Periféricos, puertos y protocolos</h4>
           <ul>
-            <li><strong>Impresión:</strong> IPP = <code>TCP 631</code> (CUPS, IPP Everywhere); LPR/LPD = <code>TCP 515</code>; RAW = <code>TCP 9100</code>. PDL: PCL, PostScript, PDF (vs host/GDI).</li>
-            <li><strong>Láser (6 fases):</strong> Carga → Exposición → Revelado → Transferencia → Fusión → Limpieza.</li>
-            <li><strong>Pantallas:</strong> LCD (TN rápido, VA contraste, IPS ángulos/color) · OLED (autoemisión). WQHD 2560×1440 · 1080p progresivo vs 1080i entrelazado.</li>
-            <li><strong>Escáner:</strong> CCD (libros/óptica) vs CIS (contacto/plano). APIs: TWAIN, WIA, SANE, ISIS (OASIS es consorcio, no API).</li>
-            <li><strong>Videoconferencia:</strong> UVC/UAC/PTZ · SIP/WebRTC · ICE/STUN/TURN · RTP/RTCP/SRTP · Opus/H.264 · SFU (reenvía) vs MCU (mezcla).</li>
+            <li><strong>Impresión:</strong> IPP = <code>TCP 631</code> (CUPS); LPR/LPD = <code>TCP 515</code>; RAW = <code>TCP 9100</code>. PDL: PCL, PostScript, PDF (vs host/GDI). Láser: Carga → Exposición → Revelado → Transferencia → Fusión → Limpieza.</li>
+            <li><strong>Pantallas:</strong> LCD (TN/VA/IPS) · OLED · WQHD 2560×1440 · 1080p vs 1080i.</li>
+            <li><strong>Escáner:</strong> CCD (libros/óptica) vs CIS (contacto). APIs: TWAIN, WIA, SANE, ISIS (OASIS es consorcio).</li>
+            <li><strong>Videoconferencia:</strong> UVC/UAC/PTZ · SIP/WebRTC · ICE/STUN/TURN · RTP/RTCP/SRTP · Opus/H.264 · SFU vs MCU.</li>
           </ul>
         </div>
 
         <div class="chuleta-box">
-          <h4>Microsoft 365 y ENS del puesto</h4>
+          <h4>Microsoft 365, Excel y ENS del puesto</h4>
           <ul>
-            <li><strong>Archivos:</strong> borrador/chat Teams → <strong>OneDrive</strong>; canal estándar Teams → <strong>SharePoint</strong> del equipo; canal privado/compartido → sitio SharePoint aparte.</li>
-            <li><strong>OneDrive (3 estados):</strong> Solo en línea · Disponible localmente · Siempre disponible. <em>Liberar espacio</em> es una acción (conserva nube).</li>
-            <li><strong>Excel:</strong> <code>$F$1</code> absoluta · <code>$F1</code> fija col · <code>F$1</code> fija fila.</li>
-            <li><strong>ENS (RD 311/2022):</strong> <code>op.exp.1</code> inventario (base B/M/A) · <code>mp.eq.1</code> despejado (+R1 en M/A, «siempre que sea factible») · <code>mp.eq.2</code> bloqueo (autenticidad: no Bajo, M base, A +R1) · <code>mp.eq.3</code> portátiles (+R1+R2 en A) · <code>mp.eq.4</code> otros en red (confidencialidad: B base, M/A +R1).</li>
+            <li><strong>Archivos:</strong> chat Teams/borrador → <strong>OneDrive</strong>; canal estándar → <strong>SharePoint</strong>; canal privado/compartido → sitio SharePoint aparte.</li>
+            <li><strong>Gobierno M365:</strong> <strong>Entra ID</strong> (SSO/MFA/Acceso Condicional) · <strong>Intune</strong> (Autopilot, BitLocker, <em>retire</em> vs <em>wipe</em>) · <strong>Exchange</strong> (buzón compartido ≠ lista distribución) · <strong>Purview</strong> (etiquetas, DLP; Copilot hereda permisos → evitar <em>oversharing</em>).</li>
+            <li><strong>Excel y OOXML:</strong> <code>$F$1</code> abs · <code>BUSCARV(...,FALSO)</code> / <code>BUSCARX</code> · <code>#N/A</code> (no hallado), <code>#¡REF!</code> (celda borrada), <code>#¡VALOR!</code> (tipo), <code>#¿NOMBRE?</code> (sintaxis) · <code>.docm</code>/<code>.xlsm</code> = macros.</li>
+            <li><strong>ENS (RD 311/2022):</strong> <code>op.exp.1</code> (base B/M/A) · <code>mp.eq.1</code> (+R1 M/A) · <code>mp.eq.2</code> (autenticidad: no Bajo, M base, A +R1) · <code>mp.eq.3</code> (+R1+R2 en A) · <code>mp.eq.4</code> (confidencialidad: B base, M/A +R1).</li>
           </ul>
         </div>
       </div>
