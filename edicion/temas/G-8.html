@@ -154,8 +154,18 @@
     <p>Mucha gente cree que quitar el nombre y apellidos de una tabla ya convierte los datos en «anónimos». No es cierto si guardas una hoja aparte donde dice «código EXP-412 = Ana Pérez» o si cruzas fecha de nacimiento, municipio pequeño y puesto de trabajo y solo hay una persona posible. Mientras alguien pueda reidentificar a la persona por medios razonables, <strong>sigue siendo dato personal sujeto al RGPD</strong>.</p>
   </div>
 
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · ¿Seudonimizados o anónimos?</p>
+    <ol>
+      <li><strong>Tabla de bajas médicas con código interno:</strong> el Servicio de Personal publica un Excel con «Empleado 042 — baja 14 días — gripe». Al lado, en otra carpeta protegida, existe el fichero «042 = Marta López». Como la entidad dispone de la clave para revertirlo, son datos <strong>seudonimizados</strong>: siguen siendo datos personales sujetos al RGPD.</li>
+      <li><strong>Estadística agregada de un concejo:</strong> «En 2026 hubo 380 solicitudes de beca en Oviedo». Ningún cruce razonable permite saber quién solicitó una beca → dato <strong>anónimo</strong>, fuera del RGPD.</li>
+      <li><strong>El matiz de la singularización:</strong> «En el concejo de Pesoz hubo 1 solicitud de ayuda por discapacidad presentada por una mujer nacida en 1984». Aunque no haya nombre ni código, basta conocer el pueblo para identificarla → sigue siendo <strong>dato personal identificable</strong>.</li>
+    </ol>
+  </div>
+
   <div class="box tecnica">
     <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>Una vez intuida la diferencia práctica, conviene fijar con precisión las definiciones del artículo 4 del RGPD, porque en el examen suelen oponer «seudonimizado» a «excluido de la norma».</p>
     <ul>
       <li><strong>Dato personal (art. 4.1 RGPD):</strong> toda información sobre una <strong>persona física</strong> identificada o identificable (no protege a personas jurídicas, aunque sí a los datos de contacto nominativos de personas físicas que trabajan en ellas, como <code>nombre.apellido@empresa.es</code>). La identificabilidad incluye identificadores indirectos (código de expediente, dirección IP, ubicación, identificadores en línea) considerando coste, tiempo y tecnología razonablemente utilizables.</li>
       <li><strong>Tratamiento (art. 4.2 RGPD):</strong> cualquier operación sobre datos personales: recogida, registro, organización, consulta, modificación, comunicación, difusión, limitación, supresión o destrucción.</li>
@@ -174,8 +184,18 @@
     <p>Una oficina habilita una web de cita previa y pide adjuntar fotocopia íntegra del DNI «por si acaso» y guarda los datos diez años sin borrar nada. Aunque el ciudadano acepte, ese diseño vulnera de entrada los principios del RGPD: pide más datos de los necesarios y los retiene más tiempo del debido. Los principios del artículo 5 son las reglas de diseño que gobiernan <em>todo</em> tratamiento, desde que nace hasta que se destruye.</p>
   </div>
 
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Diseñar bien un formulario de cita previa</p>
+    <ol>
+      <li><strong>Pregunta qué necesitas de verdad:</strong> para reservar hora en el registro bastan nombre, DNI/NIE y correo o teléfono. Pedir estado civil, profesión o fotocopia íntegra del DNI rompe el principio de <strong>minimización</strong>.</li>
+      <li><strong>Aclara para qué lo usas y no lo reutilices sin filtro:</strong> si luego alguien quiere usar esos teléfonos para mandar publicidad turística, choca con la <strong>limitación de la finalidad</strong>.</li>
+      <li><strong>Fija cuándo se borra y protégelo:</strong> pasado el plazo útil de gestión y auditoría se suprime o bloquea (<strong>conservación</strong>), se cifra en tránsito y con accesos restringidos (<strong>integridad y confidencialidad</strong>) y todo queda documentado para poder probarlo (<strong>responsabilidad proactiva</strong>).</li>
+    </ol>
+  </div>
+
   <div class="box tecnica">
     <p class="box-label">Profundización técnica · Grupo B · Los 7 principios completos (art. 5 RGPD)</p>
+    <p>Todos los tratamientos públicos deben pasar el filtro simultáneo de estos siete principios del artículo 5; incumplir uno solo basta para convertir el tratamiento en ilícito.</p>
     <table>
       <thead>
         <tr>
@@ -210,8 +230,18 @@
     <p>Un error muy habitual en proyectos informáticos públicos es poner una casilla de «Acepto que traten mis datos» en cualquier trámite obligatorio (como liquidar un impuesto o inscribirse en una oposición). El consentimiento <strong>no es la única base</strong>, y en la Administración suele ser la <em>incorrecta</em> porque el ciudadano no tiene libertad real para negarse. Todo tratamiento necesita exactamente al menos una de las <strong>seis bases tasadas</strong> del artículo 6.1 del RGPD.</p>
   </div>
 
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Elegir la base correcta en un Ayuntamiento</p>
+    <ol>
+      <li><strong>Cobro del IBI:</strong> el Ayuntamiento no necesita pedir permiso al vecino porque la ley le obliga y le atribuye la potestad tributaria → base en <strong>obligación legal (6.1.c)</strong> o <strong>misión de interés público (6.1.e)</strong> con apoyo en norma con rango de ley (art. 8 LOPDGDD).</li>
+      <li><strong>Boletín cultural semanal opcional:</strong> el vecino se suscribe si quiere y puede darse de baja cuando quiera sin perder ningún servicio → <strong>consentimiento (6.1.a)</strong>.</li>
+      <li><strong>Inscripción a una piscina municipal mediante contrato de abono:</strong> el tratamiento nace de la relación solicitada por el ciudadano → <strong>ejecución de contrato (6.1.b)</strong>.</li>
+    </ol>
+  </div>
+
   <div class="box tecnica">
     <p class="box-label">Profundización técnica · Grupo B · Las 6 bases jurídicas (art. 6.1 RGPD)</p>
+    <p>En la práctica diaria, escoger la base jurídica define qué derechos tendrá después el ciudadano —por ejemplo, si podrá oponerse o pedir portabilidad— y qué rango normativo necesita la Administración.</p>
     <table>
       <thead>
         <tr>
@@ -248,6 +278,15 @@
     <p>El silencio, una casilla premarcada o la inacción <em>nunca</em> equivalen a consentimiento válido. Si un formulario web trae marcada por defecto la casilla «acepto recibir comunicaciones» o te impide enviar una beca salvo que aceptes publicidad, ese consentimiento es nulo porque ni es una acción afirmativa ni es libre.</p>
   </div>
 
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Un menor de 13 años y una joven de 15 en una app pública</p>
+    <ol>
+      <li><strong>App deportiva municipal para jóvenes:</strong> una joven de <strong>15 años</strong> en España puede consentir por sí misma el tratamiento de sus datos para darse de alta (art. 7.1 LOPDGDD: ≥ 14 años, siempre que ninguna otra ley exija asistencia parental para contratar).</li>
+      <li><strong>Un niño de 13 años:</strong> como no alcanza los 14 años, su clic de «Acepto» no vale; debe constar el consentimiento verificable de su madre, padre o tutor legal (art. 7.2).</li>
+      <li><strong>Retirada posterior:</strong> si la joven se suscribió con un solo botón en la app, darle de baja debe ser igual de sencillo —no puede obligársela a enviar un burofax para retirar su consentimiento (art. 7.3 RGPD).</li>
+    </ol>
+  </div>
+
   <div class="box tecnica">
     <p class="box-label">Profundización técnica · Grupo B</p>
     <ul>
@@ -267,8 +306,18 @@
     <p>No todos los datos tienen el mismo potencial discriminatorio. Un domicilio es un dato personal ordinario; en cambio, saber que un empleado está afiliado a un sindicato o tiene una patología crónica puede originar discriminación grave. Por eso el RGPD parte de una <strong>prohibición general</strong> para estas categorías y exige una «doble llave»: base del art. 6 <em>más</em> una excepción tasada del art. 9.2.</p>
   </div>
 
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · La «doble llave» con un certificado de discapacidad</p>
+    <ol>
+      <li><strong>Detecta la sensibilidad:</strong> un aspirante a una plaza pública presenta un certificado médico de discapacidad. Son datos de <strong>salud</strong> (categoría especial del art. 9.1 RGPD).</li>
+      <li><strong>Primera llave (art. 6):</strong> la consejería se apoya en el ejercicio de poderes públicos y obligación legal en materia de acceso al empleo público (arts. 6.1.c y 6.1.e, respaldados por ley según art. 8 LOPDGDD).</li>
+      <li><strong>Segunda llave (art. 9.2):</strong> se ampara en el interés público esencial o derecho laboral/protección social previsto por ley (arts. 9.2.b o 9.2.g RGPD y art. 9.2 LOPDGDD). Si faltase cualquiera de las dos llaves, el tratamiento sería ilícito.</li>
+    </ol>
+  </div>
+
   <div class="box tecnica">
     <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>Una vez comprendida esa doble verificación, conviene memorizar qué datos entran exactamente en el artículo 9 y el refuerzo propio que introdujo España en la LOPDGDD para evitar consentimientos forzados.</p>
     <ul>
       <li><strong>Categorías especiales (art. 9.1 RGPD):</strong> origen étnico o racial, opiniones políticas, convicciones religiosas o filosóficas, afiliación sindical, datos genéticos, <strong>datos biométricos dirigidos a identificar de manera unívoca</strong> a una persona física, datos relativos a la <strong>salud</strong> y datos relativos a la vida u orientación sexual.</li>
       <li><strong>Regla española reforzada (art. 9.1 LOPDGDD):</strong> a fin de evitar discriminación, <strong>el solo consentimiento del afectado NO basta</strong> para levantar la prohibición cuando la finalidad principal sea identificar <em>ideología, afiliación sindical, religión, orientación sexual, creencias u origen racial o étnico</em> (sí caben las restantes excepciones del art. 9.2 RGPD). Además, las letras g), h) e i) del art. 9.2 RGPD (interés público esencial, asistencia sanitaria/social, salud pública) exigen en España amparo en <strong>norma con rango de ley</strong> (art. 9.2 LOPDGDD).</li>
@@ -290,6 +339,14 @@
     <p>Nadie lee tres páginas de letra diminuta en un formulario de papel o en un móvil. Para conciliar transparencia real con usabilidad, la ley española permite la <strong>información por capas</strong>: una primera capa breve y legible en el propio formulario (quién trata, para qué y cómo ejercer derechos) más un enlace sencillo e inmediato a la información detallada completa.</p>
   </div>
 
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Recoger datos en ventanilla frente a recibirlos de otro organismo</p>
+    <ol>
+      <li><strong>El ciudadano rellena una solicitud en papel (art. 13):</strong> al pie de la hoja aparece una tabla compacta —<em>primera capa</em>— con quién es el responsable, para qué se usan los datos y dónde ejercer derechos, junto con una URL o referencia a la sede electrónica para la <em>segunda capa</em> completa.</li>
+      <li><strong>Una consejería recibe un listado desde otra Administración (art. 14):</strong> como el ciudadano no los entregó directamente a la segunda consejería, esta debe avisarle como máximo en <strong>1 mes</strong> (o antes si le escribe o vuelve a ceder los datos) añadiendo en la primera capa <strong>qué categorías de datos</strong> recibió y <strong>de qué fuente</strong> proceden.</li>
+    </ol>
+  </div>
+
   <div class="box tecnica">
     <p class="box-label">Profundización técnica · Grupo B</p>
     <ul>
@@ -308,8 +365,19 @@
     <p>Los derechos de protección de datos son las «palancas» del <strong>interesado</strong> (la persona física titular de los datos) frente a quien los trata. Una confusión clásica es mezclar <em>acceso</em> con <em>portabilidad</em> (pedir copia de un expediente administrativo es acceso, casi nunca portabilidad) o creer que <em>supresión</em> significa borrar sin excepciones un expediente que la ley obliga a conservar.</p>
   </div>
 
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · ¿Qué derecho está ejerciendo el ciudadano?</p>
+    <ol>
+      <li><strong>«Quiero una copia de los datos míos que guardáis en la bolsa de empleo»:</strong> ejerce <strong>acceso (art. 15)</strong>, no portabilidad.</li>
+      <li><strong>«Mi domicilio cambió a Gijón, actualizadlo»:</strong> ejerce <strong>rectificación (art. 16)</strong>.</li>
+      <li><strong>«Discuto que esa deuda sea mía; mientras lo comprobáis no la cedáis a terceros»:</strong> ejerce <strong>limitación (art. 18)</strong> —el dato no se borra todavía, queda en pausa restringida.</li>
+      <li><strong>«Me suscribí a una plataforma voluntaria y quiero llevarme mis datos en JSON a otro servicio»:</strong> aquí sí concurren los tres requisitos de la <strong>portabilidad (art. 20)</strong> (facilitados por él, automatizados y basados en consentimiento o contrato).</li>
+    </ol>
+  </div>
+
   <div class="box tecnica">
     <p class="box-label">Profundización técnica · Grupo B · Los 6 derechos + art. 22 RGPD</p>
+    <p>La tabla siguiente ordena los seis derechos clásicos y la protección frente a decisiones íntegramente automatizadas, subrayando el requisito exacto que suele caer en el test.</p>
     <table>
       <thead>
         <tr>
@@ -335,6 +403,11 @@
     3.3 Procedimiento, plazos de respuesta y obligación de bloqueo
   </h3>
 
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Reconocer un derecho en una ley no sirve de nada si la Administración tarda un año en contestar o cobra tasas por atenderlo. Por eso el RGPD fija plazos cortos y gratuitos. Además, cuando hay que borrar un dato que podría necesitarse como prueba si el ciudadano demanda después, la ley española inventa una solución intermedia muy sensata llamada <strong>bloqueo</strong>: sacarlo de la operativa diaria, pero guardarlo bajo llave hasta que prescriban posibles responsabilidades.</p>
+  </div>
+
   <div class="box ejemplo">
     <p class="box-label">Ejemplo guiado paso a paso · Solicitud compleja y bloqueo en un expediente</p>
     <ol>
@@ -358,8 +431,18 @@
     <p>Si una consejería contrata a una empresa externa para alojar y mantener su plataforma de becas, la empresa «toca» los datos pero no decide por qué se recogen ni qué becas se conceden. La consejería es el <strong>responsable</strong> (decide fines y medios) y la empresa es el <strong>encargado</strong> (trata datos por cuenta ajena siguiendo instrucciones documentadas). Externalizar el servidor nunca traslada la responsabilidad legal última.</p>
   </div>
 
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · ¿Cuándo una empresa encargada cruza la línea?</p>
+    <ol>
+      <li><strong>Encargado correcto:</strong> la empresa contratada para alojar el portal de becas accede a la base de datos solo para dar soporte técnico y copias de seguridad según el contrato firmado. Ese acceso <em>no</em> es una cesión ilícita (art. 33.1 LOPDGDD).</li>
+      <li><strong>Exceso que la convierte en responsable:</strong> si esa misma empresa copia los correos de los becarios para venderles seguros privados, decide por su cuenta un fin nuevo y <strong>pasa a ser considerada responsable del tratamiento</strong> respecto a ese uso (con la consiguiente responsabilidad sancionadora).</li>
+      <li><strong>A qué autoridad acudir en Asturias:</strong> si un ciudadano presenta una queja contra una consejería del Principado de Asturias, supervisa la <strong>AEPD</strong> estatal, porque Asturias no cuenta con autoridad autonómica propia de protección de datos.</li>
+    </ol>
+  </div>
+
   <div class="box tecnica">
     <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>Para no confundir papeles en un supuesto práctico, conviene retener quién responde jurídicamente, qué debe incluir el contrato del encargado y cómo se reparten las competencias entre la AEPD y el CEPD.</p>
     <ul>
       <li><strong>Responsable del tratamiento (art. 4.7 RGPD):</strong> persona física o jurídica, autoridad pública, servicio u organismo que determina los <strong>fines y medios</strong> del tratamiento. Cuando dos o más entidades los determinan conjuntamente son <strong>corresponsables</strong> (art. 26 RGPD; art. 29 LOPDGDD, respondiendo según actividades efectivas, con punto de contacto y pudiendo el interesado ejercer sus derechos frente a cualquiera).</li>
       <li><strong>Encargado del tratamiento (art. 28 RGPD y art. 33 LOPDGDD):</strong> trata datos <em>por cuenta del responsable</em>. Su acceso necesario para prestar el servicio <strong>no se considera comunicación de datos</strong> (art. 33.1). Requiere <strong>contrato o acto jurídico vinculante</strong> (en el sector público cabe norma reguladora de competencias, art. 33.5) que regule objeto, duración, instrucciones, confidencialidad, seguridad, subencargos (autorización previa), asistencia en derechos/brechas, auditoría y destino final de los datos (devolución o supresión, salvo obligación legal de conservación o bloqueo por responsabilidades, art. 33.3–4). <em>Pasa a ser considerado responsable</em> si utiliza los datos para sus propios fines o si actúa en nombre propio ante afectados sin constar cuenta ajena (salvo contratación del sector público, art. 33.2).</li>
@@ -380,8 +463,18 @@
     <p>El <strong>DPD</strong> es el asesor independiente y supervisor interno que vela por que la organización cumpla el RGPD y sirve de enlace técnico-jurídico con la AEPD. <strong>No es quien decide los fines ni quien sustituye al responsable</strong>: asesora, inspecciona, documenta riesgos y alerta a la dirección, pero la decisión (y responsabilidad sancionadora) sigue siendo del órgano responsable.</p>
   </div>
 
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Designar y proteger al DPD en un centro público</p>
+    <ol>
+      <li><strong>¿Debe nombrarlo?</strong> Un hospital público o una universidad son organismos públicos y, además, figuran en el catálogo del art. 34.1 LOPDGDD → designación obligatoria. En cambio, un médico con consulta privada individual está <em>expresamente exceptuado</em> por la letra l).</li>
+      <li><strong>Comunicación en plazo:</strong> nombrado el DPD el día 1, la entidad tiene <strong>10 días</strong> para comunicarlo a la AEPD (también si la designación hubiera sido voluntaria).</li>
+      <li><strong>Independencia real:</strong> si el DPD informa de que un proyecto vulnera el RGPD, la dirección no puede destituirlo ni sancionarlo por ello (salvo dolo o negligencia grave). Y si un ciudadano prefiere dirigirse antes al DPD en vez de a la AEPD, el DPD responde en <strong>2 meses</strong> (o en <strong>1 mes</strong> si se lo remite la AEPD).</li>
+    </ol>
+  </div>
+
   <div class="box tecnica">
     <p class="box-label">Profundización técnica · Grupo B · Régimen del DPD (arts. 37–39 RGPD; arts. 34–37 LO 3/2018)</p>
+    <p>A continuación se recogen las garantías legales del cargo y las 16 categorías del artículo 34.1 LOPDGDD, que los tribunales preguntan con mucha frecuencia de forma literal.</p>
     <ul>
       <li><strong>Designación obligatoria en el RGPD (art. 37.1):</strong> (a) <strong>autoridades u organismos públicos</strong> (excepto tribunales en ejercicio de su función judicial), (b) observación habitual y sistemática a gran escala de interesados, o (c) tratamiento a gran escala de categorías especiales (art. 9) o datos penales (art. 10).</li>
       <li><strong>Comunicación a la autoridad (art. 34.3 LOPDGDD):</strong> plazo de <strong>10 días</strong> para comunicar a la AEPD (o autoridad autonómica) designaciones, nombramientos y ceses, <strong>tanto si la designación es obligatoria como voluntaria</strong>.</li>
@@ -448,6 +541,20 @@
   <h3 id="g4-3" class="sub-heading" data-anchors="tai-pi-2019-p1-003 repaso1-G-8-4-3 tai-li-2021-p1-r2">
     4.3 Diseño, RAT, EIPD, videovigilancia y transferencias internacionales (Cap. V)
   </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real · Pensar la privacidad antes de programar</p>
+    <p>Arreglar un fallo de privacidad cuando una aplicación ya tiene cien mil usuarios cuesta diez veces más que evitarlo sobre el plano. Igual que un arquitecto diseña salidas de emergencia antes de levantar un edificio, el RGPD exige pensar la protección de datos <strong>antes de poner en marcha el sistema</strong>: configurar opciones privadas por defecto, llevar un inventario interno actualizado (RAT) y evaluar riesgos graves por adelantado (EIPD).</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Alta de un nuevo sistema con videovigilancia y biometría</p>
+    <ol>
+      <li><strong>Antes de encender el sistema:</strong> se anota el tratamiento en el <strong>RAT</strong> (que las AAPP publican en formato electrónico, art. 31.2 LOPDGDD) y se realiza una <strong>EIPD</strong> porque implica observación sistemática o datos biométricos de alto riesgo.</li>
+      <li><strong>Si persiste riesgo alto no resuelto:</strong> se eleva <strong>consulta previa</strong> a la AEPD (art. 36 RGPD: responde en 8 semanas, prorrogables 6 más).</li>
+      <li><strong>En cámaras de seguridad ordinarias (art. 22 LOPDGDD):</strong> se coloca cartel informativo visible y las grabaciones se borran como máximo al <strong>mes</strong>, salvo delito o incidente grave (en cuyo caso se ponen a disposición de la autoridad en 72 horas).</li>
+    </ol>
+  </div>
 
   <div class="box tecnica">
     <p class="box-label">Profundización técnica · Grupo B · Obligaciones proactivas y videovigilancia</p>
@@ -582,9 +689,17 @@
     <p>El RGPD no impone una lista cerrada de medidas por «niveles básico/medio/alto» como hacía el antiguo reglamento de 2007: obliga a analizar el riesgo concreto teniendo en cuenta el estado de la técnica, los costes y el impacto sobre las personas. En las Administraciones Públicas españolas, además, el cumplimiento técnico de seguridad se articula mediante el <strong>Esquema Nacional de Seguridad (RD 311/2022, Disposición Adicional 1.ª LOPDGDD)</strong>.</p>
   </div>
 
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Evaluar riesgo antes de elegir controles</p>
+    <ol>
+      <li><strong>Lista interna de asistencia a un taller abierto:</strong> contiene solo nombre y firma. Bastan medidas básicas de control de acceso y copia periódica.</li>
+      <li><strong>Portal de servicios sociales con datos de salud y violencia de género:</strong> una filtración causaría daño gravísimo. Aquí el art. 32 exige medidas reforzadas: cifrado en reposo y tránsito, seudonimización cuando sea viable, doble factor de autenticación, alta disponibilidad y pruebas regulares de restauración y resistencia (<strong>resiliencia</strong>).</li>
+    </ol>
+  </div>
+
   <div class="box tecnica">
     <p class="box-label">Profundización técnica · Grupo B</p>
-    <p>El <strong>art. 32.1 RGPD</strong> obliga tanto al responsable como al encargado a aplicar medidas técnicas y organizativas apropiadas al riesgo, incluyendo entre otras: (a) <strong>seudonimización y cifrado</strong> de datos personales; (b) capacidad de garantizar la <strong>confidencialidad, integridad, disponibilidad y resiliencia</strong> permanentes de los sistemas y servicios; (c) capacidad de <strong>restaurar rápidamente</strong> la disponibilidad y el acceso tras un incidente físico o técnico; y (d) proceso de <strong>verificación, evaluación y valoración regulares</strong> de la eficacia de las medidas.</p>
+    <p>Frente al antiguo enfoque rígido de «niveles», el <strong>art. 32.1 RGPD</strong> obliga tanto al responsable como al encargado a aplicar medidas técnicas y organizativas apropiadas al riesgo, incluyendo entre otras: (a) <strong>seudonimización y cifrado</strong> de datos personales; (b) capacidad de garantizar la <strong>confidencialidad, integridad, disponibilidad y resiliencia</strong> permanentes de los sistemas y servicios; (c) capacidad de <strong>restaurar rápidamente</strong> la disponibilidad y el acceso tras un incidente físico o técnico; y (d) proceso de <strong>verificación, evaluación y valoración regulares</strong> de la eficacia de las medidas.</p>
   </div>
 
   <div class="box examen">
@@ -673,8 +788,18 @@
     <p>Internet y el trabajo conectado no son un «espacio sin ley»: el <strong>Título X de la LO 3/2018 (arts. 79 a 97)</strong> traslada los derechos constitucionales al entorno digital y fija límites precisos en situaciones cotidianas del empleado público —como recibir correos fuera de horario, usar un portátil corporativo o trabajar en dependencias con cámaras de seguridad.</p>
   </div>
 
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Una jornada de un funcionario asturiano vista desde el Título X</p>
+    <ol>
+      <li><strong>14:55 — Fin de turno:</strong> recibe un correo del coordinador a las 21:30 pidiendo revisar un informe no urgente antes de mañana. El <strong>art. 88 (desconexión digital)</strong> protege su derecho a no responder fuera de jornada y obliga al organismo a aprobar una política interna de desconexión.</li>
+      <li><strong>Uso del portátil corporativo:</strong> la Administración puede auditarlo para verificar obligaciones laborales siempre que haya fijado previamente los criterios de uso con la representación del personal (<strong>art. 87</strong>).</li>
+      <li><strong>Cámaras en la oficina:</strong> lícitas para seguridad en accesos si se informó previamente, pero <strong>terminantemente prohibidas</strong> en los vestuarios, aseos o sala de descanso (<strong>art. 89.2</strong>).</li>
+    </ol>
+  </div>
+
   <div class="box tecnica">
     <p class="box-label">Profundización técnica · Grupo B · Mapa del Título X (arts. 79–97 LOPDGDD)</p>
+    <p>La siguiente tabla agrupa los artículos 79 a 91 en bloques temáticos para retener de un vistazo qué garantiza cada artículo y qué límites admite.</p>
     <table>
       <thead>
         <tr>
@@ -699,6 +824,11 @@
   <h3 id="g6-2" class="sub-heading" data-anchors="tai-li-2025-p1-015 tai-pi-2024-p1-r1">
     6.2 Olvido en buscadores y redes, portabilidad y testamento digital (arts. 93–96)
   </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>La memoria de Internet es prácticamente infinita: un error de juventud o una noticia antigua ya superada pueden seguir apareciendo en la primera página de un buscador años después. Además, cuando alguien fallece deja atrás correos, fotos y perfiles en redes sociales. Los artículos 93 a 96 regulan precisamente cómo equilibrar la libertad de información con la posibilidad de retirar rastros obsoletos, trasladar contenidos y decidir qué ocurre con nuestra huella digital tras el fallecimiento.</p>
+  </div>
 
   <div class="box ejemplo">
     <p class="box-label">Ejemplo guiado paso a paso · Testamento digital (art. 96): quién está legitimado</p>
@@ -793,6 +923,20 @@
     7.2 Las 10 prácticas prohibidas (art. 5), alto riesgo, conformidad, registro UE y FRIA
   </h3>
 
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Piensa en el Reglamento de IA como un semáforo con controles técnicos crecientes. En el <strong>rojo</strong> quedan las prácticas que directamente atacan la dignidad o los derechos básicos (prohibidas siempre). En el <strong>ámbar reforzado</strong> entran los sistemas de alto riesgo: se permiten, pero solo si antes de salir a la calle superan un «examen de seguridad y derechos» (conformidad, marcado CE, registro público en la UE y, si los usa una Administración, evaluación de impacto en derechos fundamentales).</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · ¿Puede una Administración excluir del alto riesgo una IA de ayudas sociales?</p>
+    <ol>
+      <li><strong>Paso 1 — Consultar el Anexo III:</strong> evaluar el acceso a prestaciones públicas esenciales está dentro de los 8 ámbitos de alto riesgo del Anexo III.</li>
+      <li><strong>Paso 2 — Comprobar la excepción del art. 6.3 y su candado:</strong> supón que la consejería alega que la IA «solo hace una tarea preparatoria». Si el sistema puntúa o clasifica solicitantes construyendo <strong>perfiles de personas físicas</strong>, salta el candado absoluto del art. 6.3: <em>siempre</em> es alto riesgo.</li>
+      <li><strong>Paso 3 — Checklist previo al despliegue:</strong> el proveedor debe aportar marcado CE, documentación y registro UE; la consejería debe realizar la <strong>FRIA (art. 27)</strong>, notificarla, inscribir su uso como autoridad desplegadora (art. 49.3), conservar logs al menos 6 meses y garantizar intervención humana real y derecho a explicación (art. 86).</li>
+    </ol>
+  </div>
+
   <div class="box tecnica">
     <p class="box-label">Profundización técnica · Grupo B</p>
     <ul>
@@ -861,6 +1005,20 @@
   <h3 id="g7-4" class="sub-heading">
     7.4 Gobernanza (Oficina de IA y AESIA), sanciones (art. 99) y calendario tras Regl. 2026/1744
   </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Una norma europea tan compleja no entra en vigor «de golpe» un martes por la mañana ni se vigila sola. Necesita árbitros europeos y nacionales (Oficina de IA y AESIA), un escalado de sanciones disuasorio proporcional al daño —que no asfixie a pequeñas empresas— y un calendario por fases que, tras la reforma de julio de 2026, dio más margen solo a los requisitos más pesados de alto riesgo sin frenar las prohibiciones ni la transparencia.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Calcular el tope de multa según tamaño de empresa</p>
+    <ol>
+      <li><strong>Gran multinacional (facturación anual global 10.000 M €) incumple el art. 5 (práctica prohibida):</strong> el art. 99 fija hasta <strong>35 M € o el 7 %</strong> de la facturación (700 M €), la cifra <em>mayor</em> → tope de <strong>700 M €</strong>.</li>
+      <li><strong>Pyme o <em>small mid-cap</em> (facturación 20 M €) comete el mismo incumplimiento:</strong> aquí entra en juego el art. 99.6 bis (añadido por el Regl. 2026/1744): se aplica la cifra <em>menor</em> entre 35 M € y el 7 % (1,4 M €) → tope de <strong>1,4 M €</strong>.</li>
+      <li><strong>¿Y una fecha de examen en diciembre de 2026?</strong> Ya rigen las 10 prohibiciones del art. 5 (las 2 nuevas desde el 2/12/2026), los modelos GPAI, la transparencia del art. 50 y los plazos de incidentes graves del art. 73; en cambio, el bloque principal de alto riesgo del Anexo III pasa al <strong>2/12/2027</strong>.</li>
+    </ol>
+  </div>
 
   <div class="box tecnica">
     <p class="box-label">Profundización técnica · Grupo B</p>

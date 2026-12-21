@@ -363,39 +363,39 @@ window.studyReview = {
     ],
     [
       "2. Bases jurídicas y categorías especiales",
-      4
+      5
     ],
     [
       "3. Transparencia, derechos y bloqueo",
-      6
-    ],
-    [
-      "4. Sujetos, DPD, transferencias y sanciones",
       7
     ],
     [
+      "4. Sujetos, DPD, transferencias y sanciones",
+      9
+    ],
+    [
       "5. Seguridad y brechas de datos personales",
-      13
-    ],
-    [
-      "6. Derechos digitales (Título X LO 3/2018)",
-      14
-    ],
-    [
-      "7. Regulación de la IA (Regl. 2024/1689 y 2026/1744)",
       16
     ],
     [
+      "6. Derechos digitales (Título X LO 3/2018)",
+      17
+    ],
+    [
+      "7. Regulación de la IA (Regl. 2024/1689 y 2026/1744)",
+      20
+    ],
+    [
       "8. Supuesto práctico y test de entrenamiento",
-      21
+      25
     ],
     [
       "9. Soluciones justificadas",
-      24
+      28
     ],
     [
       "10. Hoja de referencia rápida (chuleta)",
-      25
+      29
     ]
   ],
   "G-9": [
@@ -1627,7 +1627,7 @@ window.studyReview = {
   "G-5-0": 1,
   "G-6-0": 1,
   "G-7-0": 3,
-  "G-8-0": 7,
+  "G-8-0": 9,
   "G-8-1": 3,
   "I-1-0": 9,
   "I-1-1": 20,
@@ -1713,10 +1713,10 @@ window.studyReview = {
   "serie1-G-7-2": 1,
   "serie1-G-7-3": 4,
   "serie1-G-7-4": 3,
-  "serie1-G-8-1": 6,
-  "serie1-G-8-2": 13,
-  "serie1-G-8-3": 4,
-  "serie1-G-8-4": 7,
+  "serie1-G-8-1": 8,
+  "serie1-G-8-2": 17,
+  "serie1-G-8-3": 5,
+  "serie1-G-8-4": 9,
   "serie1-G-9-1": 2,
   "serie1-G-9-2": 3,
   "serie1-G-9-3": 5,
@@ -2060,48 +2060,48 @@ window.studyReview = {
   "repaso1-G-7-4-2": 6,
   "repaso1-G-7-4-3": 6,
   "repaso1-G-7-4-4": 6,
-  "tai-li-2023-p1-014": 8,
-  "tai-li-2025-ext-p1-014": 14,
-  "tai-li-2025-p1-015": 15,
-  "tai-li-2025-p1-016": 14,
-  "tai-pi-2024-p1-r1": 15,
-  "tai-li-2023-p1-013": 14,
-  "tai-pi-2021-p1-004": 6,
-  "tai-pi-2019-p1-r1": 8,
-  "tai-pi-2025-p1-003": 5,
-  "tai-li-2021-p1-r2": 10,
+  "tai-li-2023-p1-014": 11,
+  "tai-li-2025-ext-p1-014": 17,
+  "tai-li-2025-p1-015": 19,
+  "tai-li-2025-p1-016": 17,
+  "tai-pi-2024-p1-r1": 19,
+  "tai-li-2023-p1-013": 17,
+  "tai-pi-2021-p1-004": 8,
+  "tai-pi-2019-p1-r1": 11,
+  "tai-pi-2025-p1-003": 6,
+  "tai-li-2021-p1-r2": 12,
   "tai-li-2024-p1-015": 3,
-  "tai-pi-2024-p1-002": 13,
+  "tai-pi-2024-p1-002": 16,
   "tai-li-2021-p1-018": 2,
-  "tai-li-2018-p1-014": 5,
-  "tai-li-2019-p1-015": 6,
-  "tai-pi-2018-p1-004": 6,
-  "tai-pi-2019-p1-003": 10,
+  "tai-li-2018-p1-014": 6,
+  "tai-li-2019-p1-015": 8,
+  "tai-pi-2018-p1-004": 7,
+  "tai-pi-2019-p1-003": 12,
   "repaso1-G-8-0-0": 3,
   "repaso1-G-8-0-1": 3,
   "repaso1-G-8-0-2": 3,
   "repaso1-G-8-0-3": 3,
   "repaso1-G-8-0-4": 3,
-  "repaso1-G-8-1-0": 6,
-  "repaso1-G-8-1-1": 6,
-  "repaso1-G-8-1-2": 6,
-  "repaso1-G-8-1-3": 6,
-  "repaso1-G-8-1-4": 6,
-  "repaso1-G-8-2-0": 7,
-  "repaso1-G-8-2-1": 7,
-  "repaso1-G-8-2-2": 8,
-  "repaso1-G-8-2-3": 6,
-  "repaso1-G-8-2-4": 7,
-  "repaso1-G-8-3-0": 4,
-  "repaso1-G-8-3-1": 4,
-  "repaso1-G-8-3-2": 4,
-  "repaso1-G-8-3-3": 4,
-  "repaso1-G-8-3-4": 4,
+  "repaso1-G-8-1-0": 8,
+  "repaso1-G-8-1-1": 8,
+  "repaso1-G-8-1-2": 8,
+  "repaso1-G-8-1-3": 8,
+  "repaso1-G-8-1-4": 8,
+  "repaso1-G-8-2-0": 9,
+  "repaso1-G-8-2-1": 9,
+  "repaso1-G-8-2-2": 11,
+  "repaso1-G-8-2-3": 8,
+  "repaso1-G-8-2-4": 9,
+  "repaso1-G-8-3-0": 5,
+  "repaso1-G-8-3-1": 5,
+  "repaso1-G-8-3-2": 5,
+  "repaso1-G-8-3-3": 5,
+  "repaso1-G-8-3-4": 5,
   "repaso1-G-8-4-0": 3,
   "repaso1-G-8-4-1": 3,
-  "repaso1-G-8-4-2": 13,
-  "repaso1-G-8-4-3": 10,
-  "repaso1-G-8-4-4": 6,
+  "repaso1-G-8-4-2": 17,
+  "repaso1-G-8-4-3": 12,
+  "repaso1-G-8-4-4": 8,
   "tai-li-2025-ext-p1-017": 7,
   "tai-li-2025-p1-021": 7,
   "tai-li-2016-p1-r2": 7,
