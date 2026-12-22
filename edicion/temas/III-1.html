@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>III-1 · Administración de sistemas y soporte</title>
+  <link rel="stylesheet" href="../editorial.css">
+  <style>
+    table.wrap-code { table-layout: fixed; }
+    table.wrap-code code { white-space: normal; overflow-wrap: break-word; }
+    pre.code-block.compact { font-size: 7.45pt; line-height: 1.36; padding: 5pt 7pt; }
+    .matrix-table th, .matrix-table td { text-align: center; vertical-align: middle; }
+    .matrix-table th.row-head { text-align: left; }
+    .p1-cell { background: #fdf2f2 !important; color: #9b1c1c; font-weight: 700; }
+    .p2-cell { background: #fdfaf2 !important; color: #92400e; font-weight: 700; }
+    .p3-cell { background: #f5f8fc !important; color: #1e3a5f; font-weight: 600; }
+    .p4-cell { background: #f4fafa !important; color: #2c7a7b; font-weight: 600; }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== PORTADA / CABECERA LIMPIA ==================== -->
+  <header class="cover-header" data-code="III-1" data-block="Bloque III · Sistemas y comunicaciones" data-title="III-1 · Administración de sistemas y soporte">
+    <p class="eyebrow">OpoAsturias · Cuerpo Técnico de Informática (Grupo B) · Turno libre</p>
+    <div class="title-row">
+      <span class="topic-badge">III-1</span>
+      <h1 class="doc-title">Administración de sistemas y soporte técnico</h1>
+    </div>
+    <p class="meta-strip">
+      <span>Bloque III · Sistemas y comunicaciones · Tema 1</span>
+      <span>Principado de Asturias · Convocatoria BOPA 11/12/2026 (2026-10112)</span>
+      <span>Referencia normativa y técnica: RD 311/2022 (ENS) · Debian/Ubuntu APT · RHEL/Rocky DNF · Windows Server / PowerShell 7 · Ansible / Salt · ITSM (ITIL 4)</span>
+    </p>
+  </header>
+
+  <section class="epigrafe-box">
+    <p class="epigrafe-label">Epígrafe oficial (Anexo II · BOPA)</p>
+    <p class="epigrafe-text">Administración de sistemas y soporte técnico. Instalación, configuración, actualización y mantenimiento de sistemas operativos y software de base. Administración mediante herramientas gráficas y de línea de comandos. Soporte presencial y remoto. Registro, priorización, diagnóstico, resolución y escalado de incidencias y peticiones.</p>
+  </section>
+
+  <!-- Mapa visual del tema -->
+  <section class="topic-map">
+    <p class="topic-map-title">Mapa visual del tema · Del despliegue inicial al soporte y cierre trazable de incidencias</p>
+    <svg viewBox="0 0 680 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa de bloques del tema III-1">
+      <defs>
+        <marker id="map-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,1 L7,4 L0,7 z" fill="#4a5568"/>
+        </marker>
+      </defs>
+      <rect x="4" y="8" width="124" height="78" rx="4" fill="#f5f8fc" stroke="#0f2942" stroke-width="1.2"/>
+      <rect x="4" y="8" width="124" height="20" rx="4" fill="#0f2942"/>
+      <text x="66" y="21" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" font-weight="700" fill="#ffffff">1. Instalación y base</text>
+      <text x="66" y="39" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">Inventario · Línea base</text>
+      <text x="66" y="51" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">PXE · Kickstart · Cloud-init</text>
+      <text x="66" y="63" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">WDS/MDT · Autopilot · Sysprep</text>
+      <text x="66" y="75" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.2" fill="#4a5568">NTP · Hardening · Web/BD</text>
+
+      <line x1="128" y1="47" x2="140" y2="47" stroke="#4a5568" stroke-width="1.1" marker-end="url(#map-arr)"/>
+
+      <rect x="141" y="8" width="124" height="78" rx="4" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1.2"/>
+      <rect x="141" y="8" width="124" height="20" rx="4" fill="#2c7a7b"/>
+      <text x="203" y="21" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" font-weight="700" fill="#ffffff">2. Parches e IaC</text>
+      <text x="203" y="39" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">APT/dpkg · DNF/RPM · GPG</text>
+      <text x="203" y="51" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">winget · WSUS · Intune/MDM</text>
+      <text x="203" y="63" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">Anillos · Piloto · Rollback</text>
+      <text x="203" y="75" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.2" fill="#4a5568">Ansible · Salt · GPO · cron</text>
+
+      <line x1="265" y1="47" x2="277" y2="47" stroke="#4a5568" stroke-width="1.1" marker-end="url(#map-arr)"/>
+
+      <rect x="278" y="8" width="124" height="78" rx="4" fill="#fafbfd" stroke="#1e3a5f" stroke-width="1.2"/>
+      <rect x="278" y="8" width="124" height="20" rx="4" fill="#1e3a5f"/>
+      <text x="340" y="21" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" font-weight="700" fill="#ffffff">3. GUI frente a CLI</text>
+      <text x="340" y="39" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">Pipes Unix vs objetos .NET</text>
+      <text x="340" y="51" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">systemctl · journalctl · df</text>
+      <text x="340" y="63" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">MMC · SFC/DISM · tasklist</text>
+      <text x="340" y="75" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.2" fill="#4a5568">PowerShell 7 · rsync · tar</text>
+
+      <line x1="402" y1="47" x2="414" y2="47" stroke="#4a5568" stroke-width="1.1" marker-end="url(#map-arr)"/>
+
+      <rect x="415" y="8" width="124" height="78" rx="4" fill="#f5f8fc" stroke="#2b6cb0" stroke-width="1.2"/>
+      <rect x="415" y="8" width="124" height="20" rx="4" fill="#2b6cb0"/>
+      <text x="477" y="21" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" font-weight="700" fill="#ffffff">4. Soporte remoto</text>
+      <text x="477" y="39" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">Presencial vs remoto/chat</text>
+      <text x="477" y="51" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">SSH ed25519 · RDP + NLA</text>
+      <text x="477" y="63" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">WinRM 5986 · VNC en túnel</text>
+      <text x="477" y="75" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.2" fill="#4a5568">MFA · KB · Trato empático</text>
+
+      <line x1="539" y1="47" x2="551" y2="47" stroke="#4a5568" stroke-width="1.1" marker-end="url(#map-arr)"/>
+
+      <rect x="552" y="8" width="124" height="78" rx="4" fill="#fdfaf2" stroke="#b7791f" stroke-width="1.2"/>
+      <rect x="552" y="8" width="124" height="20" rx="4" fill="#b7791f"/>
+      <text x="614" y="21" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" font-weight="700" fill="#ffffff">5. Incidencias (ITSM)</text>
+      <text x="614" y="39" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">Incid. / Petición / Prob. / Cambio</text>
+      <text x="614" y="51" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">Impacto × Urgencia → P1–P4</text>
+      <text x="614" y="63" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">Diagnóstico · Workaround</text>
+      <text x="614" y="75" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.2" fill="#4a5568">L1→L2→L3 · Cierre · RGPD</text>
+
+      <rect x="4" y="96" width="672" height="26" rx="3" fill="#edf2f7" stroke="#cbd5e1" stroke-width="0.8"/>
+      <text x="340" y="112" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.4" font-weight="600" fill="#0f2942">Hilo conductor: preparar y desplegar una base fiable → parchear y automatizar con control → diagnosticar en GUI/CLI → asistir con seguridad → gestionar y escalar tickets</text>
+    </svg>
+  </section>
+
+  <!-- Índice estructurado -->
+  <nav class="toc" aria-label="Índice del tema">
+    <p class="toc-title">Índice estructurado</p>
+    <ul class="toc-list">
+      <li class="toc-main"><a href="#b1">1. Instalación, despliegue y configuración de SO y software de base</a></li>
+      <li class="toc-sub"><a href="#b1-1">1.1 Planificación, inventario, línea base y métodos de implantación</a></li>
+      <li class="toc-sub"><a href="#b1-2">1.2 Despliegue automatizado: PXE, Cloud-init, WDS/MDT, Autopilot y Sysprep</a></li>
+      <li class="toc-sub"><a href="#b1-3">1.3 Particionado, configuración inicial, hardening ENS y software de base</a></li>
+
+      <li class="toc-main"><a href="#b2">2. Gestión de paquetes, actualizaciones, parches y automatización</a></li>
+      <li class="toc-sub"><a href="#b2-1">2.1 Repositorios, firmas GPG, APT/dpkg, DNF/RPM y distribuciones Linux</a></li>
+      <li class="toc-sub"><a href="#b2-2">2.2 Paquetes y actualizaciones Windows, WSUS, Intune y MDM/BYOD</a></li>
+      <li class="toc-sub"><a href="#b2-3">2.3 Tipos de actualización, ciclo de parcheo por anillos y mantenimiento</a></li>
+      <li class="toc-sub"><a href="#b2-4">2.4 IaC, Ansible, SaltStack, Puppet/Chef, GPO (LSDOU) y tareas programadas</a></li>
+
+      <li class="toc-main"><a href="#b3">3. Administración GUI frente a CLI (Linux y Windows)</a></li>
+      <li class="toc-sub"><a href="#b3-1">3.1 GUI frente a CLI, tuberías y utilidades esenciales Unix/Linux</a></li>
+      <li class="toc-sub"><a href="#b3-2">3.2 Diagnóstico Linux: systemd, procesos, señales, disco, fsck y red</a></li>
+      <li class="toc-sub"><a href="#b3-3">3.3 Herramientas gráficas, CMD y PowerShell 7 en Windows</a></li>
+
+      <li class="toc-main"><a href="#b4">4. Soporte presencial y remoto</a></li>
+      <li class="toc-sub"><a href="#b4-1">4.1 Modelos de atención: presencial frente a remoto y autoservicio</a></li>
+      <li class="toc-sub"><a href="#b4-2">4.2 Protocolos de acceso remoto seguro: SSH, RDP/NLA, WinRM y VNC</a></li>
+      <li class="toc-sub"><a href="#b4-3">4.3 Seguridad en sesiones remotas, documentación y comunicación empática</a></li>
+
+      <li class="toc-main"><a href="#b5">5. Ciclo de vida de incidencias y peticiones (ITSM)</a></li>
+      <li class="toc-sub"><a href="#b5-1">5.1 Incidencia, petición, problema, cambio y solución temporal</a></li>
+      <li class="toc-sub"><a href="#b5-2">5.2 Priorización: matriz Impacto × Urgencia y acuerdos SLA</a></li>
+      <li class="toc-sub"><a href="#b5-3">5.3 Diagnóstico estructurado, pruebas de control y resolución</a></li>
+      <li class="toc-sub"><a href="#b5-4">5.4 Escalado funcional y jerárquico, cierre y encaje RGPD/ENS</a></li>
+
+      <li class="toc-main"><a href="#b6">6. Hoja de referencia rápida (chuleta)</a></li>
+    </ul>
+  </nav>
+
+  <!-- ==================== BLOQUE 1 ==================== -->
+  <h2 id="b1" class="section-heading page-break" data-toc="1. Instalación, despliegue y configuración de SO y software de base" data-running="1. Instalación y configuración">
+    <span class="sec-num">01</span>Instalación, despliegue y configuración de SO y software de base
+  </h2>
+
+  <p>Administrar sistemas informáticos en el Principado de Asturias significa mucho más que apagar fuegos cuando un ordenador no arranca. El trabajo empieza bastante antes: cuando una consejería renueva veinte puestos de registro, incorpora un nuevo servidor de expedientes o despliega una plataforma web de cita previa, alguien tiene que planificar qué hardware y qué licencias existen, cómo instalar el sistema operativo de forma repetible y segura, cómo dejar configurados el reloj, la red y el cortafuegos, y cómo poner en marcha el software de base sobre el que correrán las aplicaciones de negocio.</p>
+
+  <p>A lo largo de este tema seguiremos el hilo de dos escenarios cotidianos de la Administración autonómica: el <strong>despliegue y mantenimiento de un lote de puestos de trabajo en una oficina de registro de Gijón</strong> (Windows 11 con escáner, impresora y firma electrónica) y la <strong>operación de los servidores Linux y Windows</strong> (Apache/Nginx, Tomcat, IIS y bases de datos) que sostienen la tramitación electrónica en Oviedo. Verás que la disciplina es la misma en ambos mundos: primero conocer qué tenemos, después automatizar con método, y finalmente comprobar con pruebas reales antes de entregar el servicio.</p>
+
+  <!-- 1.1 -->
+  <h3 id="b1-1" class="sub-heading" data-anchors="repaso1-III-1-4-2">
+    1.1 Planificación, inventario, línea base y métodos de implantación
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Imagina que abres una cocina industrial para servir quinientos menús diarios. No empiezas comprando sartenes al azar ni cocinando a ojo: primero anotas qué electrodomésticos tienes y qué enchufes soportan potencia (<strong>inventario</strong>), redactas una receta estándar con cantidades exactas y temperaturas seguras (<strong>línea base</strong>) y decides si cada estación se prepara a mano desde cero o a partir de ingredientes ya listos y estandarizados (<strong>método de implantación</strong>). En informática ocurre lo mismo: instalar cincuenta ordenadores «a pulso» haciendo clic donde uno se acuerda garantiza cincuenta configuraciones distintas y un infierno de soporte durante los siguientes cinco años.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Renovación de 20 puestos en una oficina de registro</p>
+    <ol>
+      <li><strong>Censo e inventario de partida:</strong> antes de desconectar un solo cable, el técnico registra cada equipo por número de serie y código patrimonial, junto con procesador, memoria RAM, tipo de firmware (UEFI), almacenamiento, adaptadores de red, periféricos (escáner de documentos, lector de DNIe), versión y edición del sistema operativo, aplicaciones instaladas y licencias asociadas. También distingue qué datos viven en servidores compartidos y qué elementos residen solo en el perfil local (por ejemplo, certificados personales, plantillas o ajustes de impresora).</li>
+      <li><strong>Matriz de compatibilidad y requisitos:</strong> se comprueba que el conector de captura del escáner y el componente de firma electrónica están homologados para la nueva versión del sistema operativo y no dependen de una biblioteca antigua de 32 bits ni de un controlador sin firmar. Se asegura una <strong>copia de seguridad recuperable</strong> antes de tocar discos.</li>
+      <li><strong>Elección del método y prueba con usuario ordinario:</strong> se decide instalar una imagen corporativa generalizada (o un perfil declarativo) en un único equipo piloto. La prueba funcional —arranque en frío, autenticación, acceso a red, escaneo dúplex y firma— se ejecuta con una <strong>cuenta de usuario ordinaria</strong>, no con una cuenta de administrador, porque los privilegios elevados enmascaran fallos reales de permisos en carpetas o dispositivos.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>En operación de sistemas se manejan tres conceptos distintos que conviene no mezclar nunca:</p>
+    <ul>
+      <li><strong>Inventario:</strong> fotografía fiel de <em>qué existe realmente</em> en la organización (hardware, software, versiones, licencias y ubicación por activo). Es descriptivo y se actualiza de forma continua.</li>
+      <li><strong>Línea base (<em>baseline</em>):</strong> definición normativa del <em>estado autorizado</em> para una clase de puestos o servidores (por ejemplo, «estación tipo oficina de registro: Windows 11 24H2 Enterprise, versión concreta del agente EDR, cortafuegos activo, sin privilegios locales»). Comparar el inventario real con la línea base saca a la luz <strong>desviaciones de configuración</strong> (<em>configuration drift</em>). Dos máquinas con versiones distintas pueden ser ambas conformes si pertenecen a anillos de actualización distintos.</li>
+      <li><strong>Homologación:</strong> validación formal de qué combinación exacta de hardware, firmware, sistema operativo, controlador, paquete y configuración acepta la organización para producción.</li>
+    </ul>
+
+    <p>A partir de la línea base, existen cuatro grandes métodos de implantación de sistemas operativos y entornos, cada uno con ventajas y compromisos claros:</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:19%">Método</th>
+          <th style="width:27%">Qué se distribuye</th>
+          <th style="width:27%">Ventajas principales</th>
+          <th style="width:27%">Qué exige individualizar / riesgos</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Instalación limpia</strong></td>
+          <td>Archivos de instalación originales, particionado nuevo y paquetes base.</td>
+          <td>Sin residuos ni corrupción heredada; control total de particiones y formato.</td>
+          <td>Exige migrar datos, perfiles, certificados y preferencias. Más lenta sin automatización.</td>
+        </tr>
+        <tr>
+          <td><strong>Actualización <em>in-place</em></strong></td>
+          <td>Sustitución de componentes del SO conservando datos y apps compatibles.</td>
+          <td>Menor fricción para el usuario; ahorra reinstalación manual de aplicaciones.</td>
+          <td>Validar versiones de origen admitidas, espacio libre temporal, controladores y plan real de retorno.</td>
+        </tr>
+        <tr>
+          <td><strong>Imagen dorada (<em>golden image</em>)</strong></td>
+          <td>Volumen preinstalado, parcheado y preconfigurado listo para clonar.</td>
+          <td>Despliegue muy rápido en lotes homogéneos con hardware idéntico.</td>
+          <td><strong>Envejece en cuanto salen parches</strong>; obliga a generalizar antes (eliminar secretos, SID/<code>machine-id</code>) y adaptar controladores.</td>
+        </tr>
+        <tr>
+          <td><strong>Aprovisionamiento declarativo (IaC)</strong></td>
+          <td>Descripción en código del estado deseado (SO mínimo + recetas/playbooks).</td>
+          <td>Reproducible, versionable en Git, fácil de mantener al día e <strong>idempotente</strong>.</td>
+          <td>Exige mayor madurez inicial, conectividad estable con repositorios y tiempo de ejecución algo superior en el primer arranque.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>En la práctica moderna se combinan ambos enfoques: se parte de una <strong>imagen base mínima</strong> (<em>thin image</em>) actualizada regularmente en un flujo automatizado y se aplica encima la <strong>configuración declarativa</strong> específica de cada perfil (puesto de registro, servidor web, servidor de base de datos). Así se evita tanto el mantenimiento pesado de decenas de imágenes monolíticas («<em>thick/fat images</em>») como la lentitud de compilar todo desde cero en cada equipo.</p>
+
+    <p>Antes de dar por cerrado el despliegue se definen <strong>pruebas de aceptación</strong> realistas (no basta con comprobar que «aparece el escritorio»): inicio en frío, autenticación ordinaria, resolución DNS y acceso a red corporativa, lectura/escritura en recursos compartidos y operaciones críticas del servicio. Si el proyecto sustituye una versión previa que migró esquemas de base de datos o formatos de documento, el plan de reversión debe cubrir también la compatibilidad de esos datos, porque restaurar únicamente el ejecutable antiguo puede dejar ilegible la información creada durante la prueba.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>No confundas <strong>inventario</strong> (lo que <em>hay</em> instalado en cada activo) con <strong>línea base</strong> (el estado <em>autorizado</em> frente al que se miden desviaciones). Tampoco caigas en el error de probar la instalación de un puesto con la cuenta de administrador local: oculta problemas de permisos NTFS o de acceso a dispositivos que luego bloquearán al usuario final. Y recuerda por qué la <em>imagen dorada monolítica</em> pierde terreno frente al aprovisionamiento declarativo: en cuanto se publica un parche de seguridad, la imagen queda obsoleta y hay que reconstruirla entera.</p>
+  </div>
+
+  <!-- 1.2 -->
+  <h3 id="b1-2">
+    1.2 Despliegue automatizado: PXE, Kickstart, Preseed/Autoinstall, Cloud-init, WDS/MDT, Autopilot y Sysprep
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Conectar un pendrive USB a un único portátil nuevo lleva diez minutos y no supone problema. Conectar ese mismo pendrive a trescientos portátiles repartidos por doce sedes comarcales y responder a mano las mismas veinte preguntas del asistente («idioma», «teclado», «particiones», «nombre de equipo») multiplica por trescientos tanto el tiempo como la probabilidad de equivocarse. El despliegue automatizado convierte al propio ordenador —o a la nube— en alguien que, nada más encenderse, pregunta por la red «¿qué sistema operativo y qué receta me tocan?» y se instala solo sin intervención humana (<em>zero-touch</em>).</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Arranque en red de un servidor Linux mediante PXE</p>
+    <ol>
+      <li><strong>Petición inicial (DHCP):</strong> un servidor recién enracado sin disco formateado arranca con opción de red PXE habilitada en su firmware UEFI. Lanza un paquete <em>DHCP Discover</em> (UDP 67/68).</li>
+      <li><strong>Asignación de red y puntero de arranque:</strong> el servidor DHCP responde con IP, máscara, puerta de enlace y dos datos clave: la dirección del servidor <strong>TFTP</strong> (<em>next-server</em> / opción 66) y el nombre del gestor de arranque de red (<em>filename</em> / opción 67, p. ej. <code>pxelinux.0</code> en BIOS legado o <code>grubx64.efi</code> / <code>shimx64.efi</code> en UEFI con Secure Boot).</li>
+      <li><strong>Descarga ligera por TFTP y carga del instalador por HTTP:</strong> el equipo descarga el cargador por <strong>TFTP</strong> (UDP 69, protocolo muy simple sin autenticación ni cifrado, válido solo en redes aisladas de aprovisionamiento). Después, el cargador pide el kernel (<code>vmlinuz</code>), el <em>initramfs</em> y la imagen del instalador por HTTP/HTTPS o NFS, mucho más rápidos y fiables que TFTP.</li>
+      <li><strong>Instalación desatendida:</strong> el parámetro de arranque apunta a un archivo de respuestas —por ejemplo <strong>Kickstart</strong> en RHEL/Rocky o <strong>Autoinstall</strong> en Ubuntu— que indica idioma, zona horaria, particiones, usuario inicial, paquetes y scripts postinstalación. Al reiniciar, ya entra un servidor listo para recibir su configuración final.</li>
+    </ol>
+  </div>
+
+  <figure class="diagram">
+    <svg viewBox="0 0 680 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arquitectura comparada de despliegue automatizado PXE, Cloud-init y Windows WDS/MDT/Autopilot">
+      <defs>
+        <marker id="d1-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,1 L7,4 L0,7 z" fill="#1e3a5f"/>
+        </marker>
+      </defs>
+      <!-- Fondo carriles -->
+      <rect x="6" y="8" width="510" height="62" rx="4" fill="#f5f8fc" stroke="#cbd5e1" stroke-width="0.9"/>
+      <rect x="6" y="79" width="510" height="62" rx="4" fill="#f4fafa" stroke="#cbd5e1" stroke-width="0.9"/>
+      <rect x="6" y="150" width="510" height="62" rx="4" fill="#fdfaf2" stroke="#cbd5e1" stroke-width="0.9"/>
+
+      <!-- Etiquetas carril -->
+      <rect x="6" y="8" width="90" height="62" rx="4" fill="#0f2942"/>
+      <text x="51" y="34" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.2" font-weight="700" fill="#ffffff">Linux físico</text>
+      <text x="51" y="46" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#cbd5e1">(On-premise)</text>
+
+      <rect x="6" y="79" width="90" height="62" rx="4" fill="#2c7a7b"/>
+      <text x="51" y="105" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.2" font-weight="700" fill="#ffffff">VMs y Nube</text>
+      <text x="51" y="117" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#e6fffa">(KVM / Cloud)</text>
+
+      <rect x="6" y="150" width="90" height="62" rx="4" fill="#b7791f"/>
+      <text x="51" y="176" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.2" font-weight="700" fill="#ffffff">Windows</text>
+      <text x="51" y="188" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#fef3c7">(Puestos / Srv)</text>
+
+      <!-- Carril 1: PXE -->
+      <rect x="110" y="19" width="112" height="40" rx="3" fill="#ffffff" stroke="#0f2942" stroke-width="0.9"/>
+      <text x="166" y="35" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" font-weight="700" fill="#0f2942">DHCP (UDP 67/68)</text>
+      <text x="166" y="47" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#4a5568">opc. 66/67 → next-server</text>
+      <line x1="222" y1="39" x2="240" y2="39" stroke="#1e3a5f" stroke-width="1" marker-end="url(#d1-arr)"/>
+
+      <rect x="242" y="19" width="118" height="40" rx="3" fill="#ffffff" stroke="#0f2942" stroke-width="0.9"/>
+      <text x="301" y="35" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" font-weight="700" fill="#0f2942">TFTP (UDP 69) + HTTP</text>
+      <text x="301" y="47" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#4a5568">grubx64.efi · kernel · ISO</text>
+      <line x1="360" y1="39" x2="378" y2="39" stroke="#1e3a5f" stroke-width="1" marker-end="url(#d1-arr)"/>
+
+      <rect x="380" y="19" width="124" height="40" rx="3" fill="#edf2f7" stroke="#0f2942" stroke-width="0.9"/>
+      <text x="442" y="35" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" font-weight="700" fill="#0f2942">Kickstart / Autoinstall</text>
+      <text x="442" y="47" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#4a5568">Preseed (Debian) · %post</text>
+
+      <!-- Carril 2: Cloud-init -->
+      <rect x="110" y="90" width="112" height="40" rx="3" fill="#ffffff" stroke="#2c7a7b" stroke-width="0.9"/>
+      <text x="166" y="106" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" font-weight="700" fill="#2c7a7b">Imagen base genérica</text>
+      <text x="166" y="118" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#4a5568">sin machine-id ni claves</text>
+      <line x1="222" y1="110" x2="240" y2="110" stroke="#1e3a5f" stroke-width="1" marker-end="url(#d1-arr)"/>
+
+      <rect x="242" y="90" width="118" height="40" rx="3" fill="#ffffff" stroke="#2c7a7b" stroke-width="0.9"/>
+      <text x="301" y="106" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" font-weight="700" fill="#2c7a7b">Datasource (NoCloud/IMDS)</text>
+      <text x="301" y="118" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#4a5568">meta-data + user-data YAML</text>
+      <line x1="360" y1="110" x2="378" y2="110" stroke="#1e3a5f" stroke-width="1" marker-end="url(#d1-arr)"/>
+
+      <rect x="380" y="90" width="124" height="40" rx="3" fill="#e6f4f4" stroke="#2c7a7b" stroke-width="0.9"/>
+      <text x="442" y="106" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" font-weight="700" fill="#2c7a7b">Cloud-init (primer arranque)</text>
+      <text x="442" y="118" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#4a5568">usuarios · SSH · paquetes</text>
+
+      <!-- Carril 3: Windows -->
+      <rect x="110" y="161" width="112" height="40" rx="3" fill="#ffffff" stroke="#b7791f" stroke-width="0.9"/>
+      <text x="166" y="177" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" font-weight="700" fill="#8c5a11">Sysprep /generalize</text>
+      <text x="166" y="189" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#4a5568">regenera SID + OOBE</text>
+      <line x1="222" y1="181" x2="240" y2="181" stroke="#1e3a5f" stroke-width="1" marker-end="url(#d1-arr)"/>
+
+      <rect x="242" y="161" width="118" height="40" rx="3" fill="#ffffff" stroke="#b7791f" stroke-width="0.9"/>
+      <text x="301" y="177" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" font-weight="700" fill="#8c5a11">WDS + MDT / Intune</text>
+      <text x="301" y="189" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#4a5568">WinPE + unattend.xml / WIM</text>
+      <line x1="360" y1="181" x2="378" y2="181" stroke="#1e3a5f" stroke-width="1" marker-end="url(#d1-arr)"/>
+
+      <rect x="380" y="161" width="124" height="40" rx="3" fill="#fef7e6" stroke="#b7791f" stroke-width="0.9"/>
+      <text x="442" y="177" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" font-weight="700" fill="#8c5a11">Windows Autopilot</text>
+      <text x="442" y="189" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#4a5568">hash HW → perfil nube</text>
+
+      <!-- Convergencia derecha -->
+      <line x1="516" y1="39" x2="538" y2="95" stroke="#1e3a5f" stroke-width="1.1" marker-end="url(#d1-arr)"/>
+      <line x1="516" y1="110" x2="538" y2="110" stroke="#1e3a5f" stroke-width="1.1" marker-end="url(#d1-arr)"/>
+      <line x1="516" y1="181" x2="538" y2="125" stroke="#1e3a5f" stroke-width="1.1" marker-end="url(#d1-arr)"/>
+
+      <rect x="541" y="54" width="132" height="112" rx="5" fill="#0f2942"/>
+      <text x="607" y="76" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.4" font-weight="700" fill="#ffffff">Resultado aceptado</text>
+      <line x1="556" y1="84" x2="658" y2="84" stroke="#64748b" stroke-width="0.7"/>
+      <text x="607" y="100" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.5" fill="#e2e8f0">1. Identidad única</text>
+      <text x="607" y="114" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.5" fill="#e2e8f0">2. Red + DNS + NTP</text>
+      <text x="607" y="128" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.5" fill="#e2e8f0">3. Hardening ENS</text>
+      <text x="607" y="142" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.5" fill="#e2e8f0">4. Software de base</text>
+      <text x="607" y="156" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.5" fill="#90cdf4">5. Prueba funcional</text>
+    </svg>
+    <figcaption>Figura 1 · Tres rutas de despliegue automatizado (físico Linux, máquinas virtuales/nube y parque Windows) convergiendo en la misma línea base verificada.</figcaption>
+  </figure>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>Cada ecosistema dispone de herramientas específicas para automatizar tanto la instalación del sistema operativo como la personalización del primer arranque:</p>
+    <ul>
+      <li><strong>PXE (<em>Preboot Execution Environment</em>):</strong> estándar de arranque por red apoyado en <strong>DHCP</strong> (UDP 67/68), <strong>TFTP</strong> (UDP 69) para la transferencia inicial del cargador y, habitualmente, HTTP/HTTPS o NFS para descargar la imagen completa. En arquitecturas UEFI modernas debe coexistir con <strong>Secure Boot</strong> mediante un binario firmado (<code>shim</code> → GRUB). También existen implementaciones avanzadas como <strong>iPXE</strong>, capaces de descargar el arranque directamente por HTTP o iSCSI.</li>
+      <li><strong>Kickstart (RHEL, Rocky Linux, AlmaLinux, Fedora):</strong> fichero declarativo de texto (<code>ks.cfg</code>) con secciones como configuración del sistema, particionado (<code>part</code>, <code>volgroup</code>, <code>logvol</code>), selección de paquetes (<code>%packages ... %end</code>) y scripts previos o posteriores (<code>%pre</code> y <code>%post</code>). Se indica al kernel con <code>inst.ks=http://...</code>.</li>
+      <li><strong>Preseed (Debian) y Autoinstall (Ubuntu 20.04+):</strong> <strong>Preseed</strong> responde de forma automática a las preguntas de <em>debian-installer</em> mediante pares <code>d-i clave tipo valor</code>. En Ubuntu Server moderno (subiquity), Preseed ha sido sustituido por <strong>Autoinstall</strong>, descrito en formato <strong>YAML</strong> (<code>user-data</code> y <code>meta-data</code>) que además enlaza directamente con Cloud-init.</li>
+      <li><strong>Cloud-init:</strong> estándar de facto en máquinas virtuales y nubes públicas/privadas para configurar una instancia Linux en su <strong>primer arranque</strong> (nombre de host, red, usuarios, claves SSH autorizadas, repositorios, paquetes y scripts <code>runcmd</code>). Se alimenta de un <em>datasource</em> (servicio de metadatos IMDS en nube, o ISO/etiqueta <code>cidata</code> en modo <em>NoCloud</em> para KVM/VMware) usando YAML encabezado por <code>#cloud-config</code>. Al preparar la plantilla se deben limpiar el identificador de máquina (<code>/etc/machine-id</code>), las claves de host SSH y la caché de Cloud-init (<code>cloud-init clean --logs</code>).</li>
+      <li><strong>WDS y MDT (Windows tradicional en red local):</strong> <strong>WDS (<em>Windows Deployment Services</em>)</strong> arranca equipos Windows por PXE enviando un entorno ligero <strong>WinPE</strong> e imágenes en formato <strong>WIM</strong> (o VHDX). <strong>MDT (<em>Microsoft Deployment Toolkit</em>)</strong> se añade encima para orquestar secuencias de tareas (<em>task sequences</em>), inyectar controladores por modelo e instalar aplicaciones con ficheros de respuesta <code>unattend.xml</code>. <em>Nota de vigencia:</em> Microsoft ha dejado de añadir soporte en WDS para escenarios modernos de cliente Windows 11 y MDT ya no soporta oficialmente las últimas compilaciones recientes, impulsando la transición hacia <strong>Windows Autopilot</strong>, <strong>Intune</strong> y <strong>MECM/SCCM</strong>.</li>
+      <li><strong>Windows Autopilot:</strong> enfoque moderno orientado a la nube. El fabricante o el proveedor carga el <strong>hash de hardware</strong> del equipo en el inquilino de Microsoft Entra ID / Intune. Cuando el funcionario saca el portátil nuevo de la caja y lo conecta a Internet, el equipo descarga su perfil corporativo, se une al dominio/Entra ID, aplica políticas, instala aplicaciones y configura BitLocker <strong>sin necesidad de mantener imágenes WIM ni servidor PXE</strong>.</li>
+      <li><strong>Clonado y <code>Sysprep</code> (el problema del SID duplicado):</strong> clonar un disco Windows instalado con <code>dd</code>, Clonezilla o copiando un disco virtual sin prepararlo deja idéntico el <strong>SID de máquina</strong> (<em>Security Identifier</em>), el nombre de equipo, el GUID de WSUS (<code>SusClientId</code>) y los secretos de dominio/KMS. Dos máquinas clonadas sin generalizar generan <strong>colisiones de confianza en Active Directory, fallos en WSUS</strong> (solo aparece un equipo en consola porque el segundo sobrescribe al primero), duplicación de identidades en antivirus/EDR y problemas de licenciamiento. Antes de capturar una imagen Windows hay que ejecutar:</li>
+    </ul>
+    <pre class="code-block compact"># Generalizar una imagen de referencia Windows antes de capturarla o convertirla en plantilla
+C:\Windows\System32\Sysprep\sysprep.exe /generalize /oobe /shutdown /unattend:C:\Panther\unattend.xml</pre>
+    <p>La opción <code>/generalize</code> elimina los identificadores únicos (SID, historial de eventos, IDs de activación) para que se regeneren en el siguiente arranque; <code>/oobe</code> lanza la experiencia inicial de configuración (<em>Out-Of-Box Experience</em>), y <code>/shutdown</code> apaga el equipo limpiamente para poder clonar el disco sin volver a arrancarlo (si se volviera a iniciar antes de capturar, consumiría parte del estado generalizado).</p>
+    <p><strong>Analogía en Linux:</strong> si clonas una VM Linux sin limpiar, se duplican las <strong>claves de host SSH</strong> (<code>/etc/ssh/ssh_host_*</code>), el <strong><code>/etc/machine-id</code></strong> (usado por <code>systemd-journald</code> y clientes DHCPv4/v6 modernos para generar el <em>client ID</em>/DUID) y el nombre de host, provocando conflictos de IP DHCP y alertas de suplantación SSH.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Tres preguntas muy rentables: (1) En <strong>PXE</strong>, DHCP entrega la IP y el puntero (opciones 66/67), <strong>TFTP (UDP 69)</strong> sirve solo el cargador inicial ligero, y la imagen grande suele bajarse por HTTP/HTTPS/NFS (mucho más rápido y fiable). (2) En Windows, clonar sin ejecutar <strong><code>sysprep /generalize</code></strong> duplica el <strong>SID de máquina</strong> y el <code>SusClientId</code> de WSUS, causando fallos en Active Directory, WSUS y EDR. (3) <strong>Cloud-init</strong> no instala el sistema operativo desde cero como Kickstart/Preseed; actúa en el <strong>primer arranque</strong> sobre una imagen ya preparada (incluida la limpieza de <code>/etc/machine-id</code> y claves SSH).</p>
+  </div>
+
+  <!-- 1.3 -->
+  <h3 id="b1-3" class="sub-heading" data-anchors="tai-li-2025-ext-p2-s2-006 tai-li-2025-ext-p2-s2-007 tai-li-2023-p2-s2-014 tai-li-2019-p2-s2-006 tai-li-2016-p1-b4-005 tai-pi-2016-test-1-57">
+    1.3 Particionado, arranque, configuración inicial, hardening ENS y software de base
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Cuando terminas de construir una casa, antes de meter muebles tienes que dividir las habitaciones con tabiques (<strong>particionado</strong>), conectar la luz, el agua y un reloj común para todos los pisos (<strong>red y sincronización horaria NTP</strong>), cambiar las cerraduras de obra por unas seguras y cerrar las puertas que nadie usa (<strong>hardening inicial</strong>), y finalmente instalar la caldera y los electrodomésticos comunes (<strong>software de base</strong>: servidor web, base de datos y entorno de ejecución). Si omites los tabiques en un servidor Linux, un registro de errores desbocado en <code>/var/log</code> llenará la raíz <code>/</code> y tumbará el sistema entero.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Puesta a punto de un servidor web interno en Oviedo</p>
+    <ol>
+      <li><strong>Particionado lógico con LVM:</strong> se reserva la partición EFI (<code>/boot/efi</code>, FAT32, ~512 MiB) y <code>/boot</code> (ext4/XFS, ~1 GiB), y sobre el resto se crea un grupo de volúmenes LVM con volúmenes separados para <code>/</code>, <code>/var</code> (o <code>/var/log</code>), <code>/tmp</code> (con opciones <code>nodev,nosuid,noexec</code> si procede), <code>/home</code> y <code>/srv</code> o <code>/var/www</code>. Así, si se disparan los logs, <code>/</code> sigue teniendo espacio y el administrador puede entrar a corregirlo.</li>
+      <li><strong>Identidad, red y reloj (Chrony/NTP):</strong> se fija el nombre persistente con <code>hostnamectl set-hostname srv-web01.asturias.local</code> (guardado en <code>/etc/hostname</code>), se configura una IP estática en <code>netplan</code> o <code>NetworkManager</code> (<code>nmcli</code>) y se sincroniza la hora mediante <code>chrony</code> contra los servidores NTP internos. Una deriva de más de 5 minutos rompe Kerberos/Active Directory, la validación de certificados/JWT y la correlación de logs ante un incidente.</li>
+      <li><strong>Hardening mínimo y software de base:</strong> se eliminan cuentas y contraseñas por defecto, se desactivan servicios innecesarios (por ejemplo, Bluetooth o servidores SMTP si no hacen falta), se instala el servidor web (Nginx/Apache o IIS) junto con el runtime requerido (JDK/Tomcat, Python o .NET), y antes de tocar la configuración de IIS en un servidor Windows se realiza una copia con <code>appcmd add backup "BackupManual"</code>.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>Tabla de particiones y arranque:</strong> los equipos modernos usan firmware <strong>UEFI</strong> con tabla de particiones <strong>GPT</strong> (GUID Partition Table), capaz de gestionar discos mayores de 2 TiB y más de 128 particiones sin la vieja distinción entre primarias, extendidas y lógicas del esquema <strong>MBR</strong> (límite de 2 TiB con sectores de 512 bytes y 4 particiones primarias). UEFI exige una <strong>partición del sistema EFI (ESP)</strong> formateada en FAT32 donde residen los cargadores <code>.efi</code> (como GRUB o Windows Boot Manager). Por debajo, el kernel Linux carga controladores dinámicos mediante <strong>módulos del kernel</strong> (archivos <code>.ko</code>):</p>
+    <ul>
+      <li><strong><code>modprobe</code></strong> carga (<code>modprobe módulo</code>) o descarga (<code>modprobe -r módulo</code>) módulos <strong>resolviendo automáticamente sus dependencias</strong> a partir del fichero <code>modules.dep</code> (generado por <code>depmod</code>). En cambio, <code>insmod</code> y <code>rmmod</code> operan sobre un único fichero/módulo <em>sin</em> resolver dependencias.</li>
+      <li><strong><code>lsmod</code></strong> enumera los módulos actualmente cargados en memoria (leyendo <code>/proc/modules</code>).</li>
+      <li><strong><code>modinfo</code></strong> muestra los metadatos de un módulo (ruta, licencia, versión, autor, parámetros y dependencias).</li>
+    </ul>
+
+    <p><strong>Nombre del equipo y sincronización horaria:</strong> en Linux, <code>hostname</code> muestra el nombre corto (o lo cambia solo en memoria si se ejecuta como <code>root</code>); <code>hostname -f</code> devuelve el <strong>FQDN</strong> (<em>Fully Qualified Domain Name</em>) y <code>hostname -I</code> lista las direcciones IP asignadas. <code>uname -n</code> también muestra el nombre de nodo. En sistemas con <code>systemd</code>, la herramienta estándar para consultar o modificar el nombre de forma <strong>persistente</strong> (en <code>/etc/hostname</code>) es <strong><code>hostnamectl</code></strong>. Para la sincronización horaria se emplea <strong>NTP</strong> (UDP 123), implementado hoy en Linux principalmente mediante <strong><code>chrony</code></strong> (<code>chronyc tracking</code>, <code>chronyc sources -v</code>) o <code>systemd-timesyncd</code> (cliente ligero SNTP), y en Windows mediante <strong>W32Time</strong> (<code>w32tm /query /status</code>). En entornos ENS la hora sincronizada resulta obligatoria para la validez forense de los registros.</p>
+
+    <p><strong>Hardening inicial y configuración segura (ENS · RD 311/2022, Anexo II):</strong> dos medidas troncales regulan la puesta en marcha y el control posterior de la configuración de cualquier equipo público:</p>
+    <ul>
+      <li><strong><code>[op.exp.2]</code> Configuración de seguridad (obligatoria en categorías Básica, Media y Alta):</strong> antes de entrar en operación hay que retirar cuentas y contraseñas estándar, aplicar la regla de <strong>mínima funcionalidad</strong> (solo lo imprescindible, desactivando servicios y puertos injustificados para reducir el perímetro de exposición), aplicar <strong>seguridad por defecto</strong> (el uso natural sin leer el manual debe ser seguro; reducir la seguridad exige una acción consciente) y gestionar las <strong>máquinas virtuales</strong> (y su anfitrión) con el mismo rigor de parcheo, cuentas y antivirus que los equipos físicos.</li>
+      <li><strong><code>[op.exp.3]</code> Gestión de la configuración de seguridad:</strong> mantener en el tiempo mínima funcionalidad y mínimo privilegio, adaptar solo cambios autorizados y limitar la edición a personal autorizado. En categoría <strong>Media</strong> añade el refuerzo <strong>R1</strong> (configuraciones base autorizadas, revisiones periódicas y lista de servicios autorizados); en <strong>Alta</strong> añade <strong>R2</strong> (número muy limitado de administradores) y <strong>R3</strong> (copias de seguridad de la configuración). Existen además R4 (actualización regular de configuración) y R5 (herramientas periódicas de estado en red).</li>
+    </ul>
+
+    <p><strong>Software de base (web, bases de datos y runtimes):</strong> en el estrato situado entre el sistema operativo y la aplicación administrativa conviven servidores web, motores de base de datos y entornos de ejecución. Conviene conocer sus comandos básicos de operación y respaldo:</p>
+    <ul>
+      <li><strong>Servidores web Linux (Apache HTTPD y Nginx):</strong> tras editar sus ficheros (<code>/etc/apache2</code> o <code>/etc/httpd</code> y <code>/etc/nginx</code>), siempre se valida la sintaxis <em>antes</em> de recargar (<code>apachectl configtest</code> o <code>nginx -t</code>) y después se aplica <code>systemctl reload</code> (sin cortar conexiones activas).</li>
+      <li><strong>Microsoft IIS (<em>Internet Information Services</em>):</strong> el servidor web de Windows se administra gráficamente desde el Administrador de IIS y por consola con dos utilidades clásicas de examen:
+        <ul>
+          <li><strong><code>iisreset</code></strong> (con privilegios de administrador) detiene y vuelve a arrancar todos los servicios de IIS; admite <code>/stop</code>, <code>/start</code> y <code>/restart</code>.</li>
+          <li><strong><code>AppCmd</code></strong> (<code>%windir%\system32\inetsrv\appcmd.exe</code>) sigue la sintaxis <strong><code>appcmd &lt;verbo&gt; &lt;objeto&gt;</code></strong>. Para crear una copia de la configuración se ejecuta <strong><code>appcmd add backup "BackupManual"</code></strong> (se guarda en <code>%windir%\system32\inetsrv\backup</code>); para enumerar todas las copias disponibles, <strong><code>appcmd list backup</code></strong> (igual que <code>list site</code>, <code>list apppool</code> o <code>list vdir</code>); para restaurar, <code>appcmd restore backup "BackupManual"</code>; y para borrar, <code>appcmd delete backup</code>.</li>
+        </ul>
+      </li>
+      <li><strong>Motores de bases de datos y runtimes:</strong> PostgreSQL/MariaDB/Oracle/SQL Server exigen configurar memoria compartida, volúmenes separados para datos y <em>WAL/transaction logs</em>, acceso local o cifrado (TLS) y usuarios con privilegio mínimo. Los entornos de ejecución (<strong>JDK/Tomcat</strong>, <strong>Python</strong> con entornos virtuales <code>venv</code> para aislar dependencias, y <strong>.NET Runtime</strong>) requieren fijar la versión soportada (LTS) y separar el binario de la configuración y los datos.</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Cuatro confusiones habituales en pruebas de sistemas: (1) <strong><code>modprobe</code></strong> resuelve dependencias mediante <code>modules.dep</code>; <code>insmod</code> y <code>rmmod</code> <em>no</em> lo hacen; <code>lsmod</code> lista los cargados y <code>modinfo</code> consulta metadatos. (2) En <strong>AppCmd (IIS)</strong> la sintaxis es <strong>verbo antes de objeto</strong>: <code>appcmd add backup "Nombre"</code> y <code>appcmd list backup</code> (no <code>create backup</code>, <code>backup add</code> ni <code>show backup</code>); y para reiniciar IIS es una sola palabra: <strong><code>iisreset</code></strong>. (3) Para cambiar el <em>hostname</em> de forma persistente en Linux con systemd se usa <strong><code>hostnamectl</code></strong> (o <code>/etc/hostname</code>); <code>hostname nombre</code> solo dura hasta el reinicio. (4) Según el ENS, en <strong><code>op.exp.2</code></strong> las máquinas virtuales se parchean y protegen igual que las físicas, y <strong><code>op.exp.3</code></strong> en categoría Alta exige R1 + R2 + R3.</p>
+  </div>
+
+  <!-- ==================== BLOQUE 2 ==================== -->
+  <h2 id="b2" class="section-heading page-break" data-toc="2. Gestión de paquetes, actualizaciones, parches y automatización" data-running="2. Parches y automatización">
+    <span class="sec-num">02</span>Gestión de paquetes, actualizaciones, parches y automatización
+  </h2>
+
+  <p>Una vez desplegado un equipo, el trabajo no termina: un sistema operativo recién instalado hoy empieza a envejecer mañana en cuanto se descubren nuevas vulnerabilidades o se actualizan librerías y controladores. Si la administración se hiciera descargando instaladores sueltos de Internet y aplicándolos a mano en cada máquina, pronto perderíamos la pista de qué versión corre cada servidor y abriríamos la puerta a software alterado o incompatible.</p>
+
+  <p>Este bloque recorre toda la cadena de mantenimiento moderno: primero cómo funcionan los gestores de paquetes y las firmas criptográficas en Linux, después el ecosistema Windows y la gestión de dispositivos móviles (MDM/UEM), a continuación el diseño seguro de un ciclo de parcheo por anillos con reversión planificada (<em>rollback</em>), y por último cómo escalar la configuración a cientos de máquinas mediante infraestructura como código (Ansible, SaltStack), directivas de grupo (GPO) y tareas programadas.</p>
+
+  <!-- 2.1 -->
+  <h3 id="b2-1" class="sub-heading" data-anchors="tai-li-2016-p2-s2-002 tai-li-2016-p2-s2-014 tai-li-2019-p2-s2-009 tai-li-2019-p2-s2-010 tai-li-2019-p2-s2-013 tai-li-2021-p1-059 tai-li-2015-p2-s2-001 tai-li-2018-p1-078 tai-pi-2018-p1-035 tai-li-2015-p1-b4-003 tai-li-2016-p1-b4-003 tai-li-2016-p1-043 tai-li-2019-p1-071 tai-li-2021-p2-s2-005 repaso1-III-1-2-2 repaso1-III-1-2-3">
+    2.1 Repositorios, firmas GPG, APT/dpkg, DNF/RPM y distribuciones Linux
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Un <strong>repositorio de software</strong> funciona como el almacén oficial y sellado de una cooperativa farmacéutica: en lugar de buscar piezas sueltas por tiendas desconocidas y arriesgarte a que falte un tornillo o te entreguen un producto falsificado, acudes a un catálogo central verificado. El gestor de paquetes consulta primero el catálogo actualizado (<em>índice</em>), comprueba el sello criptográfico de autenticidad (<strong>firma GPG</strong>), calcula qué otras piezas necesita el programa (<em>dependencias</em>) y lo instala todo de forma ordenada.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Instalar Nginx y comprobar su versión en Debian/Ubuntu</p>
+    <ol>
+      <li><strong>Identificar la distribución exacta:</strong> antes de tocar repositorios conviene confirmar qué sistema y versión manejamos: en Debian/Ubuntu con <code>lsb_release -a</code> (o <code>cat /etc/os-release</code>), y en RHEL/Rocky Linux con <code>cat /etc/redhat-release</code> (o <code>rpm -q redhat-release</code>).</li>
+      <li><strong>Actualizar el índice de paquetes (no instala nada):</strong> se ejecuta <code>sudo apt update</code>. Esto descarga la lista de versiones disponibles desde <code>/etc/apt/sources.list</code> y <code>/etc/apt/sources.list.d/</code>, verificando sus firmas GPG. Sin este paso, el sistema desconoce si hay parches nuevos.</li>
+      <li><strong>Inspeccionar antes de instalar:</strong> con <code>apt-cache policy nginx</code> comprobamos tanto la versión instalada (<code>Installed</code>) como la candidata del repositorio (<code>Candidate</code>). <code>apt-cache show nginx</code> muestra descripción, dependencias y tamaño (si hay varias versiones en el índice, saldrá una línea <code>Version:</code> por cada una).</li>
+      <li><strong>Instalar o actualizar paquetes:</strong> <code>sudo apt install nginx</code> descarga e instala Nginx junto con sus dependencias. Para aplicar actualizaciones del sistema usamos <code>sudo apt upgrade</code> (no elimina paquetes) o, si la actualización exige cambiar/retirar dependencias, <code>sudo apt full-upgrade</code> (equivalente al clásico <code>apt-get dist-upgrade</code>).</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>En Linux conviven dos capas diferenciadas: la <strong>herramienta de bajo nivel</strong> (opera sobre ficheros locales <code>.deb</code> o <code>.rpm</code>, <em>no</em> descarga de red ni resuelve dependencias externas) y la <strong>herramienta de alto nivel</strong> (gestiona repositorios remotos, metadatos, firmas GPG y resolución automática de dependencias).</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:17%">Familia</th>
+          <th style="width:13%">Formato</th>
+          <th style="width:20%">Bajo nivel / Alto nivel</th>
+          <th style="width:24%">Ficheros de repositorios</th>
+          <th style="width:26%">Órdenes clave</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Debian / Ubuntu</strong></td>
+          <td><code>.deb</code></td>
+          <td><code>dpkg</code> / <strong><code>apt</code></strong> (<code>apt-get</code>, <code>apt-cache</code>)</td>
+          <td><code>/etc/apt/sources.list</code> y <code>/etc/apt/sources.list.d/*.list</code> (o formato DEB822 <code>.sources</code>)</td>
+          <td><code>apt update</code>, <code>apt upgrade</code>, <code>apt full-upgrade</code>, <code>apt install</code>, <code>apt purge</code>, <code>dpkg -i/-l/-s</code></td>
+        </tr>
+        <tr>
+          <td><strong>RHEL / Fedora / Rocky / Alma</strong></td>
+          <td><code>.rpm</code></td>
+          <td><code>rpm</code> / <strong><code>dnf</code></strong> (antes <code>yum</code>)</td>
+          <td><code>/etc/yum.repos.d/*.repo</code></td>
+          <td><code>dnf check-update</code>, <code>dnf upgrade</code>, <code>dnf install</code>, <code>dnf remove</code>, <code>rpm -qa</code>, <code>rpm -qf</code>, <code>rpm -e</code></td>
+        </tr>
+        <tr>
+          <td><strong>SUSE / openSUSE</strong></td>
+          <td><code>.rpm</code></td>
+          <td><code>rpm</code> / <strong><code>zypper</code></strong></td>
+          <td><code>/etc/zypp/repos.d/*.repo</code></td>
+          <td><code>zypper refresh</code>, <code>zypper update</code>, <code>zypper install</code></td>
+        </tr>
+        <tr>
+          <td><strong>Mandriva / Mageia</strong></td>
+          <td><code>.rpm</code></td>
+          <td><code>rpm</code> / <code>urpmi</code></td>
+          <td>Medios vía <code>urpmi.addmedia</code></td>
+          <td><code>urpmi</code>, <code>urpme</code> (histórico de examen)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p><strong>Operaciones finas de APT y <code>dpkg</code> muy preguntadas:</strong></p>
+    <ul>
+      <li><strong><code>apt update</code> vs <code>apt upgrade</code> vs <code>apt full-upgrade</code> (<code>dist-upgrade</code>):</strong> <code>update</code> solo refresca metadatos/índices; <code>upgrade</code> actualiza paquetes instalados <em>sin eliminar</em> ninguno (en el moderno comando <code>apt</code> puede instalar nuevas dependencias, pero nunca retira paquetes existentes en conflicto); <code>full-upgrade</code> (y <code>apt-get dist-upgrade</code>) sí puede instalar <em>o eliminar</em> paquetes para resolver cambios profundos de dependencias (p. ej., saltos de ABI o kernel).</li>
+      <li><strong><code>apt-get remove</code> vs <code>apt-get purge</code>:</strong> <code>remove</code> desinstala el paquete pero <strong>conserva sus ficheros de configuración</strong> (por si se reinstala); <code>purge</code> (o <code>remove --purge</code>) borra además esos ficheros de configuración. Complementan: <code>autoremove</code> (elimina dependencias instaladas automáticamente que ya nadie requiere) y <code>clean</code>/<code>autoclean</code> (limpian la caché local de <code>.deb</code> descargados en <code>/var/cache/apt/archives</code>).</li>
+      <li><strong>Consultas de paquetes:</strong> <code>apt-cache search &lt;texto&gt;</code> (o <code>apt search</code>) busca en nombres y descripciones del índice local (<code>--names-only</code> solo en nombres); <code>apt-cache show &lt;paquete&gt;</code> muestra la ficha del índice; <code>apt-cache policy &lt;paquete&gt;</code> distingue <code>Installed</code> frente a <code>Candidate</code> y prioridades; <code>dpkg --get-selections | grep tomcat</code> muestra el estado de selección (<code>install</code>, <code>deinstall</code>); <code>dpkg -l | grep tomcat</code> muestra el estado (<code>ii</code> = instalado y configurado, <code>rc</code> = eliminado pero con configuración residual); y <code>dpkg -s &lt;paquete&gt;</code> muestra la ficha del paquete instalado localmente. Para un fichero <code>.deb</code> local, <code>dpkg -i archivo.deb</code> instala <em>sin</em> resolver dependencias (mientras que <code>apt install ./archivo.deb</code> sí resuelve dependencias de repositorio).</li>
+      <li><strong>Conversión entre formatos y seguridad GPG:</strong> la utilidad <strong><code>alien</code></strong> convierte paquetes entre <code>.rpm</code>, <code>.deb</code> y <code>.tgz</code> (p. ej., <code>alien --to-deb paquete.rpm</code>), pero debe usarse con mucha precaución porque no garantiza traducir correctamente scripts de instalación ni nombres de dependencias. La autenticidad e integridad de los paquetes se garantiza mediante <strong>firmas criptográficas GPG</strong> (<code>gpgcheck=1</code> en DNF; anillos de claves <em>signed-by</em> en <code>/etc/apt/keyrings/</code> en Debian/Ubuntu modernos, ya que <code>apt-key</code> quedó obsoleto).</li>
+    </ul>
+
+    <p><strong>Identificación de versión y linaje de distribuciones Linux:</strong></p>
+    <ul>
+      <li><strong>Estándar transversal (systemd):</strong> <code>cat /etc/os-release</code> funciona en la práctica totalidad de distribuciones modernas.</li>
+      <li><strong>Debian / Ubuntu:</strong> <code>lsb_release -a</code> muestra todo (<code>-i</code> identificador, <code>-d</code> descripción, <code>-r</code> release, <code>-c</code> nombre en clave, <code>-s</code> corto); también existen <code>/etc/debian_version</code>.</li>
+      <li><strong>RHEL y derivados:</strong> <code>cat /etc/redhat-release</code> (y <code>rpm -q redhat-release</code>).</li>
+      <li><strong>Familias de distribuciones (referencia histórica y vigente):</strong> <strong>Trisquel GNU/Linux</strong> (origen gallego, basada en Ubuntu y 100 % software libre sin firmware privativo, recomendada por la FSF); <strong>Ututo XS</strong> (basada en Gentoo); <strong>PCLinuxOS</strong> (originada en Mandriva, hoy independiente); y el ecosistema RHEL: históricamente <strong>CentOS Linux</strong> reconstruía el código fuente de RHEL, pero tras su retirada (CentOS 7 alcanzó fin de vida el 30/06/2024), <strong>CentOS Stream</strong> actúa como rama previa (<em>upstream</em>) de RHEL, mientras que <strong>Rocky Linux</strong> y <strong>AlmaLinux</strong> cubren el papel de reconstrucciones compatibles binariamente (<em>downstream</em>).</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Memoriza estas cinco parejas de test: (1) <strong><code>apt update</code></strong> NO instala paquetes, solo descarga índices; <strong><code>apt upgrade</code></strong> no elimina paquetes; <strong><code>apt full-upgrade</code> / <code>apt-get dist-upgrade</code></strong> sí puede instalar o quitar paquetes. (2) <strong><code>remove</code></strong> conserva la configuración; <strong><code>purge</code></strong> también la borra. (3) <strong><code>dpkg -i</code></strong> no resuelve dependencias externas; APT sí. (4) Para saber si un paquete está instalado y qué versión candidata hay, <strong><code>apt-cache policy</code></strong> o <code>dpkg -l</code> (<code>ii</code>) son más precisos que <code>apt-cache show</code> (que puede listar varias versiones del repositorio). (5) <strong><code>alien</code></strong> convierte entre RPM/DEB/TGZ, pero sin garantizar dependencias ni scripts.</p>
+  </div>
+
+  <!-- 2.2 -->
+  <h3 id="b2-2" class="sub-heading" data-anchors="tai-li-2018-p1-074 tai-pi-2019-p1-036 tai-li-2016-p2-s2-r2 tai-li-2025-ext-p1-065 tai-li-2024-p2-s2-014 tai-pi-2018-p1-040 tai-pi-2021-p1-050 tai-li-2021-p1-076">
+    2.2 Paquetes y actualizaciones Windows, WSUS, Intune y MDM/BYOD
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Durante años, instalar software en Windows consistía en visitar páginas web y pulsar «Siguiente, Siguiente, Finalizar», y actualizar equipos corporativos obligaba a tener un servidor propio descargando gigabytes de parches de Microsoft. Hoy el parque público es mucho más variado: conviven portátiles Windows, tabletas de inspección de campo y móviles de guardia. Por eso Windows incorpora gestores declarativos de paquetes (<code>winget</code>) y la gestión se extiende hacia la nube con suites unificadas (UEM/MDM) que gobiernan igual un PC que un teléfono corporativo.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Puesta en marcha de 20 móviles de guardia en una consejería</p>
+    <ol>
+      <li><strong>Definir el modelo de propiedad:</strong> se opta por <strong>COBO</strong> (propiedad de la Administración, solo uso laboral) para las guardias críticas, aunque en otros colectivos se evalúa <strong>COPE</strong> (corporativo con uso personal permitido), <strong>CYOD</strong> (el empleado elige entre modelos homologados) o <strong>BYOD</strong> (dispositivo personal del empleado con separación lógica de datos).</li>
+      <li><strong>Enrolamiento (<em>enrollment</em>):</strong> cada móvil se registra en la plataforma <strong>MDM/UEM</strong> (por ejemplo, Microsoft Intune; si todo el parque fuera Apple, Jamf Now se apoya en Apple Business Manager) y queda asociado a la identidad de su usuario. Sin enrolamiento previo, la consola no puede gobernar el terminal.</li>
+      <li><strong>Políticas y acciones remotas:</strong> tras el enrolamiento, el MDM impone PIN robusto, cifrado del almacenamiento, instalación silenciosa de la app de incidencias, VPN por aplicación y capacidad de bloqueo o borrado remoto (<em>wipe</em> completo en COBO o borrado selectivo corporativo en BYOD) en caso de pérdida o robo.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>Formatos de paquete y gestor nativo en Windows:</strong></p>
+    <ul>
+      <li><strong>MSI (Windows Installer):</strong> formato clásico transaccional que admite instalación desatendida (<code>msiexec /i paquete.msi /qn</code>), reparación y reversión limpia mediante su tabla interna, muy usado con GPO y herramientas corporativas.</li>
+      <li><strong>MSIX y paquetes Appx (Store / UWP):</strong> MSIX moderniza MSI y Appx empaquetando aplicaciones en un contenedor aislado con integridad firmada y desinstalación sin residuos. Desde PowerShell se inspeccionan con <strong><code>Get-AppxPackage</code></strong> (añadiendo <strong><code>-AllUsers</code></strong> como administrador para ver los de todas las cuentas), se retiran con <strong><code>Remove-AppxPackage</code></strong> y las aplicaciones aprovisionadas para futuros usuarios se gestionan con <strong><code>Get-AppxProvisionedPackage -Online</code></strong>.</li>
+      <li><strong><code>winget</code> (Windows Package Manager):</strong> gestor de línea de comandos oficial de Microsoft similar en filosofía a APT/DNF (<code>winget search</code>, <code>winget install --id 7zip.7zip -e</code>, <code>winget upgrade --all</code>, <code>winget list</code>). Permite exportar/importar manifiestos declarativos de aplicaciones.</li>
+    </ul>
+
+    <p><strong>Actualizaciones y parcheo centralizado en Windows:</strong></p>
+    <ul>
+      <li><strong>Windows Update:</strong> servicio nativo de Microsoft que descarga e instala parches de seguridad, correcciones acumulativas, controladores y actualizaciones de características (no confundir con Defender, que es el antivirus, ni con Edge).</li>
+      <li><strong>WSUS (<em>Windows Server Update Services</em>):</strong> rol tradicional de Windows Server que permite descargar, <strong>aprobar</strong> por grupos y distribuir actualizaciones Microsoft desde la red interna. <strong>Estado vigente:</strong> en <strong>septiembre de 2024</strong> Microsoft declaró WSUS <strong>en desuso (<em>deprecated</em>)</strong>; sigue disponible en Windows Server 2025 pero sin nuevas funcionalidades, recomendando migrar a <strong>Windows Autopatch</strong>, <strong>Microsoft Intune</strong> (<em>Windows Update for Business</em>) y <strong>Azure Update Manager</strong>.</li>
+      <li><strong>MECM / SCCM (<em>Microsoft Configuration Manager</em>):</strong> plataforma empresarial <em>on-premise</em> para inventario, despliegue de SO, paquetes MSI/MSIX, líneas de base de cumplimiento y ventanas de mantenimiento. Convive con <strong>Microsoft Intune</strong> en escenarios de gestión conjunta (<em>co-management</em>).</li>
+    </ul>
+
+    <p><strong>Gestión de dispositivos móviles (MDM / EMM / UEM) y modelos de propiedad:</strong> el término <strong>MDM</strong> (<em>Mobile Device Management</em>) engloba las soluciones para inventariar, configurar, proteger y administrar remotamente teléfonos y tabletas; hoy suele integrarse en suites <strong>EMM</strong> o <strong>UEM</strong> (<em>Unified Endpoint Management</em>) que abarcan también portátiles Windows/macOS/Linux (como Microsoft Intune o Citrix Endpoint Management). Como caso específico de ecosistema, <strong>Jamf Now</strong> es exclusiva de dispositivos <strong>Apple</strong> (iPhone, iPad, Mac y Apple TV), mientras que Miradore, Scalefusion o Citrix Endpoint Management son multiplataforma.</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:13%">Modelo</th>
+          <th style="width:27%">Significado literal</th>
+          <th style="width:19%">Propiedad</th>
+          <th style="width:41%">Uso permitido y controles de privacidad/seguridad</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>BYOD</strong></td><td><em>Bring Your Own Device</em></td><td>Empleado</td><td>Uso personal y laboral. Exige contenedorización (MAM/MDM), borrado selectivo solo de datos corporativos y política de uso aceptable (riesgo de mezcla y equipos sin parchear).</td></tr>
+        <tr><td><strong>CYOD</strong></td><td><em>Choose Your Own Device</em></td><td>Organización (o empleado subvencionado)</td><td>El empleado elige entre modelos previamente homologados por TI; reduce la fragmentación de hardware y facilita el soporte.</td></tr>
+        <tr><td><strong>COPE</strong></td><td><em>Corporate Owned, Personally Enabled</em></td><td>Organización</td><td>Uso profesional y personal acotado con perfil de trabajo separado y políticas estrictas sobre la parte corporativa.</td></tr>
+        <tr><td><strong>COBO</strong></td><td><em>Corporate Owned, Business Only</em></td><td>Organización</td><td>Exclusivamente laboral; control total por MDM (modo kiosco o aplicaciones permitidas, borrado completo remoto).</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Atento a tres detalles frecuentes: (1) En PowerShell, el cmdlet de aplicaciones UWP/Store se llama <strong><code>Get-AppxPackage</code></strong> (sustantivo <code>AppxPackage</code>, no <code>StoreApp</code> ni <code>AppPackage</code>), y requiere <code>-AllUsers</code> + privilegios de administrador para listar las de todos los perfiles. (2) El proceso que vincula cada móvil y usuario en el MDM para poder aplicar políticas se denomina <strong>enrolamiento</strong> (<em>enrollment</em>); y <strong>Jamf Now</strong> es exclusiva de <strong>Apple</strong>. (3) <strong>WSUS</strong> fue declarado <em>deprecated</em> por Microsoft en septiembre de 2024; sigue operativo en Windows Server 2025, pero la línea estratégica es Autopatch / Intune / Azure Update Manager.</p>
+  </div>
+
+  <!-- 2.3 -->
+  <h3 id="b2-3" class="sub-heading" data-anchors="repaso1-III-1-4-0 repaso1-III-1-4-1">
+    2.3 Tipos de actualización, ciclo de parcheo por anillos y mantenimiento
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Cuando un fabricante anuncia un fallo de seguridad grave, la tentación es pulsar «Actualizar todo ahora mismo» en los mil ordenadores de la Administración. Sin embargo, un parche defectuoso aplicado a la vez en todas las oficinas puede causar una parada mayor que la propia vulnerabilidad. Por eso el parcheo serio funciona como una vacunación escalonada o un ensayo general: primero se prueba en un entorno aislado (<em>staging</em>), luego en un grupo pequeño y representativo (<strong>piloto</strong>), y solo cuando las métricas confirman que todo funciona se abre la compuerta a los siguientes lotes, guardando siempre una salida rápida de <strong>reversión (<em>rollback</em>)</strong>.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Despliegue de un parche de kernel/controlador en 500 puestos</p>
+    <ol>
+      <li><strong>Inventario y evaluación (CVSS + exposición):</strong> se consulta qué equipos corren la versión afectada (<code>uname -r</code> o <code>Get-HotFix</code>). Un fallo CVSS 9.8 en un servidor expuesto a Internet tiene urgencia inmediata; una corrección estética en un puesto interno espera al ciclo mensual habitual (<em>Patch Tuesday</em>).</li>
+      <li><strong>Pruebas en preproducción (<em>staging</em>) y Anillo 0:</strong> se aplica el parche en un laboratorio equivalente y en <strong>10 equipos de TI (2 %)</strong>, midiendo arranque, firma electrónica, VPN y escaneo.</li>
+      <li><strong>Anillo 1 (Piloto, 8 % = 40 puestos) y criterio de parada:</strong> se extiende a dos oficinas representativas durante 48 h. Si la tasa de fallos supera un umbral prefijado (p. ej. ≥ 2 % o cualquier bloqueo en una aplicación esencial), se <strong>detiene la expansión</strong> y se revierte al paquete anterior.</li>
+      <li><strong>Anillos 2 (30 % = 150 puestos) y 3 (60 % = 300 puestos):</strong> solo tras superar las métricas del piloto se avanza por oleadas en ventanas fuera de pico, verificando servicios y actualizando la línea base del inventario.</li>
+    </ol>
+  </div>
+
+  <figure class="diagram">
+    <svg viewBox="0 0 680 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ciclo de parcheo en 6 fases y despliegue gradual por anillos con rollback">
+      <defs>
+        <marker id="d2-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,1 L7,4 L0,7 z" fill="#0f2942"/>
+        </marker>
+        <marker id="d2-red" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,1 L7,4 L0,7 z" fill="#9b1c1c"/>
+        </marker>
+      </defs>
+      <!-- 6 fases superiores -->
+      <rect x="6" y="16" width="98" height="54" rx="3" fill="#f5f8fc" stroke="#0f2942" stroke-width="1"/>
+      <text x="55" y="34" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" font-weight="700" fill="#0f2942">1. Inventario</text>
+      <text x="55" y="46" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.9" fill="#4a5568">Activos, versiones</text>
+      <text x="55" y="57" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.9" fill="#4a5568">y línea base</text>
+      <line x1="104" y1="43" x2="117" y2="43" stroke="#0f2942" stroke-width="1" marker-end="url(#d2-arr)"/>
+
+      <rect x="119" y="16" width="98" height="54" rx="3" fill="#f5f8fc" stroke="#0f2942" stroke-width="1"/>
+      <text x="168" y="34" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" font-weight="700" fill="#0f2942">2. Evaluación</text>
+      <text x="168" y="46" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.9" fill="#4a5568">CVSS · exposición</text>
+      <text x="168" y="57" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.9" fill="#4a5568">y criticidad</text>
+      <line x1="217" y1="43" x2="230" y2="43" stroke="#0f2942" stroke-width="1" marker-end="url(#d2-arr)"/>
+
+      <rect x="232" y="16" width="98" height="54" rx="3" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1"/>
+      <text x="281" y="34" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" font-weight="700" fill="#2c7a7b">3. Staging</text>
+      <text x="281" y="46" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.9" fill="#4a5568">Preproducción</text>
+      <text x="281" y="57" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.9" fill="#4a5568">+ snapshot previo</text>
+      <line x1="330" y1="43" x2="343" y2="43" stroke="#0f2942" stroke-width="1" marker-end="url(#d2-arr)"/>
+
+      <rect x="345" y="16" width="98" height="54" rx="3" fill="#fdfaf2" stroke="#b7791f" stroke-width="1.1"/>
+      <text x="394" y="34" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" font-weight="700" fill="#8c5a11">4. Anillos</text>
+      <text x="394" y="46" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.9" fill="#4a5568">Despliegue gradual</text>
+      <text x="394" y="57" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.9" fill="#4a5568">con pausas (go/no-go)</text>
+      <line x1="443" y1="43" x2="456" y2="43" stroke="#0f2942" stroke-width="1" marker-end="url(#d2-arr)"/>
+
+      <rect x="458" y="16" width="98" height="54" rx="3" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1"/>
+      <text x="507" y="34" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" font-weight="700" fill="#2c7a7b">5. Verificación</text>
+      <text x="507" y="46" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.9" fill="#4a5568">Pruebas funcionales</text>
+      <text x="507" y="57" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.9" fill="#4a5568">y tasa de errores</text>
+      <line x1="556" y1="43" x2="569" y2="43" stroke="#0f2942" stroke-width="1" marker-end="url(#d2-arr)"/>
+
+      <rect x="571" y="16" width="102" height="54" rx="3" fill="#0f2942"/>
+      <text x="622" y="34" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" font-weight="700" fill="#ffffff">6. Registro</text>
+      <text x="622" y="46" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.9" fill="#e2e8f0">CMDB, acta y cierre</text>
+      <text x="622" y="57" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.9" fill="#90cdf4">(op.exp.4 / op.exp.5)</text>
+
+      <!-- Flecha de rollback -->
+      <path d="M507,70 L507,93 L281,93 L281,72" fill="none" stroke="#9b1c1c" stroke-width="1.2" stroke-dasharray="4,2" marker-end="url(#d2-red)"/>
+      <rect x="315" y="84" width="158" height="17" rx="2" fill="#fdf2f2" stroke="#9b1c1c" stroke-width="0.7"/>
+      <text x="394" y="95" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.2" font-weight="700" fill="#9b1c1c">Fallo crítico → Parada y Rollback</text>
+
+      <!-- Sección inferior: Anillos de despliegue (ejemplo 500 puestos) -->
+      <text x="340" y="122" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" font-weight="700" fill="#0f2942">Ejemplo de despliegue gradual por anillos (parque de 500 puestos)</text>
+      <rect x="8" y="131" width="68" height="58" rx="3" fill="#0f2942"/>
+      <text x="42" y="149" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" font-weight="700" fill="#ffffff">Anillo 0</text>
+      <text x="42" y="161" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#e2e8f0">TI / Lab (2 %)</text>
+      <text x="42" y="172" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.0" fill="#90cdf4">10 eq. · Día 0–1</text>
+
+      <rect x="80" y="131" width="112" height="58" rx="3" fill="#2c7a7b"/>
+      <text x="136" y="149" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" font-weight="700" fill="#ffffff">Anillo 1 · Piloto</text>
+      <text x="136" y="161" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#e6fffa">Oficinas rep. (8 %)</text>
+      <text x="136" y="172" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.0" fill="#ffffff">40 eq. · Día 2–4</text>
+
+      <rect x="196" y="131" width="184" height="58" rx="3" fill="#2b6cb0"/>
+      <text x="288" y="149" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" font-weight="700" fill="#ffffff">Anillo 2 · Oleada 1</text>
+      <text x="288" y="161" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#ebf8ff">Lote general (30 %)</text>
+      <text x="288" y="172" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.0" fill="#ffffff">150 eq. · Día 5–8</text>
+
+      <rect x="384" y="131" width="288" height="58" rx="3" fill="#1e3a5f"/>
+      <text x="528" y="149" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" font-weight="700" fill="#ffffff">Anillo 3 · Oleada 2 / Resto del parque</text>
+      <text x="528" y="161" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#e2e8f0">Cobertura restante y servicios críticos tras validación (60 %)</text>
+      <text x="528" y="172" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.0" fill="#90cdf4">300 eq. · Día 9–14 (total = 500 equipos · 100 %)</text>
+    </svg>
+    <figcaption>Figura 2 · Ciclo de vida de gestión de parches con barrera de reversión (<em>rollback</em>) y distribución porcentual en cuatro anillos.</figcaption>
+  </figure>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>Taxonomía de actualizaciones y modelos de publicación:</strong></p>
+    <ul>
+      <li><strong>Parche de seguridad / crítica:</strong> corrige vulnerabilidades explotables (se prioriza con <strong>CVSS</strong> —<em>Common Vulnerability Scoring System</em>—, catálogo de explotación activa como CISA KEV y exposición real del sistema). Una vulnerabilidad CVSS 9.x en un servidor interno aislado puede tener menor urgencia efectiva que una 7.5 expuesta en DMZ.</li>
+      <li><strong>Actualización acumulativa (<em>cumulative update</em>):</strong> reúne todas las correcciones previas de una rama; facilita la puesta al día sin encadenar decenas de parches individuales.</li>
+      <li><strong>Actualización de características (<em>feature update</em>):</strong> introduce nuevas funciones y suele alterar versiones, interfaces y requisitos de hardware (exige proyecto piloto más largo).</li>
+      <li><strong>Modelo LTS (<em>Long-Term Support</em>) frente a <em>rolling release</em>:</strong> las ramas <strong>LTS</strong> (Debian Stable, Ubuntu LTS, RHEL/Rocky) congelan las versiones mayores y aplican solo correcciones retroportadas (<em>backports</em>) de seguridad durante años, lo que maximiza la estabilidad en Administraciones Públicas. Las distribuciones <em>rolling release</em> (Arch, openSUSE Tumbleweed) publican novedades continuas y son poco habituales en servidores críticos.</li>
+    </ul>
+
+    <p><strong>Alternativas de reversión (<em>rollback</em>) según el alcance:</strong> revertir un paquete vuelve atrás los binarios cuando el gestor lo permite (<code>dnf history undo</code>, <code>apt install pkg=version_previa</code> o <code>apt-mark hold</code> para impedir que vuelva a subir); restaurar un fichero de configuración corrige parámetros; y recuperar un <em>snapshot</em> de VM o imagen repone todo el disco (pero puede perder transacciones posteriores). <strong>Regla de oro:</strong> si la actualización actualizó también el <strong>esquema de una base de datos</strong> o el formato de documentos, hay que verificar la compatibilidad hacia atrás antes de revertir solo el ejecutable. Además, actualizar un kernel en Linux lo escribe en disco, pero el sistema sigue ejecutando el antiguo (<code>uname -r</code>) hasta que se reinicia (o se usa <em>live patching</em> como kpatch/Livepatch).</p>
+
+    <p><strong>Tipos de mantenimiento:</strong> el <strong>preventivo</strong> se programa para reducir la probabilidad de fallos (limpieza, parches, revisión de discos SMART, pruebas periódicas de restauración); el <strong>correctivo</strong> actúa tras una avería para restablecer el servicio; y el <strong>evolutivo</strong> (o adaptativo) ajusta el sistema a nuevos requisitos normativos, funcionales o de capacidad. En el <strong>ENS (RD 311/2022, Anexo II)</strong> destacan tres medidas directamente ligadas a este bloque:</p>
+    <ul>
+      <li><strong><code>[op.exp.4]</code> Mantenimiento y actualizaciones de seguridad:</strong> procedimiento de análisis y priorización según riesgo y personal autorizado (Básica). En <strong>Media</strong> añade <strong>R1</strong> (pruebas en preproducción equivalente); en <strong>Alta</strong> añade <strong>R2</strong> (mecanismo de reversión previo). Existen además R3 (integridad de firmware/BIOS) y R4 (monitorización continua).</li>
+      <li><strong><code>[op.exp.5]</code> Gestión de cambios:</strong> no aplica en Básica; obligatoria en <strong>Media</strong> (registro con referencia, pruebas en preproducción, análisis de riesgo —los cambios de riesgo ALTO requieren aprobación explícita del Responsable de Seguridad— y actualización documental tras aceptación) y en <strong>Alta</strong> añade <strong>R1</strong> (reversión, comunicación de fallos y valoración de impacto).</li>
+      <li><strong><code>[op.exp.6]</code> Protección frente a código dañino:</strong> antivirus/antimalware actualizado y en tiempo real en puestos, servidores y perímetro (Básica); en <strong>Media</strong> añade R1 (escaneo periódico) + R2 (análisis de arranque); en <strong>Alta</strong> añade R3 (lista blanca de aplicaciones) + R4 (<strong>EDR</strong>, <em>Endpoint Detection and Response</em>).</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Distingue sin dudar: (1) <strong>Piloto</strong> es un despliegue inicial limitado con usuarios representativos para validar compatibilidad antes de extender; <strong>reversión (<em>rollback</em>)</strong> es el retorno a la versión/configuración previa tras un fallo. (2) En <strong>Debian/Ubuntu</strong>, si un paquete actualizado rompe un conector y necesitas mantener la versión antigua tras revertirla, <strong><code>apt-mark hold &lt;paquete&gt;</code></strong> evita que vuelva a actualizarse en el siguiente <code>upgrade</code>. (3) En el <strong>ENS</strong>, la gestión de cambios (<code>op.exp.5</code>) <strong>no aplica</strong> en categoría Básica; empieza en Media, y si un cambio supone riesgo ALTO debe aprobarlo el <strong>Responsable de Seguridad</strong>.</p>
+  </div>
+
+  <!-- 2.4 -->
+  <h3 id="b2-4" class="sub-heading" data-anchors="tai-pi-2018-p1-042 tai-li-2016-p2-s2-001 tai-li-2019-p2-s2-011 tai-li-2019-p2-s2-012 tai-li-2025-p1-061 tai25-61">
+    2.4 IaC, Ansible, SaltStack, Puppet/Chef, GPO (LSDOU) y tareas programadas
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Supón que debes asegurarte de que doscientos servidores tienen instalado Nginx, el fichero de configuración correcto y el servicio arrancado. Hacerlo con un script tradicional en Bash funciona la primera vez, pero si lo lanzas una segunda vez puede duplicar líneas en la configuración o reiniciar servicios sin necesidad. La <strong>gestión de configuración declarativa</strong> funciona como un termostato: tú declaras el <em>estado deseado</em> («quiero 21 °C» o «Nginx presente y en marcha»), y la herramienta comprueba primero cómo está la máquina y solo actúa si hay diferencias. Esa propiedad —ejecutarlo diez veces y obtener siempre el mismo estado sin efectos secundarios acumulados— se llama <strong>idempotencia</strong>.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Playbook Ansible idempotente y cron de mantenimiento</p>
+    <pre class="code-block compact"># playbook-web.yml (Ansible: YAML legible, conexión agentless por SSH)
+- name: Asegurar servidor web Nginx operativo
+  hosts: servidores_web
+  become: true
+  tasks:
+    - name: Instalar Nginx
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+        update_cache: true
+    - name: Mantener servicio activo y habilitado al arranque
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true</pre>
+    <p>La <strong>primera ejecución</strong> instala Nginx, lo arranca y devuelve <code>changed</code>. La <strong>segunda ejecución</strong> comprueba que ya está instalado y activo, no toca nada y devuelve <code>ok</code> (<strong>idempotencia</strong>). Por el contrario, una tarea con <code>ansible.builtin.shell: echo "alias x=1" &gt;&gt; /etc/profile</code> añadiría líneas duplicadas en cada pasada y rompería la idempotencia.</p>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>Comparativa de herramientas de Infraestructura como Código (IaC) y gestión de configuración:</strong></p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:15%">Herramienta</th>
+          <th style="width:16%">Agente</th>
+          <th style="width:20%">Modelo / Lenguaje</th>
+          <th style="width:23%">Transporte / Puertos</th>
+          <th style="width:26%">Rasgo distintivo de examen</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Ansible</strong> (Red Hat)</td>
+          <td><strong><em>Agentless</em></strong> (sin agente)</td>
+          <td><em>Push</em> · Playbooks en <strong>YAML</strong></td>
+          <td><strong>SSH</strong> (TCP 22) en Linux · <strong>WinRM</strong> (5985/5986) en Windows</td>
+          <td>Solo requiere Python en nodos Linux (PowerShell en Windows). Idempotente mediante módulos.</td>
+        </tr>
+        <tr>
+          <td><strong>SaltStack</strong> (Salt)</td>
+          <td>Agente <em>minion</em> (admite <em>salt-ssh</em>)</td>
+          <td><em>Push</em> / dirigido por eventos · YAML (<em>states</em>)</td>
+          <td><strong>ZeroMQ</strong> · <code>salt-master</code> en <strong>TCP 4505</strong> y <strong>TCP 4506</strong></td>
+          <td><strong>4505</strong> = bus de publicación; <strong>4506</strong> = retorno y ficheros. Muy veloz a gran escala.</td>
+        </tr>
+        <tr>
+          <td><strong>Puppet</strong></td>
+          <td>Sí (<em>puppet-agent</em>)</td>
+          <td><em>Pull</em> periódico · DSL propio (declarativo)</td>
+          <td>HTTPS (TCP 8140) hacia servidor Puppet</td>
+          <td>Referencia histórica declarativa; impone convergencia periódica automática.</td>
+        </tr>
+        <tr>
+          <td><strong>Chef</strong></td>
+          <td>Sí (<em>chef-client</em>)</td>
+          <td><em>Pull</em> · Recetas (<em>recipes</em>) en <strong>Ruby</strong></td>
+          <td>HTTPS hacia Chef Server</td>
+          <td>Enfoque más procedimental; concepto de <em>cookbooks</em>.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p><strong>Órdenes clave de SaltStack (muy recurrentes en test TAI):</strong></p>
+    <ul>
+      <li><strong>Puertos del <code>salt-master</code>:</strong> el servidor escucha por defecto en <strong>TCP 4505</strong> (bus de publicación de órdenes a los que se suscriben los <em>minions</em>) y <strong>TCP 4506</strong> (canal de retorno de resultados y petición de ficheros). Los <em>minions</em> solo abren conexiones salientes hacia el máster.</li>
+      <li><strong>Sintaxis de ejecución remota:</strong> <code>salt '&lt;objetivo&gt;' &lt;módulo&gt;.&lt;función&gt; [argumentos]</code> (el comodín <code>'*'</code> se protege entre comillas simples para evitar que el shell lo expanda!). Ejemplos: <strong><code>salt '*' disk.usage</code></strong> (espacio montado, análogo a <code>df</code>), <code>salt '*' test.ping</code>, <code>salt '*' pkg.install nginx</code> y <code>salt '*' cmd.run 'uptime'</code>.</li>
+      <li><strong>Copia de ficheros pequeños:</strong> <strong><code>salt-cp '&lt;objetivo&gt;' origen destino</code></strong> (p. ej., <code>salt-cp '*' archivo.conf /tmp/</code>). Para ficheros grandes se usa el servidor de ficheros integrado (<code>salt://</code>) con <code>cp.get_file</code> o estados declarativos.</li>
+    </ul>
+
+    <p><strong>Directivas de grupo en Active Directory (GPO) y orden LSDOU:</strong> en parques Windows unidos a dominio, las <em>Group Policy Objects</em> aplican configuraciones y seguridad de forma centralizada. El orden en que se procesan las directivas es siempre <strong>LSDOU</strong> —la última que se aplica <strong>prevalece</strong> en caso de conflicto (por defecto)—:</p>
+    <ol>
+      <li><strong>L · Local</strong> (<code>gpedit.msc</code>, directiva local de cada máquina).</li>
+      <li><strong>S · Site</strong> (Sitio de Active Directory).</li>
+      <li><strong>D · Domain</strong> (Dominio).</li>
+      <li><strong>OU · Organizational Unit</strong> (Unidad organizativa padre → OU hija → sub-OU).</li>
+    </ol>
+    <p>Existen dos excepciones clave que modifican la herencia por defecto: <strong>Bloquear herencia (<em>Block Inheritance</em>)</strong> en una OU impide que se apliquen GPO heredadas de niveles superiores (D o OU padre); y marcar un vínculo como <strong>Exigido / Aplicado (<em>Enforced</em> / antiguo <em>No Override</em>)</strong> en un nivel superior hace que <strong>esa GPO supere incluso al bloqueo de herencia y gane prioridad sobre cualquier nivel inferior</strong> (cuando dos GPO son <em>Enforced</em>, gana la del nivel más alto en LSDOU). Para forzar la actualización inmediata desde consola en un cliente Windows se usa <strong><code>gpupdate /force</code></strong>, y para auditar exactamente qué políticas ganaron se usa <strong><code>gpresult /r</code></strong> (o <code>/h informe.html</code>).</p>
+
+    <p><strong>Programación de tareas de mantenimiento:</strong></p>
+    <ul>
+      <li><strong><code>cron</code> clásico de 5 campos (Linux/Unix):</strong> se edita con <code>crontab -e</code> y se lista con <code>crontab -l</code>. Los cinco campos van <strong>de menor a mayor</strong> con el día de la semana al final: <code>minuto (0–59)</code>, <code>hora (0–23)</code>, <code>día del mes (1–31)</code>, <code>mes (1–12)</code> y <code>día de la semana (0–7, donde 0 y 7 = domingo)</code>. Ejemplos exactos: <strong><code>30 6 * * *</code></strong> → todos los días a las <strong>06:30</strong>; <strong><code>0 5 8 11 *</code></strong> → a las <strong>05:00 del 8 de noviembre</strong>; <code>*/15 8-14 * * 1-5</code> → cada 15 min (0, 15, 30, 45) de 08:00 a 14:59 de lunes a viernes. Atención a la zona horaria del servicio <code>cron</code> y a que, si se fijan a la vez día del mes y día de la semana distintos de <code>*</code>, Vixie cron aplica una <strong>OR lógica</strong> (ejecuta cuando se cumple cualquiera de los dos).</li>
+      <li><strong><code>systemd timers</code> (alternativa moderna en Linux):</strong> pares <code>.timer</code> + <code>.service</code>; se listan con <code>systemctl list-timers</code>. Ventajas frente a <code>cron</code>: logs integrados en <code>journalctl</code>, ejecución diferida si el equipo estuvo apagado (<code>Persistent=true</code>) y precisión de dependencias.</li>
+      <li><strong><code>schtasks</code> (Windows):</strong> programador de tareas desde CLI (p. ej., <code>schtasks /query</code> o <code>schtasks /create /tn "Copia" /sc daily /st 06:30 /tr ...</code>), equivalente gráfico a <code>taskschd.msc</code>.</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Cinco dianas de tribunal: (1) <strong>Ansible</strong> es <strong><em>agentless</em></strong> (SSH en Linux, WinRM en Windows), usa playbooks en <strong>YAML</strong> y busca <strong>idempotencia</strong>. (2) En <strong>SaltStack</strong>, memoriza los puertos <strong>4505</strong> (publicación) y <strong>4506</strong> (retorno), y recuerda proteger <code>'*'</code> con comillas: <code>salt '*' disk.usage</code> y <code>salt-cp '*' origen destino</code>. (3) En <strong>GPO (LSDOU)</strong>, normalmente gana la última (OU más cercana al objeto), pero un enlace <strong><em>Enforced</em></strong> situado más arriba <strong>ignora <em>Block Inheritance</em> y gana</strong> sobre cualquier GPO no exigida. (4) En <strong>cron</strong>, no inviertas día y mes ni minuto y hora: <code>0 5 8 11 *</code> = <strong>05:00 del 8 de noviembre</strong> (¡no 00:05 del 11 de agosto!) y <code>30 6 * * *</code> = cada día a las 06:30.</p>
+  </div>
+
+  <!-- ==================== BLOQUE 3 ==================== -->
+  <h2 id="b3" class="section-heading page-break" data-toc="3. Administración GUI frente a CLI (Linux y Windows)" data-running="3. GUI frente a CLI">
+    <span class="sec-num">03</span>Administración GUI frente a CLI (Linux y Windows)
+  </h2>
+
+  <p>Todo administrador acaba enfrentándose a la misma pregunta: ¿abro una ventana gráfica para hacer clic o escribo una orden en consola? Un técnico completo no idolatra una ni desprecia la otra; elige la que ofrece mejor equilibrio entre visibilidad exploratoria, velocidad, repetibilidad y bajo consumo de recursos. Las interfaces gráficas brillan al explorar jerarquías complejas o guiar un asistente ocasional; la línea de comandos domina cuando hay que diagnosticar un servidor remoto por un enlace lento, aplicar la misma tarea a cien máquinas, dejar traza auditable en un script o recuperar un sistema sin entorno gráfico.</p>
+
+  <p>En los apartados siguientes aprenderás primero las diferencias profundas entre las tuberías de Unix (flujos de bytes) y las de PowerShell (objetos .NET), junto con las utilidades clásicas de shell imprescindibles en examen; después nos adentraremos en el diagnóstico real de Linux (<code>systemd</code>, memoria, disco, inodos, <code>fsck</code> y red), y cerraremos con el mapa completo de herramientas gráficas, CMD y PowerShell 7 en Windows.</p>
+
+  <!-- 3.1 -->
+  <h3 id="b3-1" class="sub-heading" data-anchors="tai-li-2015-p2-s2-021 tai-li-2015-p2-s2-003 tai-pi-2009-test-1-10 tai-li-2018-p1-076 tai-li-2016-p2-s2-023 tai-pi-2018-p1-017 tai-li-2015-p2-s2-033 tai-li-2025-p1-060 tai25-60 tai-li-2018-p1-033 tai-li-2016-p1-b4-002 tai-pi-2016-test-1-56 tai-li-2015-p1-b4-004 tai-li-2016-p1-b4-r1 tai-pi-2016-test-1-21 tai-li-2016-p2-s2-015 tai-li-2016-p1-b4-004 tai-li-2015-p1-046 tai-pi-2025-p1-016 tai-pi-2019-p1-035 tai-pi-2019-p2-s2-001 tai-li-2019-p1-033 tai-li-2016-p2-s2-006 tai-li-2016-p2-s2-024">
+    3.1 GUI frente a CLI, tuberías y utilidades esenciales Unix/Linux
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Administrar un servidor solo con ratón es como dictar una receta por teléfono describiendo «pulsa el botón azul de arriba a la derecha»: es lento, difícil de repetir sin errores y no deja un registro verificable de lo hecho. En cambio, una orden de consola es una frase precisa que puedes copiar en el ticket, meter en un script y ejecutar a las 03:00 sobre cincuenta equipos. Además, al encadenar órdenes con una tubería (<code>|</code>), en Unix pasas <strong>chorros de texto</strong> que recortas y filtras paso a paso, mientras que en PowerShell pasas <strong>fichas estructuradas (objetos)</strong> con propiedades con nombre.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Auditar un registro y empaquetar una copia en Linux</p>
+    <ol>
+      <li><strong>Vigilar errores en tiempo real:</strong> con <code>tail -f /var/log/syslog</code> seguimos las líneas nuevas conforme se añaden. Si el demonio de rotación mueve y recrea el archivo a medianoche, usamos <strong><code>tail -F</code></strong> para que reabra el nuevo fichero automáticamente.</li>
+      <li><strong>Filtrar y contar:</strong> <code>grep -c "ERROR" app.log</code> devuelve cuántas <em>líneas</em> contienen «ERROR» (no cuántas veces aparece la palabra dentro de una misma línea). Si queremos agrupar frecuencias de errores: <code>sort errores.txt | uniq -c | sort -nr</code>.</li>
+      <li><strong>Empaquetar y sincronizar con seguridad:</strong> para guardar una copia comprimida usamos <code>tar -czvf respaldo.tar.gz /etc/nginx/</code>; antes de extraer podemos inspeccionar el contenido sin descomprimir con <strong><code>tar -tzvf respaldo.tar.gz</code></strong> (o <code>tar tvf fichero.tar</code> si no está comprimido). Para sincronizar carpetas en red usamos primero <strong><code>rsync -avh --dry-run /srv/datos/ /backup/datos/</code></strong> (el <em>dry-run</em> evita sorpresas antes de quitar la bandera o añadir <code>--delete</code>).</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>Cuándo elegir GUI frente a CLI:</strong> la <strong>GUI</strong> destaca en tareas exploratorias o visuales poco frecuentes (diagramas de rendimiento, asistentes iniciales, diseño de pantallas). La <strong>CLI</strong> supera claramente en <em>repetibilidad y automatización</em> (scripts/CI), <em>bajo ancho de banda</em> (SSH frente a escritorio remoto gráfico), <em>menor superficie y consumo en servidor</em> (instalaciones <em>Server Core</em> o sin entorno X11) y <em>auditoría</em> (el comando exacto y su salida se anexan al ticket). En toda tubería Unix intervienen tres descriptores estándar: <strong><code>0</code> = entrada estándar (<code>stdin</code>)</strong>, <strong><code>1</code> = salida estándar (<code>stdout</code>)</strong> y <strong><code>2</code> = salida de error (<code>stderr</code>)</strong>.</p>
+
+    <p><strong>Control de flujo, historial y manuales en Bash/Unix:</strong></p>
+    <ul>
+      <li><strong>Operadores lógicos y segundo plano:</strong> <code>cmd1 &amp;&amp; cmd2</code> ejecuta <code>cmd2</code> solo si <code>cmd1</code> termina con <strong>código 0 (éxito)</strong>; así, <code>false &amp;&amp; echo "Hola"</code> no imprime nada. <code>cmd1 || cmd2</code> hace lo contrario: ejecuta <code>cmd2</code> solo si <code>cmd1</code> <strong>falla (≠ 0)</strong>, de modo que <code>false || echo "Hola"</code> sí imprime <code>Hola</code>. El carácter simple <strong><code>&amp;</code></strong> manda la orden a segundo plano.</li>
+      <li><strong>Expansión de historial en Bash:</strong> <strong><code>!!</code></strong> repite la última orden (muy útil en <code>sudo !!</code>); <code>!n</code> repite la orden número <em>n</em>; <code>!cadena</code> repite la última que empieza por esa cadena; <strong><code>!$</code></strong> inserta el último argumento de la orden previa; y <code>Ctrl+R</code> abre la búsqueda interactiva inversa.</li>
+      <li><strong>Localización y documentación:</strong> <strong><code>which</code></strong> busca el ejecutable en <code>$PATH</code>; <code>whereis</code> localiza binario, fuentes y manuales; <code>type</code> aclara si es alias, función, orden interna del shell o binario. En <strong><code>man</code></strong>, memoriza las secciones clásicas: <strong>sección 1</strong> (órdenes de usuario), <strong>sección 2</strong> (llamadas al sistema) y <strong>sección 5</strong> (formatos de ficheros; p. ej., <strong><code>man 5 passwd</code></strong> documenta <code>/etc/passwd</code>, frente a <code>man 1 passwd</code> que documenta el comando).</li>
+    </ul>
+
+    <p><strong>Repertorio esencial de ficheros, filtros, búsqueda y edición en Linux:</strong></p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:19%">Utilidad</th>
+          <th style="width:45%">Función y opciones clave de examen</th>
+          <th style="width:36%">Matiz o ejemplo exacto</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>cat</code> / <code>tac</code> / <code>less</code></td><td><code>cat</code> concatena y muestra; <strong><code>tac</code></strong> invierte el orden de líneas (de la última a la primera); <code>more</code>/<code>less</code> paginan.</td><td><code>cat a.txt b.txt &gt; ambos.txt</code></td></tr>
+        <tr><td><code>head</code> / <code>tail</code></td><td>Principio y final (10 líneas por defecto). <code>-n N</code> fija líneas. <code>tail -f</code> sigue cambios; <strong><code>tail -F</code></strong> además reabre tras rotación.</td><td><code>head -n=10</code> es erróneo (sintaxis válida: <code>head -n 10</code>). En 30 líneas, <code>tail -n 77 | head</code> devuelve las 10 primeras.</td></tr>
+        <tr><td><code>grep</code></td><td>Filtra líneas por patrón: <code>grep [opciones] patrón fichero…</code>. <code>-c</code> cuenta <strong>líneas</strong> coincidentes, <code>-n</code> numera, <code>-i</code> ignora mayúsculas, <code>-r</code> recursivo.</td><td><code>grep -c Autor libro.txt</code> cuenta líneas, <em>no</em> apariciones totales si hay dos en una línea.</td></tr>
+        <tr><td><code>wc</code></td><td><code>-l</code> saltos de línea, <code>-w</code> palabras, <code>-c</code> bytes, <code>-m</code> caracteres. Sin opciones muestra líneas, palabras y bytes.</td><td>Si un archivo tiene 3 líneas pero solo las 2 primeras terminan en <code>\n</code>, <strong><code>wc -l</code> devuelve <code>2</code></strong>.</td></tr>
+        <tr><td><code>sort</code> / <code>uniq</code></td><td><code>sort</code>: <code>-n</code> numérico (evita que <code>10</code> vaya antes que <code>2</code>), <code>-r</code> inverso, <code>-k</code> campo, <code>-t</code> separador, <code>-u</code> únicos.</td><td><code>sort fichero | uniq -c</code> cuenta ocurrencias consecutivas idénticas.</td></tr>
+        <tr><td><code>touch</code></td><td>Crea fichero vacío si no existe; si existe, <strong>actualiza fechas de acceso y modificación sin vaciarlo</strong>. <code>-t</code> fecha, <code>-a</code> acceso, <code>-m</code> mod., <code>-c</code> no crear.</td><td>No trunca contenido existente.</td></tr>
+        <tr><td><code>find</code></td><td>Búsqueda por atributos: <code>-type f</code> (regular), <code>-mtime</code> (contenido), <code>-ctime</code> (metadatos/estado), <code>-atime</code> (acceso); en minutos <code>-mmin/-cmin/-amin</code>.</td><td><code>find / -type f -mtime -3</code> busca modificados hace <em>menos</em> de 3 días (<code>+3</code> más de 3).</td></tr>
+        <tr><td><code>vi</code> / <code>vim</code></td><td>Modo normal: <strong><code>u</code></strong> deshace (<code>Ctrl+R</code> rehace en vim), <code>x</code> borra carácter, <code>dd</code> línea, <code>yy</code> copia, <code>p</code> pega. Inserción: <code>i</code> (antes), <code>a</code> (después), <code>o</code> (nueva línea abajo).</td><td>Línea de comandos (tras <code>Esc</code>): <code>:w</code> guardar, <code>:q</code> salir, <code>:wq</code>/<code>:x</code>/<code>ZZ</code> guardar y salir, <strong><code>:q!</code></strong> salir sin guardar.</td></tr>
+        <tr><td><code>chmod</code> / <code>chown</code> / <code>chgrp</code></td><td><strong><code>chmod</code></strong> cambia permisos (<code>r=4,w=2,x=1</code>) en octal (<code>754</code> = <code>rwxr-xr--</code>) o simbólico (<code>u+x,g-w</code>). <code>chown</code> propietario; <code>chgrp</code> grupo.</td><td>Las <strong>ACL POSIX</strong> amplían los tres grupos clásicos: <code>getfacl</code> consulta y <code>setfacl -m u:ana:rw f</code> modifica.</td></tr>
+        <tr><td><code>useradd</code> / <code>usermod</code> / <code>chage</code></td><td><code>useradd [opc.] LOGIN</code>: <code>-d</code> home, <code>-g</code> grupo principal (existente), <code>-m</code> crear home, <code>-p</code> hash cifrado (<code>crypt(3)</code>).</td><td>En la práctica se asigna clave con <code>passwd</code> o <code>chpasswd</code>. <code>usermod -aG sudo ana</code> añade grupo secundario sin quitar otros; <code>chage</code> gestiona caducidad.</td></tr>
+        <tr><td><code>tar</code> / <code>rsync</code> / <code>dd</code></td><td><code>tar</code>: <strong><code>c</code></strong> crear, <strong><code>t</code></strong> listar, <strong><code>x</code></strong> extraer, <code>v</code> verbose, <code>f</code> archivo, <code>z</code> gzip, <code>j</code> bzip2, <code>J</code> xz. <code>rsync -avh --delete</code> sincroniza incrementos.</td><td><strong>Trampa <code>rsync</code>:</strong> <code>origen/</code> copia el <em>contenido</em>; <code>origen</code> (sin barra) crea la subcarpeta dentro del destino. <code>dd if=/dev/zero of=x bs=512 count=1000</code> crea exactamente <strong>512 000 B (500 KiB)</strong>.</td></tr>
+        <tr><td>Impresión CUPS</td><td>Estilo <strong>BSD</strong>: <code>lpr</code> (enviar), <code>lpq</code> (ver cola), <strong><code>lprm</code></strong> (borrar trabajo; <code>lprm -</code> todos los del usuario).</td><td>Equivalentes <strong>System V</strong>: <code>lp</code>, <code>lpstat</code> y <code>cancel</code>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Seis trampas clásicas de Unix en papel: (1) <strong><code>wc -l</code></strong> cuenta saltos de línea (<code>\n</code>), no líneas visuales. (2) <strong><code>useradd -p</code></strong> espera una contraseña <em>ya cifrada</em> con <code>crypt(3)</code>, nunca texto plano. (3) En <strong><code>tar</code></strong>, la letra <strong><code>t</code></strong> lista el contenido sin extraer (<code>tar tvf</code>). (4) En <strong><code>vi</code></strong>, <code>u</code> deshace (mientras <code>i/a/o</code> entran en inserción) y <strong><code>:q!</code></strong> sale descartando cambios. (5) En <strong><code>rsync</code></strong>, una barra final en el origen (<code>dir/</code> frente a <code>dir</code>) cambia por completo si se crea o no la carpeta contenedora en destino. (6) No confundas <strong><code>chmod</code></strong> (permisos) con <strong><code>chown</code></strong> (propietario), <code>chgrp</code> (grupo) ni <code>usermod -aG</code> (grupos de un usuario).</p>
+  </div>
+
+  <!-- 3.2 -->
+  <h3 id="b3-2" class="sub-heading" data-anchors="tai-li-2025-ext-p2-s2-010 repaso1-III-1-2-0 repaso1-III-1-2-1 repaso1-III-1-2-4 tai-li-2024-p2-s2-010 tai-pi-2014-test-1-75 tai-li-2006-0-79 tai-li-2024-p2-s2-002 tai-li-2015-p2-s2-006 iaap-and-36">
+    3.2 Diagnóstico Linux: systemd, procesos, señales, disco, fsck y red
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Cuando un servicio de la Administración no responde, un buen técnico no reinicia el servidor a ciegas esperando un milagro: actúa como un médico en urgencias. Primero toma las constantes vitales (CPU, memoria libre real, espacio y <em>inodos</em> en disco), después comprueba si el órgano está encendido y si arrancará solo tras un reinicio (<code>systemctl</code>), lee el historial clínico de las últimas horas (<code>journalctl</code> y <code>dmesg</code>) y verifica si llegan las comunicaciones de red (<code>ip</code> y <code>ss</code>). Reiniciar sin mirar antes suele borrar las pruebas de la causa raíz.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Servicio Tomcat 9 caído y volumen sin espacio aparente</p>
+    <ol>
+      <li><strong>Estado del servicio y diario:</strong> ejecutamos <code>systemctl status tomcat9</code> (el nombre de unidad va sin <code>.service</code>). Vemos que figura <code>enabled</code> (arrancará en el próximo inicio) pero <code>failed</code> (ahora está parado). Consultamos su diario del arranque actual con <code>journalctl -u tomcat9 -b --no-pager -n 50</code> y descubrimos «<em>No space left on device</em>» al escribir en <code>/var/log</code>.</li>
+      <li><strong>Comprobar bytes e inodos en disco:</strong> <code>df -h</code> muestra <code>/</code> al 35 % y <code>/var</code> al 100 % (¡o al 40 % en bytes pero <strong><code>df -i</code> al 100 %</strong> por millones de ficheros diminutos!). Luego contrastamos con <code>du -sh /var/*</code>. Si <code>df</code> marca lleno y <code>du</code> no encuentra el culpable, buscamos ficheros <em>eliminados pero aún abiertos</em> por algún proceso con <code>lsof +L1</code>.</li>
+      <li><strong>Reinicio ordenado y verificación:</strong> tras liberar espacio de forma segura (o truncar/rotar logs controlados), reiniciamos el servicio con <strong><code>systemctl restart tomcat9</code></strong> (si solo cambiase configuración y el servicio lo admitiera, usaríamos <code>reload</code> sin cortar conexiones) y confirmamos salud con <code>systemctl is-active tomcat9</code> y una petición funcional desde la red.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>Operación esencial de diagnóstico en Linux por subsistema:</strong></p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%">Subsistema</th>
+          <th style="width:32%">Comandos clave</th>
+          <th style="width:50%">Interpretación técnica precisa</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Servicios (<code>systemd</code>)</strong></td>
+          <td><code>systemctl status &lt;u&gt;</code>, <code>restart</code>, <code>reload</code>, <code>is-active</code>, <code>is-enabled</code>, <code>enable --now</code></td>
+          <td><strong>Activa ≠ habilitada:</strong> <code>is-active</code> indica si corre <em>ahora</em>; <code>is-enabled</code> indica si arrancará automáticamente con su <em>target</em>. Un servicio puede correr manualmente hoy y no volver tras un reinicio. <code>restart</code> detiene y arranca; <code>reload</code> relee configuración sin parar (si la unidad lo soporta).</td>
+        </tr>
+        <tr>
+          <td><strong>Registros y núcleo</strong></td>
+          <td><code>journalctl -u &lt;u&gt; -b -f</code>, <code>--since</code>, <code>dmesg -T</code>, <strong><code>uname -r</code></strong></td>
+          <td><code>journalctl</code> filtra el diario binario estructurado de systemd (por unidad, arranque actual <code>-b</code> o rango horario). <code>dmesg</code> lee el buffer del kernel (fallos de disco/red/OOM). <strong><code>uname -r</code></strong> muestra la <em>release</em> del kernel activo (<code>-a</code> todo, <code>-o</code> SO, <code>-m</code> arquitectura).</td>
+        </tr>
+        <tr>
+          <td><strong>Procesos y señales</strong></td>
+          <td><strong><code>ps -ef</code></strong> (o <code>ps aux</code>), <code>top</code>, <code>htop</code>, <code>kill</code></td>
+          <td><code>ps -ef</code> ofrece una instantánea amplia en formato completo (<code>PID</code> y <code>PPID</code> padre). <code>top</code>/<code>htop</code> actualizan periódicamente. Un proceso monohilo que satura 1 de 8 CPU lógicas muestra solo <strong>12,5 %</strong> global. Señales clave: <strong><code>SIGTERM</code> (15)</strong> pide terminar y <em>puede capturarse</em> para cerrar ficheros con limpieza; <strong><code>SIGKILL</code> (9)</strong> mata al instante sin captura posible; <code>SIGSTOP</code> pausa y <code>SIGCONT</code> reanuda.</td>
+        </tr>
+        <tr>
+          <td><strong>Memoria</strong></td>
+          <td><code>free -h</code>, <code>vmstat 1</code></td>
+          <td>Linux aprovecha RAM libre para cachés de disco (<em>buff/cache</em>), recuperables al instante; la cifra útil es la columna <strong><code>available</code></strong>, no solo <code>free</code>. Preocupan la paginación sostenida (<em>swap</em> activo <code>si/so</code>) y el <em>OOM killer</em> en <code>dmesg</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Disco y sistemas de ficheros</strong></td>
+          <td><strong><code>df -h</code></strong>, <strong><code>df -i</code></strong>, <strong><code>du -sh</code></strong>, <code>lsblk</code>, <strong><code>fsck -y</code></strong></td>
+          <td><code>df</code> consulta capacidad (bytes o <strong>inodos</strong> con <code>-i</code>) de sistemas <em>montados</em>; <code>du</code> suma tamaños de entradas recorridas. Divergen si un proceso mantiene abierto un archivo borrado (<code>lsof +L1</code>), por permisos o puntos de montaje. <strong><code>fsck -y /dev/sda8</code></strong> comprueba y repara automáticamente respondiendo «sí», y <strong>debe ejecutarse con la partición desmontada</strong>.</td>
+        </tr>
+        <tr>
+          <td><strong>Red</strong></td>
+          <td><code>ip addr</code> (<code>ip a</code>), <code>ip route</code>, <strong><code>ss -tulnp</code></strong></td>
+          <td>Sustitutos modernos (<em>iproute2</em>) de <code>ifconfig</code> y <code>netstat</code>. <code>ss -tulnp</code> muestra sockets TCP/UDP en escucha con su proceso/PID. Que un puerto escuche no garantiza que la aplicación responda bien a sus datos.</td>
+        </tr>
+        <tr>
+          <td><strong>Apagado y reinicio</strong></td>
+          <td><code>shutdown -h +10</code>, <code>-r 22:00</code>, <code>-P</code>, <strong><code>shutdown -c</code></strong></td>
+          <td><code>-h</code> apaga (<em>halt</em>), <code>-r</code> reinicia, <code>-P</code> corta alimentación y <strong><code>-c</code> cancela</strong> un apagado o reinicio ya programado (admitiendo mensaje de aviso a los usuarios).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Cinco preguntas directas de examen: (1) <strong><code>df</code></strong> informa de sistemas de ficheros montados (bytes o inodos con <code>-i</code>); <strong><code>du</code></strong> estima el espacio de ficheros y directorios recorridos. (2) <strong><code>fsck</code></strong> exige que la partición esté <strong>desmontada</strong>, y <code>-y</code> responde «sí» automáticamente (no existe <code>checkdisk</code> en Linux). (3) <strong><code>SIGTERM</code></strong> puede capturarse para cerrar limpiamente; <strong><code>SIGKILL</code></strong> no puede capturarse ni ignorarse. (4) <strong><code>shutdown -c</code></strong> cancela un apagado programado. (5) Para conocer la versión vulnerable del kernel en ejecución se ejecuta <strong><code>uname -r</code></strong> (no <code>uname -o</code> ni <code>dpkg -i</code>).</p>
+  </div>
+
+  <!-- 3.3 -->
+  <h3 id="b3-3" class="sub-heading" data-anchors="repaso1-III-1-3-0 tai-li-2024-p1-056 tai24a-56 repaso1-III-1-3-1 repaso1-III-1-3-2 repaso1-III-1-3-3 repaso1-III-1-3-4 tai-li-2019-p2-s2-028 tai-li-2019-p2-s2-r4 tai-li-2021-p1-064 tai-2019-libre-64 tai-pi-2014-test-1-20 tai-li-2019-p1-072 tai-li-2015-p1-b4-001 tai-li-2016-p2-s2-009 tai-pi-2019-p1-033 tai-li-2025-ext-p2-s2-020 tai-li-2019-p2-s2-026 tai-li-2025-p2-s2-020 tai-li-2019-p2-s2-027 tai-li-2016-p2-s2-r1">
+    3.3 Herramientas gráficas, CMD y PowerShell 7 en Windows
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>En Windows conviven tres capas complementarias de administración. La <strong>capa gráfica (MMC / Server Manager)</strong> permite ver de un vistazo servicios, sucesos y rendimiento en un equipo concreto. La <strong>consola clásica (CMD)</strong> conserva órdenes ligeras muy rápidas como <code>sfc</code>, <code>tasklist</code> o <code>net use</code>. Y por encima de ambas reina <strong>PowerShell 7</strong>: un intérprete moderno, multiplataforma y orientado a <strong>objetos .NET</strong>, donde en lugar de recortar cadenas de texto frágiles con tijeras, filtras propiedades tipadas (<code>Status</code>, <code>StartType</code>, <code>SID</code>) con precisión quirúrgica.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Reparación de sistema y auditoría de servicios en Windows</p>
+    <ol>
+      <li><strong>Identificar versión e inventario gráfico:</strong> para confirmar la compilación exacta se ejecuta <code>winver</code> (cuadro «Acerca de Windows»); para consultar el inventario de hardware, controladores y entorno, <code>msinfo32</code> (Información del sistema).</li>
+      <li><strong>Comprobar y reparar integridad del sistema (orden recomendado):</strong> desde consola elevada, si existen archivos dañados, primero se repara el almacén de componentes (<em>Component Store</em> / WinSxS) con <strong><code>DISM /Online /Cleanup-Image /RestoreHealth</code></strong> y a continuación se ejecuta <strong><code>sfc /scannow</code></strong> para verificar y sustituir los archivos protegidos de Windows desde esa caché sana. Recuerda: <code>sfc</code> <em>no</em> repara documentos personales ni bases de datos de aplicaciones.</li>
+      <li><strong>Filtrar servicios activos y sucesos con PowerShell:</strong> para obtener solo los nombres de los servicios en ejecución se encadena <code>Get-Service | Where-Object {$_.Status -eq "Running"} | Select-Object Name</code>, y para revisar errores del registro <em>System</em> a la hora del fallo: <code>Get-WinEvent -LogName System -MaxEvents 20</code> (con <code>-FilterHashtable</code> se acota por nivel e intervalo temporal).</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>Consolas gráficas (MMC / GUI) y equivalentes CLI esenciales en Windows:</strong></p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:20%">Función</th>
+          <th style="width:27%">Herramienta gráfica (GUI / MMC)</th>
+          <th style="width:24%">Consola clásica (CMD)</th>
+          <th style="width:29%">PowerShell (cmdlets .NET)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Gestión central</strong></td><td><strong>Server Manager</strong> / <strong>MMC</strong> (<code>mmc</code>) / Windows Admin Center</td><td>—</td><td>Sesiones WinRM (<code>Enter-PSSession</code>, <code>Invoke-Command</code>)</td></tr>
+        <tr><td><strong>Servicios</strong></td><td><strong><code>services.msc</code></strong> (inicio, cuenta, dependencias)</td><td><strong><code>net start</code></strong> (sin arg. lista activos), <code>net stop</code>, <code>sc query</code></td><td><strong><code>Get-Service</code></strong> (<code>Status</code>, <code>StartType</code>), <code>Restart-Service</code></td></tr>
+        <tr><td><strong>Procesos</strong></td><td>Administrador de tareas / Monitor de recursos</td><td><strong><code>tasklist</code></strong> (<code>/s</code>, <code>/svc</code>, <code>/fi</code>), <code>taskkill /pid</code> o <code>/im</code></td><td><strong><code>Get-Process</code></strong> (alias <code>ps</code>, <code>gps</code>), <code>Stop-Process</code></td></tr>
+        <tr><td><strong>Eventos / logs</strong></td><td><strong>Visor de eventos</strong> (<code>eventvwr.msc</code>)</td><td><code>wevtutil</code></td><td><strong><code>Get-WinEvent</code></strong> (filtra por canal, ID, fecha y proveedor)</td></tr>
+        <tr><td><strong>Hardware / versión</strong></td><td><strong><code>winver</code></strong>, <strong><code>msinfo32</code></strong>, <code>devmgmt.msc</code></td><td><code>systeminfo</code>, <code>wmic</code> (deprecado)</td><td><strong><code>Get-CimInstance</code></strong> (p. ej. <code>Win32_OperatingSystem</code>), <code>Get-Volume</code></td></tr>
+        <tr><td><strong>Red y parches</strong></td><td>Configuración de red / Windows Update</td><td><code>ipconfig</code>, <strong><code>netsh</code></strong>, <code>ping</code>, <code>tracert</code></td><td><strong><code>Test-NetConnection</code></strong> (<code>-Port</code>), <strong><code>Get-HotFix</code></strong></td></tr>
+        <tr><td><strong>Integridad y GPO</strong></td><td><code>gpedit.msc</code> (local) / <code>gpmc.msc</code> (dominio)</td><td><strong><code>DISM</code></strong>, <strong><code>sfc /scannow</code></strong>, <code>gpupdate /force</code>, <code>schtasks</code></td><td><code>Get-GPO</code>, <code>Get-GPResultantSetOfPolicy</code></td></tr>
+        <tr><td><strong>Recursos SMB</strong></td><td>Explorador / Administración de equipos</td><td><strong><code>net use</code></strong> (conectar), <code>net share</code> (publicar), <code>net view</code> (enumerar)</td><td><code>Get-SmbShare</code>, <code>New-PSDrive</code></td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>Matices técnicos clave de CMD y PowerShell 7:</strong></p>
+    <ul>
+      <li><strong><code>ren</code> (<code>rename</code>) en CMD:</strong> admite comodines como <strong><code>ren *.gz *.rar</code></strong>, pero <strong>solo cambia el nombre/extensión</strong>: no mueve el archivo ni convierte su formato interno (el contenido sigue siendo gzip). En PowerShell: <code>Get-ChildItem *.gz | Rename-Item -NewName { $_.BaseName + '.rar' }</code>.</li>
+      <li><strong><code>tasklist</code> frente a <code>pslist</code>:</strong> <code>tasklist</code> es nativa de Windows; <code>/svc</code> muestra qué servicios aloja cada proceso (un único <code>svchost.exe</code> puede alojar varios servicios) y <code>/s equipo /u usuario /p clave</code> consulta un equipo remoto. <code>pslist</code> hace algo similar pero pertenece a <em>Sysinternals</em> (no viene preinstalada).</li>
+      <li><strong>Otras utilidades Windows que conviene distinguir de <code>sfc /scannow</code>:</strong> <code>bcdboot</code> configura o repara el entorno de arranque en la partición del sistema; el comando <code>san</code> de <code>DiskPart</code> gestiona la directiva SAN de discos; y <code>scwcmd analyze</code> analiza servidores con una directiva de Security Configuration Wizard.</li>
+      <li><strong>Arquitectura de PowerShell 7 (antes PowerShell Core 6, 2016–2018):</strong> es de <strong>código abierto (licencia MIT)</strong> y <strong>multiplataforma</strong> (Windows, Linux y macOS), construida sobre .NET. Sus órdenes nativas se llaman <strong>cmdlets</strong> (clases .NET con patrón estricto <strong><code>Verbo-Sustantivo</code> en singular</strong> y verbos aprobados: <code>Get-</code>, <code>Set-</code>, <code>New-</code>, <code>Add-</code>, <code>Remove-</code>, <code>Stop-</code>…). <strong>Regla de tubería:</strong> filtra siempre por propiedades (<code>Where-Object</code>) <em>antes</em> de dar formato (<code>Format-Table</code>), porque formatear convierte objetos ricos en simples líneas de texto que ya no conservan tipos ni atributos.</li>
+      <li><strong>Descubrimiento, alias, ficheros y AD en PowerShell:</strong>
+        <ul>
+          <li><code>Get-Command</code> lista cmdlets disponibles; <strong><code>Get-Help</code></strong> muestra ayuda (<code>-Examples</code>, <code>-Detailed</code>, <code>-Full</code>, <code>-Online</code>; se actualiza con <code>Update-Help</code>).</li>
+          <li><strong><code>Set-Alias -Name lista -Value Get-ChildItem</code></strong> crea o modifica un alias en la sesión actual (<code>New-Alias</code> solo crea nuevos; <code>Get-Alias</code> consulta; <code>Export-Alias</code> / <code>Import-Alias</code> persisten).</li>
+          <li><strong><code>Copy-Item -Path "C:\DirectorioA\*" -Destination "C:\DirectorioB" -Recurse</code></strong> copia todo el <em>contenido</em> (por el <code>\*</code>) y subcarpetas de forma recursiva. ¡Atento al nombre exacto: <strong><code>-Recurse</code></strong>, no <code>-Recursive</code>! Alias habituales: <code>copy</code>, <code>cp</code>, <code>cpi</code>. Hermanos: <code>Move-Item</code>, <code>Remove-Item</code>, <code>Rename-Item</code>, <code>New-Item</code>.</li>
+          <li><strong><code>Get-ADUser -Identity usuario</code></strong> (módulo <code>ActiveDirectory</code>, incluido en el rol AD DS o RSAT) devuelve el objeto de usuario con su <strong>SID</strong>, <em>DistinguishedName</em>, <code>SamAccountName</code> y <code>UPN</code>. Para extraer solo el SID: <code>(Get-ADUser usuario).SID</code>; para traer todos los atributos: <code>-Properties *</code>.</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Seis trampas frecuentes de Windows/PowerShell: (1) En <code>Get-Service</code>, los valores del enumerado <code>ServiceControllerStatus</code> son <strong><code>Running</code></strong>, <code>Stopped</code>, <code>Paused</code>, <code>StartPending</code>… (¡no <code>Enabled</code>, <code>Started</code> ni <code>Active</code>!). (2) En <code>Copy-Item</code>, el parámetro es <strong><code>-Recurse</code></strong> (no <code>-Recursive</code>, y el cmdlet es <code>Copy-Item</code>, no <code>Copy-Path</code>). (3) En CMD, <strong><code>net use</code></strong> conecta una unidad de red SMB; <code>net share</code> publica recursos locales; <code>net view</code> enumera recursos visibles; y <code>net start</code> sin argumentos lista servicios arrancados. (4) <strong><code>sfc /scannow</code></strong> verifica/repara archivos protegidos del sistema (no el arranque, que es <code>bcdboot</code>, ni discos personales); conviene precederlo de <code>DISM /Online /Cleanup-Image /RestoreHealth</code> si la caché WinSxS está dañada. (5) <strong>PowerShell 7</strong> es MIT y multiplataforma, y devuelve <strong>objetos .NET</strong>. (6) <strong><code>Set-Alias</code></strong> crea o cambia alias (<code>New-Alias</code> solo crea nuevos).</p>
+  </div>
+
+  <!-- ==================== BLOQUE 4 ==================== -->
+  <h2 id="b4" class="section-heading page-break" data-toc="4. Soporte presencial y remoto" data-running="4. Soporte presencial y remoto">
+    <span class="sec-num">04</span>Soporte presencial y remoto
+  </h2>
+
+  <p>En una organización distribuida territorialmente como el Principado de Asturias —con consejerías en Oviedo, oficinas de registro en Gijón o Avilés, centros de salud comarcales y sedes judiciales—, enviar a un técnico en coche cada vez que un usuario no puede imprimir resultaría insostenible. Al mismo tiempo, ninguna herramienta de escritorio remoto sirve para sustituir un cable de red roto, una fuente de alimentación quemada o un equipo que no arranca BIOS.</p>
+
+  <p>Este bloque establece primero cuándo conviene cada canal de atención (presencial, telefónico, autoservicio, chat y remoto), detalla después la arquitectura y los puertos de los protocolos de acceso remoto seguro (SSH, RDP/NLA, WinRM y VNC en túnel) y cierra con los controles de seguridad, la base de conocimiento y el trato empático hacia el usuario final.</p>
+
+  <!-- 4.1 -->
+  <h3 id="b4-1" class="sub-heading" data-anchors="repaso1-III-1-4-3">
+    4.1 Modelos de atención: presencial frente a remoto y autoservicio
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>El soporte técnico funciona de forma parecida a la atención sanitaria: un portal de autocuidado resuelve dudas sencillas al instante (como consultar cómo cambiar la contraseña); una llamada o asistencia a distancia resuelve en minutos la mayoría de las averías cotidianas sin desplazamientos; y la visita presencial se reserva para lo que exige tocar físicamente al equipo —cables, discos, pantallas o ausencia total de conexión—. Elegir el canal adecuado reduce el tiempo de parada del funcionario y aprovecha mejor al equipo técnico.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Elegir canal ante tres avisos simultáneos</p>
+    <ol>
+      <li><strong>«No sé configurar la firma en el correo nuevo»:</strong> el usuario se resuelve con un artículo paso a paso en el <strong>portal de autoservicio</strong> (base de conocimiento), ahorrando cola en el CAU.</li>
+      <li><strong>«La aplicación de registro da error al abrir una plantilla»:</strong> el PC tiene red y sesión activa → <strong>soporte remoto autorizado</strong> (con consentimiento previo del funcionario) para observar el fallo en tiempo real, leer logs y aplicar la corrección en minutos.</li>
+      <li><strong>«El puesto de ventanilla 3 no enciende ningún LED ni responde a red»:</strong> hay un posible fallo físico de alimentación, regleta, cableado o placa → <strong>soporte presencial</strong> (tras confirmar por teléfono si hay corriente en el enchufe y si los puestos vecinos funcionan).</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>El <strong>soporte remoto</strong> es la intervención técnica autorizada a distancia sin desplazamiento físico, mientras que el <strong>soporte presencial</strong> (<em>in situ</em>) actúa sobre el hardware o en escenarios sin conectividad. Una mesa de servicio (<em>Service Desk</em> / CAU) moderna coordina cinco canales complementarios:</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:17%">Canal</th>
+          <th style="width:29%">Casos de uso óptimos</th>
+          <th style="width:26%">Ventajas</th>
+          <th style="width:28%">Limitaciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Autoservicio / portal</strong></td><td>Restablecimiento de clave, peticiones estándar del catálogo, guías frecuentes (FAQ/KB).</td><td>Disponible 24×7, coste marginal muy bajo, descarga al nivel 1.</td><td>No sirve para incidencias nuevas ni urgencias sin alternativa.</td></tr>
+        <tr><td><strong>Chat / mensajería</strong></td><td>Dudas rápidas, envío de capturas, enlaces y confirmaciones asíncronas.</td><td>Deja registro escrito inmediato; permite atender casos ligeros en paralelo.</td><td>Poco ágil ante averías complejas o usuarios nerviosos.</td></tr>
+        <tr><td><strong>Telefónico</strong></td><td>Incidencias urgentes (P1/P2), triaje inicial, usuarios sin correo/red.</td><td>Inmediatez, empatía y validación ágil del alcance.</td><td>Exige transcribir manualmente al ticket; no permite ver la pantalla.</td></tr>
+        <tr><td><strong>Remoto (control / CLI)</strong></td><td>Configuración de SO/software, diagnóstico de logs, parches, soporte a oficinas remotas.</td><td>Elimina desplazamientos y acelera la resolución (menor MTTR).</td><td>Requiere red operativa, canal cifrado y autorización expresa del usuario.</td></tr>
+        <tr><td><strong>Presencial (<em>in situ</em>)</strong></td><td>Avería eléctrica, cableado, disco/RAM, monitor, escáner, sustitución física, arranque sin red (salvo IPMI/iLO/iDRAC).</td><td>Acceso directo a BIOS, periféricos y entorno físico real.</td><td>Mayor coste y tiempo de desplazamiento.</td></tr>
+      </tbody>
+    </table>
+    <p>En servidores en rack sin conectividad del SO se utiliza un canal intermedio llamado <strong>gestión fuera de banda (<em>out-of-band</em>, BMC/IPMI, iDRAC, iLO)</strong>: una interfaz de red independiente de administración que permite ver la consola de BIOS/UEFI, encender/apagar en frío o montar ISOs de recuperación a distancia (siempre confinada en una VLAN de gestión aislada y sin exposición a Internet).</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>No escojas soporte remoto por defecto si el enunciado describe <strong>ausencia total de energía, cable deteriorado, daño físico o imposibilidad de conectar a la red sin BMC</strong>: esos casos exigen intervención presencial. Tampoco olvides que todo soporte remoto corporativo debe ser <strong>autorizado</strong> y realizarse a través de un canal cifrado homologado, nunca instalando herramientas personales no supervisadas por iniciativa propia.</p>
+  </div>
+
+  <!-- 4.2 -->
+  <h3 id="b4-2">
+    4.2 Protocolos de acceso remoto seguro: SSH, RDP/NLA, WinRM y VNC
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Conectarse a distancia a un equipo es como enviar cartas con las llaves de tu oficina dentro: si mandas la llave en una postal abierta (como VNC o Telnet sin cifrar), cualquiera por el camino puede leerla y copiarla. Los protocolos seguros modernos meten toda la conversación dentro de un sobre blindado criptográficamente (SSH o TLS), comprueban quién eres <em>antes</em> de darte una pantalla completa (NLA en RDP) y, si un programa antiguo no sabe cifrar por sí solo (como VNC), lo envuelven dentro de un túnel seguro (SSH o VPN).</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Acceso con clave SSH ed25519 y túnel para VNC</p>
+    <ol>
+      <li><strong>Generar par de claves moderno (ed25519) y copiar la pública:</strong> en el equipo del técnico se ejecuta <code>ssh-keygen -t ed25519 -C "soporte@asturias.es"</code> y se instala la clave pública en el servidor con <code>ssh-copy-id -i ~/.ssh/id_ed25519.pub soporte@srv-app01</code>. Permisos estrictos obligatorios en el servidor (si son demasiado abiertos, SSH rechaza la clave): <code>~/.ssh</code> en <strong><code>700</code></strong> (<code>drwx------</code>) y <code>~/.ssh/authorized_keys</code> en <strong><code>600</code></strong> (<code>-rw-------</code>).</li>
+      <li><strong>Túnel local SSH para proteger una sesión VNC (puerto 5900 sin cifrar):</strong> VNC escucha solo en <code>127.0.0.1:5900</code> del servidor (cerrado al exterior). El técnico lanza:
+        <pre class="code-block compact">ssh -N -L 5901:127.0.0.1:5900 soporte@srv-app01</pre>
+        La opción <code>-N</code> no abre shell remoto y <code>-L</code> reenvía el puerto local <code>5901</code> cifrado por SSH (TCP 22) hasta el <code>127.0.0.1:5900</code> remoto.</li>
+      <li><strong>Conectar el visor VNC a localhost:</strong> el cliente VNC apunta a <strong><code>127.0.0.1:5901</code></strong>; el tráfico gráfico viaja íntegramente cifrado dentro del túnel SSH sin exponer jamás el puerto 5900 en la red.</li>
+    </ol>
+  </div>
+
+  <figure class="diagram">
+    <svg viewBox="0 0 680 198" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparativa de canales de soporte remoto seguro: SSH, RDP con NLA, WinRM y VNC en túnel SSH">
+      <defs>
+        <marker id="d3-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,1 L7,4 L0,7 z" fill="#1e3a5f"/>
+        </marker>
+      </defs>
+      <!-- Técnico izquierda -->
+      <rect x="8" y="20" width="112" height="156" rx="4" fill="#0f2942"/>
+      <text x="64" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.4" font-weight="700" fill="#ffffff">Técnico autorizado</text>
+      <line x1="20" y1="64" x2="108" y2="64" stroke="#64748b" stroke-width="0.7"/>
+      <text x="64" y="82" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" fill="#e2e8f0">1. Identidad nominal</text>
+      <text x="64" y="96" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" fill="#e2e8f0">2. MFA obligatorio</text>
+      <text x="64" y="110" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" fill="#e2e8f0">3. VPN / Bastión</text>
+      <text x="64" y="124" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" fill="#90cdf4">4. Auditoría / log</text>
+      <text x="64" y="150" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.0" fill="#cbd5e1">Cierre explícito</text>
+      <text x="64" y="160" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.0" fill="#cbd5e1">al finalizar</text>
+
+      <!-- Carril 1: SSH -->
+      <rect x="148" y="14" width="380" height="36" rx="3" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1"/>
+      <line x1="120" y1="32" x2="146" y2="32" stroke="#1e3a5f" stroke-width="1" marker-end="url(#d3-arr)"/>
+      <text x="160" y="29" font-family="IBM Plex Sans, sans-serif" font-size="7.0" font-weight="700" fill="#2c7a7b">SSH · TCP 22 (Linux / Windows OpenSSH)</text>
+      <text x="160" y="42" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#1a202c">Cifrado nativo · claves ed25519 · scp/sftp · port forwarding (-L / -R / -D)</text>
+      <rect x="466" y="22" width="54" height="20" rx="2" fill="#2c7a7b"/>
+      <text x="493" y="34" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.9" font-weight="700" fill="#ffffff">CIFRADO</text>
+      <line x1="528" y1="32" x2="554" y2="32" stroke="#1e3a5f" stroke-width="1" marker-end="url(#d3-arr)"/>
+
+      <!-- Carril 2: RDP -->
+      <rect x="148" y="58" width="380" height="36" rx="3" fill="#f5f8fc" stroke="#2b6cb0" stroke-width="1"/>
+      <line x1="120" y1="76" x2="146" y2="76" stroke="#1e3a5f" stroke-width="1" marker-end="url(#d3-arr)"/>
+      <text x="160" y="73" font-family="IBM Plex Sans, sans-serif" font-size="7.0" font-weight="700" fill="#2b6cb0">RDP · TCP/UDP 3389 + NLA (Escritorio Windows)</text>
+      <text x="160" y="86" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#1a202c">NLA autentica antes de abrir sesión gráfica · TLS · nunca exponer a Internet</text>
+      <rect x="456" y="66" width="64" height="20" rx="2" fill="#2b6cb0"/>
+      <text x="488" y="78" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.9" font-weight="700" fill="#ffffff">VPN + NLA</text>
+      <line x1="528" y1="76" x2="554" y2="76" stroke="#1e3a5f" stroke-width="1" marker-end="url(#d3-arr)"/>
+
+      <!-- Carril 3: WinRM -->
+      <rect x="148" y="102" width="380" height="36" rx="3" fill="#fafbfd" stroke="#1e3a5f" stroke-width="1"/>
+      <line x1="120" y1="120" x2="146" y2="120" stroke="#1e3a5f" stroke-width="1" marker-end="url(#d3-arr)"/>
+      <text x="160" y="117" font-family="IBM Plex Sans, sans-serif" font-size="7.0" font-weight="700" fill="#1e3a5f">WinRM · TCP 5985 (HTTP) / 5986 (HTTPS)</text>
+      <text x="160" y="130" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#1a202c">PowerShell Remoting y Ansible en Windows · preferir siempre 5986 con TLS</text>
+      <rect x="456" y="110" width="64" height="20" rx="2" fill="#1e3a5f"/>
+      <text x="488" y="122" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.9" font-weight="700" fill="#ffffff">TLS 5986</text>
+      <line x1="528" y1="120" x2="554" y2="120" stroke="#1e3a5f" stroke-width="1" marker-end="url(#d3-arr)"/>
+
+      <!-- Carril 4: VNC sobre SSH -->
+      <rect x="148" y="146" width="380" height="38" rx="3" fill="#fdfaf2" stroke="#b7791f" stroke-width="1.1"/>
+      <line x1="120" y1="165" x2="146" y2="165" stroke="#1e3a5f" stroke-width="1" marker-end="url(#d3-arr)"/>
+      <text x="160" y="161" font-family="IBM Plex Sans, sans-serif" font-size="7.0" font-weight="700" fill="#92400e">VNC · TCP 5900+N (sin cifrar por defecto)</text>
+      <text x="160" y="174" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#1a202c">Solo en 127.0.0.1 → encapsular con túnel ssh -N -L 5901:127.0.0.1:5900</text>
+      <rect x="444" y="154" width="76" height="20" rx="2" fill="#9b1c1c"/>
+      <text x="482" y="166" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.7" font-weight="700" fill="#ffffff">EXIGE TÚNEL</text>
+      <line x1="528" y1="165" x2="554" y2="165" stroke="#1e3a5f" stroke-width="1" marker-end="url(#d3-arr)"/>
+
+      <!-- Destinos derecha -->
+      <rect x="556" y="14" width="116" height="36" rx="3" fill="#edf2f7" stroke="#0f2942" stroke-width="0.9"/>
+      <text x="614" y="35" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.6" font-weight="700" fill="#0f2942">Servidor Linux</text>
+
+      <rect x="556" y="58" width="116" height="36" rx="3" fill="#edf2f7" stroke="#0f2942" stroke-width="0.9"/>
+      <text x="614" y="79" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.6" font-weight="700" fill="#0f2942">Puesto / Srv Windows</text>
+
+      <rect x="556" y="102" width="116" height="36" rx="3" fill="#edf2f7" stroke="#0f2942" stroke-width="0.9"/>
+      <text x="614" y="123" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.6" font-weight="700" fill="#0f2942">Cluster / Ansible Win</text>
+
+      <rect x="556" y="146" width="116" height="38" rx="3" fill="#edf2f7" stroke="#0f2942" stroke-width="0.9"/>
+      <text x="614" y="168" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.6" font-weight="700" fill="#0f2942">Consola gráfica VNC</text>
+    </svg>
+    <figcaption>Figura 3 · Comparativa de canales de soporte remoto seguro: cifrado nativo (SSH, RDP+NLA, WinRM HTTPS) frente a encapsulamiento obligatorio (VNC sobre túnel SSH).</figcaption>
+  </figure>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <ul>
+      <li><strong>SSH (<em>Secure Shell</em>, TCP 22):</strong> estándar de consola cifrada (RFC 4251–4254) que sustituye a los inseguros <code>telnet</code> (TCP 23) y <code>rsh</code>. Recomendaciones de endurecimiento en <code>/etc/ssh/sshd_config</code>: desactivar entrada directa de root (<code>PermitRootLogin no</code>), deshabilitar contraseñas tras desplegar claves públicas (<code>PasswordAuthentication no</code>), preferir <strong>claves <code>ed25519</code></strong> (más cortas, rápidas y robustas que RSA-2048), limitar usuarios (<code>AllowUsers</code>) y validar sintaxis con <code>sshd -t</code> antes de recargar. Para transferencia de ficheros cifrada se usan <strong><code>sftp</code></strong> (subsistema de SSH) y <strong><code>scp</code></strong> (en OpenSSH 9.0+ usa el protocolo SFTP por defecto). Además ofrece tres modos de redirección (<em>port forwarding</em>):
+        <ul>
+          <li><strong>Local (<code>-L puertoLocal:hostDestino:puertoDestino</code>):</strong> expone en tu equipo un servicio remoto (p. ej., VNC o una consola web interna).</li>
+          <li><strong>Remoto (<code>-R puertoRemoto:hostLocal:puertoLocal</code>):</strong> expone en el servidor remoto un servicio accesible desde tu lado.</li>
+          <li><strong>Dinámico (<code>-D puertoLocal</code>):</strong> levanta un proxy SOCKS5 local cifrado hacia la red remota.</li>
+        </ul>
+      </li>
+      <li><strong>RDP (<em>Remote Desktop Protocol</em>, TCP/UDP 3389):</strong> protocolo gráfico nativo de Windows. <strong>NLA (<em>Network Level Authentication</em>)</strong> exige autenticar al usuario con CredSSP/Kerberos/NTLM <em>antes</em> de consumir recursos creando una sesión gráfica en el servidor, reduciendo la superficie ante ataques de denegación de servicio y vulnerabilidades previas a la autenticación. Jamás debe publicarse directamente TCP/3389 a Internet: se accede siempre mediante <strong>VPN</strong> o pasarela <strong>RD Gateway / bastión (PAM)</strong> con MFA.</li>
+      <li><strong>WinRM (<em>Windows Remote Management</em>):</strong> implementación de WS-Management usada por <em>PowerShell Remoting</em> y por Ansible en Windows. Escucha en <strong>TCP 5985 (HTTP)</strong> —aunque cifra el cuerpo vía Kerberos/NTLM en dominio, carece de canal TLS externo— y en <strong>TCP 5986 (HTTPS)</strong>, la opción recomendada con certificado TLS válido.</li>
+      <li><strong>VNC (<em>Virtual Network Computing</em>, protocolo RFB, TCP 5900 + pantalla):</strong> multiplataforma, pero <strong>sin cifrado de sesión por defecto</strong> en implementaciones estándar (solo autentica con una contraseña truncada a 8 caracteres en el RFB clásico). Debe vincularse a <code>127.0.0.1</code> y tunelizarse por SSH o VPN, o sustituirse por variantes con TLS/cuentas corporativas.</li>
+      <li><strong>Herramientas corporativas de asistencia remota y MDM:</strong> permiten atender puestos de usuario final sin abrir puertos entrantes en el puesto (conexión saliente mediada por broker corporativo, p. ej., Intune Remote Help, Asistencia Rápida, MeshCentral/RustDesk autoalojados, TeamViewer/AnyDesk corporativo bajo control). En ellas resulta indispensable el <strong>consentimiento visible del usuario</strong>, la política de grabación/traza y el cierre automático.</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Memoriza los puertos y trampas exactas: <strong>SSH = TCP 22</strong> (permisos <code>700</code> en <code>.ssh</code> y <code>600</code> en <code>authorized_keys</code>; túnel local con <code>-L</code>, dinámico SOCKS con <code>-D</code>); <strong>RDP = TCP/UDP 3389</strong> (<strong>NLA</strong> autentica <em>antes</em> de crear la sesión gráfica); <strong>WinRM = TCP 5985 HTTP / 5986 HTTPS</strong>; <strong>VNC = TCP 5900+N</strong> (<strong>sin cifrar por defecto</strong> → exige túnel SSH o VPN). No confundas <code>sftp</code> (subsistema SSH en puerto 22) con <code>ftps</code> (FTP sobre TLS en puertos 21/990).</p>
+  </div>
+
+  <!-- 4.3 -->
+  <h3 id="b4-3">
+    4.3 Seguridad en sesiones remotas, documentación y comunicación empática
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Entrar en remoto al ordenador de un trabajador público es como entrar en su despacho mientras trabaja: sobre la mesa puede haber nóminas, expedientes médicos o mensajes personales. Un soporte técnico profesional combina rigor de seguridad —avisar antes de tomar el control, pedir que cierre información ajena, nunca pedir su contraseña— con un trato claro, sereno y sin tecnicismos innecesarios que genere confianza y permita entender el fallo sin hacer sentir culpable a quien pide ayuda.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Protocolo de sesión remota de principio a fin</p>
+    <ol>
+      <li><strong>Antes de conectar:</strong> confirmar identidad del solicitante y número de ticket, explicar el motivo y alcance de la sesión, solicitar <strong>consentimiento expreso</strong> y pedir que cierre o minimice documentos ajenos a la incidencia (principio de minimización de datos).</li>
+      <li><strong>Durante la intervención:</strong> si el sistema pide credenciales del usuario (por ejemplo, para validar su correo o certificado), el propio usuario las introduce directamente en su pantalla —el técnico <strong>nunca pregunta ni anota contraseñas</strong>—. El técnico emplea cuentas nominales con mínimo privilegio (y MFA en el acceso remoto).</li>
+      <li><strong>Al finalizar:</strong> validar junto con el usuario que la operación funciona, <strong>cerrar explícitamente la sesión remota</strong> (revocando permisos temporales), anotar el resumen de acciones en el ticket y, si la avería reveló una solución reutilizable, redactar o actualizar el artículo en la base de conocimiento.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <ul>
+      <li><strong>Controles obligatorios de seguridad en soporte remoto:</strong>
+        <ul>
+          <li><strong>Acceso nominal, MFA y VPN/bastión:</strong> prohibidas las cuentas genéricas compartidas (p. ej. <code>admin</code> sin trazabilidad); cada intervención debe atribuirse a un técnico concreto.</li>
+          <li><strong>Mínimo privilegio y temporalidad (<em>Just-in-Time</em>):</strong> no trabajar permanentemente con privilegios de administrador de dominio; las cuentas privilegiadas se elevan solo cuando la tarea lo exige.</li>
+          <li><strong>Consentimiento, aviso visual y trazabilidad:</strong> el usuario debe ver un indicador activo de sesión compartida y poder interrumpirla; la plataforma registra quién, cuándo, desde qué origen, a qué activo se conectó y duración (con grabación cifrada solo cuando la política de seguridad lo autorice y comunique, respetando el RGPD).</li>
+        </ul>
+      </li>
+      <li><strong>Documentación operativa (<em>KB</em> y <em>runbooks</em>):</strong>
+        <ul>
+          <li><strong>Base de conocimiento (KB, <em>Knowledge Base</em>):</strong> colección buscable de artículos orientados a resolver dudas o incidencias conocidas; suele mantener una vista interna (para técnicos L1/L2) y otra de autoservicio (para usuarios finales en lenguaje sencillo).</li>
+          <li><strong><em>Runbooks</em> (guías de ejecución) y <em>playbooks</em> operativos:</strong> procedimientos paso a paso verificables para tareas rutinarias o recuperación de incidentes (prerrequisitos, comandos exactos, comprobaciones de salud, criterio de aborto y plan de reversión).</li>
+        </ul>
+      </li>
+      <li><strong>Comunicación empática con el usuario final:</strong> escuchar primero sin interrumpir, evitar jerga innecesaria (decir «el servidor que gestiona las citas está respondiendo con lentitud», no «tenemos un <em>deadlock</em> en el pool de conexiones de Tomcat»), confirmar la reproducción del problema con preguntas cerradas y amables («¿ocurre con cualquier expediente o solo con este PDF?»), informar siempre de la <strong>alternativa disponible</strong> y del <strong>momento exacto de la próxima actualización</strong>, aunque aún no exista solución definitiva.</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Dos líneas rojas en preguntas de supuesto práctico y protección de datos: (1) <strong>Jamás pidas ni registres la contraseña del usuario</strong> en el ticket, por correo o por teléfono para «reproducir su fallo» (viola el RGPD y el ENS; se usa suplantación auditada si procede o se le pide teclearla directamente). (2) La diferencia práctica entre <strong>KB</strong> (artículos de conocimiento para resolver/autoayuda) y <strong><em>runbook</em></strong> (procedimiento operativo detallado con comandos, comprobaciones y reversión para un servicio).</p>
+  </div>
+
+  <!-- ==================== BLOQUE 5 ==================== -->
+  <h2 id="b5" class="section-heading page-break" data-toc="5. Ciclo de vida de incidencias y peticiones (ITSM)" data-running="5. Gestión de incidencias (ITSM)">
+    <span class="sec-num">05</span>Ciclo de vida de incidencias y peticiones (ITSM)
+  </h2>
+
+  <p>Sin un proceso común de gestión de servicios de TI (<strong>ITSM</strong>, <em>IT Service Management</em>, cuya referencia más extendida es ITIL 4), cada aviso entraría por un pasillo, por un correo personal o por un mensaje informal, se atendería según quién grite más alto y se repetirían los mismos errores todas las semanas. Gestionar bien el soporte significa clasificar correctamente qué se nos pide, ordenar el trabajo con criterios objetivos, diagnosticar con método científico, escalar sin perder información y cerrar dejando rastro verificable.</p>
+
+  <p>Este último bloque recorre las cinco etapas oficiales del epígrafe: registro y clasificación (incidencia, petición, problema, cambio), priorización mediante matriz Impacto × Urgencia y acuerdos SLA, diagnóstico estructurado y resolución (temporal frente a definitiva), y escalado funcional/jerárquico con cierre confirmado y encaje en el ENS y el RGPD.</p>
+
+  <!-- 5.1 -->
+  <h3 id="b5-1" class="sub-heading" data-anchors="repaso1-III-1-0-0 repaso1-III-1-0-1 repaso1-III-1-0-2 repaso1-III-1-0-3 repaso1-III-1-0-4">
+    5.1 Incidencia, petición, problema, cambio y solución temporal
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Si se rompe una tubería en el sótano de un edificio público, lo primero es cerrar la llave y achicar el agua para que las oficinas puedan seguir trabajando (<strong>incidencia</strong> + <strong>solución temporal</strong>). Pedir que te instalen un grifo adicional en un despacho nuevo no es una avería, sino un trámite previsto (<strong>petición de servicio</strong>). Investigar por qué las tuberías de esa planta se fisuran cada seis meses busca la causa raíz (<strong>problema</strong>). Y sustituir toda la tubería vieja por cobre durante el fin de semana, con planos, permiso y plan por si falla, es una modificación controlada (<strong>cambio</strong>).</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Distinguir el mismo día cinco avisos reales en el CAU</p>
+    <ol>
+      <li>«El gestor documental ha dejado de abrirse tras el reinicio» → <strong>Incidencia</strong> (interrupción imprevista; hay que restaurar el servicio).</li>
+      <li>«Solicito instalar LibreOffice y acceso a la carpeta compartida del servicio» → <strong>Petición estándar</strong> (solicitud ordinaria de alta o software del catálogo).</li>
+      <li>«Esta semana ya van 14 incidencias iguales del escáner que se bloquea tras 20 páginas» → <strong>Problema</strong> (se abre investigación de causa raíz vinculando las 14 incidencias sin borrar su historial individual).</li>
+      <li>«Desplegaremos la versión 4.2 del conector de captura el viernes a las 19:00 tras probarla en piloto» → <strong>Cambio</strong> (modificación planificada y controlada).</li>
+      <li>«Mientras se valida el parche, usar el escaneo por carpeta de red compartida para no detener el registro» → <strong>Solución temporal (<em>workaround</em>)</strong> (medida paliativa que devuelve operatividad sin corregir aún la causa raíz).</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:19%">Concepto ITSM</th>
+          <th style="width:33%">Definición operativa exacta</th>
+          <th style="width:24%">Objetivo principal</th>
+          <th style="width:24%">Relación con otros registros</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Incidencia</strong> (<em>Incident</em>)</td><td>Interrupción no planificada o reducción/degradación de la calidad de un servicio.</td><td><strong>Restaurar la operación normal</strong> lo más rápido posible.</td><td>Puede vincularse a un Problema existente o desencadenar uno nuevo.</td></tr>
+        <tr><td><strong>Petición de servicio</strong> (<em>Service Request</em>)</td><td>Solicitud ordinaria y predefinida de un usuario (alta, acceso, software del catálogo, duda).</td><td>Atender la demanda habitual de forma estandarizada y trazable.</td><td>Suele seguir flujos preaprobados y autoservicio; no es una avería.</td></tr>
+        <tr><td><strong>Problema</strong> (<em>Problem</em>)</td><td>Causa raíz real o potencial de uno o más incidentes (investigación de origen recurrente).</td><td>Prevenir incidentes futuros y eliminar errores recurrentes.</td><td>Al identificar la causa se registra en la base de errores conocidos (<strong>KEDB</strong>).</td></tr>
+        <tr><td><strong>Cambio</strong> (<em>Change</em>)</td><td>Adición, modificación o retirada controlada de cualquier elemento de configuración (CI) que pueda afectar al servicio.</td><td>Reducir el riesgo de las modificaciones en producción (estándar, normal o de emergencia).</td><td>Se evalúa (riesgo, CAB / Resp. Seguridad en ENS) y enlaza con planes de <em>rollback</em>.</td></tr>
+        <tr><td><strong>Solución temporal</strong> (<em>Workaround</em>)</td><td>Alternativa provisional que reduce o elimina el impacto cuando aún no existe solución definitiva.</td><td>Permitir que el negocio siga funcionando mientras se resuelve la causa.</td><td>Se documenta junto al <em>Error conocido</em>; no cierra necesariamente el Problema.</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>Registro completo del ticket y relación con la CMDB:</strong> al abrir un ticket se captura siempre una ficha estructurada que distingue el <strong>síntoma observado</strong> de la <strong>causa supuesta</strong> (no dar por sentado lo que el usuario cree que lo causó):</p>
+    <ul>
+      <li><strong>Datos mínimos:</strong> identificador único, fecha y hora con zona horaria (<em>timestamps</em> sincronizados), solicitante y datos de contacto, servicio afectado y <strong>CI (<em>Configuration Item</em>)</strong> vinculado en la <strong>CMDB</strong> (<em>Configuration Management Database</em>), ubicación, número de usuarios afectados, mensaje de error <strong>literal exacto</strong>, capturas/evidencias, última operación que sí funcionó, cambios recientes y alternativa (<em>workaround</em>) disponible.</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Tres pares de conceptos que no debes intercambiar jamás: (1) <strong>Incidencia</strong> (algo que funcionaba se ha roto o degradado) frente a <strong>Petición estándar</strong> (pedir un alta o una aplicación autorizada por primera vez). (2) <strong>Incidencia</strong> (restaurar servicio <em>ya</em>, incluso con <em>workaround</em>) frente a <strong>Problema</strong> (investigar la <em>causa raíz</em> de incidentes repetidos, conservando el historial de cada ticket individual). (3) Un <strong>Cambio estándar</strong> está preautorizado y es de bajo riesgo; un <strong>Cambio normal</strong> pasa por evaluación (y en ENS categoría Media/Alta si es riesgo alto requiere aprobación del Responsable de Seguridad); un <strong>Cambio de emergencia</strong> responde a un incidente crítico y se documenta/revisa de forma acelerada.</p>
+  </div>
+
+  <!-- 5.2 -->
+  <h3 id="b5-2" class="sub-heading" data-anchors="III-1-0 repaso1-III-1-1-0 repaso1-III-1-1-1 repaso1-III-1-1-2">
+    5.2 Priorización: matriz Impacto × Urgencia y acuerdos SLA
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Cuando entran diez tickets a la misma hora, la prioridad no se decide por orden de llegada ni por simpatía, sino combinando dos preguntas distintas: <strong>¿a cuánta gente o qué parte esencial afecta?</strong> (<strong>impacto</strong>) y <strong>¿cuánto tiempo podemos esperar antes de sufrir un daño serio?</strong> (<strong>urgencia</strong>). Un fallo cosmético en la pantalla de cien personas puede esperar; que se pare el único ordenador de registro a una hora de que venza el plazo legal de una convocatoria no puede esperar ni cinco minutos.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Aplicar la matriz y calcular vencimientos SLA</p>
+    <p>Un viernes <strong>18/12/2026 a las 13:30</strong> se abren dos tickets en una consejería cuyo horario laborable es <strong>L–V de 08:00 a 15:00 (7 h/día = 420 min/día)</strong>:</p>
+    <ol>
+      <li><strong>Ticket A (Incidencia P2 · Impacto Alto × Urgencia Media):</strong> SLA ilustrativo en horario laborable = <strong>30 min</strong> primera respuesta, <strong>4 h (240 min)</strong> resolución. La respuesta vence el mismo viernes a las <strong>14:00</strong>. Para la resolución quedan 90 min el viernes (13:30→15:00); faltan 150 min (2 h 30 min) que corren desde el lunes 21/12 a las 08:00 → vence el <strong>lunes 21/12/2026 a las 10:30</strong>.</li>
+      <li><strong>Ticket B (Incidencia P1 · Sede electrónica caída · Impacto Alto × Urgencia Alta):</strong> los servicios P1 críticos suelen operar en SLA <strong>24×7</strong> (15 min respuesta, 2 h resolución). Respuesta: viernes <strong>13:45</strong>; resolución: viernes <strong>15:30</strong> (el reloj <em>no</em> se detiene a las 15:00).</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>Definiciones precisas:</strong> el <strong>Impacto</strong> mide el alcance y la criticidad de la interrupción (número de usuarios, servicios esenciales, alcance territorial, repercusión legal o económica); la <strong>Urgencia</strong> mide la demora tolerable antes de sufrir un perjuicio significativo; la <strong>Prioridad</strong> es el <em>orden de atención resultante</em> de cruzar ambas variables en la matriz acordada con el negocio:</p>
+
+    <table class="matrix-table">
+      <thead>
+        <tr>
+          <th class="row-head" style="width:25%">Impacto \ Urgencia</th>
+          <th style="width:25%">Alta (sin demora tolerable)</th>
+          <th style="width:25%">Media (demora corta)</th>
+          <th style="width:25%">Baja (demora tolerable)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th class="row-head">Alto (servicio crítico / sede)</th>
+          <td class="p1-cell">P1 · Crítica</td>
+          <td class="p2-cell">P2 · Alta</td>
+          <td class="p3-cell">P3 · Media</td>
+        </tr>
+        <tr>
+          <th class="row-head">Medio (departamento / grupo)</th>
+          <td class="p2-cell">P2 · Alta</td>
+          <td class="p3-cell">P3 · Media</td>
+          <td class="p4-cell">P4 · Baja</td>
+        </tr>
+        <tr>
+          <th class="row-head">Bajo (un usuario sin bloqueo crítico)</th>
+          <td class="p3-cell">P3 · Media</td>
+          <td class="p4-cell">P4 · Baja</td>
+          <td class="p4-cell">P4 · Baja</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p><strong>Tabla de objetivos SLA ilustrativos (respuesta frente a resolución):</strong> un <strong>SLA (<em>Service Level Agreement</em>)</strong> pacta tiempos máximos con el organismo cliente (no confundir con <strong>OLA</strong>, acuerdo interno entre equipos de TI, ni <strong>UC</strong>, contrato con un proveedor externo):</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:14%">Prioridad</th>
+          <th style="width:16%">Cobertura típica</th>
+          <th style="width:19%">1.ª respuesta (SLA)</th>
+          <th style="width:19%">Resolución (SLA)</th>
+          <th style="width:32%">Frecuencia de aviso y notas</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>P1 · Crítica</strong></td><td>24×7</td><td>≤ 15 min</td><td>≤ 2 h (o 4 h)</td><td>Actualización cada 30 min; comité de crisis / escalado jerárquico inmediato.</td></tr>
+        <tr><td><strong>P2 · Alta</strong></td><td>Laborable extendido</td><td>≤ 30 min</td><td>≤ 4 h</td><td>Actualización cada 1–2 h; prioridad tras P1.</td></tr>
+        <tr><td><strong>P3 · Media</strong></td><td>Laborable (08–15 h)</td><td>≤ 4 h</td><td>≤ 16 h laborables</td><td>Actualización diaria; puede esperar a solución estándar.</td></tr>
+        <tr><td><strong>P4 · Baja</strong></td><td>Laborable (08–15 h)</td><td>≤ 8 h (1 día lab.)</td><td>≤ 35 h (5 días lab.)</td><td>Actualización al cambiar estado o en cierre.</td></tr>
+      </tbody>
+    </table>
+    <p class="note-small" style="margin-top:-2pt;"><em>Nota:</em> los valores de SLA son orientativos de práctica ITSM; cada pliego o catálogo de servicios fija sus propios umbrales, así como las condiciones en que se pausa el reloj (estado «en espera de usuario» o de tercero). La métrica <strong>MTTR</strong> (<em>Mean Time To Restore/Resolve</em>) mide el tiempo medio de recuperación del servicio.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Tres claves para no fallar nunca: (1) El par estándar para priorizar incidencias es siempre <strong>Impacto y Urgencia</strong> (nunca «orden de llegada», «longitud de la descripción» ni «antigüedad del equipo»). (2) Un <strong>único puesto</strong> puede ser <strong>P1 o P2</strong> si es la única estación habilitada para un trámite con vencimiento legal inmediato (el impacto potencial crece aunque haya un solo usuario directo). (3) No confundas <strong>tiempo de primera respuesta</strong> (reconocer el ticket, asignar técnico y comunicar estado) con <strong>tiempo de resolución</strong> (servicio restaurado), ni <strong>SLA</strong> (con el cliente) con <strong>OLA</strong> (interno) o <strong>UC</strong> (con fabricante/proveedor).</p>
+  </div>
+
+  <!-- 5.3 -->
+  <h3 id="b5-3">
+    5.3 Diagnóstico estructurado, pruebas de control y resolución
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Cuando se apaga la luz en el salón, no cambias a la vez la bombilla, el enchufe y el cuadro eléctrico, porque nunca sabrías qué lo arregló (y quizá rompas algo más). En soporte técnico rige el método científico: partir el problema por la mitad (<strong>divide y vencerás</strong>), comprobar qué cambió hace poco, variar <strong>una sola cosa cada vez</strong> y comparar un equipo que falla con uno sano idéntico (<strong>prueba de control</strong>).</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Seis de veinte puestos dejan de escanear tras un parche</p>
+    <ol>
+      <li><strong>Acotar el alcance (6/20 = 30 %):</strong> tras desplegar un controlador nuevo en veinte puestos de registro, seis no escanean hacia el gestor documental. Desde la app nativa del fabricante sí escanean. Todos los afectados comparten modelo y una versión antigua del conector de captura.</li>
+      <li><strong>Detener la expansión y formular hipótesis:</strong> se pausa el despliegue del lote. Hipótesis: incompatibilidad entre el nuevo controlador y el conector antiguo (no avería física del escáner, puesto que escanea fuera del gestor).</li>
+      <li><strong>Prueba de control (una sola variable):</strong> se toman dos equipos del mismo modelo: uno sano y uno afectado. En un puesto de prueba se instala únicamente la versión admitida del conector, manteniendo iguales el resto de componentes, y se conserva el paquete previo para reversión.</li>
+      <li><strong>Validación funcional completa y registro:</strong> se comprueba escaneo simple y dúplex, envío al expediente y lectura desde otro puesto (más de un caso consecutivo). Mientras se valida se ofrece una alternativa de registro (<em>workaround</em>). Al cerrar, la incompatibilidad se añade a la <strong>matriz de versiones homologadas</strong> para evitar repetir el error.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>Secuencia disciplinada de seis pasos en todo diagnóstico:</strong></p>
+    <ol>
+      <li><strong>Reproducir:</strong> confirmar el síntoma con pasos exactos y la misma operación que falla.</li>
+      <li><strong>Aislar (<em>divide y vencerás</em>):</strong> ¿falla solo un usuario en varios PCs (perfil/permisos), un PC con varios usuarios (hardware/SO local), una plantilla concreta (documento), o toda una oficina (cola compartida, red o servidor)? En problemas de red se aplica estrategia OSI <strong><em>bottom-up</em></strong> (empezar en capa 1 física: cable, LED, enlace → capa 2/3 IP → DNS → TCP/puerto → aplicación), <strong><em>top-down</em></strong> (cuando se sospecha error de aplicación/credenciales) o <strong><em>divide y vencerás</em></strong> (empezar en capa 3 con <code>ping</code>/ruta).</li>
+      <li><strong>Formular hipótesis:</strong> priorizar las causas más probables y recientes (recuerda: <strong>correlación temporal ≠ causalidad</strong>; dos errores cercanos en el tiempo deben comprobarse en orden cronológico y reproducirse).</li>
+      <li><strong>Probar cambiando una única variable:</strong> mantener línea base y reversión lista. Para degradaciones intermitentes (p. ej., primera apertura lenta de 40 s frente a segunda de 3 s, que podría deberse a caché o montaje de recurso en red), tomar varias mediciones comparables (p. ej., 5 arranques) antes de concluir.</li>
+      <li><strong>Verificar funcionalmente de extremo a extremo:</strong> un proceso <code>Running</code> o un puerto TCP abierto <em>no</em> prueban que la aplicación responda bien ni que lea sus datos o imprima correctamente.</li>
+      <li><strong>Registrar y prevenir:</strong> documentar combinación exacta de versiones, causa, prueba efectuada y decisión de retorno o cierre.</li>
+    </ol>
+    <p><strong>Resolución temporal frente a definitiva:</strong> una <strong>resolución temporal (<em>workaround</em>)</strong> devuelve capacidad operativa inmediata (p. ej., redirigir la impresión a la cola secundaria o revertir a un conector anterior) dejando constancia de sus limitaciones y vigencia; la <strong>resolución definitiva</strong> elimina la causa raíz (parche validado, actualización de configuración o sustitución del componente defectuoso) y suele tramitarse mediante Gestión de Problemas y Cambios.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Recuerda estas dos trampas de diagnóstico: (1) <strong>Cambiar varias cosas a la vez</strong> impide aislar la causa y puede introducir averías nuevas; se prueba siempre <strong>una única variable</strong> en un piloto controlado. (2) Que un proceso esté en ejecución (<code>spoolsv</code>, <code>tomcat9</code>) o un puerto escuche en <code>ss -tulnp</code> <strong>no garantiza el servicio completo</strong>; siempre debe verificarse con una prueba funcional real (un documento de prueba, una consulta completa desde la red afectada). (3) Si la segunda apertura es rápida y la primera tarda 40 s, <em>no</em> descartes la incidencia: puede ocultarse un <em>timeout</em> inicial en caché, autenticación o montaje.</p>
+  </div>
+
+  <!-- 5.4 -->
+  <h3 id="b5-4" class="sub-heading" data-anchors="repaso1-III-1-1-3 repaso1-III-1-1-4 repaso1-III-1-4-4 serie1-III-1-1">
+    5.4 Escalado funcional y jerárquico, cierre y encaje RGPD/ENS
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>En un hospital, cuando un médico de cabecera no puede resolver una patología cardíaca compleja, deriva al paciente al cardiólogo (<strong>escalado funcional</strong>: hace falta otro especialista técnico), y si falta un quirófano o hay una emergencia con impacto en todo el centro, avisa al director médico (<strong>escalado jerárquico</strong>: hacen falta decisiones, recursos o coordinación). Además, no envía al paciente con un papel en blanco: manda la analítica y los síntomas ya comprobados para no repetir pruebas inútiles.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Paquete de escalado reproducible de L1 a L2</p>
+    <p>Una incidencia del servicio de firma electrónica supera el alcance de la base de conocimiento del nivel 1. Antes de escalarla a L2 (Sistemas/Plataforma), el técnico adjunta un bloque estructurado:</p>
+    <pre class="code-block compact">[Ticket #INC-2026-0418 · P2 · Servicio: Firma Electrónica]
+- Entorno y versión: Win 11 24H2 (build 26100), AutoFirma 1.8.2, navegador Edge 131
+- Alcance e inicio: 6 puestos de Oficina Registro Gijón, desde 18/12/2026 09:14 CET
+- Pasos para reproducir: 1) Abrir expediente PDF &gt; 20 MB  2) Pulsar «Firmar»
+- Resultado esperado: firma correcta y descarga de justificante
+- Error observado (literal): «Error SAF_09: tiempo agotado al leer respuesta»
+- Cambios recientes: actualización KB5048xxx aplicada el 17/12/2026 20:00
+- Pruebas ya hechas: probado con usuario ordinario y PDF de 1 MB (OK); sin fallo en red local
+- Workaround activo: registro provisional desde puesto 4 (conector anterior)
+- SLA / próximo aviso: resolución límite 18/12 13:14 · siguiente comunicación 18/12 11:00
+- Privacidad: adjunto log depurado SIN contraseñas ni datos personales de expedientes</pre>
+  </div>
+
+  <figure class="diagram">
+    <svg viewBox="0 0 680 248" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flujo completo de gestión de incidencias con escalado funcional L1-L2-L3-Fabricante y escalado jerárquico">
+      <defs>
+        <marker id="d4-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,1 L7,4 L0,7 z" fill="#0f2942"/>
+        </marker>
+        <marker id="d4-amber" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,1 L7,4 L0,7 z" fill="#92400e"/>
+        </marker>
+        <marker id="d4-teal" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,1 L7,4 L0,7 z" fill="#2c7a7b"/>
+        </marker>
+      </defs>
+
+      <!-- Fila superior: Flujo principal -->
+      <rect x="6" y="18" width="102" height="54" rx="3" fill="#f5f8fc" stroke="#0f2942" stroke-width="1"/>
+      <text x="57" y="36" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" font-weight="700" fill="#0f2942">1. Registro</text>
+      <text x="57" y="48" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.9" fill="#4a5568">Ticket + CI (CMDB)</text>
+      <text x="57" y="59" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.9" fill="#4a5568">hora + error literal</text>
+      <line x1="108" y1="45" x2="122" y2="45" stroke="#0f2942" stroke-width="1" marker-end="url(#d4-arr)"/>
+
+      <rect x="124" y="18" width="104" height="54" rx="3" fill="#f5f8fc" stroke="#0f2942" stroke-width="1"/>
+      <text x="176" y="36" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" font-weight="700" fill="#0f2942">2. Clasificación</text>
+      <text x="176" y="48" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.9" fill="#4a5568">Incidencia vs Petición</text>
+      <text x="176" y="59" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.9" fill="#4a5568">vs Problema / Cambio</text>
+      <line x1="228" y1="45" x2="242" y2="45" stroke="#0f2942" stroke-width="1" marker-end="url(#d4-arr)"/>
+
+      <rect x="244" y="18" width="110" height="54" rx="3" fill="#fdfaf2" stroke="#b7791f" stroke-width="1.1"/>
+      <text x="299" y="36" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" font-weight="700" fill="#8c5a11">3. Priorización</text>
+      <text x="299" y="48" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.9" fill="#4a5568">Impacto × Urgencia</text>
+      <text x="299" y="59" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.9" fill="#8c5a11">→ P1–P4 y reloj SLA</text>
+      <line x1="354" y1="45" x2="368" y2="45" stroke="#0f2942" stroke-width="1" marker-end="url(#d4-arr)"/>
+
+      <rect x="370" y="18" width="104" height="54" rx="3" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1.1"/>
+      <text x="422" y="36" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" font-weight="700" fill="#2c7a7b">4. Diagnóstico L1</text>
+      <text x="422" y="48" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.9" fill="#4a5568">Triaje, KB, remoto</text>
+      <text x="422" y="59" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.9" fill="#4a5568">o presencial básico</text>
+      <line x1="474" y1="45" x2="492" y2="45" stroke="#2c7a7b" stroke-width="1.1" marker-end="url(#d4-teal)"/>
+
+      <!-- Camino resuelto arriba derecha -->
+      <text x="483" y="38" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.6" font-weight="700" fill="#2c7a7b">Sí</text>
+      <rect x="494" y="18" width="178" height="54" rx="3" fill="#0f2942"/>
+      <text x="583" y="35" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.9" font-weight="700" fill="#ffffff">5. Verificación y Cierre</text>
+      <text x="583" y="47" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.9" fill="#e2e8f0">Prueba real + confirmación usuario</text>
+      <text x="583" y="58" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.9" fill="#90cdf4">Actualizar KB / Vincular Problema</text>
+
+      <!-- Bifurcación No → Escalado funcional -->
+      <line x1="422" y1="72" x2="422" y2="108" stroke="#0f2942" stroke-width="1.1" marker-end="url(#d4-arr)"/>
+      <text x="432" y="92" font-family="IBM Plex Sans, sans-serif" font-size="5.8" font-weight="700" fill="#0f2942">No resuelto</text>
+
+      <!-- Banda Escalado funcional -->
+      <rect x="190" y="110" width="482" height="58" rx="4" fill="#fafbfd" stroke="#1e3a5f" stroke-width="1"/>
+      <text x="431" y="123" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" font-weight="700" fill="#1e3a5f">ESCALADO FUNCIONAL (más especialización técnica o permisos · L1 conserva visibilidad del ticket)</text>
+
+      <rect x="206" y="130" width="116" height="30" rx="3" fill="#ffffff" stroke="#1e3a5f" stroke-width="0.9"/>
+      <text x="264" y="143" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.5" font-weight="700" fill="#0f2942">Nivel 2 (L2)</text>
+      <text x="264" y="153" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.6" fill="#4a5568">Soporte técnico / Sistemas</text>
+      <line x1="322" y1="145" x2="352" y2="145" stroke="#0f2942" stroke-width="1" marker-end="url(#d4-arr)"/>
+
+      <rect x="354" y="130" width="128" height="30" rx="3" fill="#ffffff" stroke="#1e3a5f" stroke-width="0.9"/>
+      <text x="418" y="143" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.5" font-weight="700" fill="#0f2942">Nivel 3 (L3)</text>
+      <text x="418" y="153" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.6" fill="#4a5568">Arquitectura / Desarrollo / BD</text>
+      <line x1="482" y1="145" x2="512" y2="145" stroke="#0f2942" stroke-width="1" marker-end="url(#d4-arr)"/>
+
+      <rect x="514" y="130" width="142" height="30" rx="3" fill="#edf2f7" stroke="#1e3a5f" stroke-width="0.9"/>
+      <text x="585" y="143" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.5" font-weight="700" fill="#0f2942">Fabricante / Proveedor</text>
+      <text x="585" y="153" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.6" fill="#4a5568">Contrato UC · parche / RMA</text>
+
+      <!-- Vuelta de resuelto a cierre -->
+      <path d="M585,130 L585,74" fill="none" stroke="#2c7a7b" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#d4-teal)"/>
+      <text x="615" y="96" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.5" font-weight="700" fill="#2c7a7b">Solución /</text>
+      <text x="615" y="103" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.5" font-weight="700" fill="#2c7a7b">Workaround</text>
+
+      <!-- Escalado jerárquico paralelo -->
+      <path d="M299,72 L299,96 L94,96 L94,110" fill="none" stroke="#92400e" stroke-width="1.1" stroke-dasharray="4,2" marker-end="url(#d4-amber)"/>
+      <rect x="8" y="110" width="170" height="58" rx="4" fill="#fdfaf2" stroke="#b7791f" stroke-width="1.1"/>
+      <text x="93" y="125" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" font-weight="700" fill="#8c5a11">ESCALADO JERÁRQUICO</text>
+      <text x="93" y="138" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.8" fill="#4a5568">Riesgo SLA · P1 · bloqueo o</text>
+      <text x="93" y="148" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.8" fill="#4a5568">decisión/recursos directivos</text>
+      <text x="93" y="159" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.6" fill="#92400e">Puede coexistir con el funcional</text>
+
+      <!-- Base: mini-matriz I x U + RGPD/ENS -->
+      <rect x="8" y="182" width="330" height="56" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+      <text x="173" y="195" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.2" font-weight="700" fill="#0f2942">Referencia rápida · Matriz Impacto × Urgencia</text>
+      <text x="173" y="208" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.8" fill="#1a202c">I=Alto  × U=Alta → P1   |   U=Media → P2   |   U=Baja → P3</text>
+      <text x="173" y="219" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.8" fill="#1a202c">I=Medio × U=Alta → P2   |   U=Media → P3   |   U=Baja → P4</text>
+      <text x="173" y="230" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.8" fill="#1a202c">I=Bajo  × U=Alta → P3   |   U=Media → P4   |   U=Baja → P4</text>
+
+      <rect x="348" y="182" width="324" height="56" rx="3" fill="#f4fafa" stroke="#2c7a7b" stroke-width="0.9"/>
+      <text x="510" y="196" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.2" font-weight="700" fill="#2c7a7b">Higiene RGPD / ENS y reapertura</text>
+      <text x="510" y="209" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.8" fill="#1a202c">• Sin contraseñas ni datos personales ajenos en el ticket</text>
+      <text x="510" y="220" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.8" fill="#1a202c">• Si es incidente de ciberseguridad → activar CCN-CERT / ENS [op.exp.7]</text>
+      <text x="510" y="231" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.8" fill="#1a202c">• Cierre solo con confirmación del usuario y evidencia validada</text>
+    </svg>
+    <figcaption>Figura 4 · Ciclo de vida de incidencias: clasificación, priorización, bifurcación entre escalado funcional (L1→L2→L3→fabricante) y jerárquico, y cierre trazable.</figcaption>
+  </figure>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <ul>
+      <li><strong>Escalado funcional frente a escalado jerárquico:</strong>
+        <ul>
+          <li><strong>Escalado funcional (horizontal / por competencia):</strong> derivación del ticket a un nivel con mayor especialización técnica o permisos (<strong>L1</strong> mesa de ayuda → <strong>L2</strong> sistemas/redes/administración avanzada → <strong>L3</strong> ingeniería/arquitectura/desarrollo → <strong>Fabricante</strong> bajo contrato UC).</li>
+          <li><strong>Escalado jerárquico (vertical / por gestión):</strong> elevación a un responsable con capacidad directiva para autorizar recursos extraordinarios, coordinar varias áreas, comunicarse con dirección o intervenir ante un riesgo inminente de incumplimiento de SLA. <strong>Ambos pueden coexistir</strong> sobre el mismo ticket.</li>
+        </ul>
+      </li>
+      <li><strong>Propiedad del seguimiento y contenido del escalado:</strong> aunque L2 o L3 investiguen el fallo, <strong>un responsable visible (normalmente el CAU / Service Desk) conserva el seguimiento frente al usuario</strong>. Para que el especialista reproduzca la avería sin empezar de cero se envían: <em>pasos para reproducir, entorno y versiones exactas, resultado esperado, error literal observado, alcance temporal/usuarios, pruebas ya descartadas, cambios recientes, solución temporal activa y próximo hito de comunicación</em>.</li>
+      <li><strong>Cierre documentado:</strong> antes de cerrar se confirma que la solución está validada (no solo aplicada), se recaba la <strong>aceptación explícita del usuario</strong> (o se espera el plazo pactado de silencio positivo en el catálogo), se registra la causa y categoría de cierre, se actualiza la CMDB si cambió algún CI y, si el origen sigue abierto, el ticket se vincula al registro de Problema.</li>
+      <li><strong>Encaje RGPD y ENS en la gestión de tickets:</strong> nunca se solicitan contraseñas ni se adjuntan volcados o capturas con datos personales innecesarios (minimización, art. 5.1.c RGPD); el acceso a la herramienta de tickets sigue el principio de mínimo privilegio; y cuando una incidencia presenta indicios de <strong>incidente de seguridad</strong> (intrusión, <em>ransomware</em>, fuga de datos), se activa la gestión de incidentes de seguridad del ENS (<code>[op.exp.7]</code> / coordinación con CCN-CERT) y, si afecta a derechos y libertades, el protocolo de notificación de brechas del RGPD (72 h a la AEPD).</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Tres aciertos asegurados en test: (1) <strong>Escalado funcional</strong> = falta de conocimiento o permisos técnicos (especialista L2/L3/fabricante); <strong>escalado jerárquico</strong> = hace falta decisión directiva, recursos o coordinación ante bloqueo/riesgo de SLA. (2) Para que el segundo nivel reproduzca una incidencia, el ticket debe incluir <strong>pasos, entorno, resultado esperado y error observado</strong> (nunca solo el nombre del usuario, la prioridad o el precio del equipo). (3) Un ticket solo se cierra con <strong>cierre documentado</strong>: evidencia de la solución validada y <strong>aceptación del usuario</strong>, sin contraseñas ni datos ajenos en el registro.</p>
+  </div>
+
+  <!-- ==================== BLOQUE 6 · CHULETA FINAL ==================== -->
+  <h2 id="b6" class="section-heading page-break" data-toc="6. Hoja de referencia rápida (chuleta)" data-running="6. Hoja de referencia rápida">
+    <span class="sec-num">06</span>Hoja de referencia rápida (chuleta de examen)
+  </h2>
+
+  <div class="chuleta">
+    <div class="chuleta-box">
+      <h4>1. Tabla de equivalencias operativas GUI ↔ CLI (Linux y Windows)</h4>
+      <table class="wrap-code">
+        <thead>
+          <tr>
+            <th style="width:16%">Área</th>
+            <th style="width:30%">Linux (CLI / systemd)</th>
+            <th style="width:26%">Windows GUI / CMD</th>
+            <th style="width:28%">Windows PowerShell 7</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Servicios</strong></td><td><code>systemctl status/restart/reload &lt;u&gt;</code><br><code>is-active</code> vs <code>is-enabled</code></td><td><code>services.msc</code> · <code>net start</code><br><code>sc query</code></td><td><code>Get-Service |<br>Where-Object Status -eq Running</code></td></tr>
+          <tr><td><strong>Procesos / señales</strong></td><td><code>ps -ef</code> · <code>top</code>/<code>htop</code> · <code>kill</code><br>(<code>SIGTERM</code> 15 vs <code>SIGKILL</code> 9)</td><td>Admin. tareas · <code>tasklist /svc</code><br><code>taskkill /pid</code></td><td><code>Get-Process</code> (<code>ps</code>/<code>gps</code>)<br><code>Stop-Process</code></td></tr>
+          <tr><td><strong>Registros / logs</strong></td><td><code>journalctl -u &lt;u&gt; -b -f</code><br><code>tail -f/-F</code> · <code>dmesg -T</code></td><td><code>eventvwr.msc</code> (Visor de eventos)<br><code>wevtutil</code></td><td><code>Get-WinEvent -LogName System</code></td></tr>
+          <tr><td><strong>Disco / sistema</strong></td><td><code>df -h</code> · <code>df -i</code> · <code>du -sh</code><br><code>lsblk</code> · <code>fsck -y</code> (desmont.)</td><td><code>msinfo32</code> · <code>winver</code><br><code>sfc /scannow</code> · <code>DISM</code></td><td><code>Get-Volume</code><br><code>Get-CimInstance</code></td></tr>
+          <tr><td><strong>Red / puertos</strong></td><td><code>ip a</code> · <code>ip route</code> · <code>ss -tulnp</code></td><td><code>ipconfig</code> · <code>netsh</code><br><code>net use / share / view</code></td><td><code>Test-NetConnection</code><br>(<code>-Port &lt;N&gt;</code>)</td></tr>
+          <tr><td><strong>Paquetes / parches</strong></td><td>APT/<code>dpkg</code> (<code>update/upgrade/</code><br><code>full-upgrade/purge</code>) · DNF/RPM · GPG</td><td><code>winget</code> · MSI/MSIX<br>WSUS (<em>deprec.</em> 2024)</td><td><code>Get-HotFix</code><br><code>Get-AppxPackage -AllUsers</code></td></tr>
+          <tr><td><strong>Usuarios / GPO / web</strong></td><td><code>useradd -m -d -g</code> · <code>usermod -aG</code><br><code>chmod</code> / <code>getfacl</code></td><td><code>gpedit.msc</code> · <code>gpupdate /force</code><br><code>iisreset</code> · <code>appcmd</code></td><td><code>Get-ADUser</code> (<code>.SID</code>)<br><code>Copy-Item -Recurse</code></td></tr>
+          <tr><td><strong>Copia / tareas</strong></td><td><code>tar -czvf/-tzvf/-xzvf</code><br><code>rsync -avh --dry-run</code> · <code>cron</code></td><td><code>taskschd.msc</code> · <code>schtasks</code></td><td><code>New-ScheduledTask</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="chuleta-box">
+      <h4>2. Diagnóstico rápido por síntoma</h4>
+      <table class="wrap-code">
+        <thead>
+          <tr>
+            <th style="width:27%">Síntoma observado</th>
+            <th style="width:39%">Comprobación exacta inmediata</th>
+            <th style="width:34%">Causa típica / trampa a vigilar</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>«No space left on device»</strong></td><td><code>df -h</code> → <code>df -i</code> → <code>du -sh</code> → <code>lsof +L1</code></td><td>Bytes llenos, <strong>inodos agotados</strong> o archivo borrado abierto por un proceso.</td></tr>
+          <tr><td><strong>Servicio cae tras reiniciar el host</strong></td><td><code>systemctl is-enabled &lt;u&gt;</code><br><code>journalctl -u &lt;u&gt; -b</code></td><td>Estaba <code>active</code> manual pero <code>disabled</code> al arranque (o volumen ausente).</td></tr>
+          <tr><td><strong>Partición no monta en Linux</strong></td><td>Desmontar → <strong><code>fsck -y /dev/sda8</code></strong></td><td>Nunca pasar <code>fsck</code> en lectura/escritura montada.</td></tr>
+          <tr><td><strong>Clon Windows desaparece en WSUS/AD</strong></td><td>Revisar SID / <code>SusClientId</code>;<br>recrear desde plantilla con <strong><code>Sysprep</code></strong></td><td>Clonado sin <code>sysprep /generalize /oobe /shutdown</code>.</td></tr>
+          <tr><td><strong>Archivos de sistema Windows corruptos</strong></td><td><code>DISM /Online /Cleanup-Image /RestoreHealth</code><br>→ <code>sfc /scannow</code></td><td><code>sfc</code> no arregla documentos ni arranque (<code>bcdboot</code>).</td></tr>
+          <tr><td><strong>Script/cron no dispara a la hora</strong></td><td><code>crontab -l</code> · zona horaria<br><code>systemctl list-timers</code></td><td><code>0 5 8 11 *</code> = 8 nov 05:00<br><code>30 6 * * *</code> = diario 06:30.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="chuleta-grid">
+      <div class="chuleta-col">
+        <div class="chuleta-box">
+          <h4>3. Matriz Impacto × Urgencia y SLA</h4>
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th class="row-head">I \ U</th>
+                <th>Alta</th>
+                <th>Media</th>
+                <th>Baja</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th class="row-head">Alto</th><td class="p1-cell">P1</td><td class="p2-cell">P2</td><td class="p3-cell">P3</td></tr>
+              <tr><th class="row-head">Medio</th><td class="p2-cell">P2</td><td class="p3-cell">P3</td><td class="p4-cell">P4</td></tr>
+              <tr><th class="row-head">Bajo</th><td class="p3-cell">P3</td><td class="p4-cell">P4</td><td class="p4-cell">P4</td></tr>
+            </tbody>
+          </table>
+          <ul>
+            <li><strong>P1 (24×7):</strong> 1.ª resp. ≤ 15 min · resol. ≤ 2 h (ilustr.).</li>
+            <li><strong>P2 (ext.):</strong> 1.ª resp. ≤ 30 min · resol. ≤ 4 h.</li>
+            <li><strong>P3 (lab.):</strong> 1.ª resp. ≤ 4 h · resol. ≤ 16 h lab.</li>
+            <li><strong>P4 (lab.):</strong> 1.ª resp. ≤ 8 h · resol. ≤ 35 h lab.</li>
+            <li><strong>SLA</strong> (cliente) ≠ <strong>OLA</strong> (interno) ≠ <strong>UC</strong> (proveedor).</li>
+          </ul>
+        </div>
+
+        <div class="chuleta-box">
+          <h4>4. Pasos de ticket y escalado</h4>
+          <ol>
+            <li><strong>Registro:</strong> ticket, CI (CMDB), hora, error literal.</li>
+            <li><strong>Clasificación:</strong> incidencia / petición / problema / cambio.</li>
+            <li><strong>Priorización:</strong> Impacto × Urgencia → P1–P4 + SLA.</li>
+            <li><strong>Diagnóstico:</strong> reproducir → aislar → hipótesis → 1 variable → verificar → registrar.</li>
+            <li><strong>Escalado:</strong> <em>funcional</em> (L1→L2→L3→fabricante) vs <em>jerárquico</em> (gestión/SLA). Sin contraseñas.</li>
+            <li><strong>Cierre:</strong> evidencia validada + aceptación usuario + KB.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="chuleta-col">
+        <div class="chuleta-box">
+          <h4>5. Puertos remotos, despliegue e IaC</h4>
+          <ul>
+            <li><strong>SSH:</strong> TCP <strong>22</strong> (claves <code>ed25519</code>; <code>.ssh</code> <code>700</code>, <code>authorized_keys</code> <code>600</code>; túnel <code>-L</code>/<code>-R</code>/<code>-D</code>).</li>
+            <li><strong>RDP:</strong> TCP/UDP <strong>3389</strong> (+ <strong>NLA</strong>, solo vía VPN/bastión).</li>
+            <li><strong>WinRM:</strong> TCP <strong>5985</strong> (HTTP) / <strong>5986</strong> (HTTPS rec.).</li>
+            <li><strong>VNC:</strong> TCP <strong>5900+N</strong> (sin cifrar → túnel SSH).</li>
+            <li><strong>PXE:</strong> DHCP (UDP <strong>67/68</strong>, opc. 66/67) + TFTP (UDP <strong>69</strong>) + HTTP.</li>
+            <li><strong>NTP:</strong> UDP <strong>123</strong> (<code>chrony</code> / W32Time).</li>
+            <li><strong>Ansible:</strong> <em>agentless</em> (SSH/WinRM), YAML, idempotente.</li>
+            <li><strong>SaltStack:</strong> <code>salt-master</code> TCP <strong>4505</strong> (pub.) y <strong>4506</strong> (ret.).</li>
+            <li><strong>GPO:</strong> orden <strong>LSDOU</strong> (<em>Enforced</em> vence a <em>Block Inheritance</em>).</li>
+          </ul>
+        </div>
+
+        <div class="chuleta-box">
+          <h4>6. Detalles clave Unix / ENS</h4>
+          <ul>
+            <li><strong><code>man</code>:</strong> sec. 1 órdenes · 2 <em>syscalls</em> · 5 formatos (<code>man 5 passwd</code>).</li>
+            <li><strong><code>wc -l</code>:</strong> cuenta <code>\n</code> · <strong><code>grep -c</code>:</strong> cuenta líneas.</li>
+            <li><strong><code>tar</code>:</strong> <code>c</code> crear · <code>t</code> listar · <code>x</code> extraer · <strong><code>dd</code>:</strong> 512×1000 = 500 KiB.</li>
+            <li><strong><code>vi</code>:</strong> <code>u</code> deshacer · <code>i/a/o</code> insertar · <code>:q!</code> salir sin guardar.</li>
+            <li><strong>MDM:</strong> enrolamiento · Jamf Now (Apple) · BYOD/COPE/COBO/CYOD.</li>
+            <li><strong>ENS (RD 311/2022):</strong> <code>op.exp.2</code> (B/M/A) · <code>op.exp.3</code> (+R1 M, +R1-R3 A) · <code>op.exp.4</code> (+R1 M, +R1-R2 A) · <code>op.exp.5</code> (no B, sí M/A) · <code>op.exp.6</code> (EDR en R4 A).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="note-small" style="margin:2pt 0 0 0;"><strong>Nota de contraste y actualización:</strong> los comandos y referencias reflejan la situación vigente a diciembre de 2026 (WSUS declarado en desuso en septiembre de 2024; CentOS 7 en fin de vida desde junio de 2024 con relevo en CentOS Stream / Rocky / AlmaLinux; PowerShell 7 MIT multiplataforma; RD 311/2022 ENS). Los conceptos profundos de redes TCP/IP, almacenamiento SAN/NAS, virtualización y copias de seguridad se amplían en los temas III-2 y III-3, y la seguridad perimetral/criptográfica en III-4.</p>
+  </div>
+
+</body>
+</html>
