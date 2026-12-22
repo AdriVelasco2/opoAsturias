@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>II-4 · POO y entornos Java</title>
+  <link rel="stylesheet" href="../editorial.css">
+</head>
+<body>
+
+  <!-- ==================== PORTADA / CABECERA LIMPIA ==================== -->
+  <header class="cover-header" data-code="II-4" data-block="Bloque II · Desarrollo de sistemas" data-title="II-4 · POO y entornos Java">
+    <p class="eyebrow">OpoAsturias · Cuerpo Técnico de Informática (Grupo B) · Turno libre</p>
+    <div class="title-row">
+      <span class="topic-badge">II-4</span>
+      <h1 class="doc-title" style="white-space:nowrap;">POO y entornos Java</h1>
+    </div>
+    <p class="meta-strip">
+      <span>Bloque II · Desarrollo de sistemas · Tema 4</span>
+      <span>Principado de Asturias · Convocatoria BOPA 11/12/2026 (2026-10112)</span>
+      <span>Referencias vigentes: Java SE 21 LTS · Jakarta EE 11 / Jakarta Persistence 3.2 · UML 2.5.1 · ENS (RD 311/2022)</span>
+    </p>
+  </header>
+
+  <section class="epigrafe-box">
+    <p class="epigrafe-label">Epígrafe oficial (Anexo II · BOPA)</p>
+    <p class="epigrafe-text">Programación orientada a objetos y plataformas de desarrollo. Clases, objetos, atributos y métodos. Encapsulación, herencia, composición y polimorfismo. Interpretación de diagramas básicos de clases. Componentes, persistencia y seguridad en entornos Java</p>
+  </section>
+
+  <!-- Mapa visual del tema -->
+  <section class="topic-map">
+    <p class="topic-map-title">Mapa visual del tema · Del objeto en memoria a la aplicación Java empresarial segura</p>
+    <svg viewBox="0 0 680 132" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa de bloques del tema II-4">
+      <defs>
+        <marker id="map-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,1 L7,4 L0,7 z" fill="#4a5568"/>
+        </marker>
+      </defs>
+      <rect x="4" y="8" width="122" height="78" rx="4" fill="#f5f8fc" stroke="#0f2942" stroke-width="1.2"/>
+      <rect x="4" y="8" width="122" height="20" rx="4" fill="#0f2942"/>
+      <text x="65" y="21" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" font-weight="700" fill="#ffffff">1. Fundamentos POO</text>
+      <text x="65" y="40" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" fill="#1a202c">Clase · Objeto · Identidad</text>
+      <text x="65" y="53" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" fill="#1a202c">Constructores · this / super</text>
+      <text x="65" y="66" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" fill="#1a202c">static · final · hiding</text>
+      <text x="65" y="79" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#4a5568">Abstracta vs Interfaz · Object</text>
+
+      <line x1="126" y1="47" x2="139" y2="47" stroke="#4a5568" stroke-width="1.1" marker-end="url(#map-arr)"/>
+
+      <rect x="141" y="8" width="124" height="78" rx="4" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1.2"/>
+      <rect x="141" y="8" width="124" height="20" rx="4" fill="#2c7a7b"/>
+      <text x="203" y="21" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" font-weight="700" fill="#ffffff">2. Pilares y diseño</text>
+      <text x="203" y="40" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" fill="#1a202c">Encapsulación · Visibilidad</text>
+      <text x="203" y="53" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" fill="#1a202c">Herencia vs Composición</text>
+      <text x="203" y="66" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" fill="#1a202c">Polimorfismo · Despacho</text>
+      <text x="203" y="79" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#4a5568">SOLID · GRASP · GoF · MVC</text>
+
+      <line x1="265" y1="47" x2="278" y2="47" stroke="#4a5568" stroke-width="1.1" marker-end="url(#map-arr)"/>
+
+      <rect x="280" y="8" width="122" height="78" rx="4" fill="#fafbfd" stroke="#1e3a5f" stroke-width="1.2"/>
+      <rect x="280" y="8" width="122" height="20" rx="4" fill="#1e3a5f"/>
+      <text x="341" y="21" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" font-weight="700" fill="#ffffff">3. UML de clases</text>
+      <text x="341" y="40" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" fill="#1a202c">Compartimentos y + − # ~</text>
+      <text x="341" y="53" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" fill="#1a202c">Subrayado / cursiva / /d</text>
+      <text x="341" y="66" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" fill="#1a202c">◇ · ◆ · ▷ · - -▷ · - - &gt;</text>
+      <text x="341" y="79" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#4a5568">Estereotipos y multiplicidad</text>
+
+      <line x1="402" y1="47" x2="415" y2="47" stroke="#4a5568" stroke-width="1.1" marker-end="url(#map-arr)"/>
+
+      <rect x="417" y="8" width="128" height="78" rx="4" fill="#fdfaf2" stroke="#b7791f" stroke-width="1.2"/>
+      <rect x="417" y="8" width="128" height="20" rx="4" fill="#8c5a11"/>
+      <text x="481" y="21" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" font-weight="700" fill="#ffffff">4. Java SE 21 y EE</text>
+      <text x="481" y="40" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" fill="#1a202c">JVM · Stack/Heap/Metaspace</text>
+      <text x="481" y="53" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" fill="#1a202c">Genéricos · equals/hashCode</text>
+      <text x="481" y="66" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" fill="#1a202c">record · sealed · Loom</text>
+      <text x="481" y="79" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#4a5568">JAR/WAR/EAR · CDI · Spring</text>
+
+      <line x1="545" y1="47" x2="558" y2="47" stroke="#4a5568" stroke-width="1.1" marker-end="url(#map-arr)"/>
+
+      <rect x="560" y="8" width="116" height="78" rx="4" fill="#f5f8fc" stroke="#4a5568" stroke-width="1.2"/>
+      <rect x="560" y="8" width="116" height="20" rx="4" fill="#4a5568"/>
+      <text x="618" y="21" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" font-weight="700" fill="#ffffff">5. Datos y seguridad</text>
+      <text x="618" y="40" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" fill="#1a202c">JDBC · PreparedStatement</text>
+      <text x="618" y="53" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" fill="#1a202c">JPA 3.2 · N+1 · @Version</text>
+      <text x="618" y="66" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" fill="#1a202c">JAAS · OAuth2/JWT · JSSE</text>
+      <text x="618" y="79" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#4a5568">CWE-502 · JEP 486 · ENS</text>
+
+      <rect x="4" y="98" width="672" height="26" rx="3" fill="#edf2f7" stroke="#cbd5e1" stroke-width="0.8"/>
+      <text x="340" y="114" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.4" font-weight="600" fill="#0f2942">Hilo conductor: modelar entidades con reglas válidas → desacoplar con SOLID/patrones → dibujar en UML → ejecutar en JVM → persistir y blindar en producción</text>
+    </svg>
+  </section>
+
+  <!-- Índice estructurado (sin ejercicios ni soluciones en el PDF) -->
+  <nav class="toc" aria-label="Índice del tema">
+    <p class="toc-title">Índice estructurado</p>
+    <ul class="toc-list">
+      <li class="toc-main"><a href="#b1">1. Fundamentos de programación orientada a objetos</a></li>
+      <li class="toc-sub"><a href="#b1-1">1.1 Clase, objeto, estado, comportamiento e identidad</a></li>
+      <li class="toc-sub"><a href="#b1-2">1.2 Constructores, this, super, static y final</a></li>
+      <li class="toc-sub"><a href="#b1-3">1.3 Sobrescritura, sobrecarga y ocultamiento (hiding)</a></li>
+      <li class="toc-sub"><a href="#b1-4">1.4 Clases abstractas, interfaces y java.lang.Object</a></li>
+
+      <li class="toc-main"><a href="#b2">2. Los cuatro pilares, relaciones y diseño</a></li>
+      <li class="toc-sub"><a href="#b2-1">2.1 Encapsulación, visibilidad en Java y abstracción</a></li>
+      <li class="toc-sub"><a href="#b2-2">2.2 Herencia, diamante y relaciones has-a</a></li>
+      <li class="toc-sub"><a href="#b2-3">2.3 Polimorfismo, despacho y conversión de tipos</a></li>
+      <li class="toc-sub"><a href="#b2-4">2.4 SOLID, acoplamiento, GRASP y patrones GoF / MVC</a></li>
+
+      <li class="toc-main"><a href="#b3">3. Diagramas UML de clases</a></li>
+      <li class="toc-sub"><a href="#b3-1">3.1 Anatomía, visibilidad, estáticos y estereotipos</a></li>
+      <li class="toc-sub"><a href="#b3-2">3.2 Relaciones, flechas exactas y multiplicidad</a></li>
+
+      <li class="toc-main"><a href="#b4">4. Plataforma Java SE 21 LTS y componentes</a></li>
+      <li class="toc-sub"><a href="#b4-1">4.1 JDK, JVM, bytecode, memoria y recolección de basura</a></li>
+      <li class="toc-sub"><a href="#b4-2">4.2 Genéricos, colecciones, equals/hashCode y API base</a></li>
+      <li class="toc-sub"><a href="#b4-3">4.3 Java moderno: Streams, Optional, record, sealed y Loom</a></li>
+      <li class="toc-sub"><a href="#b4-4">4.4 JPMS, JAR/WAR/EAR, Maven/Gradle, Jakarta EE y Spring</a></li>
+
+      <li class="toc-main"><a href="#b5">5. Persistencia y seguridad en entornos Java</a></li>
+      <li class="toc-sub"><a href="#b5-1">5.1 JDBC: drivers, DataSource, PreparedStatement y SQLi</a></li>
+      <li class="toc-sub"><a href="#b5-2">5.2 ORM y Jakarta Persistence 3.2: N+1 y ciclo de vida</a></li>
+      <li class="toc-sub"><a href="#b5-3">5.3 Seguridad Java, TLS/JSSE, CWE-502, JEP 486 y ENS</a></li>
+
+      <li class="toc-main"><a href="#b6">6. Hoja de referencia rápida (chuleta)</a></li>
+    </ul>
+  </nav>
+
+  <!-- ==================== BLOQUE 1 ==================== -->
+  <h2 id="b1" class="section-heading page-break" data-toc="1. Fundamentos de POO" data-running="1. Fundamentos de POO">
+    <span class="sec-num">01</span>Fundamentos de programación orientada a objetos
+  </h2>
+
+  <p>En la programación procedimental clásica —la que representan lenguajes como C o Pascal estándar— los programas se organizan como una secuencia de subrutinas que manipulan datos almacenados aparte en variables o estructuras abiertas. Cuando una aplicación administrativa crece hasta cientos de trámites, decenas de oficinas y millones de registros, esa separación se vuelve frágil: cualquier función puede modificar el estado de un expediente por error y saltarse una regla legal. La <strong>programación orientada a objetos (POO)</strong> nació para invertir esa organización: en lugar de funciones sueltas que tocan datos indefensos, el sistema se construye con piezas autónomas llamadas <strong>objetos</strong> que reúnen sus propios datos y las operaciones autorizadas para consultarlos o cambiarlos.</p>
+
+  <!-- 1.1 -->
+  <h3 id="b1-1" class="sub-heading" data-anchors="repaso1-II-4-0-0 repaso1-II-4-0-1 repaso1-II-4-0-2 repaso1-II-4-0-3 tai-li-2006-0-70 tai-pi-2025-p1-025 tai-li-2015-p1-b3-032 tai-li-2016-p1-b3-009 tai-li-2015-p1-b3-019 tai-pi-2019-p1-023 tai-pi-2023-p1-023 tai-li-2019-p1-053">
+    1.1 Clase, objeto, estado, comportamiento e identidad
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Piensa en la plantilla oficial de una solicitud de beca del Principado y en las hojas ya rellenas que llegan al registro. La plantilla en blanco describe qué casillas existen (código, solicitante, importe, estado) y qué trámites admite (registrar, subsanar, cerrar): eso es la <strong>clase</strong>, el molde común. Cada solicitud concreta presentada en ventanilla —la de Ana con 1.200 euros y la de Brais con 900— es un <strong>objeto</strong> (o <strong>instancia</strong>). Aunque ambas comparten la misma plantilla y las mismas operaciones, cada una conserva sus propios datos (<strong>estado</strong>), sabe ejecutar las operaciones permitidas (<strong>comportamiento</strong>) y es un ejemplar distinto aunque dos solicitudes tuvieran exactamente los mismos datos escritos (<strong>identidad</strong>).</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Referencias, identidad y aliasing en Java</p>
+    <p>Observa qué ocurre en memoria cuando creamos instancias en Java y comparamos referencias:</p>
+<pre class="code-block">class Solicitud {
+    private String codigo;
+    Solicitud(String codigo) { this.codigo = codigo; }
+    void setCodigo(String codigo) { this.codigo = codigo; }
+    String getCodigo() { return codigo; }
+}
+
+Solicitud a = new Solicitud("S-01"); // Crea objeto #1 en el Heap
+Solicitud b = new Solicitud("S-01"); // Crea objeto #2 distinto en el Heap
+Solicitud c = a;                     // NO crea objeto: copia la referencia a #1
+
+c.setCodigo("S-99");
+System.out.println(a.getCodigo());   // Imprime "S-99" (aliasing sobre el mismo objeto)
+System.out.println(a == c);          // true  (apuntan al mismo objeto #1)
+System.out.println(a == b);          // false (objetos distintos en memoria)</pre>
+    <p>Paso a paso: la variable <code>a</code> no contiene físicamente el objeto dentro de sí, sino una <strong>referencia</strong> (similar a una etiqueta con la dirección del objeto en el <em>Heap</em>, o el valor especial <code>null</code> cuando no apunta a nada). Por eso, al asignar <code>c = a</code> se produce <strong><em>aliasing</em></strong>: dos variables comparten el mismo ejemplar. Modificar el objeto a través de <code>c</code> se refleja inmediatamente al consultarlo mediante <code>a</code>. En cambio, <code>b</code> nació con otro <code>new</code>, de modo que <code>a == b</code> evalúa a <code>false</code> incluso antes de cambiar el código, porque <code>==</code> aplicado a referencias compara <strong>identidad</strong>, no contenido.</p>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>En diseño orientado a objetos conviene precisar cuatro conceptos básicos que aparecen con frecuencia en preguntas de definición:</p>
+    <ul>
+      <li><strong>Clase:</strong> molde o especificación de un tipo que define la estructura (atributos) y el comportamiento (métodos) comunes a todas sus instancias. No ocupa memoria de datos por instancia hasta que se instancia (salvo sus metadatos y miembros <code>static</code>).</li>
+      <li><strong>Objeto (instancia):</strong> ejemplar concreto creado a partir de una clase (en Java mediante <code>new</code>, reflexión, deserialización o factorías). Reúne tres propiedades clásicas: <strong>estado</strong> (valores actuales de sus atributos), <strong>comportamiento</strong> (conjunto de métodos u operaciones invocables que pueden leer o alterar su estado) e <strong>identidad</strong> (singularidad que lo distingue de cualquier otro objeto, incluso con estado idéntico).</li>
+      <li><strong>Atributo (campo):</strong> variable declarada en la clase que almacena parte del estado del objeto (por ejemplo, <code>private double saldo;</code>).</li>
+      <li><strong>Método (operación):</strong> subrutina definida en la clase que implementa una acción o consulta sobre el estado del objeto. A diferencia de una función suelta de la programación estructurada, un método de instancia actúa siempre ligado a un receptor concreto (<code>this</code>).</li>
+    </ul>
+    <p><strong>Contexto histórico y clasificación de lenguajes:</strong> el paradigma arrancó con <strong>Simula</strong> (años sesenta), que introdujo clases y objetos para simulación discreta. En los años setenta, Alan Kay y su equipo crearon <strong>Smalltalk</strong> en Xerox PARC, considerado el arquetipo de <em>lenguaje orientado a objetos puro</em>: absolutamente todo es un objeto (incluidos números enteros y las propias clases) y la comunicación ocurre mediante envío de mensajes. Smalltalk influyó decisivamente en Objective-C, Ruby y Java. Otros lenguajes que soportan POO son C++, C#, Eiffel, Ada 95, Python y Vala, mientras que Oz (sistema Mozart) es multiparadigma (funcional, lógico, concurrente y OO). Por el contrario, <strong>C</strong>, <strong>Pascal estándar</strong> (ISO 7185; la orientación a objetos llegó después con Object Pascal y Delphi), <strong>GW-BASIC</strong> y <strong>PL/SQL</strong> son procedimentales/imperativos (y Visual Basic 6 admitía clases e interfaces, pero carecía de herencia de implementación clásica). En cuanto a la teoría de Grady Booch, los <em>elementos mayores</em> del modelo de objetos son <strong>abstracción, encapsulamiento, modularidad y jerarquía (herencia)</strong>, complementados por los <em>menores</em> (<strong>tipificación, concurrencia y persistencia</strong>); numerosos manuales añaden el <strong>polimorfismo</strong> como pilar fundamental y destacan la <strong>reutilización</strong> como ventaja central.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas clásicas</p>
+    <ul>
+      <li><strong>Durabilidad ≠ POO:</strong> si te preguntan qué característica <em>no</em> pertenece al modelo orientado a objetos y aparece <strong>durabilidad</strong>, esa es la trampa: la durabilidad es la «D» de las propiedades <strong>ACID</strong> de las transacciones en bases de datos.</li>
+      <li><strong><code>==</code> frente a <code>equals()</code> con cadenas:</strong> <code>new String("Asturias") == "Asturias"</code> devuelve <code>false</code> porque son dos objetos distintos aunque su texto coincida. Para comparar contenido lógico se utiliza siempre <code>equals()</code> (controlando antes posibles <code>null</code> o usando <code>Objects.equals(s1, s2)</code>).</li>
+    </ul>
+  </div>
+
+  <!-- 1.2 -->
+  <h3 id="b1-2" class="sub-heading" data-anchors="repaso1-II-4-0-4 repaso1-II-4-2-2 repaso1-II-4-2-3 tai-li-2015-p2-s1-034 tai-li-2006-0-63 tai-li-2008-1-29 tai-pi-2010-test-1-31">
+    1.2 Constructores, <code>this</code>, <code>super</code>, miembros <code>static</code> y modificador <code>final</code>
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Si al abrir una carpeta de expediente olvidaras anotar su código identificador o la dejaras directamente en estado «Cerrado» sin haber pasado por «Registrado», todo el archivo se corrompería desde el primer minuto. El <strong>constructor</strong> actúa como el trámite obligatorio de alta: garantiza que ningún objeto nazca a medias ni en un estado inválido. A su vez, existen datos propios de cada carpeta (su número, su estado) y datos comunes a toda la oficina (el contador global de expedientes creados en el año): en Java esa diferencia se marca con <code>static</code>. Por último, <code>final</code> funciona como un precinto: impide reasignar una variable, sobrescribir una regla crítica o crear variantes de una clase cerrada.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · <code>Expediente</code> válido desde su construcción (verificado en Java 21)</p>
+    <p>En este ejemplo comprobado con <code>javac</code>/<code>java</code>, el expediente solo puede avanzar por transiciones legales (<code>BORRADOR → REGISTRADO → CERRADO</code>) y protege su historial interno:</p>
+<pre class="code-block">import java.util.*;
+
+enum Estado { BORRADOR, REGISTRADO, CERRADO }
+
+class Expediente {
+    private static int totalCreados = 0;            // Único para toda la clase
+    private final String codigo;                    // Referencia no reasignable
+    private Estado estado = Estado.BORRADOR;        // Estado inicial válido
+    private final List&lt;String&gt; actuaciones = new ArrayList&lt;&gt;();
+
+    Expediente(String codigo) {                     // Constructor: sin tipo de retorno
+        this.codigo = Objects.requireNonNull(codigo, "codigo obligatorio");
+        totalCreados++;
+    }
+    void registrar() {
+        if (estado != Estado.BORRADOR) {
+            throw new IllegalStateException("Transicion invalida desde " + estado);
+        }
+        estado = Estado.REGISTRADO;
+        actuaciones.add("REGISTRADO");
+    }
+    void cerrar() {
+        if (estado != Estado.REGISTRADO) {
+            throw new IllegalStateException("Solo se cierra un expediente REGISTRADO");
+        }
+        estado = Estado.CERRADO;
+        actuaciones.add("CERRADO");
+    }
+    List&lt;String&gt; getActuaciones() { return List.copyOf(actuaciones); } // Copia inmutable
+    static int getTotalCreados() { return totalCreados; }
+}</pre>
+    <p>Al ejecutar <code>Expediente e = new Expediente("EXP-2026-001"); e.registrar(); e.cerrar();</code>, la salida verificada muestra estado <code>CERRADO</code>, <code>total=1</code> y <code>acts=[REGISTRADO, CERRADO]</code>. Si un código externo intenta ejecutar <code>e.getActuaciones().add("TRAMPA")</code>, <code>List.copyOf(...)</code> lanza <code>UnsupportedOperationException</code>, impidiendo burlar las reglas de negocio. Además, aunque <code>actuaciones</code> está declarada <code>final</code>, <em>sí</em> pudimos hacer <code>actuaciones.add(...)</code> dentro de la propia clase: <code>final</code> bloquea la referencia, no la mutación del objeto al que apunta.</p>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>Constructores, <code>this</code> y <code>super</code>:</strong> un constructor en Java lleva <strong>exactamente el mismo nombre que la clase</strong> y <strong>carece de tipo de retorno</strong> (ni siquiera <code>void</code>; si escribes <code>void Expediente()</code> creas un método ordinario, no un constructor). Si no declaras ningún constructor, el compilador añade un constructor por defecto sin argumentos; en cuanto declaras <em>cualquier</em> constructor explícito, el implícito desaparece. Dentro de un constructor:</p>
+    <ul>
+      <li><code>this</code> referencia a la instancia actual (útil para desambiguar <code>this.codigo = codigo</code>); <code>this(...)</code> invoca a otro constructor de la misma clase.</li>
+      <li><code>super</code> accede a miembros heredados de la superclase; <code>super(...)</code> llama al constructor de la superclase para inicializar la parte heredada (incluido cuando la superclase es <code>abstract</code>). Si no se escribe explícitamente, Java inserta <code>super()</code> como primera instrucción. Por tanto, en toda instanciación se ejecuta primero el constructor de la clase padre y después el de la hija (en una cadena <code>Padre → Hijo</code>, la traza imprime primero <code>P</code> y luego <code>H</code>).</li>
+    </ul>
+    <p><strong>Miembros <code>static</code> y modificador <code>final</code>:</strong></p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%">Modificador</th>
+          <th style="width:27%">Aplicado a variable / campo</th>
+          <th style="width:27%">Aplicado a método</th>
+          <th style="width:28%">Aplicado a clase</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong><code>static</code></strong></td>
+          <td>Pertenece a la clase: existe <strong>una única copia compartida</strong> por todas las instancias (<code>Clase.campo</code>). En rigor, es un modificador de <em>ámbito/almacenamiento</em>, no de visibilidad (igual que ocurre en C#).</td>
+          <td>Se invoca sobre la clase (<code>Expediente.getTotalCreados()</code>) sin instancia. No tiene referencia <code>this</code> ni puede acceder directamente a miembros de instancia.</td>
+          <td>Solo válido en <strong>clases anidadas</strong> (<code>static class Builder</code>): no mantiene referencia oculta a la instancia externa.</td>
+        </tr>
+        <tr>
+          <td><strong><code>final</code></strong></td>
+          <td><strong>No puede reasignarse</strong> tras inicializarse (en tipos primitivos fija el valor; en referencias fija la dirección, pero <em>no</em> hace inmutable al objeto apuntado).</td>
+          <td><strong>Impide la sobrescritura</strong> en subclases. La clase que lo declara todavía puede heredarse con normalidad.</td>
+          <td><strong>Impide la herencia</strong> (ninguna subclase puede hacer <code>extends</code>), como ocurre con <code>String</code> o <code>Integer</code> en la biblioteca estándar.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p><strong>Riesgo de concurrencia:</strong> un campo <code>static</code> mutable utilizado en un servidor web para guardar datos de la petición (por ejemplo, la oficina o identidad del usuario conectado) se comparte entre <em>todos</em> los hilos concurrentes, mezclando sesiones y provocando brechas graves de confidencialidad.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas clásicas</p>
+    <ul>
+      <li><strong><code>final List&lt;String&gt; lista = new ArrayList&lt;&gt;();</code>:</strong> ¿compila <code>lista.add("uno")</code>? <strong>Sí</strong>, porque no reasignas la variable <code>lista</code>; solo modificas el objeto interno. Lo que no compilaría es <code>lista = new ArrayList&lt;&gt;()</code>.</li>
+      <li><strong><code>static</code> no es visibilidad:</strong> los cuatro niveles de acceso de Java son <code>public</code>, <code>protected</code>, visibilidad de paquete (sin modificador) y <code>private</code>; <code>static</code> pertenece a la categoría de ámbito/almacenamiento de clase, no a la de visibilidad.</li>
+      <li><strong>Método <code>final</code> ≠ clase <code>final</code>:</strong> un método <code>final</code> bloquea su redefinición en hijas, pero no prohíbe heredar de la clase.</li>
+    </ul>
+  </div>
+
+  <!-- 1.3 -->
+  <h3 id="b1-3" class="sub-heading" data-anchors="tai25-46 tai-li-2025-p1-046 tai-li-2018-p1-051 tai-li-2015-p1-b3-029 tai-li-2007-0-66 tai-pi-2019-p2-s1-009 tai-pi-2021-p2-s1-005">
+    1.3 Sobrescritura (<code>@Override</code>), sobrecarga y ocultamiento (<code>hiding</code>)
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>En la vida cotidiana usamos el mismo verbo para acciones parecidas. «Archivar» un documento en papel y «archivar» un expediente en sede electrónica son versiones especializadas de la misma acción según el objeto concreto: eso es <strong>sobrescritura</strong>. Por otro lado, «buscar» por DNI, «buscar» por nombre y apellidos o «buscar» por número de matrícula son variantes con distintos datos de entrada dentro del mismo servicio: eso es <strong>sobrecarga</strong>. Y existe un tercer caso sutil en Java: cuando una subclase declara un método <code>static</code> o un campo con el mismo nombre que el padre, no lo reemplaza dinámicamente, sino que simplemente lo «tapa» según la etiqueta con la que mires el objeto: eso es <strong>ocultamiento</strong>.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Los tres mecanismos frente a frente (verificado en Java 21)</p>
+<pre class="code-block">class Aviso {
+    String tipo(Object o) { return "Aviso.tipo(Object)"; }   // Sobrecarga 1
+    String tipo(String s) { return "Aviso.tipo(String)"; }   // Sobrecarga 2
+    String emitir() { return "Aviso.emitir()"; }             // Instancia sobrescribible
+    static String canal() { return "Aviso.canal()"; }        // Estático (ocultable)
+}
+class AvisoUrgente extends Aviso {
+    @Override String emitir() { return "AvisoUrgente.emitir()"; } // Sobrescritura
+    static String canal() { return "AvisoUrgente.canal()"; }      // Ocultamiento (hiding)
+}
+
+Aviso ref = new AvisoUrgente(); // Tipo estático: Aviso · Tipo real: AvisoUrgente
+Object dato = "urgente";        // Tipo estático: Object · Tipo real: String
+
+System.out.println(ref.tipo(dato));         // Aviso.tipo(Object)
+System.out.println(ref.tipo("urgente"));    // Aviso.tipo(String)
+System.out.println(ref.emitir());           // AvisoUrgente.emitir()
+System.out.println(ref.canal());            // Aviso.canal()
+System.out.println(AvisoUrgente.canal());   // AvisoUrgente.canal()</pre>
+    <p>Fíjate en por qué salen esos cinco resultados: primero, en <code>ref.tipo(dato)</code>, el compilador <em>solo conoce</em> el tipo estático de la variable <code>dato</code> (<code>Object</code>), así que fija la firma <code>tipo(Object)</code> al compilar. En cambio, en <code>ref.tipo("urgente")</code>, el literal tiene tipo estático <code>String</code> y elige <code>tipo(String)</code>. Segundo, en <code>ref.emitir()</code>, al ser un método de instancia sobrescrito, entra en juego el <strong>despacho dinámico</strong> en ejecución: la JVM mira la clase real del objeto (<code>AvisoUrgente</code>) y ejecuta su versión. Tercero, en <code>ref.canal()</code>, como <code>canal()</code> es <code>static</code>, <em>no existe</em> despacho dinámico: la llamada queda atada en compilación al tipo declarado de <code>ref</code> (<code>Aviso</code>).</p>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%">Mecanismo</th>
+          <th style="width:24%">Firma y ubicación</th>
+          <th style="width:22%">Momento de resolución</th>
+          <th style="width:36%">Reglas clave en Java</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Sobrecarga</strong><br>(<em>overloading</em>)</td>
+          <td>Mismo nombre y <strong>distinta lista de parámetros</strong> (número, tipo u orden); misma clase o subclase.</td>
+          <td><strong>Compilación</strong> (enlazado estático / polimorfismo <em>ad hoc</em>).</td>
+          <td>Cambiar <em>solo</em> el tipo de retorno <strong>no</strong> es sobrecarga válida (error de compilación). Puede variar visibilidad y excepciones.</td>
+        </tr>
+        <tr>
+          <td><strong>Sobrescritura</strong><br>(<em>overriding</em>)</td>
+          <td><strong>Misma firma</strong> (nombre y parámetros) en subclase para método de <strong>instancia</strong> no <code>final</code>, no <code>private</code>, no <code>static</code>.</td>
+          <td><strong>Ejecución</strong> (enlazado / despacho dinámico / polimorfismo de subtipos).</td>
+          <td>Retorno igual o <strong>subtipo covariante</strong>; visibilidad igual o <em>más abierta</em>; no puede declarar excepciones comprobadas nuevas o más amplias. Usa siempre <code>@Override</code> para detectar erratas en compilación.</td>
+        </tr>
+        <tr>
+          <td><strong>Ocultamiento</strong><br>(<em>hiding</em>)</td>
+          <td>Misma firma en método <code>static</code>, o mismo nombre en un campo (atributo) de la subclase.</td>
+          <td><strong>Compilación</strong> (según tipo de referencia declarado).</td>
+          <td>Un método <code>static</code> no puede sobrescribir un método de instancia ni viceversa. Los campos <strong>nunca</strong> se sobrescriben: se ocultan.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Un caso sutil muy habitual en examen: si la subclase sobrescribe <code>tipo(String)</code> y llamamos <code>ref.tipo("urgente")</code> sobre una referencia de tipo base <code>Aviso</code>, Java aplica <strong>dos fases sucesivas</strong>: en compilación selecciona la firma <code>tipo(String)</code> según los tipos estáticos; en ejecución aplica despacho dinámico sobre esa firma y ejecuta la versión de <code>AvisoUrgente</code>.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas clásicas</p>
+    <ul>
+      <li><strong>Cambiar únicamente el retorno:</strong> definir <code>int calcular()</code> y <code>double calcular()</code> en la misma clase <em>no</em> compila; no constituye sobrecarga porque la firma la forman el nombre y los parámetros.</li>
+      <li><strong>Sobrecarga como «polimorfismo»:</strong> la sobrecarga constituye la variante de <strong>polimorfismo estático (<em>ad hoc</em>)</strong>, resuelta al compilar; conviene tenerlo presente cuando un enunciado clasifica la multiplicidad de firmas bajo el término general de polimorfismo.</li>
+      <li><strong>Anotación <code>@Override</code> en métodos <code>static</code>:</strong> poner <code>@Override</code> sobre un método <code>static</code> provoca error de compilación porque no hay sobrescritura sino ocultamiento.</li>
+    </ul>
+  </div>
+
+  <!-- 1.4 -->
+  <h3 id="b1-4" class="sub-heading" data-anchors="repaso1-II-4-2-0 repaso1-II-4-2-1 tai-pi-2008-1-14 tai-pi-2016-test-1-44 tai-li-2021-p1-040 tai-li-2021-p1-041 tai-li-2019-p2-s1-r1 tai-li-2007-0-67">
+    1.4 Clases abstractas, interfaces (Java 8+) y raíz <code>java.lang.Object</code>
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>A veces necesitas definir una base común incompleta —un «Documento oficial» con fecha de registro y firma, pero sin saber aún cómo se calcula su tasa porque depende de si es una licencia o un certificado—: para eso sirve una <strong>clase abstracta</strong>, que nadie puede instanciar directamente. Otras veces no te importa qué «es» la clase en su genealogía, sino qué «sabe hacer» (por ejemplo, ser <code>Firmable</code>, <code>Archivable</code> o <code>Comparable</code>): para esos contratos transversales existen las <strong>interfaces</strong>, que una clase puede acumular sin límite.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · <code>extends</code>, <code>implements</code> y métodos de interfaz en Java 8+/9+</p>
+<pre class="code-block">interface Firmable {
+    String ALGORITMO = "SHA-256";                      // Implícitamente public static final
+    String firmar();                                   // Implícitamente public abstract
+    default String resumen() { return normalizar(firmar()); } // Java 8+
+    static String algoritmo() { return ALGORITMO; }    // Java 8+
+    private String normalizar(String s) { return s.trim(); }  // Java 9+
+}
+
+abstract class DocumentoBase {
+    private final String id;
+    protected DocumentoBase(String id) { this.id = id; }
+    public String getId() { return id; }
+    public abstract String cuerpo();
+}
+
+class Resolucion extends DocumentoBase implements Firmable, Comparable&lt;Resolucion&gt; {
+    Resolucion(String id) { super(id); }
+    @Override public String cuerpo() { return "Texto oficial " + getId(); }
+    @Override public String firmar() { return "  FIRMADO:" + getId() + "  "; }
+    @Override public int compareTo(Resolucion otra) { return getId().compareTo(otra.getId()); }
+}</pre>
+    <p>Observa el orden obligatorio en la cabecera: <strong>primero <code>extends</code></strong> (una única superclase), <strong>después <code>implements</code></strong> (una o varias interfaces separadas por comas). Además, una interfaz puede heredar de <em>múltiples</em> interfaces usando <code>extends</code> (por ejemplo, <code>interface Tramitable extends Firmable, Serializable</code>). En tiempo de ejecución, <code>Resolucion</code> hereda la lógica común y el constructor de <code>DocumentoBase</code>, implementa el contrato de <code>Firmable</code> y hereda automáticamente su método <code>default resumen()</code>, que delega en el auxiliar <code>private normalizar(...)</code>.</p>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:22%">Característica</th>
+          <th style="width:39%">Clase abstracta (<code>abstract class</code>)</th>
+          <th style="width:39%">Interfaz (<code>interface</code>, Java 8–21)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Instanciación</strong></td>
+          <td>No puede instanciarse con <code>new</code> (sirve de base para subclases).</td>
+          <td>No puede instanciarse directamente (salvo clases anónimas/lambdas si es funcional).</td>
+        </tr>
+        <tr>
+          <td><strong>Herencia en Java</strong></td>
+          <td><strong>Simple:</strong> una clase solo extiende <em>una</em> superclase (<code>extends</code>).</td>
+          <td><strong>Múltiple de tipo:</strong> una clase realiza <em>varias</em> (<code>implements A, B</code>); una interfaz extiende <em>varias</em> (<code>extends X, Y</code>).</td>
+        </tr>
+        <tr>
+          <td><strong>Estado y constructores</strong></td>
+          <td>Puede tener campos de instancia (mutables o no) y <strong>constructores</strong>.</td>
+          <td>No tiene constructores ni estado de instancia; todo campo es implícitamente <code>public static final</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Métodos permitidos</strong></td>
+          <td>Abstractos y concretos con cualquier visibilidad (<code>public</code>, <code>protected</code>, paquete, <code>private</code>).</td>
+          <td>Abstractos (<code>public abstract</code> por defecto), <code>default</code> (Java 8+), <code>static</code> (Java 8+) y <code>private</code> / <code>private static</code> (Java 9+).</td>
+        </tr>
+        <tr>
+          <td><strong>Cuándo elegirla</strong></td>
+          <td>Compartir identidad, estado y código común en una jerarquía «es un».</td>
+          <td>Definir capacidades/contratos transversales desacoplados («puede hacer») y favorecer la inyección de dependencias.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p><strong>La raíz universal <code>java.lang.Object</code>:</strong> toda clase Java que no declare explícitamente <code>extends</code> hereda de forma implícita de <code>java.lang.Object</code>, y los propios <em>arrays</em> heredan de ella. Gracias a esto, todo objeto dispone de los métodos fundamentales <code>equals(Object)</code>, <code>hashCode()</code>, <code>toString()</code>, <code>getClass()</code>, <code>clone()</code> (protegido) y las primitivas de coordinación de monitores <code>wait()</code>, <code>notify()</code> y <code>notifyAll()</code>. En otros ecosistemas existe un paralelismo directo: en <strong>.NET / C#</strong> la raíz equivalente es <code>System.Object</code>, y la herencia de clase o interfaz se expresa con dos puntos (<code>class Gestor : Usuario</code>) en lugar de <code>extends</code>/<code>implements</code>.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas clásicas</p>
+    <ul>
+      <li><strong><code>implements</code> entre interfaces:</strong> error sintáctico. Una interfaz <em>extiende</em> a otras interfaces con <code>extends</code>; nunca usa <code>implements</code>.</li>
+      <li><strong>Orden invertido:</strong> escribir <code>class A implements I extends B</code> no compila. Siempre va <code>extends</code> antes de <code>implements</code>.</li>
+      <li><strong>¿Las clases abstractas tienen constructor?</strong> Sí. Aunque no puedas hacer <code>new DocumentoBase()</code>, su constructor sí existe y se ejecuta al instanciar cualquier subclase concreta mediante <code>super(...)</code>.</li>
+      <li><strong>Interfaces y constantes:</strong> un campo declarado <code>int MAX = 5;</code> dentro de una interfaz es automáticamente <code>public static final</code> aunque omitas los modificadores.</li>
+    </ul>
+  </div>
+
+  <!-- ==================== BLOQUE 2 ==================== -->
+  <h2 id="b2" class="section-heading page-break" data-toc="2. Pilares, relaciones y diseño" data-running="2. Pilares, relaciones y diseño">
+    <span class="sec-num">02</span>Los cuatro pilares, relaciones y principios de diseño
+  </h2>
+
+  <p>Una vez que sabes crear clases y objetos aislados, llega la pregunta clave de la ingeniería del software: cómo conectar decenas de clases entre sí sin que el programa se convierta en una maraña donde tocar un archivo rompe otros veinte. Los cuatro pilares de la POO —<strong>encapsulación, abstracción, herencia y polimorfismo</strong>—, junto con la elección consciente entre herencia y composición, los principios SOLID y los patrones de diseño clásicos, constituyen la caja de herramientas para mantener un código comprensible, seguro y fácil de evolucionar.</p>
+
+  <!-- 2.1 -->
+  <h3 id="b2-1" class="sub-heading" data-anchors="repaso1-II-4-1-2 repaso1-II-4-1-4 repaso1-II-4-2-4 serie1-II-4-1 tai-li-2023-p2-s1-002 tai-li-2019-p1-057 tai-li-2008-1-27">
+    2.1 Encapsulación, visibilidad en Java y abstracción
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Cuando conduces un coche solo ves el volante, los pedales y el cuadro de mandos: eso es la <strong>abstracción</strong>, quedarte con lo esencial del problema y prescindir de la electrónica de inyección. Al mismo tiempo, no puedes meter la mano en el motor en marcha para mover una válvula directamente: la carcasa protege el funcionamiento interno y solo permite interactuar por los mandos validados. Eso es la <strong>encapsulación</strong>: ocultar la representación interna y proteger las reglas de coherencia (<em>invariantes</em>) mediante controles de acceso.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Romper y blindar la encapsulación y la regla <code>protected</code></p>
+    <p>Observa un error frecuente en colecciones internas y cómo se corrige:</p>
+<pre class="code-block">class Cartera {
+    private final List&lt;String&gt; permisos = new ArrayList&lt;&gt;();
+    // MAL: devuelve la lista interna mutable; el llamador hace getPermisos().clear()
+    // List&lt;String&gt; getPermisos() { return permisos; }
+
+    // BIEN: expone una copia inmutable o vista no modificable
+    public List&lt;String&gt; getPermisos() { return List.copyOf(permisos); }
+    public void conceder(String rol) {
+        if (rol == null || rol.isBlank()) throw new IllegalArgumentException("Rol vacío");
+        permisos.add(rol);
+    }
+}</pre>
+    <p>Con campos <code>private</code> y validación en <code>conceder(...)</code>, nadie puede colar un rol vacío ni vaciar la lista desde fuera. Además, si una clase está en el paquete <code>paqA</code> con un campo <code>protected int nivel;</code> y una subclase <code>Hija</code> vive en <code>paqB</code>, dentro de <code>Hija</code> sí se puede leer <code>this.nivel</code> o <code>otraHija.nivel</code>, pero <strong>no</strong> <code>new Padre().nivel</code>: fuera del paquete, el acceso <code>protected</code> solo vale sobre referencias del tipo de la subclase (o subtipos suyos).</p>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>Abstracción vs encapsulación:</strong> la <em>abstracción</em> selecciona los rasgos esenciales del dominio omitiendo detalles irrelevantes (decidir que de un ciudadano solo necesitamos NIF y domicilio, no su color de ojos). La <em>encapsulación</em> agrupa estado y comportamiento y oculta la representación interna tras una interfaz pública controlada para proteger invariantes.</p>
+    <p><strong>Los cuatro niveles de visibilidad en Java (de más restringido a más abierto):</strong></p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:24%">Modificador</th>
+          <th style="width:14%">Propia clase</th>
+          <th style="width:16%">Mismo paquete</th>
+          <th style="width:24%">Subclase otro paquete</th>
+          <th style="width:22%">Resto de clases</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong><code>private</code></strong></td>
+          <td>Sí (y anidadas)</td>
+          <td>No</td>
+          <td>No</td>
+          <td>No</td>
+        </tr>
+        <tr>
+          <td><strong>Sin modificador</strong> (<em>package-private</em>)</td>
+          <td>Sí</td>
+          <td>Sí</td>
+          <td>No</td>
+          <td>No</td>
+        </tr>
+        <tr>
+          <td><strong><code>protected</code></strong></td>
+          <td>Sí</td>
+          <td>Sí</td>
+          <td>Sí (regla del receptor*)</td>
+          <td>No</td>
+        </tr>
+        <tr>
+          <td><strong><code>public</code></strong></td>
+          <td>Sí</td>
+          <td>Sí</td>
+          <td>Sí (si la clase es accesible)</td>
+          <td>Sí (si la clase es accesible)</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="note-small">*En Java, desde Java 11 (<em>nestmates</em>), una clase interna anidada accede a miembros <code>private</code> de su clase envolvente (y viceversa) sin generar métodos puente sintéticos. Fuera del paquete, <code>protected</code> exige acceder mediante el miembro heredado o una referencia de la propia subclase, no de cualquier instancia ajena de la superclase.</p>
+    <p><strong>Nota comparativa con C++:</strong> en C++, una declaración <strong><code>friend</code></strong> permite a una función o clase externa designada acceder a miembros privados y protegidos sin convertirse en método de la clase. Java no posee <code>friend</code>: su alternativa más cercana es la visibilidad de paquete o las relaciones de módulo JPMS.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas clásicas</p>
+    <ul>
+      <li><strong><code>protected</code> es más amplio que el acceso de paquete en Java:</strong> muchos candidatos procedentes de C++ creen que <code>protected</code> impide el acceso a otras clases del mismo paquete. En Java, <strong>sí</strong> concede acceso a todo el mismo paquete <em>más</em> las subclases de otros paquetes.</li>
+      <li><strong>Getters/setters mecánicos ≠ encapsulación:</strong> exponer un <code>setSaldo(double)</code> público sin reglas ni validaciones rompe los invariantes igual que dejar el campo público. Y devolver directamente un <code>List</code> o <code>Date</code> mutable permite modificar el interior del objeto desde fuera.</li>
+    </ul>
+  </div>
+
+  <!-- 2.2 -->
+  <h3 id="b2-2" class="sub-heading" data-anchors="II-4-1 repaso1-II-4-1-0 repaso1-II-4-1-1 tai-li-2008-1-22 tai-li-2018-p1-050 tai-pi-2018-p2-s1-012 tai-li-2016-p1-b3-022 tai-li-2015-p1-b3-028 tai-li-2021-p2-s1-012">
+    2.2 Herencia, problema del diamante y relaciones <em>has-a</em> (asociación, agregación, composición y dependencia)
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>No todas las conexiones entre dos clases significan lo mismo. Un <code>Gestor</code> <em>es un</em> <code>Usuario</code> con permisos ampliados: ahí hay una relación de familia (<strong>herencia</strong>). En cambio, un <code>Informe</code> <em>tiene una</em> <code>Firma</code>: convertirlo en subclase de <code>Firma</code> sería absurdo porque un informe no es una firma, solo la contiene y delega en ella (<strong>composición</strong>). Y un <code>Tecnico</code> <em>usa temporalmente</em> un <code>ValidadorPDF</code> durante un método: ni lo posee ni es parte de su identidad (<strong>dependencia</strong>). Elegir la relación adecuada evita jerarquías rígidas que se rompen ante el menor cambio.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Problema del diamante con interfaces <code>default</code> en Java</p>
+    <p>Java prohíbe heredar de dos clases a la vez (<code>class C extends A, B</code>) para esquivar la ambigüedad de estado del <strong>problema del diamante</strong> (que sí existe en C++, Python o Eiffel). Sin embargo, desde Java 8 dos interfaces pueden aportar métodos <code>default</code> homónimos. Observa cómo obliga Java a resolverlo explícitamente:</p>
+<pre class="code-block">interface Auditable {
+    default String firma() { return "Auditable"; }
+}
+interface Notificable {
+    default String firma() { return "Notificable"; }
+}
+class Resolucion implements Auditable, Notificable {
+    @Override
+    public String firma() {
+        // Sin este @Override el compilador rechaza la clase por ambigüedad
+        return Auditable.super.firma() + "+" + Notificable.super.firma();
+    }
+}</pre>
+    <p>Al ejecutar <code>new Resolucion().firma()</code>, la salida verificada es <code>Auditable+Notificable</code>. Fíjate en la sintaxis <code>NombreInterfaz.super.metodo()</code>. Y para entender por qué conviene preferir composición: un servicio de tramitación (<code>AltaExpediente</code>) que recibe un <code>Repositorio</code> o <code>Avisos</code> en el constructor y delega en él aplica <strong>composición de objetos</strong> e inyección de dependencias; si mañana cambias el almacenamiento relacional por un repositorio en memoria para pruebas, no tocas la jerarquía de herencia.</p>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>Herencia (generalización / especialización, relación <em>is-a</em>):</strong> una subclase (clase derivada o hija) hereda atributos y métodos no privados de su superclase (clase base o padre), puede añadir otros nuevos y sobrescribir comportamiento. La superclase no necesita conocer a sus subclases. Java y C# admiten <strong>herencia simple de clases</strong> y <strong>herencia múltiple de tipo mediante interfaces</strong>. Para restringir la herencia existen dos mecanismos: <code>final class</code> (prohíbe cualquier subclase) y, desde Java 17, <code>sealed class ... permits ...</code> (permite únicamente la lista cerrada de subclases autorizada, que se detalla en el apartado 4.3).</p>
+    <p><strong>Comparativa de relaciones entre clases (de menor a mayor acoplamiento de ciclo de vida):</strong></p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%">Relación</th>
+          <th style="width:18%">Pregunta mental</th>
+          <th style="width:32%">Ciclo de vida y propiedad</th>
+          <th style="width:32%">Ejemplo típico en Administración</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Dependencia</strong></td>
+          <td><em>usa un</em> (puntual)</td>
+          <td>Sin atributo persistente: aparece como parámetro, retorno o variable local.</td>
+          <td><code>Expediente</code> usa <code>ValidadorFirma</code> al ejecutar <code>firmar()</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Asociación</strong></td>
+          <td><em>conoce a</em></td>
+          <td>Enlace estructural (campo) entre objetos independientes; sin relación todo-parte.</td>
+          <td>Un <code>Tecnico</code> tramita <code>0..*</code> <code>Expediente</code>s y sobrevive a su archivo.</td>
+        </tr>
+        <tr>
+          <td><strong>Agregación</strong></td>
+          <td><em>tiene un</em> (débil)</td>
+          <td>Todo-parte <strong>compartida</strong>: la parte puede existir sin el todo o pertenecer a varios.</td>
+          <td>Una <code>Oficina</code> agrupa <code>Tecnico</code>s que siguen existiendo si se reorganiza la oficina.</td>
+        </tr>
+        <tr>
+          <td><strong>Composición</strong></td>
+          <td><em>contiene un</em> (fuerte)</td>
+          <td>Todo-parte <strong>exclusiva</strong>: la parte pertenece como máximo a un todo y su ciclo de vida depende de él.</td>
+          <td>Un <code>Expediente</code> se compone de sus <code>Borrador</code>es o <code>LineaFactura</code>s.</td>
+        </tr>
+        <tr>
+          <td><strong>Herencia</strong></td>
+          <td><em>es un</em></td>
+          <td>Subtipo estático de la clase base (fuerte acoplamiento).</td>
+          <td><code>Gestor extends Usuario</code> · <code>ExpedienteSubvencion extends Expediente</code>.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p><strong>Regla de oro («composición sobre herencia»):</strong> aplica herencia solo cuando se cumpla de verdad la prueba de sustitución (una subclase debe poder ocupar el lugar de su base sin romper ninguna promesa ni heredar operaciones absurdas). Para compartir colaboradores intercambiables o añadir capacidades combinables, utiliza composición e interfaces.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas clásicas</p>
+    <ul>
+      <li><strong>«Java no tiene herencia múltiple en ningún sentido»:</strong> matiz fundamental. Java <em>no</em> permite herencia múltiple de <strong>clases</strong> (implementación/estado), pero <em>sí</em> ofrece herencia múltiple de <strong>tipo</strong> implementando varias interfaces (<code>implements A, B</code>) y entre interfaces (<code>extends X, Y</code>).</li>
+      <li><strong>Agregación vs composición en código:</strong> una referencia de campo por sí sola <em>no</em> demuestra composición; lo que separa composición de agregación es la <strong>dependencia exclusiva del ciclo de vida</strong> (si destruyes el todo, la parte carece de sentido y se destruye con él).</li>
+      <li><strong>Error de principiante:</strong> decir que Java «no soporta polimorfismo» o que <code>Gestor : Usuario</code> es sintaxis Java (dos puntos es de C#/C++; Java usa <code>extends</code> e <code>implements</code>).</li>
+    </ul>
+  </div>
+
+  <!-- 2.3 -->
+  <h3 id="b2-3" class="sub-heading" data-anchors="II-4-0 repaso1-II-4-1-3 tai-pi-2008-1-13 tai-li-2016-p1-b3-021">
+    2.3 Polimorfismo, enlazado estático vs dinámico y conversión de tipos
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Imagina una cola de documentos pendientes de imprimir o un listado de figuras geométricas. No quieres escribir un enorme bloque lleno de <code>if (obj es Circulo) ... else if (obj es Cuadrado) ...</code> cada vez que añades un tipo nuevo. El <strong>polimorfismo</strong> permite enviar exactamente la misma orden —<code>notificador.enviar(mensaje)</code> o <code>figura.area()</code>— a objetos de clases distintas y confiar en que cada uno ejecutará la versión que le corresponde según su naturaleza real.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · <em>Upcasting</em>, despacho dinámico, <em>downcasting</em> e <code>instanceof</code></p>
+<pre class="code-block">interface Notificador { void enviar(String msg); }
+class Correo implements Notificador { public void enviar(String m) { System.out.println("SMTP: " + m); } }
+class BuzonInterno implements Notificador { public void enviar(String m) { System.out.println("BUZON: " + m); } }
+
+// Upcasting implícito y seguro (siempre válido)
+List&lt;Notificador&gt; canales = List.of(new Correo(), new BuzonInterno());
+for (Notificador n : canales) {
+    n.enviar("Expediente resuelto"); // Despacho dinámico: SMTP... luego BUZON...
+}
+
+// Downcasting: requiere comprobar antes con instanceof (Java 16+ pattern matching)
+Object x = "Asturias";
+if (x instanceof String str &amp;&amp; str.length() &gt; 3) {
+    System.out.println(str.toUpperCase(java.util.Locale.ROOT)); // ASTURIAS
+}
+// Un cast forzado sin comprobar, p.ej. (Integer) x, lanza ClassCastException en ejecución</pre>
+    <p>Observa las dos direcciones: subir en la jerarquía (<strong><em>upcasting</em></strong>: de <code>Correo</code> a <code>Notificador</code>) es automático e infalible porque todo correo <em>es un</em> notificador. Bajar en la jerarquía (<strong><em>downcasting</em></strong>: de <code>Object</code> a <code>String</code>) es arriesgado y exige un molde explícito o, mucho mejor, el operador <code>instanceof</code> con variable de patrón (disponible desde Java 16), que comprueba el tipo real y crea <code>str</code> ya tipado en un solo paso. Si fuerzas un cast incompatible, compila (si las ramas no son inconexas) pero revienta en ejecución con <strong><code>ClassCastException</code></strong>.</p>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>En lenguajes tipados como Java conviene distinguir las <strong>tres grandes formas de polimorfismo</strong>:</p>
+    <ul>
+      <li><strong>Polimorfismo de subtipos (inclusión / dinámico):</strong> basado en herencia o interfaces y sobrescritura de métodos. El <strong>enlazado dinámico</strong> (<em>late binding</em> o <em>dynamic dispatch</em>) selecciona en tiempo de ejecución la implementación correspondiente a la clase real del objeto receptor (internamente la JVM se apoya en tablas de métodos virtuales / <em>vtables</em> e instrucciones bytecode como <code>invokevirtual</code> e <code>invokeinterface</code>).</li>
+      <li><strong>Polimorfismo <em>ad hoc</em> (sobrecarga / estático):</strong> métodos con el mismo nombre y distinta lista de parámetros resueltos por el compilador (<strong>enlazado estático</strong> o <em>early binding</em>) a partir de los tipos declarados de los argumentos.</li>
+      <li><strong>Polimorfismo paramétrico (genéricos):</strong> clases y métodos parametrizados por tipo (como <code>List&lt;T&gt;</code>), que permiten reutilizar la misma lógica con distintos tipos manteniendo seguridad en compilación (apartado 4.2).</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas clásicas</p>
+    <ul>
+      <li><strong>Tipo declarado vs tipo real:</strong> el tipo <em>declarado</em> (estático, a la izquierda del <code>=</code>) determina <strong>qué métodos puedes llamar</strong> en compilación y qué <strong>sobrecarga/estático/campo</strong> se elige. El tipo <em>real</em> (dinámico, el del <code>new</code> a la derecha) determina <strong>qué implementación sobrescrita</strong> de instancia se ejecuta.</li>
+      <li><strong><code>ClassCastException</code> en ejecución:</strong> no es un error de compilación cuando haces <code>Object o = "hola"; Integer i = (Integer) o;</code>. El compilador confía en el programador y el fallo salta en tiempo de ejecución.</li>
+    </ul>
+  </div>
+
+  <!-- 2.4 -->
+  <h3 id="b2-4" class="sub-heading" data-anchors="tai-2025-libre-extraordinario-43 tai-li-2025-ext-p1-043 tai-li-2025-ext-p1-041 tai-li-2023-p1-044 tai-pi-2021-p1-027 tai-li-2016-p1-b3-018 tai-li-2019-p1-054 tai-li-2015-p1-b3-013 tai-pi-2015-p2-s1-r1 tai-pi-2018-p1-025 tai-li-2025-ext-p1-044 tai-li-2025-ext-p2-s1-015 tai-pi-2014-test-1-34 tai-li-2023-p2-s1-006 tai-li-2016-p1-b3-017 tai-li-2018-p1-052 tai-li-2015-p1-b3-033 tai-li-2024-p1-042 tai-li-2021-p1-044 tai-pi-2019-p1-028 tai-li-2025-p1-045 tai-pi-2018-p2-s1-010 tai-li-2015-p1-b3-034 tai-li-2023-p1-049">
+    2.4 Principios SOLID, acoplamiento/cohesión, GRASP y patrones GoF / arquitectónicos
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Al diseñar un sistema grande aparecen siempre los mismos problemas recurrentes: cómo crear un objeto complejo paso a paso, cómo conectar una librería antigua que habla «otro idioma», cómo cambiar un algoritmo de cálculo de tasas sin llenar el código de <code>if/switch</code>, o cómo avisar automáticamente a varios módulos cuando un expediente cambia de estado. Los principios <strong>SOLID</strong>, las reglas de calidad (<strong>alta cohesión y bajo acoplamiento</strong>) y los <strong>patrones de diseño</strong> (GoF, GRASP y MVC/DAO/DTO) recogen soluciones probadas y ponen un vocabulario común a todo el equipo.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · DIP + Strategy, Builder, Adapter, Decorator y Observer (verificados en Java 21)</p>
+<pre class="code-block">// 1. DIP + Strategy: el calculador depende de la abstracción, no de casos concretos
+interface PoliticaDescuento { double aplicar(double base); }
+class FamiliaNumerosa implements PoliticaDescuento {
+    public double aplicar(double b) { return b * 0.5; }
+}
+class CalculadorTasa {
+    private final PoliticaDescuento politica;
+    CalculadorTasa(PoliticaDescuento politica) { this.politica = Objects.requireNonNull(politica); }
+    double total(double base) { return politica.aplicar(base); }
+} // new CalculadorTasa(new FamiliaNumerosa()).total(100) -> 50.0
+
+// 2. Adapter: envuelve un servicio heredado incompatible para cumplir la interfaz esperada
+interface Notificador { void enviar(String msg); }
+class LegacyMailer { void sendRaw(String text) { System.out.println("LEGACY: " + text); } }
+class MailerAdapter implements Notificador {
+    private final LegacyMailer legacy;
+    MailerAdapter(LegacyMailer legacy) { this.legacy = legacy; }
+    @Override public void enviar(String msg) { legacy.sendRaw("[ASTURIAS] " + msg); }
+}
+
+// 3. Singleton seguro en hilos con enum (recomendado por Joshua Bloch)
+enum ConfigSingleton { INSTANCIA; String getEntorno() { return "PROD"; } }
+
+// 4. Decorator: añade comportamiento envolviendo el mismo contrato (como BufferedReader(new FileReader(...)))
+interface Texto { String obtener(); }
+class TextoBase implements Texto {
+    private final String v;
+    TextoBase(String v) { this.v = v; }
+    @Override public String obtener() { return v; }
+}
+class EnMayusculas implements Texto {
+    private final Texto inner;
+    EnMayusculas(Texto inner) { this.inner = inner; }
+    @Override public String obtener() { return inner.obtener().toUpperCase(Locale.ROOT); }
+}</pre>
+    <p>Observa cómo todos comparten el mismo ADN: <strong>composición e interfaces</strong>. En <em>Strategy</em> inyectas un algoritmo intercambiable; en <em>Adapter</em> traduces una interfaz incompatible heredada; en <em>Decorator</em> apilas responsabilidades manteniendo la misma interfaz (<code>new EnMayusculas(new TextoBase("hola")).obtener()</code> devuelve <code>HOLA</code>); y en <em>Builder</em> construyes un objeto complejo paso a paso (<code>new Solicitud.Builder("SOL-99").oficina("GIJ-02").urgente(true).build()</code>).</p>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>Acoplamiento y cohesión (métricas de calidad modular):</strong> el buen diseño busca <strong>alta cohesión</strong> (cada clase o módulo agrupa responsabilidades estrechamente ligadas a un único propósito) y <strong>bajo acoplamiento</strong> (mínima dependencia entre módulos). Escala clásica de acoplamiento, de <strong>menor (mejor)</strong> a <strong>mayor (peor)</strong>: <em>de datos</em> (parámetros simples) → <em>de marca o estampado</em> (se pasa una estructura completa) → <em>de control</em> (se pasan banderas que dirigen la lógica del otro módulo) → <em>externo</em> (formatos/hardware/protocolos compartidos) → <em>común</em> (datos globales compartidos) → <em>de contenido</em> (un módulo accede o modifica el interior de otro).</p>
+
+    <p><strong>Principios SOLID (Robert C. Martin):</strong></p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:10%">Sigla</th>
+          <th style="width:28%">Principio</th>
+          <th style="width:62%">Significado operativo y ejemplo clave</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>S</strong></td><td><em>Single Responsibility</em> (SRP)</td><td>Una clase debe tener <strong>una sola razón para cambiar</strong> (no mezclar lógica de negocio, SQL y formateo HTML).</td></tr>
+        <tr><td><strong>O</strong></td><td><em>Open/Closed</em> (OCP)</td><td>Abierto a la <strong>extensión</strong>, cerrado a la <strong>modificación</strong> (añadir nuevas políticas de descuento con nuevas clases, sin tocar <code>if/switch</code> existentes).</td></tr>
+        <tr><td><strong>L</strong></td><td><em>Liskov Substitution</em> (LSP)</td><td>Los subtipos deben poder sustituir a su tipo base sin alterar el comportamiento correcto esperado (clásico aviso: <code>Cuadrado extends Rectangulo</code> rompe invariantes si muta ancho y alto de forma acoplada).</td></tr>
+        <tr><td><strong>I</strong></td><td><em>Interface Segregation</em> (ISP)</td><td>Muchas interfaces pequeñas y específicas mejor que una «interfaz gorda» que obligue a implementar métodos vacíos o con excepción.</td></tr>
+        <tr><td><strong>D</strong></td><td><em>Dependency Inversion</em> (DIP)</td><td>Los módulos de alto nivel y los de bajo nivel deben depender de <strong>abstracciones</strong> (interfaces), no de concreciones; se materializa habitualmente con <strong>inyección de dependencias (DI)</strong>.</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>Patrones GRASP (Craig Larman):</strong> nueve directrices generales para asignar responsabilidades en POO: <em>Experto en información</em>, <em>Creador</em>, <em>Controlador</em>, <em>Bajo acoplamiento</em>, <em>Alta cohesión</em>, <em>Polimorfismo</em>, <em>Fabricación pura</em>, <em>Indirección</em> y <em>Variaciones protegidas</em>.</p>
+
+    <p><strong>Los 23 patrones GoF (<em>Gang of Four</em>, Gamma et al.) en sus 3 familias:</strong></p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%">Familia (total)</th>
+          <th style="width:82%">Patrones clásicos y diferenciación rápida de los más preguntados</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Creacionales (5)</strong><br><em>cómo crear objetos</em></td>
+          <td><strong>Singleton</strong> (instancia única + punto global; constructor <code>private</code>, miembro estático <code>getInstance()</code> o <code>enum</code>; en C# suele protegerse entre hilos con <code>Lazy&lt;T&gt;</code> o constructor estático), <strong>Factory Method</strong> (delega en subclases qué producto concreto instanciar), <strong>Abstract Factory</strong> (crea <em>familias</em> de objetos relacionados sin fijar clases concretas, p. ej. botón+ventana+menú de un tema), <strong>Builder</strong> (construye un objeto complejo <em>paso a paso</em> separando construcción y representación), <strong>Prototype</strong> (crea clonando un prototipo existente).</td>
+        </tr>
+        <tr>
+          <td><strong>Estructurales (7)</strong><br><em>cómo componerlos</em></td>
+          <td><strong>Adapter</strong> (<em>Wrapper</em>: convierte la interfaz incompatible de una clase existente/heredada en la que esperan los clientes), <strong>Bridge</strong> (desacopla desde el diseño una abstracción de su implementación para que ambas varíen independientemente), <strong>Composite</strong> (árboles parte-todo tratando igual hojas y compuestos), <strong>Decorator</strong> (añade responsabilidades <em>dinámicamente</em> envolviendo el mismo contrato, p. ej. <em>streams</em> de Java <code>new BufferedReader(new FileReader(...))</code>), <strong>Facade</strong> (interfaz unificada y simplificada de un subsistema), <strong>Flyweight</strong> (comparte estado intrínseco para ahorrar memoria), <strong>Proxy</strong> (sustituto que controla el acceso, carga diferida o caché).</td>
+        </tr>
+        <tr>
+          <td><strong>Comportamiento (11)</strong><br><em>cómo colaboran</em></td>
+          <td><strong>Strategy</strong> (familia de algoritmos encapsulados e intercambiables en ejecución), <strong>Observer</strong> (relación 1:N donde el sujeto notifica cambios a suscriptores desacoplados; base de eventos, pub/sub y MVC), <strong>Mediator</strong> (centraliza la comunicación entre múltiples objetos para que no se referencien entre sí), <strong>Iterator</strong> (recorre una colección sin exponer su representación interna), <strong>Chain of Responsibility</strong>, <strong>Command</strong>, <strong>Interpreter</strong>, <strong>Memento</strong>, <strong>State</strong>, <strong>Template Method</strong> y <strong>Visitor</strong>.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p><strong>Patrones de arquitectura y acceso a datos (MVC, DAO, Repository, DTO):</strong> en <strong>MVC</strong> (<em>Model–View–Controller</em>, base de Spring MVC, JSF o ASP.NET MVC), el <strong>Modelo</strong> aloja los datos y la lógica de negocio; la <strong>Vista</strong> presenta la información; y el <strong>Controlador</strong> recibe las acciones del usuario, coordina al modelo y elige la vista (<em>no</em> gestiona directamente los datos). En la capa de datos, <strong>DAO</strong> (<em>Data Access Object</em>) encapsula operaciones CRUD contra un origen concreto (p. ej. JDBC), mientras que <strong>Repository</strong> ofrece una abstracción orientada a colecciones del dominio. Un <strong>DTO</strong> (<em>Data Transfer Object</em>) transporta únicamente los datos necesarios entre capas o por red sin exponer entidades de persistencia (en Java moderno encaja de maravilla un <code>record</code>; en .NET existe el concepto afín de <strong>POCO</strong>, <em>Plain Old CLR Object</em>, clase simple de datos sin herencia ni dependencias del framework).</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas clásicas</p>
+    <ul>
+      <li><strong>Adapter vs Facade vs Bridge vs Decorator:</strong> <em>Adapter</em> arregla una interfaz incompatible <em>a posteriori</em>; <em>Facade</em> simplifica un subsistema complejo; <em>Bridge</em> separa abstracción e implementación <em>desde el diseño</em>; <em>Decorator</em> añade responsabilidades dinámicamente manteniendo la misma interfaz.</li>
+      <li><strong>Factory Method vs Abstract Factory vs Builder:</strong> <em>Factory Method</em> instancia <em>un</em> producto (por subclase); <em>Abstract Factory</em> crea <em>familias</em> de productos coherentes; <em>Builder</em> ensambla <em>un objeto complejo paso a paso</em>.</li>
+      <li><strong>Composite vs Decorator:</strong> ambos usan recursión estructural, pero <em>Composite</em> modela árboles parte-todo y <em>Decorator</em> apila comportamiento sobre un único objeto.</li>
+      <li><strong>Controller en MVC:</strong> coordina petición y flujo, <em>no</em> guarda la lógica de acceso a datos (esa pertenece al Modelo / servicios / repositorios).</li>
+    </ul>
+  </div>
+
+  <!-- ==================== BLOQUE 3 ==================== -->
+  <h2 id="b3" class="section-heading page-break" data-toc="3. Diagramas UML de clases" data-running="3. Diagramas UML de clases">
+    <span class="sec-num">03</span>Diagramas UML de clases
+  </h2>
+
+  <p>Antes de teclear una sola línea de Java, un equipo necesita una pizarra común para acordar qué clases existen, qué datos protegen y cómo se relacionan. <strong>UML</strong> (<em>Unified Modeling Language</em>, versión vigente <strong>2.5.1</strong> del OMG) es un lenguaje gráfico estándar —independiente del lenguaje de programación y de la metodología— capaz de describir tanto la <strong>estructura estática</strong> del sistema como su <strong>comportamiento dinámico</strong>. En este bloque aprendemos a leer y trazar con precisión su diagrama estructural más examinado: el <strong>diagrama de clases</strong>.</p>
+
+  <!-- 3.1 -->
+  <h3 id="b3-1" class="sub-heading" data-anchors="tai-li-2015-p1-b3-031 tai-li-2024-p1-041 tai-li-2025-ext-p1-042 tai-li-2016-p1-b3-019">
+    3.1 Anatomía de una clase UML, visibilidad, estáticos y estereotipos
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Un plano arquitectónico no sirve si cada aparejador inventa sus propios símbolos para puertas y muros de carga. En UML, una clase se dibuja siempre como una ficha rectangular con <strong>tres cajones apilados</strong>: arriba su nombre (qué es), en medio sus atributos (qué sabe) y abajo sus operaciones (qué hace). Un pequeño signo delante de cada línea dice quién puede tocar ese cajón desde fuera, y marcas tipográficas sencillas —como el subrayado o la cursiva— avisan al instante de si un miembro es compartido por toda la clase o si obliga a concretarlo en una subclase.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Leer la ficha UML de <code>Expediente</code></p>
+<pre class="code-block">+----------------------------------------+
+|            &lt;&lt;abstract&gt;&gt;                |
+|             <em>Expediente</em>                 |  &lt;- Nombre en cursiva = clase abstracta
++----------------------------------------+
+| - codigo: String {readOnly}            |  &lt;- - privado, inmutable tras alta
+| # estado: Estado = BORRADOR            |  &lt;- # protegido, valor por defecto
+| ~ unidad: String                       |  &lt;- ~ visibilidad de paquete (package)
+| - totalCreados: int                    |  &lt;- (en diagrama gráfico: SUBRAYADO = static)
+| /diasAbierto: int                      |  &lt;- / atributo derivado (calculado)
++----------------------------------------+
+| + registrar(): void                    |  &lt;- + público
+| + cerrar(): void                       |
+| + <em>calcularTasa(): double</em>               |  &lt;- cursiva = método abstracto
+| + getTotalCreados(): int               |  &lt;- (subrayado = static)
++----------------------------------------+</pre>
+    <p>Fíjate en el orden de los tipos: en UML el tipo va <strong>después de dos puntos</strong> (<code>- codigo: String</code>), al revés que en Java (<code>private String codigo</code>). Lo mismo ocurre en el retorno de las operaciones: <code>+ cerrar(): void</code>. Las comillas angulares <code>&lt;&lt;abstract&gt;&gt;</code> señalan un estereotipo; también son habituales <code>&lt;&lt;interface&gt;&gt;</code> y, en proyectos Java 16+, <code>&lt;&lt;record&gt;&gt;</code>.</p>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>Tipos de diagramas UML más contrastados en test:</strong></p>
+    <ul>
+      <li><strong>Diagramas estructurales:</strong> el <em>diagrama de clases</em> muestra clases (rectángulo de 3 compartimentos), interfaces, atributos, operaciones y sus relaciones estáticas. El <em>diagrama de objetos</em> muestra instancias concretas en un instante dado, con el nombre en el formato <code><u>exp1: Expediente</u></code> (siempre <strong>subrayado</strong>).</li>
+      <li><strong>Diagramas de comportamiento:</strong> el <em>diagrama de secuencia</em> ordena cronológicamente los mensajes intercambiados entre objetos; el <em>diagrama de actividades</em> representa flujos de acciones y decisiones (paralelismos/bifurcaciones); los círculos rellenos y con anillo pertenecen a los estados inicial y final (actividades/estados), <em>no</em> a clases.</li>
+    </ul>
+    <p><strong>Notación estándar de miembros en UML:</strong></p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:20%">Símbolo / estilo</th>
+          <th style="width:32%">Significado en UML 2.5.1</th>
+          <th style="width:48%">Equivalente directo en Java</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>+</code></td><td>Visibilidad pública</td><td><code>public</code></td></tr>
+        <tr><td><code>-</code></td><td>Visibilidad privada</td><td><code>private</code></td></tr>
+        <tr><td><code>#</code></td><td>Visibilidad protegida</td><td><code>protected</code></td></tr>
+        <tr><td><code>~</code> (virgulilla)</td><td>Visibilidad de paquete</td><td>Sin modificador (<em>package-private</em>)</td></tr>
+        <tr><td><strong><u>Subrayado</u></strong></td><td>Miembro de ámbito de clase (<em>classifier</em>)</td><td><code>static</code> (o nombre de instancia en diagrama de objetos)</td></tr>
+        <tr><td><strong><em>Cursiva</em></strong></td><td>Clase u operación abstracta</td><td><code>abstract</code> (en texto plano suele marcarse también <code>{abstract}</code>)</td></tr>
+        <tr><td><code>/nombre</code></td><td>Atributo derivado (calculado)</td><td>Getter sin campo almacenado persistente</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Mecanismos comunes y extensibilidad de UML (Booch, Rumbaugh y Jacobson):</strong> UML incluye cuatro mecanismos comunes —<em>especificaciones</em>, <em>adornos</em> (notas, visibilidad, multiplicidad), <em>divisiones comunes</em> (clase/objeto, interfaz/implementación) y <em>mecanismos de extensibilidad</em>—. Los mecanismos de <strong>extensibilidad</strong> son exactamente <strong>tres</strong>: <strong>estereotipos</strong> (<code>&lt;&lt;interface&gt;&gt;</code>, <code>&lt;&lt;record&gt;&gt;</code>, crean variantes de elementos), <strong>valores etiquetados</strong> (<code>{author="TIC", version=2}</code>, añaden propiedades) y <strong>restricciones</strong> (reglas semánticas entre llaves, a menudo expresadas en <strong>OCL</strong>, <em>Object Constraint Language</em>, p. ej. <code>{importe &gt; 0}</code>).</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas clásicas</p>
+    <ul>
+      <li><strong>Adornos ≠ extensibilidad:</strong> la visibilidad (<code>+ - # ~</code>), la multiplicidad y las notas son <em>adornos</em>, no mecanismos de extensibilidad. Los de extensibilidad son solo <strong>estereotipos, valores etiquetados y restricciones</strong>.</li>
+      <li><strong>No confundas subrayado con cursiva:</strong> <strong><u>subrayado</u> = <code>static</code></strong>; <strong><em>cursiva</em> = <code>abstract</code></strong>.</li>
+      <li><strong><code>~</code> es visibilidad de paquete en UML:</strong> en C# se usa <code>internal</code> y en C++ no existe este símbolo; en UML la virgulilla siempre significa <em>package-private</em>.</li>
+    </ul>
+  </div>
+
+  <!-- 3.2 -->
+  <h3 id="b3-2" class="sub-heading" data-anchors="repaso1-II-4-3-0 repaso1-II-4-3-1 repaso1-II-4-3-2 repaso1-II-4-3-3 repaso1-II-4-3-4 tai-li-2024-p1-040 tai-li-2008-1-19 tai-li-2021-p1-045 tai-li-2023-p2-s1-001">
+    3.2 Relaciones, flechas exactas y multiplicidad en UML de clases
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>En un examen tipo test, el 80 % de los errores en diagramas de clases ocurre por leer una flecha al revés o confundir un triángulo con un rombo. Un truco infalible es recordar tres familias visuales: los <strong>triángulos huecos</strong> hablan de <em>jerarquía de tipos</em> (quién hereda o implementa, apuntando siempre hacia lo más general); los <strong>rombos</strong> hablan de <em>todo y parte</em> (pegados siempre al lado del «todo», blanco si la parte vive sola y negro si muere con él); y las <strong>líneas discontinuas</strong> expresan <em>contratos o usos ligeros</em> (realización de interfaz o dependencia temporal).</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Diagrama UML completo del dominio <code>Expediente</code> y leyenda de las 7 flechas</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 680 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama de clases UML completo del dominio Expediente y leyenda de las 7 flechas">
+        <defs>
+          <!-- Punta abierta (navegabilidad y dependencia) -->
+          <marker id="uml-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M1,1 L9,5 L1,9" fill="none" stroke="#0f2942" stroke-width="1.3"/>
+          </marker>
+          <!-- Triángulo hueco (generalización y realización) -->
+          <marker id="uml-tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+            <path d="M1,1 L11,6 L1,11 z" fill="#ffffff" stroke="#0f2942" stroke-width="1.3"/>
+          </marker>
+          <!-- Rombo hueco (agregación) pegado al inicio (el TODO) -->
+          <marker id="uml-aggr" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="11" markerHeight="7" orient="auto">
+            <path d="M1,5 L8,1 L15,5 L8,9 z" fill="#ffffff" stroke="#0f2942" stroke-width="1.2"/>
+          </marker>
+          <!-- Rombo relleno (composición) pegado al inicio (el TODO) -->
+          <marker id="uml-comp" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="11" markerHeight="7" orient="auto">
+            <path d="M1,5 L8,1 L15,5 L8,9 z" fill="#0f2942" stroke="#0f2942" stroke-width="1.1"/>
+          </marker>
+        </defs>
+
+        <!-- ===== ZONA SUPERIOR: EJEMPLO REAL ===== -->
+        <rect x="4" y="4" width="672" height="228" rx="3" fill="#fafbfd" stroke="#cbd5e1" stroke-width="0.9"/>
+        <text x="14" y="18" font-family="IBM Plex Sans, sans-serif" font-size="7.2" font-weight="700" fill="#1e3a5f">A) EJEMPLO DE DOMINIO · TRAMITACIÓN DE EXPEDIENTES (PRINCIPADO DE ASTURIAS)</text>
+
+        <!-- Oficina (izquierda arriba) -->
+        <rect x="18" y="34" width="122" height="58" fill="#ffffff" stroke="#0f2942" stroke-width="1.1"/>
+        <line x1="18" y1="53" x2="140" y2="53" stroke="#0f2942" stroke-width="0.8"/>
+        <line x1="18" y1="74" x2="140" y2="74" stroke="#0f2942" stroke-width="0.8"/>
+        <text x="79" y="46.5" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.6" font-weight="700" fill="#0f2942">Oficina</text>
+        <text x="24" y="66" font-family="JetBrains Mono, monospace" font-size="6.1" fill="#1a202c">- codigo: String</text>
+        <text x="24" y="85.5" font-family="JetBrains Mono, monospace" font-size="6.1" fill="#1a202c">+ listar(): List</text>
+
+        <!-- Tecnico (izquierda abajo) -->
+        <rect x="18" y="138" width="122" height="58" fill="#ffffff" stroke="#0f2942" stroke-width="1.1"/>
+        <line x1="18" y1="157" x2="140" y2="157" stroke="#0f2942" stroke-width="0.8"/>
+        <line x1="18" y1="178" x2="140" y2="178" stroke="#0f2942" stroke-width="0.8"/>
+        <text x="79" y="150.5" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.6" font-weight="700" fill="#0f2942">Tecnico</text>
+        <text x="24" y="170" font-family="JetBrains Mono, monospace" font-size="6.1" fill="#1a202c">- nombre: String</text>
+        <text x="24" y="189.5" font-family="JetBrains Mono, monospace" font-size="6.1" fill="#1a202c">+ tramitar(e): void</text>
+
+        <!-- Agregación: Oficina ◇— Tecnico -->
+        <line x1="79" y1="92" x2="79" y2="138" stroke="#0f2942" stroke-width="1.1" marker-start="url(#uml-aggr)"/>
+        <text x="86" y="106" font-family="JetBrains Mono, monospace" font-size="6" fill="#0f2942">0..1</text>
+        <text x="86" y="132" font-family="JetBrains Mono, monospace" font-size="6" fill="#0f2942">0..*</text>
+        <text x="38" y="119" font-family="IBM Plex Sans, sans-serif" font-size="5.6" fill="#4a5568">agregación</text>
+
+        <!-- Tramitable <<interface>> (centro arriba) -->
+        <rect x="248" y="24" width="144" height="50" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1.1"/>
+        <line x1="248" y1="48" x2="392" y2="48" stroke="#2c7a7b" stroke-width="0.8"/>
+        <text x="320" y="34.5" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6" fill="#2c7a7b">&lt;&lt;interface&gt;&gt;</text>
+        <text x="320" y="44" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.6" font-weight="700" font-style="italic" fill="#0f2942">Tramitable</text>
+        <text x="255" y="63" font-family="JetBrains Mono, monospace" font-size="6.1" fill="#1a202c">+ cerrar(): void</text>
+
+        <!-- Expediente <<abstract>> (centro) -->
+        <rect x="234" y="102" width="172" height="68" fill="#ffffff" stroke="#0f2942" stroke-width="1.2"/>
+        <line x1="234" y1="126" x2="406" y2="126" stroke="#0f2942" stroke-width="0.8"/>
+        <line x1="234" y1="150" x2="406" y2="150" stroke="#0f2942" stroke-width="0.8"/>
+        <text x="320" y="112.5" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6" fill="#4a5568">&lt;&lt;abstract&gt;&gt;</text>
+        <text x="320" y="122" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.6" font-weight="700" font-style="italic" fill="#0f2942">Expediente</text>
+        <text x="240" y="136.5" font-family="JetBrains Mono, monospace" font-size="5.9" fill="#1a202c">- id: String   # estado: Estado</text>
+        <text x="240" y="145.5" font-family="JetBrains Mono, monospace" font-size="5.9" fill="#1a202c">- contador: int</text>
+        <line x1="240" y1="147.2" x2="294" y2="147.2" stroke="#1a202c" stroke-width="0.65"/>
+        <text x="240" y="162.5" font-family="JetBrains Mono, monospace" font-size="5.9" fill="#1a202c">+ cerrar(): void  <tspan font-style="italic">+ tasa(): double</tspan></text>
+
+        <!-- Realización: Expediente - - ▷ Tramitable -->
+        <line x1="320" y1="102" x2="320" y2="74" stroke="#0f2942" stroke-width="1.1" stroke-dasharray="4,2.5" marker-end="url(#uml-tri)"/>
+        <text x="327" y="92" font-family="IBM Plex Sans, sans-serif" font-size="5.6" fill="#2c7a7b">realización</text>
+
+        <!-- Asociación: Oficina — Expediente -->
+        <line x1="140" y1="62" x2="234" y2="114" stroke="#0f2942" stroke-width="1"/>
+        <text x="148" y="61" font-family="JetBrains Mono, monospace" font-size="6" fill="#0f2942">1</text>
+        <rect x="206" y="108" width="18" height="8" fill="#fafbfd"/>
+        <text x="208" y="114.5" font-family="JetBrains Mono, monospace" font-size="6" fill="#0f2942">0..*</text>
+        <text x="190" y="79" font-family="IBM Plex Sans, sans-serif" font-size="5.6" fill="#4a5568">gestiona</text>
+
+        <!-- Asociación navegable: Tecnico → Expediente -->
+        <line x1="140" y1="164" x2="234" y2="146" stroke="#0f2942" stroke-width="1" marker-end="url(#uml-open)"/>
+        <text x="150" y="172" font-family="JetBrains Mono, monospace" font-size="6" fill="#0f2942">0..*</text>
+        <text x="211" y="143" font-family="JetBrains Mono, monospace" font-size="6" fill="#0f2942">0..*</text>
+
+        <!-- ExpedienteSubvencion (centro abajo) -->
+        <rect x="242" y="191" width="156" height="33" fill="#f5f8fc" stroke="#0f2942" stroke-width="1.1"/>
+        <line x1="242" y1="208" x2="398" y2="208" stroke="#0f2942" stroke-width="0.8"/>
+        <text x="320" y="202.5" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.3" font-weight="700" fill="#0f2942">ExpedienteSubvencion</text>
+        <text x="249" y="219" font-family="JetBrains Mono, monospace" font-size="5.9" fill="#1a202c">- importe: double  + tasa()</text>
+
+        <!-- Generalización: ExpedienteSubvencion —— ▷ Expediente -->
+        <line x1="320" y1="191" x2="320" y2="170" stroke="#0f2942" stroke-width="1.1" marker-end="url(#uml-tri)"/>
+        <text x="327" y="184" font-family="IBM Plex Sans, sans-serif" font-size="5.6" fill="#4a5568">generalización</text>
+
+        <!-- Documento (derecha arriba) -->
+        <rect x="518" y="34" width="144" height="58" fill="#ffffff" stroke="#0f2942" stroke-width="1.1"/>
+        <line x1="518" y1="53" x2="662" y2="53" stroke="#0f2942" stroke-width="0.8"/>
+        <line x1="518" y1="74" x2="662" y2="74" stroke="#0f2942" stroke-width="0.8"/>
+        <text x="590" y="46.5" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.6" font-weight="700" fill="#0f2942">Documento</text>
+        <text x="524" y="66" font-family="JetBrains Mono, monospace" font-size="6.1" fill="#1a202c">- nombre: String</text>
+        <text x="524" y="85.5" font-family="JetBrains Mono, monospace" font-size="6.1" fill="#1a202c">+ validar(v): boolean</text>
+
+        <!-- Composición: Expediente ◆— Documento -->
+        <line x1="406" y1="118" x2="518" y2="68" stroke="#0f2942" stroke-width="1.15" marker-start="url(#uml-comp)"/>
+        <text x="419" y="103" font-family="JetBrains Mono, monospace" font-size="6" fill="#0f2942">1</text>
+        <text x="494" y="68" font-family="JetBrains Mono, monospace" font-size="6" fill="#0f2942">1..*</text>
+        <text x="454" y="108" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.6" fill="#4a5568">composición</text>
+
+        <!-- Etiqueta <<record>> (derecha centro) -->
+        <rect x="518" y="114" width="144" height="44" fill="#fdfaf2" stroke="#b7791f" stroke-width="1"/>
+        <line x1="518" y1="138" x2="662" y2="138" stroke="#b7791f" stroke-width="0.7"/>
+        <text x="590" y="124.5" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.9" fill="#8c5a11">&lt;&lt;record&gt;&gt;</text>
+        <text x="590" y="134" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.4" font-weight="700" fill="#0f2942">Etiqueta</text>
+        <text x="524" y="150.5" font-family="JetBrains Mono, monospace" font-size="5.9" fill="#1a202c">+ clave: String  + valor</text>
+        <line x1="406" y1="138" x2="518" y2="138" stroke="#0f2942" stroke-width="1" marker-end="url(#uml-open)"/>
+        <text x="492" y="133" font-family="JetBrains Mono, monospace" font-size="6" fill="#0f2942">0..*</text>
+
+        <!-- ValidadorFirma (derecha abajo) -->
+        <rect x="518" y="178" width="144" height="42" fill="#ffffff" stroke="#64748b" stroke-width="1"/>
+        <line x1="518" y1="197" x2="662" y2="197" stroke="#64748b" stroke-width="0.7"/>
+        <text x="590" y="190.5" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.3" font-weight="700" fill="#0f2942">ValidadorFirma</text>
+        <text x="524" y="211" font-family="JetBrains Mono, monospace" font-size="5.9" fill="#1a202c">+ verificar(doc): boolean</text>
+
+        <!-- Dependencia: Expediente - - > ValidadorFirma -->
+        <line x1="406" y1="158" x2="518" y2="195" stroke="#0f2942" stroke-width="1" stroke-dasharray="4,2.5" marker-end="url(#uml-open)"/>
+        <rect x="424" y="184" width="68" height="9" fill="#fafbfd"/>
+        <text x="458" y="191" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.6" fill="#4a5568">dependencia (&lt;&lt;use&gt;&gt;)</text>
+
+        <!-- ===== ZONA INFERIOR: LEYENDA DE LAS 7 FLECHAS ===== -->
+        <rect x="4" y="242" width="672" height="84" rx="3" fill="#ffffff" stroke="#0f2942" stroke-width="0.9"/>
+        <text x="14" y="256" font-family="IBM Plex Sans, sans-serif" font-size="7.1" font-weight="700" fill="#0f2942">B) LEYENDA EXACTA DE LAS 7 RELACIONES DEL DIAGRAMA DE CLASES UML 2.5.1</text>
+
+        <!-- Columna 1 -->
+        <line x1="16" y1="271" x2="68" y2="271" stroke="#0f2942" stroke-width="1.1"/>
+        <text x="76" y="274" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c"><tspan font-weight="700">Asociación:</tspan> línea continua (enlace entre objetos)</text>
+
+        <line x1="16" y1="288" x2="68" y2="288" stroke="#0f2942" stroke-width="1.1" marker-end="url(#uml-open)"/>
+        <text x="76" y="291" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c"><tspan font-weight="700">Navegabilidad:</tspan> continua + punta abierta (sentido)</text>
+
+        <line x1="16" y1="305" x2="68" y2="305" stroke="#0f2942" stroke-width="1.1" marker-start="url(#uml-aggr)"/>
+        <text x="76" y="308" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c"><tspan font-weight="700">Agregación:</tspan> rombo hueco en el TODO (débil)</text>
+
+        <line x1="16" y1="319" x2="68" y2="319" stroke="#0f2942" stroke-width="1.15" marker-start="url(#uml-comp)"/>
+        <text x="76" y="322" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c"><tspan font-weight="700">Composición:</tspan> rombo relleno en el TODO (fuerte)</text>
+
+        <!-- Columna 2 -->
+        <line x1="354" y1="271" x2="406" y2="271" stroke="#0f2942" stroke-width="1.1" marker-end="url(#uml-tri)"/>
+        <text x="414" y="274" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c"><tspan font-weight="700">Generalización (herencia):</tspan> continua + triángulo hueco</text>
+
+        <line x1="354" y1="291" x2="406" y2="291" stroke="#0f2942" stroke-width="1.1" stroke-dasharray="4,2.5" marker-end="url(#uml-tri)"/>
+        <text x="414" y="294" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c"><tspan font-weight="700">Realización (interfaz):</tspan> discontinua + triángulo hueco</text>
+
+        <line x1="354" y1="311" x2="406" y2="311" stroke="#0f2942" stroke-width="1.1" stroke-dasharray="4,2.5" marker-end="url(#uml-open)"/>
+        <text x="414" y="314" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c"><tspan font-weight="700">Dependencia:</tspan> discontinua + punta abierta (uso puntual)</text>
+      </svg>
+      <figcaption>Figura 1 · Diagrama de clases UML 2.5.1 completo del dominio de expedientes del Principado y leyenda de las 7 relaciones estándar.</figcaption>
+    </figure>
+    <p><strong>Lectura paso a paso de la Figura 1:</strong> lee siempre la <strong>multiplicidad en el extremo al que llegas</strong>. En la línea entre <code>Oficina</code> y <code>Expediente</code>, junto a <code>Expediente</code> pone <code>0..*</code> y junto a <code>Oficina</code> pone <code>1</code>: por tanto, una <code>Oficina</code> gestiona de cero a muchos expedientes, y cada <code>Expediente</code> pertenece exactamente a una <code>Oficina</code>. En la composición con <code>Documento</code>, el rombo negro está pegado a <code>Expediente</code> (el todo) y junto a <code>Documento</code> figura <code>1..*</code>: todo expediente contiene al menos un documento que muere con él. En cambio, <code>ExpedienteSubvencion</code> apunta con triángulo hueco continuo a <code>Expediente</code> (hereda con <code>extends</code>), mientras que <code>Expediente</code> apunta con triángulo hueco discontinuo a <code>Tramitable</code> (realiza con <code>implements</code>).</p>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>Tabla de multiplicidades UML estándar:</strong></p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:16%">Notación</th>
+          <th style="width:42%">Significado exacto</th>
+          <th style="width:42%">Ejemplo de lectura en dos sentidos</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>1</code> (o <code>1..1</code>)</td><td>Exactamente una instancia obligatoria.</td><td>Cada <code>Solicitud</code> pertenece a <strong>1</strong> <code>Tramite</code>.</td></tr>
+        <tr><td><code>0..1</code></td><td>Participación opcional única (cero o una).</td><td>Un <code>Tecnico</code> pertenece a <strong>0 o 1</strong> <code>Oficina</code>.</td></tr>
+        <tr><td><code>*</code> (o <code>0..*</code>)</td><td>Cero o más instancias (sin límite superior).</td><td>Un <code>Tramite</code> recibe <strong>0..*</strong> <code>Solicitud</code>es.</td></tr>
+        <tr><td><code>1..*</code></td><td>Al menos una instancia, sin máximo explícito.</td><td>Un <code>Expediente</code> incluye <strong>1..*</strong> <code>Documento</code>s.</td></tr>
+        <tr><td><code>2..5</code></td><td>Rango cerrado (incluye ambos extremos: 2, 3, 4 o 5).</td><td>Un tribunal tiene <strong>2..5</strong> miembros titulares.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Del UML al modelo relacional y al código Java:</strong> en una relación <code>1</code> a <code>0..*</code> entre <code>Oficina</code> y <code>Expediente</code>, la clave ajena (FK) en base de datos se coloca en la tabla <code>Expediente</code>; y en Java, la navegabilidad decide si <code>Tecnico</code> guarda una referencia a <code>Expediente</code>, viceversa, o ambas. Ten en cuenta que la navegabilidad del diagrama y la acción <code>ON DELETE CASCADE</code> de la base de datos son decisiones distintas.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas clásicas</p>
+    <ul>
+      <li><strong>No confundas lectura de UML con Métrica v3 <code>(min,max)</code>:</strong> en <strong>UML</strong> la multiplicidad se lee en el extremo <em>al que llegas</em> (como en pata de gallo). Si un <code>Tramite</code> tiene <code>0..*</code> <code>Solicitud</code>es, el <code>0..*</code> va pegado a <code>Solicitud</code>.</li>
+      <li><strong>Rombo mal colocado:</strong> tanto el rombo blanco (agregación) como el negro (composición) se dibujan <em>siempre</em> pegados al extremo del <strong>todo</strong>, jamás al de la parte.</li>
+      <li><strong>Triángulo invertido de sentido:</strong> la flecha de generalización y la de realización apuntan <strong>desde la subclase/implementadora hacia la superclase/interfaz</strong> (nunca del padre al hijo).</li>
+      <li><strong>Relaciones válidas de clase en UML 2.5.1:</strong> asociación (simple o navegable), agregación, composición, generalización, realización y dependencia. Cualquier otro término ajeno a esta lista no pertenece a las relaciones estándar de un diagrama de clases.</li>
+    </ul>
+  </div>
+
+  <!-- ==================== BLOQUE 4 ==================== -->
+  <h2 id="b4" class="section-heading page-break" data-toc="4. Java SE 21 y componentes" data-running="4. Java SE 21 y componentes">
+    <span class="sec-num">04</span>Plataforma Java SE 21 LTS y arquitectura de componentes
+  </h2>
+
+  <p>Saber diseñar clases en papel es solo la mitad del trabajo. En producción, esas clases se compilan a un formato portátil, se cargan en una máquina virtual con memoria gestionada, se apoyan en bibliotecas estándar seguras frente a errores de tipo y se empaquetan en artefactos desplegables dentro de un servidor o un contenedor. Este bloque recorre el ecosistema <strong>Java SE 21 LTS</strong> (lanzado en septiembre de 2023) y las plataformas empresariales <strong>Jakarta EE 11</strong> y <strong>Spring Boot</strong> que dominan la Administración pública.</p>
+
+  <!-- 4.1 -->
+  <h3 id="b4-1" class="sub-heading" data-anchors="repaso1-II-4-4-0 repaso1-II-4-4-1 tai25-47 tai-li-2025-p1-047 tai-li-2007-0-72">
+    4.1 Arquitectura JDK, JVM, bytecode, memoria y recolección de basura
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Si compilas un programa C en Linux, obtienes instrucciones nativas para ese procesador y ese sistema operativo; no funcionan directamente en Windows. Java eligió una vía intermedia: el compilador <code>javac</code> traduce tus archivos <code>.java</code> a un lenguaje neutro llamado <strong>bytecode</strong> (<code>.class</code>), como una partitura universal. Después, la <strong>JVM</strong> (<em>Java Virtual Machine</em>) actúa como el intérprete que toca esa partitura en cada sistema operativo, vigilando la seguridad de memoria, acelerando los pasajes que más se repiten y recogiendo automáticamente los objetos que ya nadie utiliza.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Arquitectura interna de la JVM y anatomía de empaquetado (JAR / WAR / EAR)</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 680 232" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arquitectura de la JVM, áreas de memoria y empaquetado JAR WAR EAR">
+        <defs>
+          <marker id="jvm-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0,1 L7,4 L0,7 z" fill="#0f2942"/>
+          </marker>
+        </defs>
+
+        <!-- ===== PANEL IZQUIERDO: JVM ===== -->
+        <rect x="4" y="4" width="444" height="224" rx="3" fill="#fafbfd" stroke="#cbd5e1" stroke-width="0.9"/>
+        <text x="14" y="18" font-family="IBM Plex Sans, sans-serif" font-size="7.2" font-weight="700" fill="#0f2942">A) FLUJO DE EJECUCIÓN Y ÁREAS DE MEMORIA EN LA JVM (JAVA SE 21 LTS)</text>
+
+        <!-- .java -> javac -> .class -> ClassLoaders -->
+        <rect x="14" y="30" width="54" height="30" rx="2" fill="#eef4fb" stroke="#1e3a5f" stroke-width="0.9"/>
+        <text x="41" y="43" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.4" font-weight="700" fill="#0f2942">.java</text>
+        <text x="41" y="53" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.3" fill="#4a5568">fuente</text>
+
+        <line x1="68" y1="45" x2="88" y2="45" stroke="#0f2942" stroke-width="1" marker-end="url(#jvm-arr)"/>
+        <text x="78" y="39" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.2" fill="#1e3a5f">javac</text>
+
+        <rect x="90" y="30" width="60" height="30" rx="2" fill="#eef4fb" stroke="#1e3a5f" stroke-width="0.9"/>
+        <text x="120" y="43" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.4" font-weight="700" fill="#0f2942">.class</text>
+        <text x="120" y="53" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.3" fill="#4a5568">bytecode</text>
+
+        <line x1="150" y1="45" x2="174" y2="45" stroke="#0f2942" stroke-width="1" marker-end="url(#jvm-arr)"/>
+
+        <!-- ClassLoader Subsystem -->
+        <rect x="176" y="26" width="260" height="38" rx="2" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1"/>
+        <text x="306" y="39" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.5" font-weight="700" fill="#2c7a7b">Subsistema ClassLoader (delegación al padre)</text>
+        <text x="306" y="53" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.7" fill="#1a202c">Bootstrap  →  Platform  →  Application  |  Verificación + Enlazado</text>
+
+        <!-- Flecha bajando a memoria -->
+        <line x1="306" y1="64" x2="306" y2="76" stroke="#0f2942" stroke-width="1" marker-end="url(#jvm-arr)"/>
+
+        <!-- Runtime Data Areas -->
+        <rect x="14" y="78" width="422" height="90" rx="2" fill="#ffffff" stroke="#0f2942" stroke-width="1"/>
+        <text x="22" y="90" font-family="IBM Plex Sans, sans-serif" font-size="6.2" font-weight="700" fill="#0f2942">ÁREAS DE MEMORIA EN EJECUCIÓN (RUNTIME DATA AREAS)</text>
+
+        <!-- Stack (por hilo) -->
+        <rect x="22" y="97" width="114" height="63" rx="2" fill="#fdfaf2" stroke="#b7791f" stroke-width="0.9"/>
+        <text x="79" y="109" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" font-weight="700" fill="#8c5a11">JVM Stack (por hilo)</text>
+        <text x="79" y="121" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.5" fill="#1a202c">Marcos (frames) de llamada</text>
+        <text x="79" y="132" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.5" fill="#1a202c">Primitivos y referencias</text>
+        <text x="79" y="143" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.3" fill="#64748b">+ PC Register y Native Stack</text>
+        <text x="79" y="154" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.1" fill="#8c5a11">StackOverflowError</text>
+
+        <!-- Heap (compartido) -->
+        <rect x="144" y="97" width="174" height="63" rx="2" fill="#eef4fb" stroke="#1e3a5f" stroke-width="1"/>
+        <text x="231" y="109" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" font-weight="700" fill="#0f2942">Heap (compartido · objetos y arrays)</text>
+        <rect x="152" y="115" width="46" height="28" rx="1.5" fill="#ffffff" stroke="#2b6cb0" stroke-width="0.8"/>
+        <text x="175" y="127" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.4" font-weight="700" fill="#2b6cb0">Eden</text>
+        <text x="175" y="137" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="4.8" fill="#4a5568">Young</text>
+        <rect x="201" y="115" width="24" height="28" rx="1.5" fill="#ffffff" stroke="#2b6cb0" stroke-width="0.8"/>
+        <text x="213" y="132" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.2" fill="#2b6cb0">S0</text>
+        <rect x="228" y="115" width="24" height="28" rx="1.5" fill="#ffffff" stroke="#2b6cb0" stroke-width="0.8"/>
+        <text x="240" y="132" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.2" fill="#2b6cb0">S1</text>
+        <rect x="256" y="115" width="54" height="28" rx="1.5" fill="#dbeafe" stroke="#0f2942" stroke-width="0.8"/>
+        <text x="283" y="127" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.4" font-weight="700" fill="#0f2942">Old /</text>
+        <text x="283" y="137" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5" fill="#0f2942">Tenured</text>
+        <text x="231" y="154" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.1" fill="#1e3a5f">OutOfMemoryError: Java heap space</text>
+
+        <!-- Metaspace (nativo) -->
+        <rect x="326" y="97" width="102" height="63" rx="2" fill="#f1f5f9" stroke="#4a5568" stroke-width="0.9" stroke-dasharray="3,1.5"/>
+        <text x="377" y="109" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.2" font-weight="700" fill="#1a202c">Metaspace (nativo)</text>
+        <text x="377" y="121" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.4" fill="#1a202c">Metadatos de clases</text>
+        <text x="377" y="132" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.4" fill="#1a202c">y métodos cargados</text>
+        <text x="377" y="143" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.1" fill="#64748b">(sust. a PermGen, Java 8+)</text>
+        <text x="377" y="154" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="4.9" fill="#4a5568">-XX:MaxMetaspaceSize</text>
+
+        <!-- Flecha referencia Stack -> Heap -->
+        <line x1="136" y1="129" x2="152" y2="129" stroke="#b7791f" stroke-width="0.9" stroke-dasharray="2,1.5" marker-end="url(#jvm-arr)"/>
+
+        <!-- Execution Engine -->
+        <rect x="14" y="177" width="422" height="41" rx="2" fill="#0f2942"/>
+        <text x="225" y="191" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.6" font-weight="700" fill="#ffffff">MOTOR DE EJECUCIÓN (EXECUTION ENGINE)  →  CPU / SO</text>
+        <rect x="26" y="197" width="118" height="15" rx="1.5" fill="#1e3a5f"/>
+        <text x="85" y="207" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.7" fill="#ffffff">Intérprete de bytecode</text>
+        <rect x="156" y="197" width="136" height="15" rx="1.5" fill="#2c7a7b"/>
+        <text x="224" y="207" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.7" fill="#ffffff">Compilador JIT (HotSpot C1/C2)</text>
+        <rect x="304" y="197" width="120" height="15" rx="1.5" fill="#8c5a11"/>
+        <text x="364" y="207" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.7" fill="#ffffff">GC (G1 defecto · ZGC gen.)</text>
+
+        <!-- ===== PANEL DERECHO: JAR / WAR / EAR ===== -->
+        <rect x="456" y="4" width="220" height="224" rx="3" fill="#fafbfd" stroke="#cbd5e1" stroke-width="0.9"/>
+        <text x="466" y="18" font-family="IBM Plex Sans, sans-serif" font-size="7.1" font-weight="700" fill="#0f2942">B) EMPAQUETADO: JAR · WAR · EAR</text>
+
+        <!-- EAR -->
+        <rect x="466" y="28" width="200" height="186" rx="3" fill="#fdfaf2" stroke="#b7791f" stroke-width="1.1"/>
+        <text x="474" y="41" font-family="JetBrains Mono, monospace" font-size="6.4" font-weight="700" fill="#8c5a11">app.ear  (Enterprise Archive)</text>
+        <text x="474" y="51" font-family="JetBrains Mono, monospace" font-size="5.3" fill="#4a5568">META-INF/application.xml · lib/</text>
+
+        <!-- WAR dentro de EAR -->
+        <rect x="476" y="59" width="180" height="92" rx="2.5" fill="#eef4fb" stroke="#1e3a5f" stroke-width="1"/>
+        <text x="484" y="72" font-family="JetBrains Mono, monospace" font-size="6.2" font-weight="700" fill="#0f2942">web.war  (Web Application Archive)</text>
+        <text x="484" y="82" font-family="JetBrains Mono, monospace" font-size="5.1" fill="#4a5568">JSP / HTML / estáticos · WEB-INF/web.xml</text>
+        <text x="484" y="92" font-family="JetBrains Mono, monospace" font-size="5.1" fill="#4a5568">WEB-INF/classes/  (Servlets, controladores)</text>
+
+        <!-- JAR dentro de WAR -->
+        <rect x="486" y="99" width="160" height="44" rx="2" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1"/>
+        <text x="494" y="112" font-family="JetBrains Mono, monospace" font-size="6" font-weight="700" fill="#2c7a7b">WEB-INF/lib/*.jar</text>
+        <text x="494" y="123" font-family="JetBrains Mono, monospace" font-size="5.1" fill="#1a202c">.class · recursos · META-INF/MANIFEST.MF</text>
+        <text x="494" y="134" text-anchor="start" font-family="IBM Plex Sans, sans-serif" font-size="5" fill="#4a5568">(o Spring Boot fat-JAR ejecutable)</text>
+
+        <!-- EJB JAR -->
+        <rect x="476" y="159" width="180" height="46" rx="2.5" fill="#f1f5f9" stroke="#4a5568" stroke-width="0.9"/>
+        <text x="484" y="173" font-family="JetBrains Mono, monospace" font-size="6" font-weight="700" fill="#1a202c">negocio.jar  (módulo EJB / lib)</text>
+        <text x="484" y="184" font-family="IBM Plex Sans, sans-serif" font-size="5.3" fill="#4a5568">Componentes empresariales, entidades JPA</text>
+        <text x="484" y="195" font-family="IBM Plex Sans, sans-serif" font-size="5.2" fill="#64748b">Solo servidores Jakarta EE completos</text>
+      </svg>
+      <figcaption>Figura 2 · Arquitectura interna y áreas de memoria de la JVM HotSpot en Java SE 21 LTS (izquierda) y relación de inclusión entre JAR, WAR y EAR (derecha).</figcaption>
+    </figure>
+    <p>Sigue el recorrido de <code>Expediente.java</code>: <code>javac</code> genera <code>Expediente.class</code>. Al ejecutar <code>java</code>, el <strong>ClassLoader</strong> busca la clase siguiendo el modelo de <em>delegación al padre</em> (primero pregunta a <em>Bootstrap</em> —clases núcleo como <code>java.lang.*</code>—, luego a <em>Platform</em> y finalmente a <em>Application</em>) para impedir que un archivo malicioso suplante clases críticas. El bytecode se verifica, sus metadatos se alojan en <strong>Metaspace</strong>, cada llamada de método crea un marco en el <strong>Stack</strong> del hilo actual y cada <code>new Expediente(...)</code> reserva memoria en la zona <strong>Eden</strong> del <strong>Heap</strong>. Si un método se ejecuta miles de veces (<em>hot spot</em>), el <strong>compilador JIT</strong> lo traduce a código máquina nativo para multiplicarlo en velocidad.</p>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <ul>
+      <li><strong>JDK frente a JRE frente a JVM:</strong> la <strong>JVM</strong> ejecuta el bytecode. El <strong>JRE</strong> (<em>Java Runtime Environment</em>) agrupaba JVM + bibliotecas estándar para solo ejecutar aplicaciones —Oracle dejó de distribuir un JRE independiente desde Java 11; hoy se crean imágenes a medida con <code>jlink</code>—. El <strong>JDK</strong> (<em>Java Development Kit</em>) añade las herramientas de desarrollo (<code>javac</code>, <code>jar</code>, <code>javadoc</code>, <code>keytool</code>, <code>jdb</code>, <code>jconsole</code>).</li>
+      <li><strong>Memoria Heap vs Stack vs Metaspace:</strong> el <strong>Stack</strong> es privado de cada hilo y se libera automáticamente al retornar cada método (si una recursión no termina, lanza <code>StackOverflowError</code>). El <strong>Heap</strong> es compartido por todos los hilos y aloja todos los objetos y arrays (si se agota, <code>OutOfMemoryError</code>). El <strong>Metaspace</strong> vive en memoria nativa desde Java 8 y sustituyó al antiguo <em>PermGen</em>.</li>
+      <li><strong>Recolección de basura (GC):</strong> recupera automáticamente la memoria de objetos que han dejado de ser <strong>alcanzables</strong> desde las raíces GC (<em>GC roots</em>: variables locales en Stacks, campos <code>static</code>, referencias JNI). En Java 21 LTS el recolector por defecto es <strong>G1 GC</strong> (y <strong>ZGC generacional</strong> ofrece pausas mínimas de milisegundos). El momento exacto de ejecución no es determinista (<code>System.gc()</code> es solo una sugerencia) y <code>finalize()</code> está obsoleto desde Java 9.</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas clásicas</p>
+    <ul>
+      <li><strong>GC ≠ cierre de recursos externos:</strong> el recolector libera <em>memoria Heap</em>, <strong>no</strong> garantiza cerrar conexiones JDBC, ficheros ni <em>sockets</em>. Para eso existe <code>try-with-resources</code>.</li>
+      <li><strong>JIT ≠ <code>javac</code>:</strong> <code>javac</code> traduce fuente <code>.java</code> a <strong>bytecode</strong> <code>.class</code> antes de ejecutar; el compilador <strong>JIT</strong> (<em>Just-In-Time</em>) pertenece a la JVM y traduce bytecode frecuente a <strong>código máquina nativo</strong> <em>durante</em> la ejecución.</li>
+      <li><strong>PermGen eliminado:</strong> desde Java 8 los metadatos de clases residen en <strong>Metaspace</strong> (memoria nativa), no en el Heap ni en PermGen.</li>
+    </ul>
+  </div>
+
+  <!-- 4.2 -->
+  <h3 id="b4-2" class="sub-heading" data-anchors="tai-li-2023-p2-s1-003 tai-li-2016-p2-s1-r1 tai-li-2021-p2-s1-011 tai-li-2016-p2-s1-015 tai-li-2024-p2-s1-011 tai-li-2016-p2-s1-014 tai-li-2016-p2-s1-009 tai-li-2016-p2-s1-013 tai-li-2016-p2-s1-010 tai-li-2016-p2-s1-012 tai-li-2023-p1-047 tai-li-2019-p2-s1-019 tai-li-2016-p2-s1-005">
+    4.2 Genéricos, colecciones, contrato <code>equals</code>/<code>hashCode</code> y API base de Java SE
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Imagina un archivador de expedientes sin etiquetas: si cualquiera puede meter un ticket de cafetería en la carpeta de subvenciones, no te enterarás del error hasta que intentes tramitarlo. Los <strong>genéricos</strong> ponen etiquetas verificadas por el compilador (<code>List&lt;Expediente&gt;</code>). Al mismo tiempo, si guardas carpetas en casilleros según un código numérico calculado a partir de su etiqueta (un <code>HashMap</code> o <code>HashSet</code>), cambiar la etiqueta <em>después</em> de archivarla la vuelve ilocalizable aunque siga físicamente dentro del armario: por eso el contrato <strong><code>equals()</code> / <code>hashCode()</code></strong> y la inmutabilidad de las claves son sagrados en Java.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Trampa de <code>equals</code> sin <code>hashCode</code>, mutación de clave y PECS (verificados en Java 21)</p>
+<pre class="code-block">// A) Solo equals sin sobrescribir hashCode -> ROMPE HashSet
+class SoloEquals {
+    final String id;
+    SoloEquals(String id) { this.id = id; }
+    @Override public boolean equals(Object o) {
+        return (o instanceof SoloEquals s) &amp;&amp; Objects.equals(id, s.id);
+    }
+}
+Set&lt;SoloEquals&gt; s = new HashSet&lt;&gt;();
+s.add(new SoloEquals("X1"));
+s.add(new SoloEquals("X1"));
+System.out.println(s.size()); // Imprime 2 (debería ser 1): distinto hashCode heredado de Object
+
+// B) Mutar un campo usado en hashCode tras insertar -> entrada "huérfana"
+class ClaveMutable {
+    String codigo;
+    ClaveMutable(String c) { this.codigo = c; }
+    @Override public boolean equals(Object o) {
+        return (o instanceof ClaveMutable k) &amp;&amp; Objects.equals(codigo, k.codigo);
+    }
+    @Override public int hashCode() { return Objects.hash(codigo); }
+}
+Set&lt;ClaveMutable&gt; setMut = new HashSet&lt;&gt;();
+ClaveMutable km = new ClaveMutable("A1");
+setMut.add(km);
+km.codigo = "B2";
+System.out.println(setMut.contains(km) + ", size=" + setMut.size()); // false, size=1
+
+// C) Arrays.sort + unboxing (salida verificada: 1235)
+Integer[] numeros = {5, 1, 3, 2};
+Arrays.sort(numeros); // Orden natural; para descendente: Collections.reverseOrder()
+for (int n : numeros) System.out.print(n); // Unboxing automático Integer -&gt; int</pre>
+    <p>El caso B es revelador: <code>km</code> fue almacenada en la cubeta (<em>bucket</em>) correspondiente a <code>"A1".hashCode()</code>. Al cambiar <code>km.codigo</code> a <code>"B2"</code>, <code>contains(km)</code> busca en la cubeta de <code>"B2"</code> y no encuentra nada: devuelve <code>false</code> mientras <code>size()</code> sigue siendo <code>1</code>.</p>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>Genéricos, borrado de tipos e invariancia:</strong> los genéricos en Java se implementan mediante <strong>borrado de tipos</strong> (<em>type erasure</em>): el compilador comprueba la seguridad de tipos y elimina los parámetros <code>&lt;T&gt;</code> en el bytecode (por eso no puedes hacer <code>new T()</code> ni <code>x instanceof List&lt;String&gt;</code>). Además, los genéricos son <strong>invariantes</strong>: aunque <code>Especial</code> herede de <code>Expediente</code>, <code>List&lt;Especial&gt;</code> <strong>no</strong> es subtipo de <code>List&lt;Expediente&gt;</code> (de serlo, podrías insertar un expediente ordinario en una lista de especiales). Para flexibilizar firmas se usa la regla <strong>PECS</strong> (<em>Producer Extends, Consumer Super</em>): <code>List&lt;? extends Expediente&gt;</code> permite <em>leer</em> como <code>Expediente</code> (pero impide añadir elementos salvo <code>null</code>); <code>List&lt;? super Factura&gt;</code> permite <em>escribir</em> <code>Factura</code>s (pero al leer solo garantiza <code>Object</code>).</p>
+
+    <p><strong>Colecciones principales y contrato <code>equals()</code>/<code>hashCode()</code>:</strong></p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%">Interfaz</th>
+          <th style="width:32%">Propiedades clave</th>
+          <th style="width:30%">Implementaciones Java</th>
+          <th style="width:20%">Parámetro de coste / nota</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong><code>List&lt;E&gt;</code></strong></td><td>Orden por índice; <strong>admite duplicados</strong>.</td><td><code>ArrayList</code>, <code>LinkedList</code>, <code>Stack</code> (hereda de <code>Vector</code>, obsoleta).</td><td>Acceso por índice <code>O(1)</code> en <code>ArrayList</code>.</td></tr>
+        <tr><td><strong><code>Set&lt;E&gt;</code></strong></td><td><strong>Sin duplicados</strong> (subtipo de <code>Collection</code>).</td><td><code>HashSet</code>, <code>LinkedHashSet</code> (orden inserción), <code>TreeSet</code> (ordenado).</td><td><code>HashSet</code>: <code>O(1)</code> medio; <code>TreeSet</code>: <code>O(log n)</code>.</td></tr>
+        <tr><td><strong><code>Map&lt;K,V&gt;</code></strong></td><td>Pares clave→valor (no hereda de <code>Collection</code>); clave existente sustituye valor.</td><td><code>HashMap</code>, <code>LinkedHashMap</code>, <code>TreeMap</code>, <code>ConcurrentHashMap</code>.</td><td>Usar claves inmutables.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Contrato obligatorio de <code>equals()</code> y <code>hashCode()</code>:</strong> <code>equals</code> debe ser reflexivo, simétrico, transitivo, consistente y devolver <code>false</code> ante <code>null</code>. Si <code>a.equals(b)</code> es <code>true</code>, entonces <strong><code>a.hashCode() == b.hashCode()</code></strong> debe cumplirse siempre. El <strong>recíproco no es obligatorio</strong>: dos objetos distintos pueden colisionar con el mismo <code>hashCode()</code> (y entonces la colección desempata con <code>equals()</code>).</p>
+    <p class="note-small"><em>Referencia cruzada con .NET:</em> en C#, <code>System.Collections</code> agrupa las colecciones históricas no genéricas (<code>ArrayList</code>, <code>Hashtable</code>, <code>Queue</code> FIFO, <code>Stack</code> LIFO, <code>SortedList</code>, <code>BitArray</code>) y <code>System.Collections.Generic</code> ofrece <code>List&lt;T&gt;</code>, <code>Dictionary&lt;K,V&gt;</code>, <code>LinkedList&lt;T&gt;</code>, <code>HashSet&lt;T&gt;</code> y <code>SortedSet&lt;T&gt;</code> (basado en árbol).</p>
+
+    <p><strong>Cadenas, fechas, excepciones, hilos, red y registro (<em>logging</em>):</strong></p>
+    <ul>
+      <li><strong><code>String</code> vs <code>StringBuilder</code> vs <code>StringBuffer</code>:</strong> <code>String</code> es <strong>inmutable</strong> (concatenar con <code>+</code> en un bucle crea múltiples objetos intermedios). <code>StringBuilder</code> es mutable y rápido (no sincronizado); <code>StringBuffer</code> es mutable y <strong>sincronizado</strong> (seguro entre hilos, algo más lento). El método <strong><code>compareTo()</code></strong> devuelve un <code>int</code> (negativo, <code>0</code> o positivo; p. ej. <code>"A".compareTo("B") == -1</code>), <em>no</em> un <code>boolean</code>: compararlo con <code>true</code> no compila.</li>
+      <li><strong>API de fechas <code>java.time</code> (Java 8+, inmutable):</strong> <code>LocalDate</code> (solo fecha), <code>LocalTime</code> (solo hora), <strong><code>LocalDateTime</code></strong> (fecha y hora <em>sin</em> zona horaria, ideal para cierres de plazo locales), <code>OffsetTime</code> (hora con desfase UTC sin fecha), <code>OffsetDateTime</code> y <code>ZonedDateTime</code> (con zona horaria completa, p. ej. <code>Europe/Madrid</code>), e <code>Instant</code> (instante UTC de marca temporal).</li>
+      <li><strong>Excepciones y cierre de recursos:</strong> de <code>Throwable</code> cuelgan <code>Error</code> (fallos graves de JVM, p. ej. <code>OutOfMemoryError</code>) y <code>Exception</code> (las no <code>RuntimeException</code> son <em>comprobadas / checked</em>: obligan a <code>try/catch</code> o <code>throws</code>; <code>RuntimeException</code> y subclases son <em>no comprobadas / unchecked</em>). En <code>try-with-resources</code> todo recurso <code>AutoCloseable</code> se cierra automáticamente al salir en orden inverso, incluso con excepción. <code>printStackTrace()</code> imprime la excepción y la pila completa a <code>stderr</code> (<code>getMessage()</code> solo devuelve el texto); en producción se registra mediante un <em>logger</em>.</li>
+      <li><strong>Hilos y red básicos:</strong> en <code>java.lang</code>, un hilo se crea extendiendo <code>Thread</code> o implementando <code>Runnable</code> y se arranca invocando <strong><code>start()</code></strong> (la JVM crea un nuevo hilo y ejecuta <code>run()</code> en él; llamar directamente a <code>run()</code> NO crea ningún hilo). En <code>java.net</code> residen <code>ServerSocket</code> (cuyo <code>accept()</code> bloquea hasta recibir conexión y devuelve un <code>Socket</code>) y <code>Socket</code>; en <code>java.io</code> residen <code>File</code> y los flujos E/S (no confundir con <code>java.util</code>, que aloja colecciones y utilidades).</li>
+      <li><strong>Bibliotecas Java y <em>logging</em>:</strong> Apache mantiene proyectos como <strong>Commons IO</strong>, <strong>HttpComponents (HttpClient)</strong> y <strong>Log4j 2</strong> (<em>loggers</em> con niveles <code>TRACE, DEBUG, INFO, WARN, ERROR, FATAL</code> y <em>appenders</em> como <code>FileAppender</code>/<code>RollingFileAppender</code>). Como alternativa existen <code>java.util.logging</code> (JDK) y <strong>Logback</strong> tras la fachada <strong>SLF4J</strong>. Para pruebas unitarias y <em>mocks</em> se emplea habitualmente <strong>Mockito</strong> (no pertenece a Apache). En el bloque 5.3 se trata la crítica vulnerabilidad <strong>Log4Shell (CVE-2021-44228)</strong> de Log4j 2.</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas clásicas</p>
+    <ul>
+      <li><strong><code>llamar a run()</code> en lugar de <code>start()</code>:</strong> ejecuta el código de forma síncrona en el hilo actual; solo <code>start()</code> inicia un hilo nuevo.</li>
+      <li><strong><code>if (s1.compareTo(s2) == true)</code>:</strong> error de compilación. <code>compareTo</code> devuelve <code>int</code>; usa <code>s1.compareTo(s2) == 0</code> o <code>s1.equals(s2)</code>.</li>
+      <li><strong>Mismo <code>hashCode()</code> ≠ objetos iguales:</strong> la igualdad obliga al mismo <code>hashCode</code>, pero dos objetos distintos sí pueden compartir código hash (colisión).</li>
+      <li><strong><code>ServerSocket</code> y <code>Socket</code></strong> están en <code>java.net</code>, <em>no</em> en <code>java.util</code>.</li>
+    </ul>
+  </div>
+
+  <!-- 4.3 -->
+  <h3 id="b4-3" class="sub-heading" data-anchors="tai-li-2025-ext-p2-s1-007 tai-li-2024-p2-s1-020">
+    4.3 Java moderno (8–21 LTS): Streams, <code>Optional</code>, <code>record</code>, <code>sealed</code>, <em>pattern matching</em> y <em>virtual threads</em>
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Durante décadas Java arrastró fama de verboso: crear una clase inmutable de tres campos exigía 60 líneas repetitivas, recorrer una lista requería bucles manuales propensos a errores y atender 10.000 peticiones lentas agotaba los hilos del sistema operativo. Entre Java 8 y <strong>Java 21 LTS</strong> el lenguaje incorporó piezas modernas que resuelven cada problema de raíz: <strong>lambdas y Streams</strong> para procesar datos declarativamente, <strong><code>record</code></strong> para datos inmutables en una línea, <strong><code>sealed</code> + <em>pattern matching</em></strong> para modelar estados cerrados verificados por el compilador, y <strong>virtual threads</strong> (Project Loom) para escalar concurrencia de entrada/salida con código sencillo.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · <code>sealed</code> + <code>record</code> + <code>switch</code> exhaustivo + <code>Stream</code> + <em>virtual thread</em> (verificados en Java 21)</p>
+<pre class="code-block">// Jerarquía cerrada (sealed, Java 17+) + DTOs inmutables (record, Java 16+)
+sealed interface ResultadoTramite permits Aprobado, Rechazado, Subsanacion {}
+record Aprobado(String codigo, double importe) implements ResultadoTramite {
+    Aprobado { if (importe &lt; 0) throw new IllegalArgumentException("Negativo"); } // Ctor compacto
+}
+record Rechazado(String motivo) implements ResultadoTramite {}
+record Subsanacion(int diasPlazo) implements ResultadoTramite {}
+
+// Pattern matching para switch + record patterns (final en Java 21, JEP 440/441)
+static String describir(ResultadoTramite r) {
+    return switch (r) {                          // Exhaustivo: ¡no necesita default!
+        case Aprobado(var cod, var imp) -&gt; "OK " + cod + ": " + imp + " EUR";
+        case Rechazado(var mot)         -&gt; "NO: " + mot;
+        case Subsanacion(var d)         -&gt; "SUBSANAR en " + d + " dias";
+    };
+}
+
+// Streams (Java 8+): operaciones intermedias perezosas + operación terminal
+List&lt;Integer&gt; anios = List.of(2024, 2026, 2026, 2025);
+long c = anios.stream().filter(a -&gt; a == 2026).count();                // count() devuelve long: 2
+int suma = anios.stream().filter(a -&gt; a == 2026).mapToInt(Integer::intValue).sum(); // 4052
+
+// Virtual thread (Project Loom, final en Java 21, JEP 444)
+Thread vt = Thread.ofVirtual().name("tramite-vt").start(() -&gt; { /* E/S bloqueante */ });
+vt.join(); // vt.isVirtual() == true</pre>
+    <p>Fíjate en la elegancia de <code>describir(...)</code>: si mañana alguien añade <code>case Caducado</code> al <code>permits</code>, el compilador avisa de error en todos los <code>switch</code> que no contemplen el nuevo caso. Además, un <code>record</code> genera automáticamente constructor canónico, accesores con el nombre del componente (<code>r.codigo()</code>, sin prefijo <code>get</code>), <code>equals()</code>, <code>hashCode()</code> y <code>toString()</code>; así, dos <code>new Aprobado("EXP-1", 1500.0)</code> son iguales con <code>equals()</code>.</p>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <ul>
+      <li><strong>Lambdas y Streams API:</strong> una interfaz funcional tiene un único método abstracto (<code>@FunctionalInterface</code>). En un <code>Stream</code>, las operaciones <strong>intermedias</strong> (<code>filter</code>, <code>map</code>, <code>sorted</code>, <code>distinct</code>) son <em>perezosas</em> (no se ejecutan hasta que aparece una <strong>terminal</strong>: <code>count()</code> —que devuelve <code>long</code>—, <code>collect</code>, <code>toList()</code>, <code>forEach</code>, <code>reduce</code>). Ojo: <code>sum()</code> solo existe en flujos numéricos primitivos (<code>IntStream</code>, <code>LongStream</code>, <code>DoubleStream</code>), no en <code>Stream&lt;Integer&gt;</code>. Como curiosidad del léxico Java, se admiten caracteres Unicode como la <code>ñ</code> en identificadores (p. ej. <code>getAñoPresentacion()</code>).</li>
+      <li><strong><code>Optional&lt;T&gt;</code> (Java 8+):</strong> contenedor pensado como <strong>tipo de retorno</strong> para expresar ausencia explícita de valor y reducir <code>NullPointerException</code> (con <code>orElse</code>, <code>orElseThrow</code>, <code>map</code>). No conviene usarlo en campos de entidades JPA ni parámetros de métodos. <em>Equivalente en C#:</em> tipos anulables con sufijo <code>?</code> (<code>int?</code> como abreviatura de <code>Nullable&lt;int&gt;</code>; <code>string?</code> desde C# 8) y el operador de fusión de nulos <code>??</code> (<code>a ?? b</code>).</li>
+      <li><strong><code>record</code> (Java 16, JEP 395):</strong> implícitamente <strong><code>final</code></strong>, extiende <code>java.lang.Record</code> (no puede heredar de otra clase, pero sí implementar interfaces). Su inmutabilidad es <em>superficial</em>: si un componente es una lista mutable, conviene hacer copia defensiva (<code>List.copyOf</code>) en el constructor compacto.</li>
+      <li><strong><code>sealed</code> (Java 17, JEP 409):</strong> restringe qué clases o interfaces pueden extenderla o implementarla mediante <code>permits</code>. Toda subclase permitida debe declararse obligatoriamente <strong><code>final</code></strong>, <strong><code>sealed</code></strong> o <strong><code>non-sealed</code></strong>.</li>
+      <li><strong>Virtual threads (Project Loom, Java 21, JEP 444):</strong> hilos ultraligeros gestionados por la propia JVM y multiplexados (<em>M:N</em>) sobre un pequeño grupo de hilos de plataforma (<em>carrier threads</em>). Cuando un hilo virtual se bloquea en E/S (BD, HTTP), se <em>desmonta</em> del carrier thread sin bloquear el hilo del SO. Ideales para cargas <strong><em>I/O-bound</em></strong> masivas (no aceleran tareas intensivas de CPU ni sustituyen a <code>parallelStream</code>). Cuidado en Java 21 con el <em>pinning</em> (bloqueos dentro de <code>synchronized</code> o llamadas nativas, resuelto para <code>synchronized</code> en Java 24 mediante JEP 491).</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas clásicas</p>
+    <ul>
+      <li><strong><code>Stream.sum()</code> no existe:</strong> <code>lista.stream().sum()</code> no compila; hay que convertir antes con <code>mapToInt(...)</code> / <code>mapToLong(...)</code>.</li>
+      <li><strong><code>count()</code> devuelve <code>long</code></strong>, no <code>int</code>.</li>
+      <li><strong>Un <code>record</code> no puede declararse <code>abstract</code> ni extender otra clase</strong> (ya es <code>final</code> y extiende <code>Record</code>).</li>
+      <li><strong>Un <code>sealed</code> exige</strong> que cada subtipo en <code>permits</code> sea <code>final</code>, <code>sealed</code> o <code>non-sealed</code>.</li>
+    </ul>
+  </div>
+
+  <!-- 4.4 -->
+  <h3 id="b4-4" class="sub-heading" data-anchors="iaap-and-51 tai-li-2025-ext-p2-s1-r5 tai-li-2025-p2-s1-007 tai-pi-2023-p2-s1-007 tai-pi-2025-p1-027 tai-li-2015-p2-s1-017 tai-li-2024-p2-s1-009 tai-li-2023-p2-s1-012 tai-li-2025-p2-s1-004 tai-li-2019-p1-058 tai-li-2024-p1-043">
+    4.4 Módulos JPMS, empaquetado (JAR/WAR/EAR), Maven/Gradle, Jakarta EE 11 y Spring
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Una aplicación web real no es una clase suelta con un <code>main()</code>: integra docenas de bibliotecas externas (con sus propias dependencias transitivas), servlets o endpoints REST, inyección de dependencias y conexión a base de datos. Para evitar el caos de versiones (<em>JAR hell</em>) y desplegar con seguridad, Java aporta <strong>módulos JPMS</strong>, formatos estándar de archivo (<strong>JAR, WAR y EAR</strong>), herramientas de construcción (<strong>Maven / Gradle</strong>) y dos grandes plataformas de componentes: <strong>Jakarta EE 11</strong> y <strong>Spring Boot</strong>.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · <code>module-info.java</code>, <code>pom.xml</code> y controlador REST en Spring / Jakarta REST</p>
+<pre class="code-block">// JPMS (Java 9+): declara qué paquetes exporta y qué módulos necesita
+module es.asturias.expedientes {
+    requires java.sql;                  // Dependencia obligatoria explícita
+    exports es.asturias.expedientes.api; // Solo este paquete es visible desde fuera
+    opens es.asturias.expedientes.modelo to org.hibernate.orm.core; // Reflexión controlada
+}</pre>
+<pre class="code-block">&lt;!-- Apache Maven (pom.xml): coordenadas GAV y objetivo Spring Boot --&gt;
+&lt;groupId&gt;es.asturias&lt;/groupId&gt;
+&lt;artifactId&gt;expedientes-api&lt;/artifactId&gt;
+&lt;version&gt;1.3.0&lt;/version&gt;
+&lt;!-- Actualizar versión: mvn versions:set -DnewVersion=1.3.0 --&gt;
+&lt;!-- Ejecutar en local:  mvn spring-boot:run  (prefijo:objetivo) --&gt;</pre>
+<pre class="code-block">// Spring Boot REST (análogo a Jakarta REST con @Path / @GET / @Produces / @PathParam)
+@RestController // Equivale a @Controller + @ResponseBody
+class ExpedienteController {
+    private final ExpedienteRepository repo;
+    ExpedienteController(ExpedienteRepository repo) { this.repo = repo; } // DI por constructor
+
+    @GetMapping("/registros")
+    List&lt;Expediente&gt; listar() { return repo.findAll(); }
+}</pre>
+    <p>Observa la simetría entre plataformas: en <strong>Jakarta RESTful Web Services</strong> (antes JAX-RS) usarías <code>@Path("/registros")</code>, <code>@GET</code>, <code>@POST</code>, <code>@PUT</code>, <code>@DELETE</code>, <code>@Produces</code>/<code>@Consumes</code> y <code>@PathParam</code>/<code>@QueryParam</code> (implementaciones: Jersey, RESTEasy, Apache CXF). En <strong>Spring Boot</strong> usas <code>@RestController</code> y <code>@GetMapping</code>, y el plugin Maven <code>spring-boot:repackage</code> empaqueta un <strong>JAR ejecutable</strong> que ya lleva embebido Tomcat, Jetty o Undertow (<code>java -jar app.jar</code>, sin desplegar un WAR aparte).</p>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>Empaquetado estándar (véase Figura 2B):</strong></p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:12%">Formato</th>
+          <th style="width:32%">Contenido y estructura interna</th>
+          <th style="width:28%">Dónde se despliega</th>
+          <th style="width:28%">Uso habitual</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>JAR</strong></td><td>Clases <code>.class</code>, recursos y <code>META-INF/MANIFEST.MF</code> (formato ZIP).</td><td>Classpath / JVM o <em>fat-JAR</em> autónomo con servidor embebido.</td><td>Bibliotecas reutilizables, CLI y microservicios Spring Boot.</td></tr>
+        <tr><td><strong>WAR</strong></td><td><code>WEB-INF/web.xml</code>, <code>WEB-INF/classes/</code>, <code>WEB-INF/lib/*.jar</code> y vistas web.</td><td>Contenedor web (Tomcat) o servidor Jakarta EE.</td><td>Aplicaciones web con Servlets, JSP/Jakarta Pages o JSF.</td></tr>
+        <tr><td><strong>EAR</strong></td><td>Agrupa varios <code>.war</code>, EJB-JAR y librerías comunes bajo <code>META-INF/application.xml</code>.</td><td>Servidor Jakarta EE <strong>Platform completo</strong> (WildFly, Payara, Open Liberty, GlassFish).</td><td>Grandes suites empresariales clásicas (<em>no</em> corre en Tomcat).</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>Maven frente a Gradle:</strong> <strong>Apache Maven</strong> describe el proyecto declarativamente en <strong><code>pom.xml</code></strong> (<em>Project Object Model</em>) con coordenadas <strong><code>groupId</code>, <code>artifactId</code> y <code>version</code></strong>, gestiona dependencias transitivas (para resolver conflictos se inspecciona el árbol efectivo de versiones) y sigue un ciclo de vida estándar (<code>validate → compile → test → package → verify → install → deploy</code>). Sus plugins se invocan como <code>prefijo:objetivo</code> (p. ej. <code>spring-boot:run</code>, <code>repackage</code>, <code>start/stop</code>, <code>build-image</code>). <strong>Gradle</strong> usa scripts Groovy/Kotlin (<code>build.gradle[.kts]</code>) con compilación incremental y caché de construcción. (Paralelismos de manifiesto en otros ecosistemas: <code>package.json</code> en npm y <code>.csproj</code> en .NET).</p>
+
+    <p><strong>Jakarta EE 11 y la transición <code>javax.*</code> → <code>jakarta.*</code>:</strong> tras ceder Oracle Java EE / J2EE a la <strong>Eclipse Foundation</strong> (2017), los paquetes empresariales cambiaron de espacio de nombres de <code>javax.*</code> a <strong><code>jakarta.*</code></strong> a partir de <strong>Jakarta EE 9</strong>. Jakarta EE 11 se organiza en tres perfiles: <em>Core Profile</em> (dic. 2024), <em>Web Profile</em> (mar.–abr. 2025) y <em>Platform</em> completa (jun. 2025), incorporando además la nueva especificación <strong>Jakarta Data 1.0</strong>. Especificaciones clave:</p>
+    <ul>
+      <li><strong>Capa web:</strong> <strong>Jakarta Servlet</strong> (base del contenedor web como Tomcat), Jakarta Pages (JSP) y <strong>Jakarta Faces (JSF)</strong> (componentes MVC de servidor).</li>
+      <li><strong>Inyección de dependencias (IoC/DI):</strong> en Jakarta EE, <strong>CDI</strong> (<code>@Inject</code>, alcances <code>@RequestScoped</code>, <code>@SessionScoped</code>, <code>@ApplicationScoped</code>, <code>@Dependent</code>); en Spring, contenedor IoC (<code>@Autowired</code> o preferiblemente inyección por constructor; alcances <code>singleton</code> [defecto], <code>prototype</code>, <code>request</code>, <code>session</code>).</li>
+      <li><strong>Servicios y XML:</strong> <strong>Jakarta REST (JAX-RS)</strong> para REST; <strong>Jakarta XML Web Services (JAX-WS)</strong> para SOAP (<code>@WebService</code>, <code>@WebMethod</code>, genera WSDL; <em>fuera del JDK desde Java 11</em>); <strong>Jakarta XML Binding (JAXB)</strong> (<code>@XmlRootElement</code>: <em>marshalling</em> objeto→XML y <em>unmarshalling</em> XML→objeto).</li>
+      <li><strong>MicroProfile (Eclipse Foundation):</strong> alineado con <em>Jakarta EE Core Profile</em> desde MicroProfile 6.0; añade <em>Config, Health, Fault Tolerance, JWT Authentication, OpenAPI, REST Client y Telemetry</em> para microservicios Java empresariales.</li>
+      <li><strong>Spring Boot:</strong> aplicaciones autónomas («just run») con autoconfiguración, dependencias <em>starter</em>, servidor embebido (Tomcat/Jetty/Undertow) y <strong>Actuator</strong> (métricas y sondas de salud).</li>
+    </ul>
+    <p class="note-small"><em>Nota de ecosistema comparado:</em> cuando un enunciado menciona <strong>.NET MAUI</strong> (<em>Multi-platform App UI</em>), se refiere al marco de Microsoft (evolución de Xamarin.Forms) para crear apps nativas móviles y de escritorio desde un único proyecto con C# y XAML —ajeno a Jakarta EE, aunque comparable al papel de los frameworks UI multiplataforma—.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas clásicas</p>
+    <ul>
+      <li><strong>NO todos los paquetes <code>javax.*</code> pasaron a <code>jakarta.*</code>:</strong> los que pertenecen a <strong>Java SE (JDK)</strong> —como <strong><code>javax.sql.DataSource</code></strong>, <strong><code>javax.naming.InitialContext</code></strong> y <code>javax.crypto.*</code>— <strong>siguen siendo <code>javax.*</code></strong> en Java 21 y Jakarta EE 11. Sí cambiaron <code>jakarta.servlet</code>, <code>jakarta.persistence</code>, <code>jakarta.inject</code>, <code>jakarta.ws.rs</code>, <code>jakarta.xml.bind</code>.</li>
+      <li><strong>Tomcat no despliega EAR ni es servidor Jakarta EE completo:</strong> Tomcat es solo un <em>contenedor de servlets/JSP</em>; WildFly, Payara, Open Liberty y GlassFish sí implementan el perfil completo.</li>
+      <li><strong>JAXB ≠ JPA ≠ JAX-RS ≠ JAX-WS:</strong> JAXB mapea objetos ↔ <strong>XML</strong>; JPA mapea objetos ↔ <strong>tablas SQL</strong>; JAX-RS implementa <strong>REST</strong>; JAX-WS implementa <strong>SOAP/WSDL</strong>.</li>
+      <li><strong><code>@RestController</code> = <code>@Controller</code> + <code>@ResponseBody</code></strong> (escribe directamente en el cuerpo HTTP, p. ej. JSON, sin resolver una plantilla de vista).</li>
+    </ul>
+  </div>
+
+  <!-- ==================== BLOQUE 5 ==================== -->
+  <h2 id="b5" class="section-heading page-break" data-toc="5. Persistencia y seguridad Java" data-running="5. Persistencia y seguridad Java">
+    <span class="sec-num">05</span>Persistencia y seguridad en entornos Java
+  </h2>
+
+  <p>En una aplicación pública los objetos no viven solo en memoria RAM: deben sobrevivir a reinicios guardándose en bases de datos relacionales (<strong>JDBC</strong> y <strong>Jakarta Persistence 3.2</strong>) y protegerse frente a accesos indebidos, inyecciones, interceptaciones de red o bibliotecas vulnerables. Este bloque cierra el ciclo completo del desarrollo Java uniendo acceso a datos, concurrencia transaccional y seguridad moderna alineada con el Esquema Nacional de Seguridad.</p>
+
+  <!-- 5.1 -->
+  <h3 id="b5-1" class="sub-heading" data-anchors="repaso1-II-4-4-2 repaso1-II-4-4-4 tai-li-2023-p2-s1-011 tai-li-2021-p1-r3 tai-li-2023-p1-041 tai-pi-2018-p2-s2-r2 tai-pi-2019-p2-s1-007">
+    5.1 JDBC: controladores, <code>DataSource</code>, <code>PreparedStatement</code> y transacciones
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Cada fabricante de bases de datos (Oracle, PostgreSQL, SQL Server, MySQL) habla su propio protocolo por red. <strong>JDBC</strong> (<em>Java Database Connectivity</em>) actúa como un enchufe universal en el lenguaje Java: tu código escribe las mismas órdenes usando <code>Connection</code>, <code>PreparedStatement</code> y <code>ResultSet</code>, y un traductor específico llamado <em>driver</em> habla por debajo con el motor real. Además, abrir una conexión TCP nueva en cada petición es carísimo y pegar texto del usuario directamente en una cadena SQL abre la puerta a la <strong>inyección SQL</strong>; por eso en producción siempre se usan un <em>pool</em> de conexiones (<code>DataSource</code>) y sentencias parametrizadas.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Consulta parametrizada segura con <code>try-with-resources</code></p>
+<pre class="code-block">static String buscarEstado(Connection cn, long id, long oficinaAutorizada) throws SQLException {
+    String sql = "SELECT estado FROM expediente WHERE id = ? AND oficina = ?";
+    try (PreparedStatement ps = cn.prepareStatement(sql)) {
+        ps.setLong(1, id);                    // Los parámetros se numeran desde 1 (no 0)
+        ps.setLong(2, oficinaAutorizada);     // Procede del contexto de sesión verificado
+        try (ResultSet rs = ps.executeQuery()) {
+            return rs.next() ? rs.getString(1) : null;
+        }
+    } // Cierre automático inverso: primero rs, luego ps
+}</pre>
+    <p>Fíjate en tres detalles clave. Primero, jamás concatenes <code>"WHERE id = " + entrada</code> en un <code>Statement</code>: con <code>PreparedStatement</code>, la base recibe por separado la plantilla SQL (que puede precompilar y reutilizar) y los valores literales en los marcadores <code>?</code>, neutralizando la inyección SQL aunque el usuario escriba <code>1 OR 1=1</code>. Segundo, el parámetro <code>oficinaAutorizada</code> impide que un usuario cambie el <code>id</code> para leer expedientes de otra oficina (<em>control de autorización a nivel de objeto</em>). Tercero, el cierre en <code>try-with-resources</code> libera los recursos JDBC aunque salte una excepción, pero <strong>no confirma la transacción</strong>: para escrituras compuestas se desactiva el autoconfirmado (<code>cn.setAutoCommit(false)</code>), se ejecuta <code>cn.commit()</code> si todo va bien y <code>cn.rollback()</code> en el <code>catch</code>.</p>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>Los 4 tipos de controladores (<em>drivers</em>) JDBC:</strong></p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:12%">Tipo</th>
+          <th style="width:28%">Denominación y arquitectura</th>
+          <th style="width:60%">Ejemplos y estado vigente</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Tipo 1</strong></td><td>Puente JDBC–ODBC</td><td>Traduce JDBC a llamadas ODBC. Rendimiento bajo y dependencia nativa; <em>eliminado de Java SE 8</em>.</td></tr>
+        <tr><td><strong>Tipo 2</strong></td><td>API nativa (parcialmente Java)</td><td>Invoca bibliotecas cliente nativas del SGBD (p. ej. <strong>Oracle OCI / <em>thick</em></strong>).</td></tr>
+        <tr><td><strong>Tipo 3</strong></td><td>Protocolo de red (<em>middleware</em>)</td><td>Cliente Java puro que habla con un servidor intermedio que traduce al protocolo del SGBD.</td></tr>
+        <tr><td><strong>Tipo 4</strong></td><td><strong><em>Thin</em> / protocolo nativo (Java puro)</strong></td><td>Implementa directamente el protocolo TCP del SGBD sin librerías nativas (el estándar actual: <strong><code>ojdbc8.jar</code> / <code>ojdbc11.jar</code></strong> de Oracle, PostgreSQL, MySQL, SQL Server).</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>Cadenas de conexión (URL JDBC) y puertos por defecto:</strong></p>
+    <ul>
+      <li><strong>PostgreSQL:</strong> <code>jdbc:postgresql://host:5432/bd</code> (puerto estándar <strong>5432</strong>).</li>
+      <li><strong>Oracle Thin (tipo 4):</strong> <code>jdbc:oracle:thin:@//host:1521/servicio</code> (puerto <strong>1521</strong>; sin cliente Oracle instalado).</li>
+      <li><strong>SQL Server (Microsoft):</strong> <code>jdbc:sqlserver://host:1433;databaseName=bd</code> (puerto convencional <strong>1433</strong>; propiedades separadas por <code>;</code>).</li>
+      <li><strong>MySQL / MariaDB:</strong> <code>jdbc:mysql://host:3306/bd</code> (puerto convencional <strong>3306</strong>).</li>
+    </ul>
+
+    <p><strong>Obtención de conexiones y sentencias:</strong> frente a <code>java.sql.DriverManager</code> (conexiones directas sin reutilización), en un servidor Jakarta EE se obtiene un <strong><code>javax.sql.DataSource</code></strong> —que gestiona un <strong><em>pool</em> de conexiones</strong>— buscándolo por <strong>JNDI</strong> mediante <strong><code>javax.naming.InitialContext</code></strong> (en Spring Boot se autoconfigura normalmente con <em>HikariCP</em>). Respecto a sentencias: <code>Statement</code> (no parametrizada), <strong><code>PreparedStatement</code></strong> (precompilada con <code>?</code>, reutilizable y segura contra SQLi) y <strong><code>CallableStatement</code></strong> (ejecución de procedimientos almacenados con parámetros <code>IN/OUT</code>). Para leer filas se usa <code>executeQuery()</code> (devuelve <code>ResultSet</code>); para <code>INSERT/UPDATE/DELETE</code> se usa <code>executeUpdate()</code> (devuelve el número de filas afectadas).</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas clásicas</p>
+    <ul>
+      <li><strong><code>?</code> NO sirve para nombres de tabla, columna ni <code>ORDER BY</code>:</strong> los marcadores de <code>PreparedStatement</code> solo sustituyen <em>valores</em>. Para ordenación dinámica se valida la entrada contra una <strong>lista blanca cerrada</strong> de columnas permitidas.</li>
+      <li><strong>Índices JDBC empiezan en 1:</strong> tanto <code>ps.setLong(1, ...)</code> como <code>rs.getString(1)</code> están indexados desde <strong>1</strong>, no desde 0.</li>
+      <li><strong>Paquetes trampa:</strong> <code>java.database</code> y <code>javax.io</code> no existen. <code>java.sql</code> y <code>javax.sql</code> (y <code>javax.naming</code>) forman parte de Java SE y <strong>no</strong> han pasado a <code>jakarta.*</code>.</li>
+      <li><strong>Cerrar ≠ confirmar:</strong> salir de un <code>try-with-resources</code> cierra la conexión y los cursores, pero no sustituye a <code>commit()</code>/<code>rollback()</code>.</li>
+    </ul>
+  </div>
+
+  <!-- 5.2 -->
+  <h3 id="b5-2" class="sub-heading" data-anchors="repaso1-II-4-4-3 tai-2025-libre-extraordinario-46 tai-pi-2019-p2-s1-r1 tai-li-2015-p2-s1-010 tai-li-2024-p2-s1-002 tai-li-2021-p1-033 tai-li-2025-ext-p1-046 tai-li-2024-p1-045 tai-pi-2025-p2-s1-004 tai-li-2025-ext-p2-s1-006 tai-pi-2015-p1-b3-017 tai-pi-2015-p2-s1-r3">
+    5.2 ORM y Jakarta Persistence 3.2: entidades, N+1, ciclo de vida y concurrencia
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Escribir a mano docenas de <code>INSERT</code>, <code>UPDATE</code> y bucles <code>while (rs.next())</code> para copiar cada columna a un objeto Java es tedioso y propenso a desajustes cuando cambia una tabla (el llamado desfase objeto-relacional). Un <strong>ORM</strong> (<em>Object-Relational Mapping</em>) automatiza esa traducción: anotas una clase Java con <code>@Entity</code> y el proveedor genera el SQL por ti. Sin embargo, delegar el SQL en el ORM exige entender qué consultas dispara realmente —para no caer en la temida trampa <strong>N+1</strong>— y en qué estado vive cada objeto respecto a la base de datos.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Ciclo de vida completo de una entidad JPA y cierre concurrente con <code>@Version</code></p>
+    <figure class="diagram">
+      <svg viewBox="0 0 680 182" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ciclo de vida de una entidad en Jakarta Persistence 3.2">
+        <defs>
+          <marker id="jpa-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0,1 L7,4 L0,7 z" fill="#0f2942"/>
+          </marker>
+          <marker id="jpa-warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0,1 L7,4 L0,7 z" fill="#8c5a11"/>
+          </marker>
+        </defs>
+
+        <!-- Zona Persistence Context (sombreada) -->
+        <rect x="200" y="10" width="290" height="106" rx="5" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1.2" stroke-dasharray="4,2.5"/>
+        <text x="345" y="24" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" font-weight="700" fill="#2c7a7b">CONTEXTO DE PERSISTENCIA (EntityManager · Caché de primer nivel)</text>
+
+        <!-- Estado 1: New / Transient -->
+        <rect x="14" y="42" width="122" height="52" rx="4" fill="#f8fafc" stroke="#4a5568" stroke-width="1.1"/>
+        <text x="75" y="61" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.8" font-weight="700" fill="#0f2942">New / Transient</text>
+        <text x="75" y="74" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.7" fill="#4a5568">Recién creada con new</text>
+        <text x="75" y="84" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.5" fill="#64748b">Sin fila ni seguimiento</text>
+
+        <!-- Estado 2: Managed / Persistent -->
+        <rect x="220" y="36" width="166" height="66" rx="4" fill="#ffffff" stroke="#2c7a7b" stroke-width="1.4"/>
+        <text x="303" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="8" font-weight="700" fill="#2c7a7b">Managed / Persistent</text>
+        <text x="303" y="67" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.7" fill="#1a202c">Rastreada (dirty checking)</text>
+        <text x="303" y="78" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.5" fill="#4a5568">Cambios → UPDATE automático</text>
+        <text x="303" y="89" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.2" fill="#2c7a7b">find() / getReference() / JPQL</text>
+
+        <!-- Estado 3: Removed -->
+        <rect x="542" y="42" width="124" height="52" rx="4" fill="#fdfaf2" stroke="#b7791f" stroke-width="1.1"/>
+        <text x="604" y="61" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.8" font-weight="700" fill="#8c5a11">Removed</text>
+        <text x="604" y="74" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.7" fill="#4a5568">Marcada para borrado</text>
+        <text x="604" y="84" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.5" fill="#8c5a11">DELETE en flush / commit</text>
+
+        <!-- Estado 4: Detached -->
+        <rect x="220" y="130" width="166" height="44" rx="4" fill="#eef4fb" stroke="#1e3a5f" stroke-width="1.1"/>
+        <text x="303" y="148" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.8" font-weight="700" fill="#0f2942">Detached (separada)</text>
+        <text x="303" y="160" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.6" fill="#4a5568">Tiene @Id, pero SIN seguimiento de cambios</text>
+
+        <!-- Flecha New -> Managed (persist) -->
+        <line x1="136" y1="68" x2="218" y2="68" stroke="#0f2942" stroke-width="1.15" marker-end="url(#jpa-arr)"/>
+        <text x="177" y="62" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.8" font-weight="700" fill="#0f2942">persist(e)</text>
+
+        <!-- Flecha Managed -> Removed (remove) -->
+        <line x1="386" y1="68" x2="540" y2="68" stroke="#8c5a11" stroke-width="1.15" marker-end="url(#jpa-warn)"/>
+        <text x="463" y="62" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.8" font-weight="700" fill="#8c5a11">remove(e)</text>
+
+        <!-- Flecha Removed -> Managed (persist de nuevo) -->
+        <path d="M542,84 C498,98 430,98 388,84" fill="none" stroke="#0f2942" stroke-width="0.9" stroke-dasharray="3,2" marker-end="url(#jpa-arr)"/>
+        <rect x="419" y="96.5" width="88" height="9" fill="#ffffff"/>
+        <text x="463" y="103" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.1" fill="#4a5568">persist(e) antes de commit</text>
+
+        <!-- Flecha Managed -> Detached (detach/clear/close) -->
+        <line x1="262" y1="102" x2="262" y2="128" stroke="#0f2942" stroke-width="1.1" marker-end="url(#jpa-arr)"/>
+        <text x="205" y="124" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="5.3" fill="#0f2942">detach / clear / close</text>
+
+        <!-- Flecha Detached -> Managed (merge) -->
+        <line x1="344" y1="130" x2="344" y2="104" stroke="#0f2942" stroke-width="1.1" marker-end="url(#jpa-arr)"/>
+        <text x="351" y="124" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="5.5" font-weight="700" fill="#0f2942">ref = merge(e)</text>
+
+        <!-- Nota lateral BD / flush vs commit -->
+        <rect x="498" y="126" width="168" height="48" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+        <text x="582" y="140" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6" font-weight="700" fill="#0f2942">flush()  vs  commit()</text>
+        <text x="582" y="152" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.4" fill="#1a202c">flush(): sincroniza SQL (aún reversible).</text>
+        <text x="582" y="163" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.4" fill="#1a202c">commit(): hace flush + confirma la transacción.</text>
+      </svg>
+      <figcaption>Figura 3 · Ciclo de vida de una entidad en Jakarta Persistence 3.2 y distinción entre <code>flush()</code> y <code>commit()</code>.</figcaption>
+    </figure>
+    <p><strong>Ejemplo real de cierre concurrente con <code>@Version</code> (bloqueo optimista):</strong> dos tramitadores leen el mismo expediente en versión <code>4</code> (ambos ven estado <code>REGISTRADO</code>). El primero lo cierra y confirma: JPA emite <code>UPDATE expediente SET estado='CERRADO', version=5 WHERE id=? AND version=4</code> (<strong>1 fila afectada</strong>, éxito). El segundo intenta guardar su borrador antiguo con versión <code>4</code>: el <code>WHERE version=4</code> actualiza <strong>0 filas</strong>, JPA detecta el conflicto y lanza <code>OptimisticLockException</code>. La segunda transacción se revierte, se recarga el estado real y se evita sobrescribir el cierre silenciosamente.</p>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>Especificación frente a implementación:</strong> <strong>Jakarta Persistence</strong> (antes JPA) es únicamente una <em>especificación estándar</em> dentro de Jakarta EE (paquete <code>jakarta.persistence.*</code>, gestionada en torno a <code>EntityManager</code>). Necesita un proveedor que la implemente: <strong>EclipseLink</strong> (implementación de referencia desde JPA 2.0), <strong>Hibernate ORM</strong> (la más extendida en la práctica, p. ej. en Spring Boot 3+), Apache OpenJPA o DataNucleus.</p>
+    <p class="note-small"><em>Equivalencia con otros ecosistemas ORM:</em> en <strong>.NET</strong> el homólogo es <strong>Entity Framework Core</strong> (<code>DbSet</code>, consultas LINQ como <code>Where(u =&gt; u.Apellido1.Contains(t)).ToListAsync()</code> traducidas a <code>LIKE</code> o explícitamente <code>EF.Functions.Like</code>, y API fluida <code>HasKey(...)</code>; el legado EF6 usaba ficheros XML <code>.edmx</code> con CSDL/SSDL/MSL). En <strong>.NET</strong> también existe <strong>NHibernate</strong> (port de Hibernate). En <strong>Ruby on Rails</strong> el ORM clásico es <strong>Active Record</strong>. Y recuerda: JDBC ≈ ADO.NET (acceso de bajo nivel).</p>
+
+    <p><strong>Mapeo básico y valores por defecto de carga (<code>FetchType</code>):</strong></p>
+    <ul>
+      <li><code>@Entity(name = "Exp")</code> marca la clase como entidad persistente (su atributo <code>name</code> define el nombre usado en <strong>JPQL</strong>; el nombre de tabla física se fija con <code>@Table(name = "expedientes")</code>, aunque sin <code>@Table</code> toma por defecto el nombre de la entidad). Toda entidad exige clave primaria con <strong><code>@Id</code></strong> (y opcionalmente <code>@GeneratedValue</code>: <code>IDENTITY</code>, <code>SEQUENCE</code>, <code>TABLE</code> o <code>UUID</code>).</li>
+      <li>Asociaciones y <code>FetchType</code> por defecto: <strong><code>@ManyToOne</code></strong> y <strong><code>@OneToOne</code></strong> son <strong><code>EAGER</code></strong> por defecto (en buenas prácticas suele cambiarse a <code>LAZY</code>); <strong><code>@OneToMany</code></strong> y <strong><code>@ManyToMany</code></strong> son <strong><code>LAZY</code></strong> por defecto. El lado inverso declara <code>mappedBy</code>.</li>
+      <li><strong>El problema N+1:</strong> si ejecutas <code>SELECT e FROM Expediente e</code> (<strong>1</strong> consulta que devuelve <code>N</code> expedientes) y dentro de un bucle accedes a una relación <code>LAZY</code> (p. ej. <code>e.getDocumentos()</code>), el ORM lanza <strong>N</strong> consultas adicionales (total <code>N + 1</code>). Se corrige con <strong><code>JOIN FETCH</code></strong> en JPQL, <strong><code>@EntityGraph</code></strong>, <code>@BatchSize</code> o proyecciones DTO.</li>
+      <li><strong>Consultas y bloqueos:</strong> <strong>JPQL</strong> (orientado a entidades y atributos Java, no tablas/columnas SQL), <strong>Criteria API</strong> (construcción programática con seguridad de tipos) y consultas nativas SQL (último recurso ligado al SGBD). En concurrencia, el <strong>bloqueo optimista</strong> (<code>@Version</code>) es el idóneo en lectura intensiva; el <strong>bloqueo pesimista</strong> (<code>LockModeType.PESSIMISTIC_WRITE</code> → <code>SELECT ... FOR UPDATE</code>) reserva la fila en BD para evitar conflictos frecuentes en escrituras cortas.</li>
+    </ul>
+
+    <p><strong>Novedades de Jakarta Persistence 3.2 (aprobada en mayo de 2024, Jakarta EE 11):</strong></p>
+    <ul>
+      <li><strong><code>PersistenceConfiguration</code>:</strong> configuración programática de <code>EntityManagerFactory</code> sin necesidad obligatoria de <code>persistence.xml</code>.</li>
+      <li><strong><code>SchemaManager</code>:</strong> API estándar para crear, validar o limpiar esquemas de base de datos programáticamente.</li>
+      <li><strong>Transacciones funcionales:</strong> <code>EntityManagerFactory.runInTransaction(...)</code> y <code>callInTransaction(...)</code>.</li>
+      <li><strong>Java moderno nativo:</strong> soporte de <strong><code>record</code></strong> como <code>@Embeddable</code> / <code>@IdClass</code> y soporte nativo de <strong><code>java.time.Instant</code></strong> y <strong><code>java.time.Year</code></strong>.</li>
+      <li><strong>Mejoras en JPQL y API tipada:</strong> operadores de conjunto <strong><code>UNION</code>, <code>INTERSECT</code>, <code>EXCEPT</code></strong>, concatenación <code>||</code>, <strong><code>Query.getSingleResultOrNull()</code></strong> (evita capturar <code>NoResultException</code>), <code>TypedQueryReference</code> y mejoras <em>type-safe</em> en <code>EntityGraph</code>.</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas clásicas</p>
+    <ul>
+      <li><strong><code>merge(e)</code> no vuelve gestionada a <code>e</code>:</strong> copia el estado de la instancia separada a una instancia gestionada y <strong>devuelve esa nueva referencia</strong>; hay que usar el valor devuelto.</li>
+      <li><strong><code>@Entity(name=...)</code> ≠ <code>@Table(name=...)</code>:</strong> <code>@Entity(name=...)</code> cambia el nombre de la entidad en JPQL (y por defecto también el de tabla si falta <code>@Table</code>).</li>
+      <li><strong><code>LazyInitializationException</code>:</strong> ocurre al acceder a una colección o proxy <code>LAZY</code> sobre una entidad que ya está <strong><code>Detached</code></strong> (fuera del contexto de persistencia).</li>
+      <li><strong><code>@ManyToOne</code> es <code>EAGER</code> por defecto</strong>, mientras que <code>@OneToMany</code> es <code>LAZY</code>.</li>
+    </ul>
+  </div>
+
+  <!-- 5.3 -->
+  <h3 id="b5-3" class="sub-heading" data-anchors="tai-li-2016-p1-b3-043">
+    5.3 Seguridad en entornos Java, TLS/JSSE, vulnerabilidades críticas y ENS (RD 311/2022)
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Una aplicación Java puede tener un diseño UML impecable y aun así quedar expuesta en minutos si guarda contraseñas en el código, confía ciegamente en cualquier certificado TLS, deserializa objetos binarios enviados desde Internet o arrastra una biblioteca vulnerable sin inventario. Además, el modelo de seguridad histórico de Java —pensado en los años noventa para <em>applets</em> en el navegador— ha sido sustituido por defensas modernas de aplicación, identidad federada, cifrado de transporte y aislamiento a nivel de sistema operativo y contenedores.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Gestión de almacenes TLS con <code>keytool</code> y filtro de deserialización (JEP 290)</p>
+<pre class="code-block"># Generar par de claves y certificado propio en KeyStore PKCS#12 (estándar actual)
+keytool -genkeypair -alias sede-asturias -keyalg RSA -keysize 3072 \
+  -storetype PKCS12 -keystore servidor.p12 -validity 365
+
+# Importar el certificado público de una CA de confianza en el TrustStore
+keytool -importcert -alias ca-organismo -file ca.crt \
+  -storetype PKCS12 -keystore truststore.p12 -noprompt</pre>
+<pre class="code-block">// Mitigación de deserialización insegura (CWE-502) con ObjectInputFilter (JEP 290)
+// Preferible: NO usar serialización nativa Java para datos externos; usar JSON tipado.
+ObjectInputFilter filtro = ObjectInputFilter.Config.createFilter(
+    "es.asturias.dto.*;maxdepth=3;maxrefs=100;!*"  // Lista blanca + rechazo por defecto
+);</pre>
+    <p>Recuerda la regla mental más sencilla de TLS/JSSE en Java: tu servidor guarda <strong>su clave privada y su certificado</strong> en el <strong><code>KeyStore</code></strong> (<em>quién soy yo</em>), y guarda los <strong>certificados públicos de las autoridades de certificación (CA)</strong> en las que confía en el <strong><code>TrustStore</code></strong> (<em>en quién confío</em>). Para proteger datos externos contra <code>CWE-502</code>, el principio más robusto es evitar <code>ObjectInputStream</code> y utilizar formatos de datos estructurados (JSON con esquema validado); si resulta inevitable, aplicar una lista blanca estricta con <code>ObjectInputFilter</code>.</p>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <ul>
+      <li><strong>Autenticación y autorización en Java:</strong> <strong>JAAS</strong> (<em>Java Authentication and Authorization Service</em>, Java SE 1.4+) permite autenticar usuarios mediante módulos intercambiables (<code>LoginModule</code>, <code>Subject</code>, <code>Principal</code>) y autorizar por identidad/grupo. No debe confundirse con <strong>JACC</strong> (hoy <em>Jakarta Authorization</em>), que es únicamente el contrato entre servidores Jakarta EE y proveedores de políticas de autorización. En aplicaciones web modernas se emplean <strong>Jakarta Security</strong> / <strong>Spring Security</strong> integrados con <strong>OAuth 2.0 / OpenID Connect</strong> y <strong>JWT</strong> (validando siempre firma criptográfica, emisor <code>iss</code>, audiencia <code>aud</code>, caducidad <code>exp</code> y rechazando <code>alg: none</code>).</li>
+      <li><strong>JSSE y almacenes de claves:</strong> el formato recomendado es <strong>PKCS#12</strong> (<code>.p12</code>, estándar interoperable), que sustituyó al formato heredado propietario <code>JKS</code>. Nunca desactives la validación de certificados o <em>hostname</em> en producción con un <code>TrustManager</code> vacío.</li>
+      <li><strong>Vulnerabilidades críticas habituales en Java:</strong> <strong>SQLi</strong> (parametrización + lista blanca para identificadores), <strong>XSS</strong> (codificación contextual de salida HTML/JS), <strong>CSRF</strong> (token sincronizador y cookie <code>SameSite</code>), <strong>deserialización insegura (CWE-502)</strong> (ejecución remota mediante cadenas de <em>gadgets</em> en <code>readObject()</code>), <strong>Log4Shell (CVE-2021-44228)</strong> (evaluación remota de expresiones JNDI en Log4j 2.0–2.14.1, corregida parcheando a ≥ 2.17.1 y manteniendo inventario de dependencias) y <strong>gestión de secretos</strong> (prohibido incrustar claves o tokens en código fuente o Git; usar variables de entorno o gestores de secretos/bóvedas).</li>
+      <li><strong>Fin del <code>SecurityManager</code>:</strong> concebido en Java 1.0 para aislar <em>applets</em> no confiables, fue <strong>obsoleto para eliminación en Java 17 (JEP 411)</strong> y quedó <strong>permanentemente deshabilitado en Java 24 (JEP 486, marzo de 2025)</strong>: ya no puede activarse al arranque ni instalarse con <code>System.setSecurityManager(...)</code> (las clases API permanecen temporalmente para compatibilidad de compilación). El aislamiento real recae hoy en contenedores, políticas del SO (SELinux/AppArmor/seccomp), mínimo privilegio y seguridad de datos/dependencias.</li>
+    </ul>
+
+    <p><strong>Aplicación al sector público · ENS (RD 311/2022, Anexo II — resumen operativo):</strong></p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:24%">Medida ENS</th>
+          <th style="width:52%">Requisitos operativos clave para el desarrollo Java</th>
+          <th style="width:24%">Exigencia por categoría</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong><code>mp.sw.1</code></strong><br>Desarrollo de aplicaciones</td>
+          <td>Separación estricta entre entornos de desarrollo y producción (sin datos reales en dev ni herramientas en prod). Refuerzos: <strong>R1</strong> mínimo privilegio · <strong>R2</strong> metodología de desarrollo seguro (ciclo de vida, control de memoria/overflow, inspección de código) · <strong>R3</strong> seguridad desde el diseño (identificación/autenticación, protección de datos y pistas de auditoría) · <strong>R4</strong> datos de pruebas no reales (o mismo nivel de seguridad) · <strong>R5</strong> lista formal e histórico de componentes de terceros (<strong>SBOM</strong>: componente, fabricante, versión; clave frente a vulnerabilidades como Log4Shell).</td>
+          <td>Básica: no aplica.<br>Media y Alta: <code>mp.sw.1 + R1 + R2 + R3 + R4</code>.</td>
+        </tr>
+        <tr>
+          <td><strong><code>mp.sw.2</code></strong><br>Aceptación y puesta en servicio</td>
+          <td>Comprobar antes de pasar a producción que se cumplen criterios de aceptación de seguridad y no se degrada la seguridad de otros componentes. Refuerzos: <strong>R1</strong> pruebas en entorno aislado de preproducción · <strong>R2</strong> auditoría/inspección del código fuente.</td>
+          <td>Básica: <code>mp.sw.2</code>.<br>Media y Alta: <code>mp.sw.2 + R1</code>.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas clásicas</p>
+    <ul>
+      <li><strong>JAAS vs JACC:</strong> <strong>JAAS</strong> abarca <em>autenticación y autorización</em> en Java SE (<code>LoginModule</code>); <strong>JACC</strong> (Jakarta Authorization) es solo el contrato de <em>autorización</em> entre servidor de aplicaciones y proveedor de políticas.</li>
+      <li><strong><code>KeyStore</code> vs <code>TrustStore</code>:</strong> no los inviertas: <code>KeyStore</code> = identidad propia (clave privada + cert); <code>TrustStore</code> = CAs confiables (solo certificados públicos).</li>
+      <li><strong>¿Se recomienda usar <code>SecurityManager</code> en proyectos nuevos?</strong> No: obsoleto en Java 17 (JEP 411) y permanentemente deshabilitado en Java 24 (JEP 486).</li>
+      <li><strong><code>mp.sw.1</code> R5 (SBOM):</strong> la descripción de un refuerzo en el Anexo II del ENS <em>no</em> lo convierte automáticamente en obligatorio en todas las categorías; revisa siempre el apartado «Aplicación de la medida» (en Básica, <code>mp.sw.1</code> no aplica; en Media/Alta se exigen R1–R4).</li>
+    </ul>
+  </div>
+
+  <!-- ==================== BLOQUE 6 · CHULETA FINAL ==================== -->
+  <h2 id="b6" class="section-heading page-break" data-toc="6. Hoja de referencia rápida (chuleta)" data-running="6. Hoja de referencia rápida">
+    <span class="sec-num">06</span>Hoja de referencia rápida (chuleta de examen)
+  </h2>
+
+  <div class="chuleta">
+    <div class="chuleta-grid">
+      <div class="chuleta-col">
+        <div class="chuleta-box">
+          <h4>1. Visibilidad y despacho en Java</h4>
+          <table>
+            <thead>
+              <tr><th>Modificador</th><th>Clase</th><th>Paq.</th><th>Sub. ext.</th><th>Todos</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>private</code></td><td>Sí</td><td>No</td><td>No</td><td>No</td></tr>
+              <tr><td><em>paquete</em></td><td>Sí</td><td>Sí</td><td>No</td><td>No</td></tr>
+              <tr><td><code>protected</code></td><td>Sí</td><td>Sí</td><td>Sí*</td><td>No</td></tr>
+              <tr><td><code>public</code></td><td>Sí</td><td>Sí</td><td>Sí</td><td>Sí</td></tr>
+            </tbody>
+          </table>
+          <p class="note-small" style="margin:0;">*Solo sobre referencia de la subclase fuera del paquete. <code>static</code> NO es visibilidad (es ámbito de clase). <code>final</code>: var (no reasignable, objeto puede mutar) · método (sin override) · clase (sin herencia).</p>
+          <p style="margin:3pt 0 0 0;"><strong>Sobrecarga:</strong> ≠ parámetros · <em>compilación</em> (retorno solo NO basta).<br><strong>Sobrescritura:</strong> = firma · instancia · <em>ejecución</em> (dinámico).<br><strong>Ocultamiento:</strong> <code>static</code> o campo · <em>compilación</em> (según ref.).</p>
+        </div>
+
+        <div class="chuleta-box">
+          <h4>3. SOLID y los 23 patrones GoF</h4>
+          <p style="margin:0 0 3pt 0;"><strong>SOLID:</strong> <strong>S</strong>RP · <strong>O</strong>CP · <strong>L</strong>SP · <strong>I</strong>SP · <strong>D</strong>IP (depender de abstracciones).<br><strong>Acoplamiento (mejor→peor):</strong> datos → marca → control → externo → común → contenido.</p>
+          <ul>
+            <li><strong>Creacionales (5):</strong> Singleton, Factory Method, Abstract Factory, Builder, Prototype.</li>
+            <li><strong>Estructurales (7):</strong> Adapter, Bridge, Composite, Decorator, Facade, Flyweight, Proxy.</li>
+            <li><strong>Comportamiento (11):</strong> Chain of Resp., Command, Interpreter, Iterator, Mediator, Memento, Observer, State, Strategy, Template Method, Visitor.</li>
+            <li><strong>Web/Datos:</strong> <strong>MVC</strong> (Controlador coordina, no persiste) · <strong>DAO/Repository</strong> · <strong>DTO</strong> (<code>record</code>).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="chuleta-col">
+        <div class="chuleta-box">
+          <h4>2. Notación UML 2.5.1 de clases</h4>
+          <p style="margin:0 0 3pt 0;"><code>+</code> public · <code>-</code> private · <code>#</code> protected · <code>~</code> paquete · <u>subrayado</u> = <code>static</code> · <em>cursiva</em> = <code>abstract</code> · <code>/atr</code> = derivado · <code>&lt;&lt;interface&gt;&gt;</code> / <code>&lt;&lt;record&gt;&gt;</code>.</p>
+          <table>
+            <thead>
+              <tr><th>Relación</th><th>Símbolo UML</th><th>Extremo / nota</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Asociación</td><td><code>———</code></td><td>Enlace estructural.</td></tr>
+              <tr><td>Navegabilidad</td><td><code>——&gt;</code></td><td>Sentido de acceso.</td></tr>
+              <tr><td>Agregación</td><td><code>◇——</code></td><td>Rombo hueco en TODO (débil).</td></tr>
+              <tr><td>Composición</td><td><code>◆——</code></td><td>Rombo negro en TODO (fuerte).</td></tr>
+              <tr><td>Generalización</td><td><code>——▷</code></td><td>Continua → superclase.</td></tr>
+              <tr><td>Realización</td><td><code>- -▷</code></td><td>Discontinua → interfaz.</td></tr>
+              <tr><td>Dependencia</td><td><code>- - &gt;</code></td><td>Discontinua (uso puntual).</td></tr>
+            </tbody>
+          </table>
+          <p class="note-small" style="margin:0;">Multiplicidad (<code>1</code>, <code>0..1</code>, <code>0..*</code>, <code>1..*</code>, <code>2..5</code>): leer en el extremo al que llegas. Extensibilidad: estereotipo, valor etiquetado y restricción (OCL).</p>
+        </div>
+
+        <div class="chuleta-box">
+          <h4>4. Empaquetado y <code>javax.*</code> vs <code>jakarta.*</code></h4>
+          <ul>
+            <li><strong>JAR:</strong> clases/recursos o <em>fat-JAR</em> Spring Boot (<code>java -jar</code>).</li>
+            <li><strong>WAR:</strong> <code>WEB-INF/web.xml</code>, <code>classes/</code>, <code>lib/</code> (Tomcat / EE).</li>
+            <li><strong>EAR:</strong> WARs + EJB-JAR + <code>application.xml</code> (solo EE completo).</li>
+            <li><strong><code>jakarta.*</code> (EE 9+):</strong> <code>servlet</code>, <code>persistence</code>, <code>inject</code> (CDI), <code>ws.rs</code> (REST), <code>xml.bind</code> (JAXB).</li>
+            <li><strong>Sigue <code>javax.*</code> (Java SE):</strong> <code>javax.sql.DataSource</code>, <code>javax.naming.InitialContext</code>, <code>javax.crypto.*</code>.</li>
+            <li><strong>Maven:</strong> <code>pom.xml</code> (GAV) · <code>mvn spring-boot:run</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="chuleta-box">
+      <h4>5. Java SE 21 LTS, colecciones, persistencia (JDBC / JPA 3.2) y seguridad</h4>
+      <table>
+        <thead>
+          <tr><th style="width:19%">Área</th><th style="width:45%">Regla clave para recordar en 5 segundos</th><th style="width:36%">Trampa / detalle crítico</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>JVM / GC</strong></td><td><code>javac</code> (.java→.class) · <strong>Stack</strong> (hilo) · <strong>Heap</strong> (Eden/S0/S1/Old) · <strong>Metaspace</strong> (nativo) · <strong>JIT</strong> · G1/ZGC.</td><td>GC libera memoria, NO conexiones/ficheros (usa <code>try-with-resources</code>).</td></tr>
+          <tr><td><strong>Genéricos / Col.</strong></td><td>Type erasure + invariancia + <strong>PECS</strong> (<code>? extends</code> leer / <code>? super</code> escribir). <code>equals ⇒ ==hashCode</code>.</td><td>No mutar claves en <code>HashSet/HashMap</code>; <code>compareTo()</code> devuelve <code>int</code>.</td></tr>
+          <tr><td><strong>Java 16–21</strong></td><td><code>record</code> (<code>final</code>, DTO) · <code>sealed ... permits</code> · pattern matching <code>switch</code> · virtual threads (Loom, <em>I/O-bound</em>).</td><td><code>Stream.count()</code>→<code>long</code>; <code>sum()</code> solo en <code>Int/Long/DoubleStream</code>.</td></tr>
+          <tr><td><strong>JDBC</strong></td><td>Tipo 4 (<em>thin</em> Java puro) · <code>DataSource</code> por JNDI / pool · <code>PreparedStatement</code> (<code>?</code> desde <strong>1</strong>) evita SQLi.</td><td><code>?</code> no vale para nombres de columna / <code>ORDER BY</code> (lista blanca).</td></tr>
+          <tr><td><strong>JPA 3.2 (2024)</strong></td><td>New → <code>persist</code> → Managed (<em>dirty checking</em>) → <code>remove</code> → Removed; <code>detach</code> → Detached → <code>ref=merge</code>.</td><td><code>@ManyToOne</code>=EAGER, <code>@OneToMany</code>=LAZY; <strong>N+1</strong> → <code>JOIN FETCH</code>/<code>@EntityGraph</code>; <code>@Version</code> optimista.</td></tr>
+          <tr><td><strong>Novedades 3.2</strong></td><td><code>PersistenceConfiguration</code>, <code>SchemaManager</code>, <code>runInTransaction</code>, <code>record @Embeddable</code>, <code>Instant/Year</code>.</td><td>JPQL: <code>UNION/INTERSECT/EXCEPT</code>, <code>||</code>, <code>getSingleResultOrNull()</code>.</td></tr>
+          <tr><td><strong>Seguridad / ENS</strong></td><td>JAAS (authN+authZ) vs JACC (contrato authZ) · <code>KeyStore</code> (propia) vs <code>TrustStore</code> (CAs) · PKCS#12 · CWE-502.</td><td><strong>SecurityManager:</strong> obsoleto Java 17 (JEP 411), deshab. Java 24 (JEP 486). ENS: <code>mp.sw.1</code> (R1–R4 M/A, R5 SBOM), <code>mp.sw.2</code> (R1 M/A).</td></tr>
+        </tbody>
+      </table>
+      <p class="note-small" style="margin:2pt 0 0 0;"><strong>Cautela normativa y de versiones:</strong> comprueba siempre en el enunciado si se refiere a Java SE 21 LTS (donde <em>SecurityManager</em> sigue solo deprecado con aviso) o a Java 24+ (permanente deshabilitación, JEP 486), y si pregunta por paquetes heredados <code>javax.*</code> (Java EE 8) o vigentes <code>jakarta.*</code> (Jakarta EE 9–11). Referencia de Jakarta Persistence 3.2: votación final mayo 2024; Jakarta EE 11 Platform GA: junio 2025.</p>
+    </div>
+
+    <div class="chuleta-box" style="margin-top:4pt;">
+      <h4>6. Seis trampas rápidas de última hora en II-4</h4>
+      <table>
+        <thead>
+          <tr><th style="width:20%">Tema</th><th style="width:40%">Regla exacta que decide la pregunta</th><th style="width:40%">Error típico que conviene descartar</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong><code>static</code> / campos</strong></td><td>Se resuelven por el <strong>tipo declarado</strong> en compilación.</td><td>Suponer despacho dinámico sobre métodos <code>static</code> o atributos.</td></tr>
+          <tr><td><strong><code>final</code> / <code>List</code></strong></td><td>Impide reasignar la referencia; devuelve <code>List.copyOf</code>.</td><td>Creer que <code>final List</code> convierte la colección en inmutable.</td></tr>
+          <tr><td><strong><code>protected</code> / <code>~</code></strong></td><td>En Java, <code>protected</code> incluye el mismo paquete + subclases.</td><td>Pensar que en Java es más restrictivo que el acceso de paquete.</td></tr>
+          <tr><td><strong>UML extremos</strong></td><td>Rombo en el <strong>TODO</strong>; triángulo <code>▷</code> hacia superclase/interfaz.</td><td>Invertir multiplicidad o confundir <em>agregación</em> (◇) con <em>composición</em> (◆).</td></tr>
+          <tr><td><strong>JPA <code>merge</code> / N+1</strong></td><td>Usa <code>ref = em.merge(e)</code>; resuelve N+1 con <code>JOIN FETCH</code>.</td><td>Ignorar el retorno de <code>merge()</code> o confundir <code>@Entity(name)</code> y <code>@Table</code>.</td></tr>
+          <tr><td><strong><code>javax</code> / JEP 486</strong></td><td><code>javax.sql</code>/<code>javax.naming</code> siguen siendo <code>javax.*</code>.</td><td>Afirmar que TODO <code>javax.*</code> desapareció o activar <em>SecurityManager</em> en Java 24.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</body>
+</html>

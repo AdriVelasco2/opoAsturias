@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>II-7 · Accesibilidad, usabilidad y seguridad en el desarrollo</title>
+  <link rel="stylesheet" href="../editorial.css">
+</head>
+<body>
+
+  <!-- ==================== PORTADA / CABECERA LIMPIA ==================== -->
+  <header class="cover-header" data-code="II-7" data-block="Bloque II · Desarrollo de sistemas" data-title="II-7 · Accesibilidad, usabilidad y seguridad">
+    <p class="eyebrow">OpoAsturias · Cuerpo Técnico de Informática (Grupo B) · Turno libre</p>
+    <div class="title-row">
+      <span class="topic-badge">II-7</span>
+      <h1 class="doc-title">Accesibilidad, usabilidad y seguridad</h1>
+    </div>
+    <p class="meta-strip">
+      <span>Bloque II · Desarrollo de sistemas · Tema 7</span>
+      <span>Principado de Asturias · Convocatoria BOPA 11/12/2026 (2026-10112)</span>
+      <span>Estándares vigentes: WCAG 2.2 · EN 301 549 V4.1.1 (09/2026) · RD 1112/2018 · Ley 11/2023 · OWASP Top 10:2025</span>
+    </p>
+  </header>
+
+  <section class="epigrafe-box">
+    <p class="epigrafe-label">Epígrafe oficial (Anexo II · BOPA)</p>
+    <p class="epigrafe-text">Accesibilidad, usabilidad y seguridad en el desarrollo. Diseño universal y comprobaciones básicas de accesibilidad en páginas y formularios: estructura, etiquetado, contraste, navegación por teclado y mensajes de error. Validación en servidor, control de acceso y protección de datos sensibles en las aplicaciones.</p>
+  </section>
+
+  <!-- Mapa visual del tema -->
+  <section class="topic-map">
+    <p class="topic-map-title">Mapa visual del tema · De la interfaz inclusiva a la defensa en profundidad</p>
+    <svg viewBox="0 0 680 132" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa de bloques del tema II-7">
+      <defs>
+        <marker id="map-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,1 L7,4 L0,7 z" fill="#4a5568"/>
+        </marker>
+      </defs>
+      <rect x="4" y="8" width="126" height="78" rx="4" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1.2"/>
+      <rect x="4" y="8" width="126" height="20" rx="4" fill="#2c7a7b"/>
+      <text x="67" y="21" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" font-weight="700" fill="#ffffff">1. Marco y principios</text>
+      <text x="67" y="40" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" fill="#1a202c">Diseño universal (7 princ.)</text>
+      <text x="67" y="53" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" fill="#1a202c">ISO 9241 · 10 Nielsen</text>
+      <text x="67" y="66" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" fill="#1a202c">RD 1112/2018 · Ley 11/2023</text>
+      <text x="67" y="79" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#4a5568">WCAG 2.2 · EN 301 549</text>
+
+      <line x1="130" y1="47" x2="143" y2="47" stroke="#4a5568" stroke-width="1.1" marker-end="url(#map-arr)"/>
+
+      <rect x="145" y="8" width="132" height="78" rx="4" fill="#f5f8fc" stroke="#2b6cb0" stroke-width="1.2"/>
+      <rect x="145" y="8" width="132" height="20" rx="4" fill="#2b6cb0"/>
+      <text x="211" y="21" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" font-weight="700" fill="#ffffff">2. Páginas y formularios</text>
+      <text x="211" y="40" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" fill="#1a202c">HTML5 · alt · caption/th</text>
+      <text x="211" y="53" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" fill="#1a202c">Contraste 4,5:1 / 3:1</text>
+      <text x="211" y="66" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" fill="#1a202c">Teclado, foco y WAI-ARIA</text>
+      <text x="211" y="79" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#4a5568">label, errores y auditoría</text>
+
+      <line x1="277" y1="47" x2="290" y2="47" stroke="#4a5568" stroke-width="1.1" marker-end="url(#map-arr)"/>
+
+      <rect x="292" y="8" width="130" height="78" rx="4" fill="#fafbfd" stroke="#1e3a5f" stroke-width="1.2"/>
+      <rect x="292" y="8" width="130" height="20" rx="4" fill="#1e3a5f"/>
+      <text x="357" y="21" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" font-weight="700" fill="#ffffff">3. OWASP e inyecciones</text>
+      <text x="357" y="40" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" fill="#1a202c">S-SDLC · SAST/DAST/SCA</text>
+      <text x="357" y="53" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" fill="#1a202c">OWASP Top 10:2025</text>
+      <text x="357" y="66" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" fill="#1a202c">Validación servidor y fich.</text>
+      <text x="357" y="79" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#4a5568">SQLi · XSS · Comandos</text>
+
+      <line x1="422" y1="47" x2="435" y2="47" stroke="#4a5568" stroke-width="1.1" marker-end="url(#map-arr)"/>
+
+      <rect x="437" y="8" width="128" height="78" rx="4" fill="#fdfaf2" stroke="#b7791f" stroke-width="1.2"/>
+      <rect x="437" y="8" width="128" height="20" rx="4" fill="#8c5a11"/>
+      <text x="501" y="21" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" font-weight="700" fill="#ffffff">4. Acceso y datos</text>
+      <text x="501" y="40" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" fill="#1a202c">401 vs 403 · RBAC/ABAC</text>
+      <text x="501" y="53" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" fill="#1a202c">IDOR/BOLA · CSRF · SSRF</text>
+      <text x="501" y="66" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" fill="#1a202c">Cabeceras y cookies seg.</text>
+      <text x="501" y="79" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#4a5568">Argon2id · logs · A10:2025</text>
+
+      <line x1="565" y1="47" x2="578" y2="47" stroke="#4a5568" stroke-width="1.1" marker-end="url(#map-arr)"/>
+
+      <rect x="580" y="8" width="96" height="78" rx="4" fill="#f5f8fc" stroke="#4a5568" stroke-width="1.2"/>
+      <rect x="580" y="8" width="96" height="20" rx="4" fill="#4a5568"/>
+      <text x="628" y="21" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" font-weight="700" fill="#ffffff">5. Chuleta</text>
+      <text x="628" y="40" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.2" fill="#1a202c">Ratios contraste</text>
+      <text x="628" y="53" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.2" fill="#1a202c">9 nuevos WCAG 2.2</text>
+      <text x="628" y="66" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.2" fill="#1a202c">OWASP 2025 vs 2021</text>
+      <text x="628" y="79" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#4a5568">Cabeceras y flags</text>
+
+      <rect x="4" y="98" width="672" height="26" rx="3" fill="#edf2f7" stroke="#cbd5e1" stroke-width="0.8"/>
+      <text x="340" y="114" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.5" font-weight="600" fill="#0f2942">Hilo conductor: diseñar para todas las personas → verificar páginas y formularios → validar cada entrada en servidor → proteger sesiones y datos sensibles</text>
+    </svg>
+  </section>
+
+  <!-- Índice estructurado -->
+  <nav class="toc" aria-label="Índice del tema">
+    <p class="toc-title">Índice estructurado</p>
+    <ul class="toc-list">
+      <li class="toc-main"><a href="#b1">1. Diseño universal, usabilidad y marco normativo</a></li>
+      <li class="toc-sub"><a href="#b1-1">1.1 Diseño universal, usabilidad y heurísticas de Nielsen</a></li>
+      <li class="toc-sub"><a href="#b1-2">1.2 Normativa: RD 1112/2018, Ley 11/2023 y EN 301 549</a></li>
+      <li class="toc-sub"><a href="#b1-3">1.3 WCAG 2.2: principios POUR, niveles y 9 criterios nuevos</a></li>
+
+      <li class="toc-main"><a href="#b2">2. Comprobaciones prácticas en páginas y formularios</a></li>
+      <li class="toc-sub"><a href="#b2-1">2.1 Estructura semántica, alternativas textuales y tablas</a></li>
+      <li class="toc-sub"><a href="#b2-2">2.2 Contraste de color, luminancia y no depender solo del color</a></li>
+      <li class="toc-sub"><a href="#b2-3">2.3 Navegación por teclado, gestión del foco y WAI-ARIA</a></li>
+      <li class="toc-sub"><a href="#b2-4">2.4 Formularios, errores y metodología de comprobación</a></li>
+
+      <li class="toc-main"><a href="#b3">3. OWASP Top 10:2025, validación e inyecciones</a></li>
+      <li class="toc-sub"><a href="#b3-1">3.1 S-SDLC, defensa en profundidad y OWASP Top 10:2025</a></li>
+      <li class="toc-sub"><a href="#b3-2">3.2 Validación en cliente vs servidor y subida de ficheros</a></li>
+      <li class="toc-sub"><a href="#b3-3">3.3 Inyecciones: SQLi, XSS y defensas por intérprete</a></li>
+
+      <li class="toc-main"><a href="#b4">4. Control de acceso, sesiones y datos sensibles</a></li>
+      <li class="toc-sub"><a href="#b4-1">4.1 AuthN vs AuthZ, IDOR/BOLA, mass assignment y SSRF</a></li>
+      <li class="toc-sub"><a href="#b4-2">4.2 CSRF, clickjacking, CORS y cabeceras HTTP</a></li>
+      <li class="toc-sub"><a href="#b4-3">4.3 Sesiones, contraseñas, datos sensibles y errores seguros</a></li>
+
+      <li class="toc-main"><a href="#b5">5. Hoja de referencia rápida (chuleta)</a></li>
+    </ul>
+  </nav>
+
+  <!-- ==================== BLOQUE 1 ==================== -->
+  <h2 id="b1" class="section-heading page-break" data-toc="1. Diseño universal, usabilidad y marco normativo" data-running="1. Diseño universal y normativa">
+    <span class="sec-num">01</span>Diseño universal, usabilidad y marco normativo de accesibilidad
+  </h2>
+
+  <p>Un servicio público digital no se limita a funcionar en el ordenador moderno del equipo que lo programó. Tiene que atender a la ciudadanía en toda su diversidad: personas con ceguera, baja visión, daltonismo, sordera, dificultades motrices o cognitivas, personas mayores poco familiarizadas con la tecnología, e incluso cualquier ciudadano que en un momento puntual consulta una sede electrónica desde un móvil bajo la luz del sol o con una mano ocupada. Si además esa aplicación maneja expedientes, subvenciones o datos personales, no basta con que sea comprensible e inclusiva: debe impedir que un usuario manipule los datos o acceda al expediente de otra persona. Por eso este tema une tres pilares inseparables del desarrollo web público: <strong>accesibilidad</strong>, <strong>usabilidad</strong> y <strong>seguridad</strong>.</p>
+
+  <!-- 1.1 -->
+  <h3 id="b1-1" class="sub-heading" data-anchors="repaso1-II-7-2-4 repaso1-II-7-4-0 repaso1-II-7-4-1 repaso1-II-7-4-2 repaso1-II-7-4-3 repaso1-II-7-4-4 tai-li-2006-0-57 tai-li-2007-0-55 tai-pi-2021-p1-033 tai-pi-2023-p1-031 tai-pi-2024-p1-032">
+    1.1 Diseño universal, usabilidad y heurísticas de Nielsen
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Piensa en la entrada de una biblioteca municipal recién inaugurada. Si solo tiene escaleras y años después se le añade una rampa estrecha en el callejón trasero, se trata de un parche. En cambio, si el arquitecto proyecta una rampa suave e integrada junto a la puerta principal y puertas automáticas anchas, entran con la misma comodidad quien usa silla de ruedas, quien empuja un carrito de bebé y quien carga una maleta. Ese es el <strong>diseño universal</strong>. Una vez dentro, que los carteles sean claros y la persona encuentre su libro sin dar vueltas ni perder tiempo es la <strong>usabilidad</strong>; y cómo se siente en conjunto durante toda su visita (cómoda, confiada o frustrada) es la <strong>experiencia de usuario (UX)</strong>.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Medir usabilidad en una solicitud de beca sin caer en trampas estadísticas</p>
+    <ol>
+      <li><strong>Definir una tarea observable:</strong> en lugar de preguntar en abstracto «¿te gusta el portal?», se encarga a 40 personas reales completar una solicitud de beca con documentos ficticios sin recibir ayuda externa.</li>
+      <li><strong>Medir la eficacia (tasa de éxito):</strong> si 32 personas logran presentar la solicitud y 8 abandonan al intentar adjuntar un PDF, la eficacia observada es <code>32 / 40 = 80 %</code>. (Con un grupo de 20 personas donde 16 finalizan, sería igualmente <code>16 / 20 = 80 %</code>.)</li>
+      <li><strong>Analizar la eficiencia con cautela:</strong> la eficiencia relaciona el resultado obtenido con los recursos empleados (tiempo, número de pasos, errores o esfuerzo). Si solo se promedia el tiempo de las 32 personas que terminaron, se oculta la barrera grave que expulsó a las otras 8: un portal más difícil podría parecer «más rápido» simplemente porque quienes encuentran problemas se rinden antes. Por eso siempre se conservan la tasa de finalización, el paso exacto de abandono y la distribución de tiempos.</li>
+      <li><strong>Evaluar la satisfacción aparte:</strong> mediante cuestionarios breves tras la tarea (por ejemplo, escalas estandarizadas) se recoge la percepción subjetiva de facilidad y confianza. Una persona puede completar el trámite rápido pero sentirse insegura sobre si realmente se registró.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>El concepto de <strong>Diseño Universal</strong> (formulado en 1997 por Ronald Mace y el <em>Center for Universal Design</em> de la Universidad Estatal de Carolina del Norte) persigue concebir productos y entornos utilizables por el mayor número posible de personas desde su origen, sin necesidad de adaptaciones especiales ni diseños segregados, admitiendo no obstante la compatibilidad con ayudas técnicas cuando sean imprescindibles. Sus <strong>7 principios</strong> se resumen así: (1) <em>Uso equitativo</em> (útil y no estigmatizante); (2) <em>Flexibilidad en el uso</em> (admite preferencias y ritmos variados); (3) <em>Uso simple e intuitivo</em>; (4) <em>Información perceptible</em> (redundancia sensorial); (5) <em>Tolerancia al error</em> (minimiza peligros y consecuencias de acciones accidentales); (6) <em>Bajo esfuerzo físico</em>; y (7) <em>Tamaño y espacio apropiados</em> para aproximación y manipulación.</p>
+
+    <p>Conviene distinguir con rigor tres términos que los exámenes mezclan con frecuencia. La <strong>interfaz de usuario (UI)</strong> comprende los elementos concretos con los que interactúa la persona: pantallas, botones, menús, tipografías y colores. La <strong>usabilidad</strong>, definida en <strong>ISO 9241-11:2018</strong>, mide el grado en que un sistema puede ser usado por usuarios específicos para lograr objetivos con <strong>eficacia</strong> (exactitud y completitud), <strong>eficiencia</strong> (recursos invertidos) y <strong>satisfacción</strong> en un contexto de uso determinado. La <strong>experiencia de usuario (UX)</strong>, según <strong>ISO 9241-210:2019</strong>, es un concepto más amplio: abarca todas las percepciones y respuestas de la persona derivadas del uso o del uso anticipado del producto (una buena UI contribuye a una buena UX, pero no la garantiza). En la práctica del desarrollo web, esta calidad se traduce en cinco rasgos observables: <strong>consistencia</strong> (acciones iguales con apariencia y navegación estables), <strong>prevención de errores</strong> (confirmación ante operaciones irreversibles o desactivar opciones incompatibles antes del envío), <strong>retroalimentación</strong> (indicador de progreso o mensaje de guardado correcto), <strong>reversibilidad</strong> (posibilidad de deshacer cambios y restaurar un estado previo) y <strong>diseño adaptable</strong> (<em>responsive</em>, reorganizando columnas y elementos según el ancho del dispositivo sin duplicar contenido).</p>
+
+    <p>Para auditar la usabilidad sin esperar a reclutar usuarios, se emplea la <strong>evaluación heurística</strong>: uno o varios especialistas inspeccionan sistemáticamente la interfaz contrastándola con principios reconocidos y documentando las desviaciones y su severidad. El catálogo de referencia universal son las <strong>10 heurísticas de usabilidad de Jakob Nielsen (1994)</strong>:</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:6%">N.º</th>
+          <th style="width:31%">Heurística de Nielsen</th>
+          <th style="width:33%">Qué exige al diseñar</th>
+          <th style="width:30%">Ejemplo en sede electrónica</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td><strong>Visibilidad del estado del sistema</strong></td><td>Informar siempre de qué está ocurriendo mediante retroalimentación oportuna.</td><td>Barra de progreso al subir un PDF o aviso «Borrador guardado».</td></tr>
+        <tr><td class="num">2</td><td><strong>Relación entre el sistema y el mundo real</strong></td><td>Hablar el idioma de la ciudadanía, evitando jerga interna o códigos opacos.</td><td>Decir «Subida cancelada por tamaño» en vez de <code>ERR_PAYLOAD_413</code>.</td></tr>
+        <tr><td class="num">3</td><td><strong>Control y libertad del usuario</strong></td><td>Ofrecer salidas de emergencia claras: cancelar, volver y deshacer.</td><td>Botón «Volver al paso anterior» conservando los datos escritos.</td></tr>
+        <tr><td class="num">4</td><td><strong>Consistencia y estándares</strong></td><td>Mantener el mismo significado, icono y patrón en toda la aplicación.</td><td>Usar siempre el mismo botón principal y la misma posición de «Enviar».</td></tr>
+        <tr><td class="num">5</td><td><strong>Prevención de errores</strong></td><td>Mejor impedir que ocurra el fallo que explicarlo después.</td><td>Bloquear fechas pasadas o pedir confirmación antes de desistir de un trámite.</td></tr>
+        <tr><td class="num">6</td><td><strong>Reconocimiento antes que recuerdo</strong></td><td>Hacer visibles opciones, formatos y acciones para no forzar la memoria.</td><td>Mostrar desplegable de concejos y ayuda de formato junto al campo.</td></tr>
+        <tr><td class="num">7</td><td><strong>Flexibilidad y eficiencia de uso</strong></td><td>Permitir atajos a usuarios expertos sin estorbar a principiantes.</td><td>Autocompletado, teclado rápido y duplicar solicitudes frecuentes.</td></tr>
+        <tr><td class="num">8</td><td><strong>Diseño estético y minimalista</strong></td><td>Evitar información irrelevante que compita con lo esencial.</td><td>Agrupar pasos largos y eliminar banners distractores en el formulario.</td></tr>
+        <tr><td class="num">9</td><td><strong>Reconocer, diagnosticar y recuperarse de errores</strong></td><td>Mensajes claros, en lenguaje sencillo, indicando causa y solución.</td><td>«Falta una cifra en el código postal (5 dígitos).»</td></tr>
+        <tr><td class="num">10</td><td><strong>Ayuda y documentación</strong></td><td>Ayuda concisa, fácil de buscar y centrada en la tarea actual.</td><td>Preguntas frecuentes enlazadas desde el propio paso de firma.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas clásicas</p>
+    <ul>
+      <li><strong>Heurística 6 invertida:</strong> es <em>reconocimiento <strong>antes</strong> que recuerdo</em> (mostrar opciones visibles), nunca «reconocimiento después que recuerdo». Además, recuerda la cifra exacta: Nielsen definió <strong>10</strong> heurísticas (no 7 ni 8).</li>
+      <li><strong>Evaluación heurística ≠ prueba con usuarios:</strong> la evaluación heurística la ejecutan <em>especialistas</em> siguiendo principios, sin reclutar usuarios; las pruebas A/B o de usabilidad sí involucran personas usuarias reales.</li>
+      <li><strong>Sesgo de abandono en eficiencia:</strong> calcular la media de tiempo únicamente sobre quienes completan el trámite puede dar una falsa sensación de mejora si las personas con más dificultades abandonan el proceso.</li>
+    </ul>
+  </div>
+
+  <!-- 1.2 -->
+  <h3 id="b1-2" class="sub-heading" data-anchors="tai-li-2008-1-47 tai-li-2015-p1-b3-047 tai-li-2015-p1-b3-r2 tai-li-2016-p1-b3-046 tai-li-2021-p1-053 tai-li-2023-p2-s1-010 tai-li-2024-p1-052 tai-li-2025-p1-054 tai-pi-2008-2-01">
+    1.2 Normativa: RD 1112/2018, Ley 11/2023 y EN 301 549
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Si la accesibilidad dependiera únicamente de la buena voluntad de cada equipo informático, unos portales serían utilizables y otros dejarían fuera a miles de ciudadanos. Por eso existen dos capas complementarias: la <strong>capa técnica</strong> (guías internacionales hechas por expertos, como las WCAG del W3C) dice <em>cómo</em> construir páginas accesibles; y la <strong>capa legal</strong> (leyes europeas y reales decretos) decide <em>a quién</em> obliga, <em>qué</em> nivel se exige, <em>cada cuánto</em> hay que revisarlo y cómo puede reclamar una persona a la que se le cierra una puerta digital.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · ¿Qué exige la ley a un portal de subvenciones del Principado?</p>
+    <ol>
+      <li><strong>Identificar la norma aplicable:</strong> como es un organismo público autonómico, le obliga el <strong>RD 1112/2018</strong> (art. 2), que transpone la <strong>Directiva (UE) 2016/2102</strong>.</li>
+      <li><strong>Delimitar el alcance:</strong> no solo la página de inicio debe ser accesible; también los formularios PDF descargables, los vídeos pregrabados, los menús interactivos y los pasos de <strong>identificación, autenticación, firma y pago</strong> (art. 3.2), aunque la pasarela la opere un proveedor contratado.</li>
+      <li><strong>Aplicar la norma técnica de referencia:</strong> cumplir la norma armonizada <strong>EN 301 549</strong> (actualmente citada legalmente en su versión <strong>v3.2.1</strong>, equivalente en España a <code>UNE-EN 301 549:2022</code>, que remite a WCAG 2.1 nivel AA; conviene diseñar ya preparando los 6 criterios nuevos A/AA de <strong>WCAG 2.2</strong> recogidos en <strong>EN 301 549 V4.1.1</strong> de septiembre de 2026).</li>
+      <li><strong>Publicar garantías de transparencia:</strong> enlazar desde todas las páginas una <strong>declaración de accesibilidad</strong> actualizada al menos una vez al año (art. 15) junto con un mecanismo de comunicación para avisar de barreras o pedir alternativas accesibles (arts. 10–12) y el enlace al procedimiento de reclamación (art. 13).</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>En el plano internacional, el organismo que coordina los estándares de accesibilidad web es el <strong>W3C</strong> a través de su iniciativa <strong>WAI</strong> (<em>Web Accessibility Initiative</em>, creada en 1997). La familia WAI agrupa cuatro especificaciones que conviene no confundir:</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%">Sigla W3C / WAI</th>
+          <th style="width:36%">Nombre completo y versión de referencia</th>
+          <th style="width:46%">Qué regula exactamente</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>WCAG</strong></td><td><em>Web Content Accessibility Guidelines</em> (2.2, oct. 2023)</td><td>El <strong>contenido web</strong> que recibe la persona usuaria final (textos, imágenes, formularios, código en navegador).</td></tr>
+        <tr><td><strong>ATAG</strong></td><td><em>Authoring Tool Accessibility Guidelines</em> (2.0, 2015)</td><td>Las <strong>herramientas de autor</strong> (CMS, editores web): que la propia herramienta sea accesible y ayude a producir contenido accesible.</td></tr>
+        <tr><td><strong>UAAG</strong></td><td><em>User Agent Accessibility Guidelines</em> (2.0, 2015)</td><td>Los <strong>agentes de usuario</strong> (navegadores, reproductores multimedia) para presentar contenido y comunicarse con ayudas técnicas.</td></tr>
+        <tr><td><strong>WAI-ARIA</strong></td><td><em>Accessible Rich Internet Applications</em> (1.2)</td><td>Roles, estados y propiedades que hacen accesibles componentes dinámicos, AJAX y controles personalizados.</td></tr>
+      </tbody>
+    </table>
+
+    <p>En el ordenamiento jurídico español, el marco general arranca con el <strong>RDLeg 1/2013</strong> (Ley General de derechos de las personas con discapacidad, que integró la antigua Ley 51/2003), cuyo artículo 5.a incluye los medios de comunicación y sociedad de la información y cuyo artículo 24 fija las condiciones básicas de accesibilidad, desarrollado por el <strong>RD 1494/2007</strong> (reformado después). En el <strong>sector público</strong>, la norma clave es el <strong>Real Decreto 1112/2018, de 7 de septiembre</strong> (BOE 19/09/2018, en vigor el 20/09/2018), que transpone la <strong>Directiva (UE) 2016/2102</strong>. Sus obligaciones operativas esenciales se estructuran así:</p>
+    <ul>
+      <li><strong>Ámbito subjetivo (art. 2):</strong> AGE, comunidades autónomas, entidades locales, sector público institucional y Administración de Justicia (y por extensión los desarrollos contratados a empresas privadas para esas entidades).</li>
+      <li><strong>Contenido incluido (art. 3.2):</strong> información textual y no textual, documentos y formularios descargables, multimedia pregrabado, interacción bidireccional, formularios digitales y procesos de <strong>identificación, autenticación, firma y pago</strong> con independencia de la plataforma.</li>
+      <li><strong>Exclusiones (arts. 3.3 y 3.4):</strong> se excluyen los servicios de radiodifusión pública (art. 3.3) y, en el art. 3.4, contenidos de <strong>terceros no financiados ni desarrollados ni controlados</strong> por la entidad, archivos ofimáticos anteriores al 23/09/2018 (si no son necesarios para trámites activos), multimedia pregrabado anterior al 23/09/2020 o en directo, mapas en línea (si la información esencial se da de modo alternativo), reproducciones de colecciones patrimoniales y determinadas intranets/extranets heredadas.</li>
+      <li><strong>Carga desproporcionada (art. 7):</strong> una entidad puede eximir temporalmente un requisito si demuestra mediante informe escrito —valorando tamaño, recursos, costes frente a beneficios— que supone una carga desproporcionada. Dicha evaluación debe <strong>revisarse al menos una vez al año</strong> y publicarse en la declaración de accesibilidad, ofreciendo alternativas cuando proceda.</li>
+      <li><strong>Comunicación, quejas y reclamación (arts. 10–13):</strong> obliga a habilitar un mecanismo electrónico para (a) comunicaciones sobre incumplimientos o mejoras y (b) solicitudes de información accesible y quejas. El <strong>art. 12.3</strong> fija un plazo de <strong>20 días hábiles</strong> para responder (el silencio implica no aceptación/desestimación); <em>cautela jurídica:</em> la <strong>STC 100/2019</strong> declaró que este precepto no tiene carácter básico para las comunidades autónomas, por lo que en ámbito autonómico debe comprobarse su normativa propia.</li>
+      <li><strong>Declaración de accesibilidad (art. 15):</strong> pública, clara y en formato accesible, conforme al modelo europeo de la Decisión (UE) 2018/1523. Indica estado de conformidad, contenido no accesible y motivos, alternativas, enlace al mecanismo de comunicación y al procedimiento de reclamación. Se actualiza <strong>al menos una vez al año</strong> y tras cada revisión.</li>
+      <li><strong>Revisiones e informes (arts. 17–19):</strong> el art. 17 exige revisiones en profundidad periódicas (y permite certificación voluntaria acreditada por ENAC). La <strong>primera revisión</strong> (art. 17.6) debía completarse antes de <strong>2 años</strong> desde la entrada en vigor para sitios web y de <strong>3 años</strong> para aplicaciones móviles. Cada Unidad responsable de accesibilidad elabora tres informes anuales disponibles antes del 1 de octubre.</li>
+    </ul>
+
+    <p>Para el <strong>sector privado</strong> (comercio electrónico, banca de consumo, comunicaciones electrónicas, transporte de viajeros, libros electrónicos…), la <strong>Ley 11/2023, de 8 de mayo</strong> (Título I aplicable desde el <strong>28 de junio de 2025</strong>) transpone la <strong>Directiva (UE) 2019/882</strong> (<em>European Accessibility Act</em>, EAA). Exige información pública sobre accesibilidad en condiciones generales (art. 13), aunque no impone necesariamente el modelo de declaración del sector público; además, prevé exenciones para microempresas de servicios. (En octubre de 2026 entró en vigor la Ley 4/2026 reforzando el marco general de derechos de accesibilidad universal.)</p>
+
+    <p>El puente técnico que otorga presunción de conformidad en Europa es la norma armonizada <strong>EN 301 549</strong>. Es esencial dominar su <strong>transición en 2026</strong>:</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:24%">Aspecto</th>
+          <th style="width:37%">EN 301 549 V3.2.1 (<code>UNE-EN 301 549:2022</code>)</th>
+          <th style="width:39%">EN 301 549 V4.1.1 (publicada sept. 2026)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Base técnica web / docs / software</strong></td><td>Cláusulas 9, 10 y 11 alineadas con <strong>WCAG 2.1 (A y AA)</strong>.</td><td>Cláusulas 9, 10 y 11 actualizadas a <strong>WCAG 2.2 (A y AA)</strong> (+6 criterios nuevos; los 3 AAA quedan como informativos).</td></tr>
+        <tr><td><strong>Criterio <code>4.1.1 Parsing</code></strong></td><td>Incluido (nivel A).</td><td><strong>Eliminado / marcado como <em>Void</em></strong> (en línea con WCAG 2.2).</td></tr>
+        <tr><td><strong>Preferencias de usuario y EAA</strong></td><td>Requisitos previos orientados a la Directiva (UE) 2016/2102.</td><td>Nueva cláusula <strong>10.7</strong> (documentos no deben bloquear preferencias del usuario) y Anexo A mapeado directamente a la <strong>EAA</strong>.</td></tr>
+        <tr><td><strong>Valor jurídico de presunción</strong></td><td>Citada en el DOUE (Decisión (UE) 2021/1339): sigue siendo la referencia legal vigente para presunción de conformidad.</td><td>Adoptada por ETSI (24/08/2026) y publicada el 02/09/2026; <strong>no da presunción legal</strong> hasta su cita en el DOUE.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas clásicas</p>
+    <ul>
+      <li><strong>Rango de la norma:</strong> es un <strong>Real Decreto</strong> (RD 1112/2018), no una ley ni una orden ministerial ni una ley orgánica.</li>
+      <li><strong>Primera revisión (art. 17.6):</strong> <strong>2 años</strong> para sitios web y <strong>3 años</strong> para aplicaciones móviles (suele intercambiarse o decirse «1 año» para despistar).</li>
+      <li><strong>WCAG vs ATAG vs UAAG:</strong> si preguntan por CMS o editores que deben ser accesibles <em>y generar</em> contenido accesible, la respuesta es <strong>ATAG</strong>, no WCAG.</li>
+      <li><strong>Versión legal vs publicada de EN 301 549:</strong> en preguntas de test basadas en normativa ya citada, V3.2.1 (WCAG 2.1 AA) sigue vigente mientras V4.1.1 (WCAG 2.2 AA, sept. 2026) espera su publicación en el DOUE.</li>
+    </ul>
+  </div>
+
+  <!-- 1.3 -->
+  <h3 id="b1-3" class="sub-heading" data-anchors="repaso1-II-7-2-0 repaso1-II-7-2-1 repaso1-II-7-2-2 repaso1-II-7-2-3 tai-li-2015-p1-b3-049 tai-li-2015-p2-s1-037 tai-li-2016-p1-b3-045 tai-li-2016-p1-b3-047 tai-li-2018-p1-068 tai-li-2019-p1-065 tai-li-2021-p1-054 tai-li-2023-p1-020 tai-li-2023-p1-057 tai-pi-2015-p2-s1-012 tai-pi-2018-p1-033 tai-pi-2018-p1-034 tai-pi-2021-p1-032">
+    1.3 WCAG 2.2: principios POUR, niveles y los 9 criterios nuevos
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Imagina un reglamento técnico organizado como un árbol: en la copa están los cuatro grandes objetivos que cualquier ser humano necesita para usar una web (<strong>verla/oírla</strong>, <strong>manejarla</strong>, <strong>entenderla</strong> y que <strong>funcione en cualquier navegador o lector</strong>). Debajo aparecen reglas generales, después pruebas concretas de «sí o no» para comprobar si se cumple cada regla, y finalmente recetas prácticas de código. Gracias a esa jerarquía, una auditoría no es una opinión subjetiva: es una lista verificable.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Clasificar un criterio por su código numérico</p>
+    <ol>
+      <li>Toma el criterio <strong><code>3.3.8</code> Autenticación accesible (mínimo)</strong>.</li>
+      <li>El <strong>primer dígito (<code>3</code>)</strong> indica siempre el principio: <code>1</code> Perceptible, <code>2</code> Operable, <strong><code>3</code> Comprensible</strong>, <code>4</code> Robusto.</li>
+      <li>El <strong>segundo dígito (<code>3.3</code>)</strong> señala la pauta dentro de ese principio: <code>3.3</code> es <em>Entrada de datos asistida</em> (ayudar a evitar y corregir errores).</li>
+      <li>El <strong>tercer dígito (<code>.8</code>)</strong> identifica el criterio concreto, verificable y asociado a un nivel de conformidad: <strong>AA</strong>. Así, ante cualquier pregunta de test sobre qué principio engloba un criterio o pauta (como <code>2.3</code> Convulsiones → Operable, o <code>2.4</code> Navegable → Operable), basta leer el primer número.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>Las WCAG estructuran su orientación en <strong>4 niveles de abstracción</strong> (de lo general a lo particular): (1) <strong>principios</strong> (4), (2) <strong>pautas</strong> (12 en WCAG 2.0 y <strong>13</strong> en WCAG 2.1 y 2.2), (3) <strong>criterios de conformidad</strong> (comprobables objetivamente) y (4) <strong>técnicas</strong> (suficientes —garantizan el cumplimiento— y recomendables —mejoran la accesibilidad sin ser obligatorias—). La evolución cuantitativa es: <strong>WCAG 2.0</strong> (dic. 2008) = 12 pautas y 61 criterios; <strong>WCAG 2.1</strong> (jun. 2018) = +1 pauta (<code>2.5 Modalidades de entrada</code>) y +17 criterios (78 en total); <strong>WCAG 2.2</strong> (oct. 2023) = mismas 13 pautas, <strong>+9 criterios nuevos</strong> y <strong>−1 eliminado (<code>4.1.1 Parsing</code>)</strong>, lo que arroja <strong>86 criterios activos</strong>.</p>
+
+    <p>Los cuatro principios reciben el acrónimo inglés <strong>POUR</strong> (<em>Perceivable, Operable, Understandable, Robust</em>; en español, <em>Perceptible, Operable, Comprensible y Robusto</em>, recordado a veces como «POCR»):</p>
+    <ul>
+      <li><strong>1. Perceptible:</strong> la información y los componentes deben presentarse de modos que las personas puedan percibir. Agrupa 4 pautas: <code>1.1</code> Alternativas textuales, <code>1.2</code> Medios tempodependientes, <code>1.3</code> Adaptable y <code>1.4</code> Distinguible (contraste, control de audio, tamaño, reflow).</li>
+      <li><strong>2. Operable:</strong> la interfaz y la navegación deben poder manejarse. Agrupa 5 pautas: <code>2.1</code> Accesible por teclado, <code>2.2</code> Tiempo suficiente (aquí vive p. ej. <code>2.2.5 Re-autenticación</code>, nivel AAA), <code>2.3</code> Convulsiones y reacciones físicas, <code>2.4</code> Navegable y <code>2.5</code> Modalidades de entrada (añadida en 2.1).</li>
+      <li><strong>3. Comprensible:</strong> tanto la información como el manejo deben entenderse. Agrupa 3 pautas: <code>3.1</code> Legible (ej. <code>3.1.1</code> idioma página A, <code>3.1.2</code> idioma partes AA, <code>3.1.6</code> pronunciación AAA), <code>3.2</code> Predecible y <code>3.3</code> Entrada de datos asistida.</li>
+      <li><strong>4. Robusto:</strong> el contenido debe interpretarse de forma fiable por distintos navegadores y tecnologías de apoyo actuales y futuras. Contiene 1 pauta: <code>4.1</code> Compatible (con <code>4.1.2</code> Nombre, función y valor [A] y <code>4.1.3</code> Mensajes de estado [AA]; <code>4.1.1</code> se retiró en 2.2).</li>
+    </ul>
+
+    <p>Los <strong>niveles de conformidad</strong> son <strong>acumulativos</strong>: cumplir <strong>A</strong> exige todos los criterios aplicables de nivel A; cumplir <strong>AA</strong> (el exigido legalmente por RD 1112/2018 / EN 301 549) exige satisfacer <strong>A + AA</strong>; y <strong>AAA</strong> exige A + AA + AAA (no es exigible de forma general para un sitio completo porque algunos criterios AAA son incompatibles con ciertos tipos de contenido). Además, la conformidad se evalúa sobre <strong>páginas completas y procesos completos</strong>: un formulario impecable seguido de una pasarela de firma inoperable con teclado incumple el nivel.</p>
+
+    <p>Los <strong>9 criterios nuevos de WCAG 2.2</strong> (2 de nivel A, 4 de nivel AA y 3 de nivel AAA) y la retirada de <code>4.1.1</code> son pregunta fija de actualidad técnica:</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:10%">Criterio</th>
+          <th style="width:8%">Nivel</th>
+          <th style="width:28%">Nombre</th>
+          <th style="width:54%">Qué exige en la práctica (y relación con EN 301 549 V4.1.1)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>2.4.11</code></td><td><strong>AA</strong></td><td>Foco no oculto (mínimo)</td><td>Al recibir foco por teclado, el componente no puede quedar totalmente tapado por barras fijas, banners de cookies o cabeceras pegajosas. <em>(Incluido en V4.1.1)</em>.</td></tr>
+        <tr><td><code>2.4.12</code></td><td>AAA</td><td>Foco no oculto (mejorado)</td><td>Ninguna parte del indicador de foco puede quedar oculta por contenido creado por el autor. <em>(Informativo)</em>.</td></tr>
+        <tr><td><code>2.4.13</code></td><td>AAA</td><td>Apariencia del foco</td><td>El contorno debe tener área ≥ perímetro de 2 CSS px y contraste ≥ 3:1 entre estado enfocado y desenfocado. <em>(Informativo)</em>.</td></tr>
+        <tr><td><code>2.5.7</code></td><td><strong>AA</strong></td><td>Movimientos de arrastre</td><td>Toda función que requiera arrastrar (<em>drag &amp; drop</em>, deslizadores) debe ofrecer alternativa de puntero simple (clic/toque). <em>(Incluido en V4.1.1)</em>.</td></tr>
+        <tr><td><code>2.5.8</code></td><td><strong>AA</strong></td><td>Tamaño del objetivo (mínimo)</td><td>Los controles interactivos medirán al menos <strong>24 × 24 CSS px</strong> (o cumplir excepción de espaciado circular de 24 px, equivalente, en línea en texto o agente usuario). <em>(Incluido en V4.1.1)</em>.</td></tr>
+        <tr><td><code>3.2.6</code></td><td><strong>A</strong></td><td>Ayuda consistente</td><td>Si el sitio ofrece ayuda (contacto, chat, FAQ), debe situarse en el mismo orden relativo en todas las páginas donde aparezca. <em>(Incluido en V4.1.1)</em>.</td></tr>
+        <tr><td><code>3.3.7</code></td><td><strong>A</strong></td><td>Entrada redundante</td><td>La información ya aportada por el usuario en el mismo proceso se autorrellena o permite seleccionarse, salvo necesidad esencial/seguridad (p. ej. confirmar contraseña). <em>(Incluido en V4.1.1)</em>.</td></tr>
+        <tr><td><code>3.3.8</code></td><td><strong>AA</strong></td><td>Autenticación accesible (mínimo)</td><td>No exigir prueba cognitiva (memorizar contraseñas sin permitir gestores/pegar, puzzles) salvo alternativa, asistencia o reconocimiento de objetos/contenido propio. <em>(Incluido en V4.1.1)</em>.</td></tr>
+        <tr><td><code>3.3.9</code></td><td>AAA</td><td>Autenticación accesible (mejorada)</td><td>Elimina también las excepciones de reconocimiento de objetos y contenido personal de <code>3.3.8</code>. <em>(Informativo)</em>.</td></tr>
+        <tr><td><code>4.1.1</code></td><td><s>A</s></td><td><em>Procesamiento (Parsing)</em></td><td><strong>Retirado en WCAG 2.2</strong> (y <em>Void</em> en EN 301 549 V4.1.1): los analizadores HTML5 modernos ya corrigen la sintaxis y los problemas reales quedan cubiertos por <code>4.1.2</code> y <code>1.3.1</code>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Figura 1: SVG POUR + WCAG 2.2 / EN 301 549 V4.1.1 -->
+  <figure class="diagram">
+    <svg viewBox="0 0 680 186" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arquitectura POUR, niveles A AA AAA y transición EN 301 549 v3.2.1 a v4.1.1">
+      <rect x="4" y="6" width="672" height="22" rx="3" fill="#0f2942"/>
+      <text x="340" y="20" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="8" font-weight="700" fill="#ffffff">WCAG 2.2 (W3C, oct. 2023) · 4 Principios (POUR) · 13 Pautas · 86 Criterios activos (−4.1.1 Parsing)</text>
+
+      <!-- P -->
+      <rect x="4" y="34" width="162" height="90" rx="3" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1.1"/>
+      <rect x="4" y="34" width="162" height="19" rx="3" fill="#2c7a7b"/>
+      <text x="85" y="46.5" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.3" font-weight="700" fill="#ffffff">1 · PERCEPTIBLE</text>
+      <text x="12" y="65" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">1.1 Alternativas textuales (alt)</text>
+      <text x="12" y="79" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">1.2 Medios tempodependientes</text>
+      <text x="12" y="93" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">1.3 Adaptable (HTML5, tablas)</text>
+      <text x="12" y="107" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">1.4 Distinguible (4,5:1, reflow)</text>
+      <text x="12" y="119" font-family="IBM Plex Sans, sans-serif" font-size="5.8" fill="#4a5568">No depender solo del color (1.4.1)</text>
+
+      <!-- O -->
+      <rect x="174" y="34" width="162" height="90" rx="3" fill="#f5f8fc" stroke="#2b6cb0" stroke-width="1.1"/>
+      <rect x="174" y="34" width="162" height="19" rx="3" fill="#2b6cb0"/>
+      <text x="255" y="46.5" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.3" font-weight="700" fill="#ffffff">2 · OPERABLE</text>
+      <text x="182" y="65" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">2.1 Teclado (sin trampas)</text>
+      <text x="182" y="79" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">2.2 Tiempo suficiente (2.2.5 AAA)</text>
+      <text x="182" y="93" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">2.3 Convulsiones y reac. físicas</text>
+      <text x="182" y="107" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">2.4 Navegable (+2.4.11/12/13)</text>
+      <text x="182" y="119" font-family="IBM Plex Sans, sans-serif" font-size="6.2" font-weight="600" fill="#1e3a5f">2.5 Modalidades (+2.5.7, 2.5.8)</text>
+
+      <!-- U -->
+      <rect x="344" y="34" width="162" height="90" rx="3" fill="#fdfaf2" stroke="#b7791f" stroke-width="1.1"/>
+      <rect x="344" y="34" width="162" height="19" rx="3" fill="#8c5a11"/>
+      <text x="425" y="46.5" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.3" font-weight="700" fill="#ffffff">3 · COMPRENSIBLE</text>
+      <text x="352" y="65" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">3.1 Legible (lang, 3.1.6 AAA)</text>
+      <text x="352" y="79" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">3.2 Predecible (+3.2.6 A)</text>
+      <text x="352" y="93" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">3.3 Entrada asistida (errores,</text>
+      <text x="352" y="105" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">    +3.3.7 A, +3.3.8 AA, 3.3.9 AAA)</text>
+      <text x="352" y="119" font-family="IBM Plex Sans, sans-serif" font-size="5.8" fill="#4a5568">Ayuda y prevención (3.3.1–3.3.6)</text>
+
+      <!-- R -->
+      <rect x="514" y="34" width="162" height="90" rx="3" fill="#fafbfd" stroke="#1e3a5f" stroke-width="1.1"/>
+      <rect x="514" y="34" width="162" height="19" rx="3" fill="#1e3a5f"/>
+      <text x="595" y="46.5" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.3" font-weight="700" fill="#ffffff">4 · ROBUSTO</text>
+      <text x="522" y="65" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">4.1 Compatible:</text>
+      <text x="522" y="79" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#4a5568">• 4.1.1 Parsing — RETIRADO</text>
+      <text x="522" y="93" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">• 4.1.2 Nombre, función, valor (A)</text>
+      <text x="522" y="107" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">• 4.1.3 Mensajes de estado (AA)</text>
+      <text x="522" y="119" font-family="IBM Plex Sans, sans-serif" font-size="5.8" fill="#4a5568">Lectores y tecnologías de apoyo</text>
+
+      <!-- Barra de niveles acumulativos + transición EN 301 549 -->
+      <rect x="4" y="132" width="142" height="46" rx="3" fill="#edf2f7" stroke="#0f2942" stroke-width="1"/>
+      <text x="75" y="148" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" font-weight="700" fill="#0f2942">Nivel A (básico)</text>
+      <text x="75" y="161" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#4a5568">+2 nuevos en 2.2: 3.2.6, 3.3.7</text>
+      <text x="75" y="172" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.8" fill="#4a5568">(−4.1.1 Parsing)</text>
+
+      <rect x="152" y="132" width="218" height="46" rx="3" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.2"/>
+      <text x="261" y="147" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" font-weight="700" fill="#0f2942">Nivel AA = A + AA (exigido legalmente)</text>
+      <text x="261" y="160" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#1a202c">+4 nuevos en 2.2: 2.4.11, 2.5.7, 2.5.8, 3.3.8</text>
+      <text x="261" y="172" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.8" fill="#1e3a5f">EN 301 549 v3.2.1 (2.1 AA) → v4.1.1 (09/2026, 2.2 AA)</text>
+
+      <rect x="376" y="132" width="160" height="46" rx="3" fill="#f8fafc" stroke="#94a3b8" stroke-width="0.9" stroke-dasharray="3,2"/>
+      <text x="456" y="147" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" font-weight="700" fill="#4a5568">Nivel AAA (voluntario)</text>
+      <text x="456" y="160" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#4a5568">+3 nuevos en 2.2: 2.4.12, 2.4.13, 3.3.9</text>
+      <text x="456" y="172" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.8" fill="#64748b">No exigido en RD 1112/2018</text>
+
+      <rect x="542" y="132" width="134" height="46" rx="3" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1"/>
+      <text x="609" y="147" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.9" font-weight="700" fill="#2c7a7b">Leyes en España</text>
+      <text x="609" y="160" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6" fill="#1a202c">RD 1112/2018 (sector público)</text>
+      <text x="609" y="172" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6" fill="#1a202c">Ley 11/2023 (EAA, 06/2025)</text>
+    </svg>
+    <figcaption>Figura 1 · Estructura POUR de WCAG 2.2 (13 pautas, 86 criterios activos), niveles acumulativos y encaje con EN 301 549 V3.2.1 → V4.1.1.</figcaption>
+  </figure>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas clásicas</p>
+    <ul>
+      <li><strong>Pautas vs principios:</strong> <code>2.3 Convulsiones</code> y <code>2.4 Navegable</code> son <em>Operable</em> (no Perceptible ni Comprensible); <code>1.4 Distinguible</code> es <em>Perceptible</em>; <code>3.3 Entrada de datos asistida</code> es <em>Comprensible</em>.</li>
+      <li><strong>Niveles de conformidad vs niveles de orientación:</strong> los 4 niveles de <em>orientación</em> son principios, pautas, criterios y técnicas; los 3 niveles de <em>conformidad</em> son A, AA y AAA.</li>
+      <li><strong>Criterios AAA clásicos de test:</strong> <code>2.2.5 Re-autenticación</code>, <code>3.1.6 Pronunciación</code>, <code>1.4.6 Contraste mejorado</code> (7:1), <code>2.4.12</code>, <code>2.4.13</code> y <code>3.3.9</code> son AAA (no obligatorios bajo RD 1112/2018).</li>
+      <li><strong>Tamaño mínimo de objetivo (<code>2.5.8</code>):</strong> en WCAG 2.2 AA es <strong>24 × 24 CSS px</strong> (¡no confundir con los 44 × 44 CSS px de <code>2.5.5</code>, que es nivel AAA!).</li>
+    </ul>
+  </div>
+
+  <!-- ==================== BLOQUE 2 ==================== -->
+  <h2 id="b2" class="section-heading page-break" data-toc="2. Comprobaciones prácticas en páginas y formularios" data-running="2. Páginas y formularios accesibles">
+    <span class="sec-num">02</span>Comprobaciones prácticas en páginas y formularios
+  </h2>
+
+  <p>Superada la teoría normativa, toca bajar al código HTML y CSS que el equipo de desarrollo escribe a diario. Todas las comprobaciones básicas que exige el epígrafe oficial —estructura, etiquetado, contraste, teclado y mensajes de error— comparten una misma regla de oro: el navegador construye, junto al árbol visual (DOM + CSS), un <strong>árbol de accesibilidad</strong> que consumen los lectores de pantalla, los magnificadores y las herramientas de control por voz. Si usamos HTML semántico limpio y contrastes verificados, ese árbol nace sano de serie; si simulamos botones con <code>&lt;div&gt;</code> y escondemos errores en el color del borde, rompemos el servicio aunque a simple vista parezca impecable.</p>
+
+  <!-- 2.1 -->
+  <h3 id="b2-1" class="sub-heading" data-anchors="repaso1-II-7-0-2 repaso1-II-7-0-3 repaso1-II-7-0-4 tai-li-2008-1-46 tai-li-2015-p2-s1-021 tai-li-2025-ext-p2-s1-014 tai-li-2025-p2-s1-017 tai-pi-2018-p2-s1-r3">
+    2.1 Estructura semántica, alternativas textuales y tablas
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Abre un libro técnico de 400 páginas sin índice, sin capítulos diferenciados y con las ilustraciones sin pie de foto. Una persona que ve puede hojear buscando letra grande, aunque tarde más; quien escucha el libro leído en voz alta solo percibe un muro continuo de texto. En la web ocurre exactamente lo mismo: los <strong>encabezados</strong> (<code>h1–h6</code>) y las <strong>regiones HTML5</strong> (<em>landmarks</em>) actúan como el índice por el que un lector de pantalla salta en un segundo, y el <strong>texto alternativo</strong> (<code>alt</code>) y los <strong>subtítulos</strong> permiten percibir la información que no está escrita en prosa.</p>
+  </div>
+
+  <div class="box ejemplo" style="break-inside: auto;">
+    <p class="box-label">Ejemplo guiado paso a paso · Corregir un documento HTML «visual» en semántico</p>
+    <p><strong>Antes (errores frecuentes: sin <code>lang</code>, salto de encabezado, sin regiones, imágenes con <code>alt</code> defectuoso y tabla sin título ni encabezados):</strong></p>
+    <pre class="code-block">&lt;html&gt;
+  &lt;div class="cabecera"&gt;&lt;span class="titulo"&gt;Portal de Becas&lt;/span&gt;&lt;/div&gt;
+  &lt;div class="cuerpo"&gt;
+    &lt;h1&gt;Gestión de solicitudes&lt;/h1&gt;
+    &lt;span&gt;&lt;strong&gt;Filtros disponibles&lt;/strong&gt;&lt;/span&gt;
+    &lt;h3&gt;Administradores&lt;/h3&gt;
+    &lt;img src="barra_becas_2026.png"&gt;
+    &lt;img src="ornamento.png" alt="adorno azul decorativo"&gt;
+    &lt;table&gt;&lt;tr&gt;&lt;td&gt;Concejo&lt;/td&gt;&lt;td&gt;Solicitudes&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+  &lt;/div&gt;
+&lt;/html&gt;</pre>
+    <p style="break-after: avoid; page-break-after: avoid;"><strong>Después (idioma, <em>skip link</em>, <em>landmarks</em> HTML5, jerarquía lógica, <code>alt</code> según función y tabla accesible):</strong></p>
+    <pre class="code-block">&lt;html lang="es"&gt;
+  &lt;a class="skip-link" href="#contenido"&gt;Saltar al contenido principal&lt;/a&gt;
+  &lt;header&gt;...&lt;/header&gt;
+  &lt;nav aria-label="Navegación principal"&gt;...&lt;/nav&gt;
+  &lt;main id="contenido"&gt;
+    &lt;h1&gt;Gestión de solicitudes&lt;/h1&gt;
+    &lt;p&gt;Seleccione una solicitud para ver acciones.&lt;/p&gt;
+    &lt;h2&gt;Administradores&lt;/h2&gt;
+    &lt;figure&gt;
+      &lt;img src="barra_becas_2026.png"
+           alt="Gráfico de solicitudes por trimestre: máximo en T2 con 420"&gt;
+      &lt;figcaption&gt;Resumen de tendencia; datos completos en la tabla siguiente.&lt;/figcaption&gt;
+    &lt;/figure&gt;
+    &lt;img src="ornamento.png" alt=""&gt;
+    &lt;table&gt;
+      &lt;caption&gt;Solicitudes por concejo en 2026&lt;/caption&gt;
+      &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;Concejo&lt;/th&gt;&lt;th scope="col"&gt;Solicitudes&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+      &lt;tbody&gt;&lt;tr&gt;&lt;th scope="row"&gt;Oviedo&lt;/th&gt;&lt;td&gt;184&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt;/main&gt;
+  &lt;footer&gt;...&lt;/footer&gt;
+&lt;/html&gt;</pre>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <ul>
+      <li><strong>Idioma y título de página:</strong> <code>&lt;html lang="es"&gt;</code> (<code>3.1.1</code> Idioma de la página, A) permite que el sintetizador de voz pronuncie correctamente en español. Si aparece una frase en inglés o asturiano, se envuelve con su atributo <code>lang</code> propio (<code>3.1.2</code> Idioma de las partes, AA). Todo documento necesita un <code>&lt;title&gt;</code> único y descriptivo (<code>2.4.2</code>, A).</li>
+      <li><strong>Encabezados jerárquicos (<code>1.3.1</code>, A y <code>2.4.6</code>, AA):</strong> un <code>&lt;h1&gt;</code> principal que identifique el tema de la página, descendiendo sin saltos lógicos (<code>h1 → h2 → h3</code>, nunca <code>h1 → h3</code>). El nivel refleja la <em>estructura</em>, no el tamaño visual (que se controla siempre con CSS). Agrandar un <code>&lt;span&gt;</code> o ponerlo en negrita no lo convierte en encabezado.</li>
+      <li><strong>Regiones (<em>landmarks</em>) HTML5 y enlace de salto:</strong> usar <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code> (uno visible por página), <code>&lt;aside&gt;</code>, <code>&lt;section&gt;</code> (con encabezado o nombre) y <code>&lt;footer&gt;</code> permite saltar bloques enteros. Para cumplir <code>2.4.1</code> (Evitar bloques, A), se coloca como primer elemento enfocable un enlace <em>Saltar al contenido principal</em> (visible al recibir foco).</li>
+      <li><strong>Alternativas textuales según función (<code>1.1.1</code>, A):</strong> (a) <em>informativa</em>: <code>alt</code> breve con el mensaje que aporta; (b) <em>decorativa</em>: <code>alt=""</code> (vacío, nunca omitir el atributo, pues algunos lectores leerían el nombre del archivo); (c) <em>funcional</em> (icono dentro de un botón o enlace): el <code>alt</code> expresa la <em>acción o destino</em> («Imprimir justificante», no «dibujo de impresora»); si el botón ya muestra texto visible «Imprimir», el icono lleva <code>alt=""</code> para evitar redundancia; (d) <em>compleja</em> (gráfico de barras con cifras decisivas): descripción equivalente de tendencia y <strong>tabla de datos</strong> asociada.</li>
+      <li><strong>Medios tempodependientes (pauta 1.2):</strong> no confundir <strong>subtítulos</strong> sincronizados (<code>1.2.2</code>, AA: diálogos y sonidos relevantes para personas sordas), <strong>transcripción</strong> de texto (alternativa para solo audio o pregrabado, <code>1.2.1</code>, A), y <strong>audiodescripción</strong> (<code>1.2.3</code> A / <code>1.2.5</code> AA: pista de voz añadida que narra información visual relevante para personas ciegas).</li>
+      <li><strong>Tablas de datos accesibles (<code>1.3.1</code>, A):</strong> el título se declara con <strong><code>&lt;caption&gt;</code> como primer hijo de <code>&lt;table&gt;</code></strong>; los encabezados usan <code>&lt;th scope="col"&gt;</code> o <code>scope="row"</code> (y en tablas complejas con varios niveles de encabezado, atributos <code>id</code> + <code>headers</code>). Nunca deben usarse tablas <code>&lt;table&gt;</code> para maquetar el diseño visual de la página.</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas clásicas</p>
+    <ul>
+      <li><strong><code>alt=""</code> frente a omitir <code>alt</code>:</strong> en una imagen puramente decorativa se pone <code>alt=""</code> (cadena vacía). Omitir el atributo es un fallo de <code>1.1.1</code>.</li>
+      <li><strong><code>&lt;caption&gt;</code> en tablas:</strong> debe ser el <strong>primer elemento hijo</strong> de <code>&lt;table&gt;</code>; es la técnica recomendada por WCAG para anunciar el título de la tabla (no un <code>&lt;p&gt;</code> suelto encima).</li>
+      <li><strong>Gráfico informativo en test:</strong> ni el nombre del archivo, ni solo una leyenda de colores, ni <code>alt=""</code> sirven como alternativa; hace falta descripción equivalente + datos/tabla.</li>
+    </ul>
+  </div>
+
+  <!-- 2.2 -->
+  <h3 id="b2-2" class="sub-heading" data-anchors="repaso1-II-7-0-0">
+    2.2 Contraste de color, luminancia y no depender solo del color
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Prueba a leer un folleto impreso en gris claro sobre papel gris medio en una parada de autobús a plena luz del día: incluso con buena vista cuesta descifrarlo, y para una persona con baja visión o cataratas resulta invisible. El ojo humano no distingue igual el rojo, el verde y el azul: percibe mucho más brillo en el verde que en el azul. Por eso WCAG no mide «si los colores son distintos a ojo», sino un número objetivo llamado <strong>relación de contraste</strong> basado en la luz real que refleja cada color.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Dos cálculos de contraste reales (verificados)</p>
+    <p><strong>Caso A (a partir de luminancias dadas):</strong> si un texto y su fondo tienen luminancias relativas <code>L₁ = 0,80</code> y <code>L₂ = 0,14</code>:</p>
+    <div class="formula">CR = (L<sub>clara</sub> + 0,05) / (L<sub>oscura</sub> + 0,05) = (0,80 + 0,05) / (0,14 + 0,05) = 0,85 / 0,19 = 4,4737 : 1</div>
+    <p><strong>¡Cuidado con redondear!</strong> Aunque a un decimal salga «4,5», el valor real es <code>4,47:1</code>, que <strong>suspende</strong> el umbral AA de texto normal (<code>4,5:1</code>). Sí aprobaría si fuera texto grande (≥ 3:1). En cambio, con <code>L₁ = 0,70</code> y <code>L₂ = 0,10</code> se obtiene <code>0,75 / 0,15 = 5,00:1</code> (aprueba AA normal).</p>
+    <p><strong>Caso B (a partir de colores hexadecimales):</strong> evaluar texto blanco (<code>#FFFFFF</code>, <code>L = 1,0000</code>) sobre un botón azul claro (<code>#3B82F6</code>):</p>
+    <ol>
+      <li>Convertir canales hex a <code>[0, 1]</code>: <code>R = 59/255 = 0,2314</code>, <code>G = 130/255 = 0,5098</code>, <code>B = 246/255 = 0,9647</code>.</li>
+      <li>Linealizar sRGB (todos son &gt; 0,04045, así que se aplica <code>((c + 0,055)/1,055)^2,4</code>): <code>R_l = 0,04374</code>, <code>G_l = 0,22323</code>, <code>B_l = 0,92158</code>.</li>
+      <li>Luminancia relativa: <code>L = 0,2126·0,04374 + 0,7152·0,22323 + 0,0722·0,92158 = 0,23549</code>.</li>
+      <li>Contraste: <code>(1,0000 + 0,05) / (0,23549 + 0,05) = 1,05 / 0,28549 = <strong>3,68:1</strong></code> → <strong>suspende AA texto normal</strong> (4,5:1). Oscureciendo el botón a <code>#2B6CB0</code> (<code>L = 0,14373</code>) sube a <strong><code>5,42:1</code></strong> (aprueba AA).</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <div class="formula">L = 0,2126·R<sub>l</sub> + 0,7152·G<sub>l</sub> + 0,0722·B<sub>l</sub> &nbsp;&nbsp;|&nbsp;&nbsp; si c ≤ 0,04045 → c/12,92; si no → ((c+0,055)/1,055)<sup>2,4</sup></div>
+    <p><em>Nota de precisión sobre el estándar:</em> la especificación sRGB IEC 61966-2-1 y las erratas actualizadas de WCAG 2.x fijan el umbral de linealización en <strong><code>0,04045</code></strong> (en textos antiguos de WCAG 2.0 aparecía <code>0,03928</code>). El rango posible de contraste va desde <strong>1:1</strong> (colores iguales) hasta <strong>21:1</strong> (negro <code>#000000</code> sobre blanco <code>#FFFFFF</code>). La tabla reúne todos los umbrales y algunos pares de referencia calculados:</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:27%">Tipo de contenido / Criterio</th>
+          <th style="width:13%">Nivel AA</th>
+          <th style="width:13%">Nivel AAA</th>
+          <th style="width:47%">Definición exacta y excepciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Texto normal</strong> (<code>1.4.3</code> / <code>1.4.6</code>)</td><td><strong>4,5 : 1</strong></td><td><strong>7 : 1</strong></td><td>Menor de 18 pt (24 px) normal o menor de 14 pt (18,67 px) negrita.</td></tr>
+        <tr><td><strong>Texto grande</strong> (<code>1.4.3</code> / <code>1.4.6</code>)</td><td><strong>3 : 1</strong></td><td><strong>4,5 : 1</strong></td><td>≥ <strong>18 pt (24 CSS px)</strong> normal, o ≥ <strong>14 pt (18,67 CSS px) en negrita</strong>.</td></tr>
+        <tr><td><strong>Componentes UI y gráficos</strong> (<code>1.4.11</code>)</td><td><strong>3 : 1</strong></td><td>—</td><td>Bordes de campos, botones, indicadores de foco y partes esenciales de gráficos frente a colores adyacentes (introducido en WCAG 2.1, AA).</td></tr>
+        <tr><td><strong>Excepciones de contraste</strong></td><td>Exento</td><td>Exento</td><td>Logotipos o marcas, texto puramente decorativo/incidental y controles de interfaz <strong>inactivos/deshabilitados</strong>.</td></tr>
+      </tbody>
+    </table>
+    <p>Pares de referencia útiles: <code>#777777</code> sobre <code>#FFFFFF</code> da <strong>4,48:1</strong> (falla AA normal), mientras <code>#767676</code> sobre <code>#FFFFFF</code> da <strong>4,54:1</strong> (el gris medio más claro que aprueba AA normal sobre blanco) y <code>#595959</code> sobre <code>#FFFFFF</code> alcanza <strong>7,00:1</strong> (aprueba AAA). Sobre superficies tintadas cambia el resultado: <code>#64748B</code> sobre <code>#F8FAFC</code> da <strong>4,55:1</strong> (pasa AA), pero sobre <code>#F1F5F9</code> baja a <strong>4,34:1</strong> (falla AA).</p>
+    <p>Complementando el contraste, el criterio <strong><code>1.4.1</code> Uso del color (A)</strong> prohíbe usar el color como <em>único</em> medio visual para transmitir información, indicar una acción o distinguir un error (por ejemplo, marcar un campo inválido solo con borde rojo o dibujar series de una gráfica sin tramas ni etiquetas). Además, <strong><code>1.4.4</code> Cambio de tamaño del texto (AA)</strong> exige poder ampliar hasta el <strong>200 %</strong> sin pérdida de contenido ni funcionalidad, y <strong><code>1.4.10</code> Redistribución / <em>Reflow</em> (AA)</strong> exige lectura sin desplazamiento horizontal bidimensional a una anchura equivalente a <strong>320 CSS px</strong> (zoom del 400 % en una pantalla de 1280 px), salvo componentes que necesiten distribución bidimensional esencial como mapas o tablas de datos complejas.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas clásicas</p>
+    <ul>
+      <li><strong>No redondear hacia arriba:</strong> <code>4,47:1</code> o <code>4,49:1</code> <strong>NO cumplen</strong> el mínimo de <code>4,5:1</code> aunque al redondear a una cifra parezcan 4,5.</li>
+      <li><strong>Conversión pt → px en CSS:</strong> <code>1 pt = 4/3 px</code> (a 96 ppp). Por eso 18 pt = <strong>24 px</strong> y 14 pt = <strong>18,67 px</strong> (no 18 px ni 14 px).</li>
+      <li><strong><code>1.4.11</code> vs <code>1.4.3</code>:</strong> el texto usa <code>1.4.3</code> (4,5:1 / 3:1); los controles de interfaz, bordes activos y gráficos usan <code>1.4.11</code> (3:1).</li>
+    </ul>
+  </div>
+
+  <!-- 2.3 -->
+  <h3 id="b2-3" class="sub-heading" data-anchors="repaso1-II-7-0-1 serie1-II-7-1 tai-li-2024-p2-s1-r2 tai-li-2025-p2-s1-018 tai-pi-2015-p1-b3-024">
+    2.3 Navegación por teclado, gestión del foco y WAI-ARIA
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Desconecta el ratón durante cinco minutos e intenta pedir cita en una web pública usando solo el teclado. Pulsas <code>Tab</code> para avanzar, <code>Mayús + Tab</code> para retroceder, <code>Intro</code> o <code>Espacio</code> para activar y <code>Esc</code> para cerrar ventanas. Si desaparece el recuadro que marca dónde estás, si un menú desplegable solo se abre al pasar el ratón o si entras en un calendario emergente y ya no puedes salir sin recargar la página, el servicio se ha vuelto inaccesible para millones de personas con dificultades motoras o ceguera.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Menú desplegable accesible con WAI-ARIA</p>
+    <p>Un botón nativo conserva gratis el foco, <code>Intro</code> y <code>Espacio</code>; solo necesitamos añadir con ARIA el estado que HTML5 no expresa por sí solo (si el panel está abierto o cerrado):</p>
+    <pre class="code-block">&lt;button type="button"
+        aria-expanded="false"
+        aria-controls="panel-filtros"
+        aria-haspopup="true"&gt;
+  Filtros avanzados
+&lt;/button&gt;
+&lt;div id="panel-filtros" hidden&gt;
+  &lt;!-- Controles enfocables --&gt;
+&lt;/div&gt;
+&lt;!-- Al pulsar el botón, JavaScript cambia hidden y actualiza aria-expanded="true" --&gt;</pre>
+    <p>Para avisar sin robar el foco cuando se guarda un borrador o llega un resultado dinámico, se declara una <strong>región viva</strong>: <code>&lt;p role="status" aria-live="polite"&gt;Borrador guardado a las 10:15.&lt;/p&gt;</code>. El lector espera a terminar la frase actual antes de leer el aviso.</p>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <ul>
+      <li><strong>Reglas de teclado y foco en WCAG 2.2:</strong> toda funcionalidad debe ser operable sin ratón ni temporización específica (<code>2.1.1</code>, A). Queda prohibida la <strong>trampa de teclado</strong> (<code>2.1.2</code>, A): el foco siempre debe poder entrar y salir mediante teclas estándar (si el componente exige una tecla especial, hay que explicarla). El orden de tabulación sigue una secuencia lógica acorde al DOM y al orden visual (<code>2.4.3</code>, A). El indicador de <strong>foco visible</strong> (<code>2.4.7</code>, AA) permite saber qué control recibirá la próxima pulsación (nunca aplicar <code>outline: none</code> sin sustituirlo por un estilo visible de contraste ≥ 3:1). Además, <code>2.4.11</code> (AA) exige que barras fijas o banners no tapen por completo el elemento enfocado (p. ej. aplicando <code>scroll-margin-top</code> en CSS).</li>
+      <li><strong><code>tabindex</code>:</strong> <code>tabindex="0"</code> inserta un elemento no nativo en el orden natural del DOM; <code>tabindex="-1"</code> permite enfocarlo por JavaScript (útil para mover el foco al título de un modal o a un resumen de errores) sin incluirlo en el recorrido de <code>Tab</code>. Se debe <strong>evitar <code>tabindex &gt; 0</code></strong> (como <code>1, 2, 3</code>), porque rompe el orden natural y genera recorridos impredecibles.</li>
+      <li><strong>Enlace vs botón y diálogos modales:</strong> un <code>&lt;a href="..."&gt;</code> lleva a otro destino/URL (y debe tener texto comprensible: evitar listas de enlaces idénticos «Abrir» sin contexto programático); un <code>&lt;button&gt;</code> ejecuta una acción. Al abrir un diálogo modal (<code>&lt;dialog&gt;</code> nativo o <code>role="dialog" aria-modal="true"</code>), el foco entra al diálogo, queda confinado dentro mientras esté abierto, se cierra con <code>Esc</code> y al cerrarse <strong>retorna al botón que lo abrió</strong> (o a una posición lógica si aquel desapareció).</li>
+      <li><strong>Las 5 reglas de WAI-ARIA:</strong> (1) <em>No uses ARIA si existe un elemento HTML nativo equivalente</em> (un <code>&lt;button&gt;</code> supera siempre a un <code>&lt;div role="button"&gt;</code>); (2) no alteres la semántica nativa salvo necesidad estricta; (3) todo control interactivo ARIA debe ser operable por teclado (ARIA <strong>no añade comportamiento ni foco por sí solo</strong>); (4) no pongas <code>role="presentation"</code> ni <code>aria-hidden="true"</code> en elementos enfocables; (5) todo control interactivo necesita un <strong>nombre accesible</strong>.</li>
+      <li><strong>Atributos ARIA clave:</strong> <code>aria-label</code> define un nombre interno invisible (útil cuando no hay texto visible); <code>aria-labelledby</code> referencia el <code>id</code> de uno o más textos visibles (preferible si ya existen); <code>aria-describedby</code> aporta texto complementario (ayudas/errores); <code>aria-expanded</code> comunica si un desplegable está abierto (<code>true</code>) o cerrado (<code>false</code>); <code>aria-checked</code> indica estado marcado; y <code>aria-live</code> define regiones dinámicas con valores <strong><code>polite</code></strong> (anuncia al terminar la lectura en curso), <strong><code>assertive</code></strong> (interrumpe de inmediato, reservado a alertas urgentes como errores críticos) u <strong><code>off</code></strong> (no anuncia).</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas clásicas</p>
+    <ul>
+      <li><strong>ARIA no programa el teclado:</strong> añadir <code>role="button"</code> o <code>aria-expanded</code> a un <code>&lt;div&gt;</code> informa al lector, pero <em>no</em> lo hace enfocable ni activable con <code>Intro</code>/<code>Espacio</code>.</li>
+      <li><strong><code>tabindex="1"</code> en desplegables:</strong> no informa de si el menú está abierto ni gestiona estados; el atributo correcto es <code>aria-expanded="true|false"</code>.</li>
+      <li><strong><code>aria-label</code> vs <code>aria-labelledby</code> vs <code>aria-describedby</code>:</strong> los dos primeros dan el <em>nombre</em> accesible (y <code>aria-labelledby</code> prevalece sobre <code>aria-label</code> en el cálculo de nombre accesible); <code>aria-describedby</code> añade la <em>descripción</em> complementaria.</li>
+    </ul>
+  </div>
+
+  <!-- 2.4 -->
+  <h3 id="b2-4" class="sub-heading" data-anchors="II-7-0 serie1-II-7-2 repaso1-II-7-1-0 repaso1-II-7-1-1 repaso1-II-7-1-2 repaso1-II-7-1-3 repaso1-II-7-1-4 tai-li-2015-p1-b3-048 tai-li-2016-p1-b3-048 tai-li-2018-p1-070 tai-li-2024-p2-s1-005 tai-pi-2015-p2-s1-011">
+    2.4 Formularios, mensajes de error y metodología de comprobación
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Imagina un impreso en papel cuyas casillas no tienen título al lado, solo un texto muy clarito dentro que se borra en cuanto apoyas el bolígrafo. Y cuando lo entregas, el funcionario lo devuelve rodeado de bolígrafo rojo sin decir qué falta ni cómo corregirlo. En los formularios web, la etiqueta permanente (<code>&lt;label&gt;</code>), la agrupación de opciones (<code>&lt;fieldset&gt;/&lt;legend&gt;</code>), la ayuda previa y un mensaje de error claro conectado al campo convierten una frustración en un trámite que cualquier ciudadano completa a la primera.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Formulario de trámite antes y después</p>
+    <p><strong>Antes (inaccesible: sin <code>label</code>, solo <code>placeholder</code>, radio sueltos, borde rojo sin texto):</strong></p>
+    <pre class="code-block">&lt;input type="number" placeholder="Código postal" style="border:2px solid red"&gt;
+&lt;p&gt;Canal de aviso:&lt;/p&gt;
+&lt;input type="radio" name="canal" value="email"&gt; Correo
+&lt;input type="radio" name="canal" value="sms"&gt; SMS</pre>
+    <p><strong>Después (etiqueta explícita, <code>type="text"</code> + <code>inputmode</code>, grupo semántico, ayuda y error vinculados):</strong></p>
+    <pre class="code-block">&lt;div role="alert" aria-labelledby="tit-err" tabindex="-1" id="resumen-err"&gt;
+  &lt;h2 id="tit-err"&gt;Hay 1 error en la solicitud:&lt;/h2&gt;
+  &lt;ul&gt;&lt;li&gt;&lt;a href="#cp"&gt;Código postal: debe contener 5 cifras.&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
+&lt;/div&gt;
+&lt;label for="cp"&gt;Código postal (obligatorio)&lt;/label&gt;
+&lt;p id="cp-ayuda"&gt;Introduce cinco cifras, sin espacios (ejemplo: 33001).&lt;/p&gt;
+&lt;input id="cp" name="cp" type="text" inputmode="numeric"
+       autocomplete="postal-code" required
+       aria-describedby="cp-ayuda cp-error" aria-invalid="true"&gt;
+&lt;p id="cp-error" role="alert"&gt;Falta una cifra en el código postal.&lt;/p&gt;
+
+&lt;fieldset&gt;
+  &lt;legend&gt;Canal preferente de notificación&lt;/legend&gt;
+  &lt;input id="c-email" type="radio" name="canal" value="email"&gt;
+  &lt;label for="c-email"&gt;Correo electrónico&lt;/label&gt;
+  &lt;input id="c-sms" type="radio" name="canal" value="sms"&gt;
+  &lt;label for="c-sms"&gt;Mensaje SMS&lt;/label&gt;
+&lt;/fieldset&gt;</pre>
+    <p>Nota por qué se usa <code>type="text" inputmode="numeric"</code> en lugar de <code>type="number"</code>: conserva los ceros iniciales (como <code>08001</code>), evita incrementos accidentales con la rueda del ratón y sigue mostrando teclado numérico en móviles (<code>inputmode</code> orienta el teclado pero <em>no</em> valida).</p>
+  </div>
+
+  <!-- Figura 2: Anatomía de un formulario accesible -->
+  <figure class="diagram">
+    <svg viewBox="0 0 680 176" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anatomía de un formulario accesible con label, aria-describedby, aria-invalid y role alert">
+      <!-- Contenedor formulario -->
+      <rect x="195" y="10" width="290" height="156" rx="5" fill="#f8fafc" stroke="#0f2942" stroke-width="1.2"/>
+      <text x="208" y="25" font-family="IBM Plex Sans, sans-serif" font-size="6.8" font-weight="700" fill="#0f2942">FORMULARIO · DOM + árbol de accesibilidad</text>
+
+      <!-- Resumen de error -->
+      <rect x="208" y="33" width="264" height="24" rx="2" fill="#fff5f5" stroke="#9b2c2c" stroke-width="0.9"/>
+      <text x="216" y="47" font-family="IBM Plex Sans, sans-serif" font-size="6.2" font-weight="700" fill="#9b2c2c">! 1 error · Ir a Código postal (enlace #cp)</text>
+
+      <!-- Label -->
+      <text x="208" y="72" font-family="IBM Plex Sans, sans-serif" font-size="6.8" font-weight="700" fill="#1a202c">&lt;label for="cp"&gt; Código postal *&lt;/label&gt;</text>
+
+      <!-- Ayuda -->
+      <text x="208" y="84" font-family="IBM Plex Sans, sans-serif" font-size="6" fill="#4a5568">id="cp-ayuda": 5 cifras, incluidos ceros iniciales</text>
+
+      <!-- Input con foco visible -->
+      <rect x="208" y="90" width="264" height="24" rx="2" fill="#ffffff" stroke="#9b2c2c" stroke-width="1.3"/>
+      <rect x="205" y="87" width="270" height="30" rx="3" fill="none" stroke="#2b6cb0" stroke-width="1.4" stroke-dasharray="4,2"/>
+      <text x="216" y="105" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#1a202c">3300|  (id="cp" · aria-invalid="true")</text>
+
+      <!-- Mensaje de error -->
+      <rect x="208" y="122" width="264" height="17" rx="2" fill="#fff5f5" stroke="#c53030" stroke-width="0.8"/>
+      <text x="216" y="133" font-family="IBM Plex Sans, sans-serif" font-size="6" font-weight="600" fill="#9b2c2c">id="cp-error": Falta una cifra (ej. 33001).</text>
+
+      <!-- Botón accesible -->
+      <rect x="208" y="144" width="120" height="16" rx="2" fill="#2b6cb0"/>
+      <text x="268" y="154.5" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.2" font-weight="700" fill="#ffffff">Enviar solicitud (≥24px)</text>
+
+      <!-- Anotaciones izquierda -->
+      <rect x="8" y="34" width="155" height="28" rx="3" fill="#fff5f5" stroke="#9b2c2c" stroke-width="0.9"/>
+      <text x="15" y="46" font-family="IBM Plex Sans, sans-serif" font-size="6.3" font-weight="700" fill="#9b2c2c">tabindex="-1" + foco tras envío</text>
+      <text x="15" y="56" font-family="IBM Plex Sans, sans-serif" font-size="5.8" fill="#4a5568">Conserva valores válidos (3.3.7)</text>
+      <line x1="163" y1="45" x2="207" y2="45" stroke="#9b2c2c" stroke-width="1"/>
+
+      <rect x="8" y="88" width="155" height="28" rx="3" fill="#f5f8fc" stroke="#2b6cb0" stroke-width="0.9"/>
+      <text x="15" y="100" font-family="IBM Plex Sans, sans-serif" font-size="6.3" font-weight="700" fill="#2b6cb0">Foco visible (2.4.7 / 2.4.11)</text>
+      <text x="15" y="110" font-family="IBM Plex Sans, sans-serif" font-size="5.8" fill="#4a5568">Contorno ≥ 3:1 sin quedar oculto</text>
+      <line x1="163" y1="102" x2="204" y2="102" stroke="#2b6cb0" stroke-width="1"/>
+
+      <!-- Anotaciones derecha -->
+      <rect x="514" y="61" width="158" height="24" rx="3" fill="#f4fafa" stroke="#2c7a7b" stroke-width="0.9"/>
+      <text x="521" y="72" font-family="IBM Plex Sans, sans-serif" font-size="6.3" font-weight="700" fill="#2c7a7b">for="cp" → id="cp"</text>
+      <text x="521" y="81" font-family="IBM Plex Sans, sans-serif" font-size="5.8" fill="#4a5568">Aporta nombre accesible + clic</text>
+      <line x1="514" y1="71" x2="405" y2="71" stroke="#2c7a7b" stroke-width="1"/>
+
+      <rect x="514" y="92" width="158" height="28" rx="3" fill="#fdfaf2" stroke="#b7791f" stroke-width="0.9"/>
+      <text x="521" y="104" font-family="IBM Plex Sans, sans-serif" font-size="6.3" font-weight="700" fill="#8c5a11">aria-describedby</text>
+      <text x="521" y="114" font-family="IBM Plex Sans, sans-serif" font-size="5.8" fill="#4a5568">Encadena "cp-ayuda cp-error"</text>
+      <line x1="514" y1="103" x2="473" y2="103" stroke="#b7791f" stroke-width="1"/>
+
+      <rect x="514" y="126" width="158" height="26" rx="3" fill="#fafbfd" stroke="#1e3a5f" stroke-width="0.9"/>
+      <text x="521" y="137" font-family="IBM Plex Sans, sans-serif" font-size="6.3" font-weight="700" fill="#1e3a5f">role="alert" / aria-live</text>
+      <text x="521" y="147" font-family="IBM Plex Sans, sans-serif" font-size="5.8" fill="#4a5568">Sin depender solo del color (1.4.1)</text>
+      <line x1="514" y1="133" x2="473" y2="133" stroke="#1e3a5f" stroke-width="1"/>
+    </svg>
+    <figcaption>Figura 2 · Anatomía de un formulario accesible: asociación explícita <code>for/id</code>, ayuda previa, error vinculado con <code>aria-describedby</code>, estado <code>aria-invalid</code> y foco visible.</figcaption>
+  </figure>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>El etiquetado correcto enlaza cada campo con <strong><code>&lt;label for="id_campo"&gt;</code></strong> (asociación explícita: garantiza nombre accesible y permite enfocar el control pulsando la etiqueta). Para grupos de botones de opción (<code>radio</code>, misma <code>name</code> para elección única) o casillas relacionadas (<code>checkbox</code> para selección múltiple), se agrupan con <strong><code>&lt;fieldset&gt;</code></strong> y su título <strong><code>&lt;legend&gt;</code></strong>, manteniendo además la etiqueta individual de cada opción. El atributo <code>autocomplete</code> (por ejemplo, <code>name</code>, <code>email</code>, <code>postal-code</code>) satisface <strong><code>1.3.5</code> Identificar el propósito de la entrada (AA)</strong>. En campos de fecha, el selector debe poder operarse con teclado y permitir escritura directa con el formato indicado antes de escribir.</p>
+
+    <p>Respecto a la <strong>gestión de errores</strong> en WCAG 2.2 (pauta <code>3.3</code>): <code>3.3.1</code> Identificación de errores (A) exige detectar e identificar textualmente el campo erróneo; <code>3.3.2</code> Etiquetas o instrucciones (A) pide instrucciones claras antes de errar; <code>3.3.3</code> Sugerencias ante errores (AA) obliga a proponer cómo corregir cuando se conoce la solución; <code>3.3.4</code> Prevención de errores (AA) exige que los envíos con efectos <strong>legales, financieros o sobre datos de usuario</strong> sean reversibles, verificables o revisables/confirmables antes de enviarse (<code>3.3.6</code> lo extiende a <em>todos</em> los envíos en nivel AAA); y <code>4.1.3</code> Mensajes de estado (AA) permite anunciar confirmaciones como «Guardado correcto» mediante regiones de estado (<code>role="status"</code> / <code>aria-live</code>) sin desplazar el foco. Tras corregir el campo, debe retirarse <code>aria-invalid="true"</code> y el texto de error obsoleto; ante un envío fallido se conservan todos los datos válidos (excepto credenciales sensibles).</p>
+
+    <p><strong>Metodología de comprobación (automática + manual):</strong> las herramientas automáticas aceleran la detección de regresiones, pero cubren habitualmente en torno a un 30–40 % de los criterios WCAG porque no pueden juzgar el sentido humano del contenido. Entre los evaluadores automáticos destacan <strong>axe</strong> (Deque), <strong>WAVE</strong> (WebAIM), <strong>Lighthouse</strong> (integrado en Chrome), <strong>QualWeb</strong> (código abierto de la Universidad de Lisboa, basado en reglas <strong>ACT</strong> del W3C), <strong>TAW</strong>, <strong>SortSite</strong> (PowerMapper), <strong>AChecker</strong> y el servicio histórico <strong>eXaminator</strong>. Por eso toda auditoría seria se completa con <strong>pruebas manuales</strong>: recorrido completo con teclado, ampliación al 200 % y <em>reflow</em> a 320 CSS px (400 %), verificación de contraste en estados normal/hover/foco y pruebas con <strong>lectores de pantalla</strong> por plataforma:</p>
+    <ul>
+      <li><strong>Windows:</strong> <strong>NVDA</strong> (<em>NonVisual Desktop Access</em>, libre y gratuito), <strong>JAWS</strong> (<em>Job Access With Speech</em>, comercial de Freedom Scientific) y <strong>Narrador</strong> (integrado en Windows).</li>
+      <li><strong>Linux (GNOME):</strong> <strong>Orca</strong>. &nbsp;·&nbsp; <strong>macOS / iOS:</strong> <strong>VoiceOver</strong>. &nbsp;·&nbsp; <strong>Android:</strong> <strong>TalkBack</strong>.</li>
+    </ul>
+    <p>Qué <strong>NO detectan</strong> las herramientas automáticas: si el texto <code>alt</code> realmente describe el significado de la imagen (o si el gráfico necesita tabla), si el orden del foco tiene sentido lógico, si existe una trampa de teclado en un modal dinámico, si los encabezados reflejan bien la jerarquía temática, si las instrucciones y mensajes de error ayudan de verdad a corregir el problema o si el proceso de punta a punta (incluida firma o pago) puede completarse.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas clásicas</p>
+    <ul>
+      <li><strong><code>placeholder</code> ≠ <code>label</code>:</strong> el marcador de posición desaparece al escribir, suele tener bajo contraste y no sustituye a <code>&lt;label for="..."&gt;</code>.</li>
+      <li><strong><code>aria-invalid</code> no valida:</strong> solo <em>comunica</em> a la tecnología de apoyo que el valor es inválido; la lógica real de validación se ejecuta aparte (y siempre en servidor).</li>
+      <li><strong>Herramientas que NO son validadores:</strong> en exámenes antiguos aparece <strong>WebCT</strong> como distractor (era una plataforma LMS de teleformación, adquirida por Blackboard en 2006, no un evaluador de accesibilidad).</li>
+      <li><strong>Automatización suficiente:</strong> si una afirmación dice que «pasar Lighthouse/QualWeb/WAVE al 100 % acredita conformidad AA», es <strong>falsa</strong>; la revisión manual es imprescindible.</li>
+    </ul>
+  </div>
+
+  <!-- ==================== BLOQUE 3 ==================== -->
+  <h2 id="b3" class="section-heading page-break" data-toc="3. OWASP Top 10:2025, validación e inyecciones" data-running="3. OWASP 2025 e inyecciones">
+    <span class="sec-num">03</span>OWASP Top 10:2025, validación en servidor e inyecciones
+  </h2>
+
+  <p>Un formulario accesible puede estar perfectamente etiquetado y, aun así, resultar peligroso si confía ciegamente en lo que llega por la red. Desde la perspectiva de la seguridad, el navegador está bajo control total del usuario: cualquiera puede desactivar JavaScript, editar la petición HTTP con una herramienta de pruebas o invocar directamente la API del backend. Por eso la segunda mitad de este tema cambia de lente y sigue el viaje de cada dato desde que sale del navegador hasta que llega a la base de datos o vuelve pintado en la pantalla.</p>
+
+  <!-- 3.1 -->
+  <h3 id="b3-1" class="sub-heading" data-anchors="tai-li-2023-p1-056 tai-li-2023-p2-s2-019 tai-pi-2024-p1-019">
+    3.1 S-SDLC, defensa en profundidad y OWASP Top 10:2025
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Ningún banco protege su cámara acorazada confiando únicamente en el portero de la calle. Coloca puertas de control, cámaras, sensores, cerradura con doble llave y vigilancia nocturna: si falla una capa, la siguiente contiene el daño. Eso es la <strong>defensa en profundidad</strong>. Y revisar la seguridad solo la víspera de abrir el edificio sale carísimo; es mucho más barato comprobar los planos antes de poner el primer ladrillo. En ingeniería de software, adelantar esos controles a las fases iniciales se llama <strong><em>shift-left</em></strong>.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Cómo se combinan las pruebas de seguridad en un despliegue</p>
+    <ol>
+      <li><strong>Al escribir código (caja blanca, sin ejecutar):</strong> un escáner <strong>SAST</strong> (<em>Static Application Security Testing</em>) revisa el código fuente del proyecto y detecta una consulta SQL armada concatenando texto o un secreto olvidado antes de hacer <em>commit</em>.</li>
+      <li><strong>Al gestionar librerías de terceros:</strong> una herramienta <strong>SCA</strong> (<em>Software Composition Analysis</em>) analiza el manifiesto de dependencias y alerta de que una biblioteca PDF externa contiene una vulnerabilidad conocida o una licencia incompatible.</li>
+      <li><strong>En entorno de preproducción (caja negra, en ejecución):</strong> un escáner <strong>DAST</strong> (<em>Dynamic Application Security Testing</em>) envía peticiones HTTP reales contra la aplicación levantada y detecta la falta de cabeceras de seguridad o cookies sin <code>HttpOnly</code>.</li>
+      <li><strong>En producción (capa perimetral):</strong> delante del servidor web se sitúa un <strong>WAF</strong> (<em>Web Application Firewall</em>, nivel 7, p. ej. ModSecurity) para filtrar tráfico anómalo y registrar intentos de abuso como red de seguridad adicional, nunca como excusa para dejar fallos en el código.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>El <strong>S-SDLC</strong> (<em>Secure Software Development Life Cycle</em>) integra requisitos de seguridad, modelado de amenazas, revisiones y pruebas automáticas en todas las fases del ciclo de vida (no es una herramienta concreta, sino el proceso que las orquesta). Además de SAST, DAST y SCA existen <strong>IAST</strong> (<em>Interactive</em>, instrumenta la aplicación mientras corre con pruebas funcionales) y <strong>RASP</strong> (<em>Runtime Application Self-Protection</em>, embebido en el propio entorno de ejecución para bloquear comportamientos anómalos en tiempo real). En el sector público español, el <strong>ENS (RD 311/2022, Anexo II)</strong> exige en la medida <strong><code>mp.s.2</code></strong> (Protección de servicios y aplicaciones web) prevenir omisión de autenticación, manipulación de URL/cookies, inyección, escalado de privilegios y XSS, añadiendo refuerzos de auditorías de caja negra (<strong>R1</strong>), caja blanca con herramientas automáticas (<strong>R2</strong>) y protección de cachés/proxies (<strong>R3</strong>), siendo R2+R3 obligatorios en categoría Alta.</p>
+
+    <p>La referencia mundial de concienciación sobre riesgos web es el <strong>OWASP Top 10</strong> (publicado por la fundación abierta OWASP). En su octava edición, <strong>OWASP Top 10:2025</strong> (versión final a finales de 2025, publicada exclusivamente en formato web), se producen cambios relevantes respecto a 2021 que es imprescindible conocer:</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:10%">2025</th>
+          <th style="width:30%">Categoría OWASP Top 10:2025</th>
+          <th style="width:20%">Posición en 2021</th>
+          <th style="width:40%">Cambio clave y foco defensivo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>A01</strong></td><td><em>Broken Access Control</em> (Pérdida de control de acceso)</td><td>A01 (y absorbe A10)</td><td>Sigue #1. <strong>Absorbe SSRF</strong> (antes A10:2021) e incluye IDOR/BOLA y CSRF.</td></tr>
+        <tr><td><strong>A02</strong></td><td><em>Security Misconfiguration</em> (Configuración insegura)</td><td>A05 ↑</td><td>Sube tres puestos (#5 → #2): cabeceras ausentes, valores por defecto, nubes abiertas.</td></tr>
+        <tr><td><strong>A03</strong></td><td><em>Software Supply Chain Failures</em> (Cadena de suministro)</td><td>Amplía A06 ↑</td><td>Nueva denominación más amplia que <em>Componentes vulnerables y desactualizados</em> (A06:2021): incluye dependencias, CI/CD y repositorios.</td></tr>
+        <tr><td><strong>A04</strong></td><td><em>Cryptographic Failures</em> (Fallos criptográficos)</td><td>A02 ↓</td><td>Sin TLS, algoritmos débiles, hashes sin coste o claves mal gestionadas.</td></tr>
+        <tr><td><strong>A05</strong></td><td><em>Injection</em> (Inyección)</td><td>A03 ↓ (A1 en 2017)</td><td>SQLi, NoSQLi, LDAP, comandos y <strong>XSS</strong> (integrado aquí desde 2021).</td></tr>
+        <tr><td><strong>A06</strong></td><td><em>Insecure Design</em> (Diseño inseguro)</td><td>A04 ↓</td><td>Ausencia de controles desde arquitectura y modelado de amenazas.</td></tr>
+        <tr><td><strong>A07</strong></td><td><em>Authentication Failures</em> (Fallos de autenticación)</td><td>A07 (renombrada)</td><td>Elimina «Identification and». Sesiones débiles, fuerza bruta, fijación de sesión.</td></tr>
+        <tr><td><strong>A08</strong></td><td><em>Software or Data Integrity Failures</em></td><td>A08 («and» → «or»)</td><td>Actualizaciones/artefactos sin firma, deserialización insegura, CI/CD sin verificar.</td></tr>
+        <tr><td><strong>A09</strong></td><td><em>Security Logging and Alerting Failures</em></td><td>A09 (renombrada)</td><td>Cambia «Monitoring» por <strong>«Alerting»</strong>: no basta registrar, hay que alertar y responder.</td></tr>
+        <tr><td><strong>A10</strong></td><td><em>Mishandling of Exceptional Conditions</em></td><td><strong>Nueva en 2025</strong></td><td>Gestión inadecuada de excepciones/errores: <em>fail open</em>, fugas de trazas (<em>stack traces</em>), estados inconsistentes.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Figura 3: Capas de defensa en profundidad -->
+  <figure class="diagram">
+    <svg viewBox="0 0 680 154" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Capas de defensa en profundidad en una aplicación web">
+      <defs>
+        <marker id="def-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,1 L7,4 L0,7 z" fill="#1e3a5f"/>
+        </marker>
+      </defs>
+      <rect x="6" y="14" width="98" height="106" rx="4" fill="#f8fafc" stroke="#64748b" stroke-width="1"/>
+      <rect x="6" y="14" width="98" height="19" rx="4" fill="#4a5568"/>
+      <text x="55" y="26.5" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.6" font-weight="700" fill="#ffffff">1. Cliente / UX</text>
+      <text x="55" y="46" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6" fill="#1a202c">Validación HTML5</text>
+      <text x="55" y="58" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6" fill="#1a202c">Cookies protegidas:</text>
+      <text x="55" y="70" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.6" fill="#0f2942">Secure · HttpOnly</text>
+      <text x="55" y="81" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.6" fill="#0f2942">SameSite=Lax</text>
+      <text x="55" y="101" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.7" fill="#8c5a11">No es barrera de</text>
+      <text x="55" y="110" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.7" fill="#8c5a11">seguridad (evitable)</text>
+
+      <line x1="104" y1="67" x2="115" y2="67" stroke="#1e3a5f" stroke-width="1.2" marker-end="url(#def-arr)"/>
+
+      <rect x="117" y="14" width="102" height="106" rx="4" fill="#f5f8fc" stroke="#2b6cb0" stroke-width="1.1"/>
+      <rect x="117" y="14" width="102" height="19" rx="4" fill="#2b6cb0"/>
+      <text x="168" y="26.5" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.6" font-weight="700" fill="#ffffff">2. Red / Borde</text>
+      <text x="168" y="46" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6" fill="#1a202c">TLS 1.3 + HSTS</text>
+      <text x="168" y="60" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6" fill="#1a202c">WAF (capa 7)</text>
+      <text x="168" y="74" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6" fill="#1a202c">Límite de tasa</text>
+      <text x="168" y="88" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6" fill="#1a202c">Proxy inverso</text>
+      <text x="168" y="106" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.6" fill="#4a5568">Cabeceras respuesta:</text>
+      <text x="168" y="114" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.4" fill="#0f2942">nosniff · XFO</text>
+
+      <line x1="219" y1="67" x2="230" y2="67" stroke="#1e3a5f" stroke-width="1.2" marker-end="url(#def-arr)"/>
+
+      <rect x="232" y="14" width="102" height="106" rx="4" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1.1"/>
+      <rect x="232" y="14" width="102" height="19" rx="4" fill="#2c7a7b"/>
+      <text x="283" y="26.5" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.6" font-weight="700" fill="#ffffff">3. Política web</text>
+      <text x="283" y="46" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6" fill="#1a202c">CSP estricta</text>
+      <text x="283" y="58" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.3" fill="#0f2942">frame-ancestors</text>
+      <text x="283" y="74" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6" fill="#1a202c">CORS explícito</text>
+      <text x="283" y="88" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6" fill="#1a202c">Token anti-CSRF</text>
+      <text x="283" y="102" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6" fill="#1a202c">Referrer-Policy</text>
+      <text x="283" y="114" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.6" fill="#4a5568">Permissions-Policy</text>
+
+      <line x1="334" y1="67" x2="345" y2="67" stroke="#1e3a5f" stroke-width="1.2" marker-end="url(#def-arr)"/>
+
+      <rect x="347" y="14" width="102" height="106" rx="4" fill="#fdfaf2" stroke="#b7791f" stroke-width="1.1"/>
+      <rect x="347" y="14" width="102" height="19" rx="4" fill="#8c5a11"/>
+      <text x="398" y="26.5" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.6" font-weight="700" fill="#ffffff">4. AuthN / AuthZ</text>
+      <text x="398" y="46" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6" fill="#1a202c">Identidad (401)</text>
+      <text x="398" y="60" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6" fill="#1a202c">RBAC / ABAC (403)</text>
+      <text x="398" y="74" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6" fill="#1a202c">Denegar por defecto</text>
+      <text x="398" y="88" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6" fill="#1a202c">Chequeo por objeto</text>
+      <text x="398" y="102" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6" fill="#1a202c">(anti-IDOR/BOLA)</text>
+      <text x="398" y="114" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.6" fill="#4a5568">Regenerar sesión</text>
+
+      <line x1="449" y1="67" x2="460" y2="67" stroke="#1e3a5f" stroke-width="1.2" marker-end="url(#def-arr)"/>
+
+      <rect x="462" y="14" width="102" height="106" rx="4" fill="#fafbfd" stroke="#1e3a5f" stroke-width="1.1"/>
+      <rect x="462" y="14" width="102" height="19" rx="4" fill="#1e3a5f"/>
+      <text x="513" y="26.5" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.6" font-weight="700" fill="#ffffff">5. Lógica / API</text>
+      <text x="513" y="46" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6" fill="#1a202c">Allow-list servidor</text>
+      <text x="513" y="60" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6" fill="#1a202c">DTOs (anti mass-as.)</text>
+      <text x="513" y="74" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6" fill="#1a202c">Allow-list SSRF</text>
+      <text x="513" y="88" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6" fill="#1a202c">Ficheros: magic bytes</text>
+      <text x="513" y="102" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6" fill="#1a202c">Escape salida (XSS)</text>
+      <text x="513" y="114" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.6" fill="#4a5568">Fail closed (A10)</text>
+
+      <line x1="564" y1="67" x2="575" y2="67" stroke="#1e3a5f" stroke-width="1.2" marker-end="url(#def-arr)"/>
+
+      <rect x="577" y="14" width="97" height="106" rx="4" fill="#f8fafc" stroke="#0f2942" stroke-width="1.2"/>
+      <rect x="577" y="14" width="97" height="19" rx="4" fill="#0f2942"/>
+      <text x="625.5" y="26.5" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.6" font-weight="700" fill="#ffffff">6. Datos / Logs</text>
+      <text x="625.5" y="46" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6" fill="#1a202c">PreparedStatement</text>
+      <text x="625.5" y="60" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6" fill="#1a202c">Privilegio mínimo BD</text>
+      <text x="625.5" y="74" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6" fill="#1a202c">Argon2id + salt</text>
+      <text x="625.5" y="88" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6" fill="#1a202c">AES-256-GCM reposo</text>
+      <text x="625.5" y="102" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6" fill="#1a202c">Secretos fuera código</text>
+      <text x="625.5" y="114" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.6" fill="#4a5568">Logs enmascarados</text>
+
+      <rect x="6" y="128" width="668" height="20" rx="3" fill="#edf2f7" stroke="#cbd5e1" stroke-width="0.8"/>
+      <text x="340" y="141" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.7" font-weight="600" fill="#0f2942">Transversal: S-SDLC (SAST · SCA · DAST · IAST) + ENS RD 311/2022 (mp.s.2 + R1/R2/R3) + alertas de seguridad (A09:2025)</text>
+    </svg>
+    <figcaption>Figura 3 · Capas de defensa en profundidad en una aplicación web: cada capa asume que la anterior puede verse eludida.</figcaption>
+  </figure>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas clásicas</p>
+    <ul>
+      <li><strong>SAST vs DAST vs SCA vs S-SDLC:</strong> SAST analiza <em>código fuente</em> en reposo (caja blanca); DAST prueba la <em>app en ejecución</em> desde fuera (caja negra); SCA revisa <em>dependencias de terceros</em>; <strong>S-SDLC</strong> es el <em>ciclo de vida</em>, no una técnica de análisis.</li>
+      <li><strong>WAF en capa 7:</strong> inspecciona HTTP/HTTPS y filtra patrones de ataque, pero <em>no</em> sustituye corregir SQLi o XSS en el código fuente.</li>
+      <li><strong>Cambio OWASP 2021 → 2025:</strong> SSRF ya no es A10 (se integra en <strong>A01:2025</strong>); <strong>A10:2025</strong> es nueva (<em>Mishandling of Exceptional Conditions</em>); Inyección pasa de A03 a <strong>A05:2025</strong>.</li>
+    </ul>
+  </div>
+
+  <!-- 3.2 -->
+  <h3 id="b3-2" class="sub-heading" data-anchors="serie1-II-7-3 repaso1-II-7-3-0">
+    3.2 Validación en cliente vs servidor y subida segura de ficheros
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Que un formulario de una web te diga «ese correo no parece válido» antes de enviarlo ahorra tiempo: es igual que la señalización en la entrada de un aparcamiento. Pero una señal pintada en el suelo no detiene físicamente a un camión demasiado alto; hace falta una barrera de acero antes del túnel. En la web, la <strong>validación en cliente</strong> es comodidad (UX); la <strong>validación en servidor</strong> es la barrera real de seguridad y debe repetirse en todas las vías de entrada (API, importaciones CSV o apps móviles).</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Validar un adjunto PDF en una solicitud administrativa</p>
+    <ol>
+      <li><strong>En navegador (UX):</strong> <code>accept=".pdf"</code> y una comprobación previa del tamaño evitan al ciudadano esperar a que suba un archivo equivocado de 50 MB.</li>
+      <li><strong>En servidor — límites y lista blanca:</strong> comprobar que la petición trae un solo archivo, que su tamaño real no excede el máximo (p. ej. 10 MB) y que su extensión normalizada pertenece estrictamente a la <strong>lista de permitidos</strong> (<code>{".pdf"}</code>).</li>
+      <li><strong>En servidor — contenido real (<em>magic bytes</em>):</strong> inspeccionar la cabecera binaria real del fichero (<code>%PDF-</code> en un PDF) y no confiar ni en el nombre ni en la cabecera <code>Content-Type</code> enviada por el cliente.</li>
+      <li><strong>Almacenamiento seguro:</strong> descartar el nombre original (previene <em>path traversal</em> y colisiones), generar un UUID aleatorio, guardarlo <strong>fuera del <em>webroot</em></strong> en un volumen sin permiso de ejecución y registrar la asociación con el expediente en BD. Para descargarlo, comprobar de nuevo el permiso del solicitante y servir con <code>Content-Disposition: attachment</code> y <code>X-Content-Type-Options: nosniff</code>.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>La validación de entradas en servidor se organiza en tres capas complementarias (que deben aplicarse con igual rigor a formularios, parámetros URL, cabeceras, APIs REST e importaciones por lotes):</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:22%">Capa de control</th>
+          <th style="width:40%">Qué comprueba</th>
+          <th style="width:38%">Ejemplo en un trámite público</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Validación sintáctica</strong></td><td>Canonicalización previa (codificación UTF-8, decodificar una sola vez), tipo, longitud mínima/máxima, rango y formato exacto mediante <strong>lista de permitidos (<em>allow-list</em>)</strong>.</td><td>El código de expediente coincide con <code>^[0-9]{8}$</code>; el importe es un decimal positivo ≤ 100.000.</td></tr>
+        <tr><td><strong>Validación de negocio</strong></td><td>Coherencia entre campos y admisibilidad en el estado y momento actual del procedimiento.</td><td>La fecha de nacimiento precede a la fecha de matrícula y el plazo de la convocatoria sigue abierto.</td></tr>
+        <tr><td><strong>Invariantes en BD</strong></td><td>Integridad estructural garantizada incluso si una capa superior falla.</td><td><code>PRIMARY KEY</code>, <code>UNIQUE</code>, <code>FOREIGN KEY</code>, <code>NOT NULL</code> y <code>CHECK</code>.</td></tr>
+      </tbody>
+    </table>
+    <p>¿Por qué <strong>lista de permitidos (<em>allow-list</em>)</strong> y nunca lista de denegación (<em>block-list</em>)? Enumerar todo lo «malo» siempre se queda corto frente a variantes de codificación, mayúsculas, comentarios o caracteres Unicode equivalentes; en cambio, definir exactamente qué conjunto cerrado de caracteres, valores o extensiones se acepta es verificable y seguro por diseño. Respecto a documentos que luego se publican a terceros, la medida <strong><code>mp.info.5</code></strong> del ENS recuerda retirar metadatos ocultos, comentarios, autores y revisiones previas (limpieza de documentos).</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas clásicas</p>
+    <ul>
+      <li><strong>HTML5 <code>required</code> / <code>pattern</code> / <code>maxlength</code> / <code>inputmode</code>:</strong> mejoran la accesibilidad y la experiencia, pero <strong>nunca</strong> garantizan seguridad; cualquier petición directa al servidor los omite.</li>
+      <li><strong>Confiar en <code>Content-Type</code> al subir ficheros:</strong> esa cabecera la controla el cliente. Hay que verificar la firma binaria real (<em>magic bytes</em>) y almacenar fuera del <em>webroot</em> con nombre aleatorio.</li>
+      <li><strong><em>Block-list</em> vs <em>allow-list</em>:</strong> OWASP recomienda siempre listas de permitidos (<em>allow-list</em> / listas blancas) y <strong>canonicalización</strong> antes de validar.</li>
+    </ul>
+  </div>
+
+  <!-- 3.3 -->
+  <h3 id="b3-3" class="sub-heading" data-anchors="repaso1-II-7-3-4 tai-li-2018-p1-084 tai-li-2025-ext-p1-053 tai-li-2025-p2-s1-020 tai-pi-2021-p1-041">
+    3.3 Inyecciones: SQLi, XSS y defensas por intérprete
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Imagina que dictas a una secretaria el texto que debe escribir en un formulario impreso y, en lugar de limitarte a dar tu nombre, dictas una frase que ella confunde con una orden de oficina («tira el archivador»). El problema no es la secretaria ni el papel: es <strong>mezclar datos con instrucciones</strong> en el mismo canal sin separarlos. Casi todas las inyecciones web (SQLi, XSS, inyección de comandos, LDAP o XPath) nacen del mismo error raíz: pegar texto recibido del usuario dentro de una frase que otro programa (el motor SQL, el navegador, el intérprete de shell) va a ejecutar como código.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · SQL parametrizado y escape contextual de salida</p>
+    <p><strong>1. Inyección SQL (SQLi) — separar estructura SQL de los valores:</strong></p>
+    <pre class="code-block">// ✗ VULNERABLE: concatenación directa (el motor puede interpretar datos como sintaxis SQL)
+String sql = "SELECT id, titular FROM expedientes WHERE nif = '" + nif + "'";
+ResultSet rs = stmt.executeQuery(sql);
+
+// ✓ SEGURO: PreparedStatement (el motor compila la plantilla y enlaza el valor aparte)
+String sql = "SELECT id, titular FROM expedientes WHERE nif = ?";
+try (PreparedStatement ps = conn.prepareStatement(sql)) {
+    ps.setString(1, nif);
+    try (ResultSet rs = ps.executeQuery()) { ... }
+}</pre>
+    <p>En Python (DB-API / <code>psycopg</code> o <code>sqlite3</code>) el principio es idéntico usando marcadores (<code>%s</code> o <code>?</code>) y pasando la tupla de parámetros aparte: <code>cur.execute("SELECT id FROM expedientes WHERE nif = %s", (nif,))</code>. Nunca se usa un <em>f-string</em> ni el operador <code>+</code>. Y si el usuario elige un nombre de columna para <code>ORDER BY</code> (donde los marcadores no aplican), se valida contra un diccionario cerrado (<em>allow-list</em>) en el servidor.</p>
+
+    <p><strong>2. Cross-Site Scripting (XSS) — codificación contextual de salida:</strong></p>
+    <pre class="code-block">// ✗ VULNERABLE: inserción sin codificar en el DOM (trata el texto como HTML/código)
+contenedor.innerHTML = "&lt;p&gt;Resultado para: " + termino + "&lt;/p&gt;";
+
+// ✓ SEGURO: usar nodos de texto (escape automático) en lugar de innerHTML
+const p = document.createElement("p");
+p.textContent = "Resultado para: " + termino;
+contenedor.appendChild(p);</pre>
+    <p>En plantillas del servidor (Jinja2, Thymeleaf, React JSX…) se mantiene el auto-escape activado por defecto. Si un caso excepcional requiere admitir HTML enriquecido (por ejemplo, negritas y listas), se aplica un <strong>saneado estricto con una librería probada</strong> basada en lista blanca de etiquetas y atributos seguros.</p>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>En <strong>OWASP Top 10:2025</strong>, las inyecciones ocupan el puesto <strong>A05:2025</strong> (fueron A1 en 2017 y A03 en 2021, donde ya absorbieron XSS). En el caso de <strong>XSS</strong> se distinguen tres modalidades: (1) <strong>reflejado</strong> (no persistente: el dato entra en la petición actual y vuelve sin escapar en la respuesta inmediata); (2) <strong>almacenado</strong> (persistente: el dato se guarda en base de datos, como un comentario o perfil, y afecta a cada usuario que consulta esa página); y (3) <strong>basado en DOM</strong> (la vulnerabilidad ocurre en JavaScript del navegador al pasar una fuente no fiable a un sumidero inseguro como <code>innerHTML</code> o <code>eval</code>). La defensa principal es siempre la <strong>codificación contextual de salida</strong>, porque escapar para HTML (<code>&lt; &gt; &amp; " '</code>) no basta dentro de un atributo sin comillas, un bloque JavaScript, una regla CSS o una URL (donde además hay que restringir esquemas permitidos como <code>https:</code> y <code>mailto:</code>).</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:19%">Intérprete / Ataque</th>
+          <th style="width:29%">Causa raíz</th>
+          <th style="width:30%">Defensa primaria obligatoria</th>
+          <th style="width:22%">Defensa en profundidad</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>SQL (SQLi)</strong></td><td>Concatenar entrada no fiable en la consulta SQL.</td><td>Consultas parametrizadas (<code>PreparedStatement</code>) / ORM parametrizado; <em>allow-list</em> para identificadores.</td><td>Privilegio mínimo de la cuenta BD y validación sintáctica.</td></tr>
+        <tr><td><strong>HTML / JS (XSS)</strong></td><td>Insertar datos sin escapar en un contexto interpretado por el navegador.</td><td><strong>Codificación de salida según contexto</strong> (HTML, atributo, JS, URL, CSS) o saneado con librería probada.</td><td><strong>CSP</strong> estricta + cookies <strong><code>HttpOnly</code></strong> + <code>nosniff</code>.</td></tr>
+        <tr><td><strong>SO (Comandos)</strong></td><td>Construir cadenas de shell concatenando parámetros del usuario.</td><td>Evitar shell; usar APIs nativas o listas de argumentos separadas (sin intérprete <code>sh -c</code>).</td><td>Ejecución sin privilegios, contenedor aislado y <em>allow-list</em>.</td></tr>
+        <tr><td><strong>LDAP / XPath</strong></td><td>Concatenar filtros de directorio o expresiones XML.</td><td>Parametrización (si la API la soporta) o codificación estricta específica de LDAP/XPath.</td><td>Validación <em>allow-list</em> y permisos de solo lectura.</td></tr>
+      </tbody>
+    </table>
+    <p><em>Nota sobre errores comunes de principiante:</em> validar entradas con <em>allow-list</em> reduce drásticamente el riesgo, pero <strong>no sustituye</strong> ni a las consultas parametrizadas (frente a SQLi) ni a la codificación contextual de salida (frente a XSS), porque un texto legítimo como un apellido con apóstrofo o una descripción técnica con signos matemáticos sigue necesitando llegar intacto al motor correspondiente sin interpretarse como sintaxis.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas clásicas</p>
+    <ul>
+      <li><strong>Defensa principal contra SQLi:</strong> las <strong>consultas parametrizadas (<em>prepared statements</em>)</strong>; escapar comillas manualmente o confiar en un WAF es frágil e insuficiente.</li>
+      <li><strong>Defensa principal contra XSS:</strong> la <strong>codificación de salida según contexto</strong> (OWASP XSS Prevention Cheat Sheet); <code>HttpOnly</code> y CSP son capas de defensa en profundidad (<code>HttpOnly</code> mitiga el robo de cookie, <em>no</em> impide que el script ejecute acciones en nombre de la sesión).</li>
+      <li><strong>Posición histórica de Inyección en OWASP:</strong> A1 (2017) → A03 (2021, incluyendo XSS) → <strong>A05 (2025)</strong>.</li>
+    </ul>
+  </div>
+
+  <!-- ==================== BLOQUE 4 ==================== -->
+  <h2 id="b4" class="section-heading page-break" data-toc="4. Control de acceso, sesiones y datos sensibles" data-running="4. Acceso, sesiones y datos">
+    <span class="sec-num">04</span>Control de acceso, sesiones y protección de datos sensibles
+  </h2>
+
+  <p>Aun cuando una aplicación esté libre de inyecciones SQL o XSS, puede exponer miles de expedientes ajenos por un fallo aún más frecuente —y por eso número uno ininterrumpido en OWASP—: no comprobar quién tiene permiso para operar sobre cada objeto concreto. En este bloque cerramos el círculo defensivo uniendo autenticación, autorización, protección frente a peticiones cruzadas y falsificadas, cabeceras HTTP, almacenamiento seguro de contraseñas y gestión prudente de errores y registros.</p>
+
+  <!-- 4.1 -->
+  <h3 id="b4-1" class="sub-heading" data-anchors="II-7-1 repaso1-II-7-3-1 repaso1-II-7-3-2">
+    4.1 AuthN vs AuthZ, IDOR/BOLA, mass assignment y SSRF
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Entrar en un edificio oficial funciona en dos pasos. En el torniquete enseñas tu DNI y te dan una tarjeta identificativa: eso es <strong>autenticación</strong> (demostrar <em>quién</em> eres). Después subes a la planta 4 e intentas abrir el despacho de Nóminas: el lector de la puerta comprueba si <em>tu</em> tarjeta tiene permiso para <em>ese despacho concreto</em>: eso es <strong>autorización</strong>. Ocultar el botón de «Descargar expediente 99» en la pantalla es como quitar el cartel del despacho pero dejar la puerta sin llave; cualquiera que sepa el número en la URL entra igual.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Corregir IDOR/BOLA y <em>mass assignment</em> en un endpoint</p>
+    <pre class="code-block"># ✗ VULNERABLE: solo comprueba sesión; no valida propiedad (IDOR) ni campos (mass assignment)
+@app.get("/api/expedientes/{exp_id}")
+def ver_expediente(exp_id: int, usuario = Depends(get_user_autenticado)):
+    return db.query_one("SELECT * FROM expedientes WHERE id = %s", (exp_id,))
+
+# ✓ SEGURO: autorización por objeto + filtro de oficina/titular + denegar por defecto + DTO
+@app.get("/api/expedientes/{exp_id}", response_model=ExpedientePublicoDTO)
+def ver_expediente(exp_id: int, usuario = Depends(get_user_autenticado)):
+    exp = db.query_one(
+        "SELECT id, estado, oficina_id, titular_id FROM expedientes WHERE id = %s",
+        (exp_id,),
+    )
+    if exp is None or not puede_leer(usuario, exp):  # titular o gestor de su misma oficina
+        raise HTTPException(status_code=403, detail="Acceso denegado")
+    return exp  # Solo campos autorizados en el DTO</pre>
+    <p>En la actualización (<code>PATCH /api/perfil</code>), nunca se vuelca el JSON completo del cliente directamente sobre el modelo ORM de base de datos, porque un usuario podría añadir un campo inesperado como <code>rol</code> o <code>aprobado</code> (<em>mass assignment</em>). Se mapea únicamente un <strong>DTO explícito</strong> con los campos editables permitidos.</p>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <ul>
+      <li><strong>Autenticación (AuthN) vs Autorización (AuthZ) y códigos HTTP:</strong> AuthN verifica credenciales o factores (MFA, certificado digital, Cl@ve); si falla o falta, el servidor responde <strong><code>401 Unauthorized</code></strong> (a pesar del nombre histórico en RFC 9110, significa <em>no autenticado</em>). AuthZ decide si esa identidad puede realizar una acción sobre un recurso en su estado actual; si no tiene permiso, responde <strong><code>403 Forbidden</code></strong> (o <code>404 Not Found</code> si además se desea evitar enumerar la existencia de identificadores sensibles).</li>
+      <li><strong>Modelos de control de acceso y principios:</strong> <strong>RBAC</strong> (<em>Role-Based Access Control</em>) asigna permisos a roles («ciudadano», «tramitador», «auditor»); <strong>ABAC</strong> (<em>Attribute-Based Access Control</em>) añade atributos del sujeto, recurso, acción y contexto (por ejemplo, «un gestor de la oficina Norte solo puede leer expedientes de Norte en estado abierto»). Ambos deben aplicar <strong>denegar por defecto</strong> (<em>fail-safe defaults</em>: si ninguna regla concede permiso, se rechaza) y <strong>privilegio mínimo</strong>, evaluándose <strong>en servidor, en cada petición</strong>, tanto en vistas de detalle como en listados, exportaciones y descargas.</li>
+      <li><strong>IDOR / BOLA (<em>Insecure Direct Object Reference</em> / <em>Broken Object Level Authorization</em>):</strong> ocurre cuando un usuario autenticado modifica el identificador de un expediente, factura o documento en la URL o API y el servidor lo devuelve sin verificar titularidad o ámbito. Usar UUID aleatorios dificulta adivinar IDs, pero <strong>nunca sustituye</strong> la comprobación real de autorización.</li>
+      <li><strong>SSRF (<em>Server-Side Request Forgery</em> — A10:2021 → integrada en A01:2025):</strong> sucede cuando una aplicación solicita recursos remotos a partir de una URL controlada por el usuario (por ejemplo, generar una vista previa PDF o importar un feed) y un tercero induce al servidor a contactar con servicios internos, redes privadas o interfaces administrativas inaccesibles desde Internet. Se mitiga deshabilitando peticiones arbitrarias o aplicando una <strong>lista blanca estricta (<em>allow-list</em>)</strong> de esquemas (solo <code>https</code>), dominios e IPs verificados <em>tras</em> la resolución DNS (bloqueando rangos privados, <em>loopback</em> y enlace local), desactivando redirecciones automáticas no validadas y restringiendo el tráfico saliente en el cortafuegos.</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas clásicas</p>
+    <ul>
+      <li><strong><code>401</code> vs <code>403</code>:</strong> la trampa favorita por el nombre inglés: <strong><code>401 Unauthorized</code></strong> = <em>sin autenticar</em> (faltan credenciales válidas); <strong><code>403 Forbidden</code></strong> = <em>autenticado pero sin autorización/permiso</em>.</li>
+      <li><strong>IDOR en test:</strong> si preguntan dónde comprobar el permiso al cambiar el ID de expediente en la API, la respuesta es siempre <strong>en el servidor, para cada recurso solicitado</strong> (no al iniciar sesión ni ocultando el botón en CSS).</li>
+      <li><strong>SSRF en OWASP 2025:</strong> en 2021 era la categoría <strong>A10</strong>; en <strong>OWASP Top 10:2025</strong> se integra dentro de <strong>A01 Broken Access Control</strong>.</li>
+    </ul>
+  </div>
+
+  <!-- 4.2 -->
+  <h3 id="b4-2" class="sub-heading" data-anchors="tai-li-2019-p1-096 tai-li-2023-p2-s1-019 tai-li-2024-p2-s1-r4 tai-li-2025-ext-p2-s1-012">
+    4.2 CSRF, clickjacking, CORS y cabeceras HTTP de seguridad
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Tu navegador es tan servicial que, cuando tienes la sesión abierta en tu sede electrónica y visitas otra pestaña cualquiera que le pide al navegador enviar un formulario hacia esa sede, el navegador adjunta automáticamente tu cookie de sesión: es como firmar un cheque solo porque alguien te lo deslizó en la mesa (<strong>CSRF</strong>). Otra treta visual consiste en poner encima un botón falso y debajo, transparente, el botón real de «Autorizar transferencia» para engañar tu clic (<strong><em>clickjacking</em></strong>). Para impedir esos abusos y controlar qué puede cargar o leer cada página, el servidor envía una lista de instrucciones protectoras al navegador llamadas <strong>cabeceras HTTP de seguridad</strong>.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Cabeceras defensivas en una respuesta HTTPS del backend</p>
+    <pre class="code-block">Strict-Transport-Security: max-age=31536000; includeSubDomains
+Content-Security-Policy: default-src 'self'; script-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: strict-origin-when-cross-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+Cache-Control: no-store   # En respuestas con datos personales o de sesión</pre>
+    <p>Para proteger además las operaciones que cambian estado (<code>POST/PUT/DELETE</code>) frente a <strong>CSRF</strong>, el servidor genera un <strong>token sincronizador</strong> aleatorio vinculado a la sesión y lo incluye como campo oculto o cabecera personalizada; el navegador de un sitio externo no puede leerlo ni adjuntarlo:</p>
+    <pre class="code-block">&lt;form method="post" action="/solicitud/enviar"&gt;
+  &lt;input type="hidden" name="csrf_token" value="TOKEN_ALEATORIO_UNICO_DE_SESION"&gt;
+  &lt;button type="submit"&gt;Confirmar envío&lt;/button&gt;
+&lt;/form&gt;</pre>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>Conviene no confundir tres siglas que suenan parecidas pero tienen víctimas y defensas muy distintas: <strong>XSS</strong> ejecuta código en el navegador de la víctima (confía en la web legítima que no escapó la salida); <strong>CSRF</strong> (<em>Cross-Site Request Forgery</em>) fuerza al navegador autenticado a enviar una petición no deseada a la web legítima (abusa del envío automático de cookies); y <strong>SSRF</strong> engaña al <em>servidor</em> para que envíe peticiones hacia destinos internos. Contra CSRF se combinan: <strong>tokens anti-CSRF</strong> (patrón sincronizador o <em>double-submit cookie</em> firmado), cookies <strong><code>SameSite=Lax</code> o <code>Strict</code></strong> y verificación de las cabeceras <code>Origin</code>/<code>Referer</code> (y nunca ejecutar cambios de estado con <code>GET</code>).</p>
+
+    <p>El <strong><em>clickjacking</em></strong> (<em>UI redressing</em>) incrusta una página legítima en un <code>&lt;iframe&gt;</code> invisible superpuesto sobre un cebo visual para robar clics. Se previene prohibiendo el enmarcado externo con <strong><code>X-Frame-Options: DENY</code></strong> (o <code>SAMEORIGIN</code>) y con la directiva moderna CSP <strong><code>frame-ancestors 'none'</code></strong> (que prevalece sobre <code>X-Frame-Options</code> en navegadores actuales). Por su parte, <strong>CORS</strong> (<em>Cross-Origin Resource Sharing</em>) es el mecanismo por el que un backend declara —mediante cabeceras como <code>Access-Control-Allow-Origin</code>— qué orígenes exactos pueden leer sus respuestas desde scripts del navegador (configurar el origen concreto del frontend en lugar del comodín <code>*</code>, especialmente si hay credenciales). CORS <strong>no es autenticación</strong> ni protege frente a clientes fuera del navegador.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:28%">Cabecera HTTP</th>
+          <th style="width:32%">Ataque / riesgo que mitiga</th>
+          <th style="width:40%">Comportamiento y observación</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>Content-Security-Policy</code></td><td>XSS, inyección de recursos, <em>clickjacking</em>.</td><td>Restringe orígenes de scripts/estilos/objetos; <code>frame-ancestors</code> controla quién puede enmarcar.</td></tr>
+        <tr><td><code>Strict-Transport-Security</code></td><td><em>Downgrade</em> a HTTP y <em>SSL stripping</em>.</td><td>Fuerza HTTPS durante <code>max-age</code> segundos (evita peticiones iniciales en claro).</td></tr>
+        <tr><td><code>X-Content-Type-Options: nosniff</code></td><td>XSS vía <strong><em>MIME sniffing</em></strong>.</td><td>Obliga a respetar el <code>Content-Type</code> declarado y no «adivinar» si un archivo subido es HTML/JS.</td></tr>
+        <tr><td><code>X-Frame-Options</code></td><td><em>Clickjacking</em> (<em>UI redressing</em>).</td><td><code>DENY</code> o <code>SAMEORIGIN</code>; compatibilidad con navegadores antiguos junto a <code>frame-ancestors</code>.</td></tr>
+        <tr><td><code>Referrer-Policy</code></td><td>Fuga de URLs sensibles (IDs, tokens).</td><td><code>strict-origin-when-cross-origin</code> o <code>no-referrer</code> limita qué ruta viaja en <code>Referer</code>.</td></tr>
+        <tr><td><code>Permissions-Policy</code></td><td>Abuso de APIs del navegador.</td><td>Desactiva cámara, micrófono o geolocalización si la app no los necesita.</td></tr>
+        <tr><td><code>Cache-Control: no-store</code></td><td>Exposición en cachés compartidas / historial.</td><td>Imprescindible en respuestas con datos personales o expedientes privados.</td></tr>
+      </tbody>
+    </table>
+    <p><em>Nota sobre cabeceras obsoletas:</em> la antigua <code>X-XSS-Protection</code> está deprecada y desaconsejada por OWASP (si aparece en código heredado se recomienda <code>0</code> o retirarla y confiar en codificación contextual + CSP).</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas clásicas</p>
+    <ul>
+      <li><strong>Cabecera contra <em>MIME sniffing</em>:</strong> <code>X-Content-Type-Options: <strong>nosniff</strong></code> (no <code>X-Frame-Options</code> ni <code>X-XSS-Protection</code>).</li>
+      <li><strong>Cabecera contra peticiones de origen cruzado desde scripts del frontend:</strong> <strong>CORS</strong> (<code>Access-Control-Allow-Origin</code>), no HSTS (que fuerza HTTPS) ni CSP (que limita qué recursos carga la propia página).</li>
+      <li><strong>Siglas de CSRF:</strong> <em>Cross-Site Request Forgery</em> (falsificación de petición en sitios cruzados).</li>
+    </ul>
+  </div>
+
+  <!-- 4.3 -->
+  <h3 id="b4-3" class="sub-heading" data-anchors="repaso1-II-7-3-3 tai-li-2023-p2-s1-r2 tai-pi-2023-p2-s1-011">
+    4.3 Sesiones, contraseñas, datos sensibles y errores seguros
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Cuando te acreditas en un servicio web, recibes una pulsera temporal (el identificador de sesión) para no tener que volver a enseñar la contraseña en cada clic. Esa pulsera debe viajar siempre por un pasillo blindado (<code>Secure</code>), guardarse en una caja que los scripts de la página no puedan abrir (<code>HttpOnly</code>), no entregarse a recaderos de otros sitios (<code>SameSite</code>) y renovarse nada más entrar. Y respecto a la contraseña maestra en el servidor: nunca se guarda en claro ni con un sello rapidísimo fácil de probar millones de veces por segundo, sino dentro de una cámara lenta diseñada a propósito para frenar a cualquiera que robe la base de datos.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Cookie de sesión segura y <em>hash</em> de contraseñas</p>
+    <pre class="code-block">Set-Cookie: __Host-sid=VALOR_ALEATORIO_CRIPT; Secure; HttpOnly; SameSite=Lax; Path=/; Max-Age=1800</pre>
+    <p>Almacenamiento de contraseñas en Python frente a prácticas inseguras:</p>
+    <pre class="code-block"># ✗ INSEGURO: SHA-256 rápido y sin sal (vulnerable a fuerza bruta masiva / tablas arcoíris)
+hash_debil = hashlib.sha256(password.encode()).hexdigest()
+
+# ✓ SEGURO: Argon2id (OWASP) con sal aleatoria única y coste de memoria/tiempo configurable
+from argon2 import PasswordHasher
+ph = PasswordHasher(time_cost=2, memory_cost=19456, parallelism=1)  # mín. ~19 MiB OWASP
+hash_seguro = ph.hash(password)     # Incluye algoritmo, parámetros, salt y hash
+ph.verify(hash_seguro, password)    # Comparación segura en tiempo constante</pre>
+    <p>Ante un fallo inesperado en servidor (<strong>A10:2025</strong>), se devuelve un aviso genérico con un código de seguimiento (<code>{"error": "Error interno", "ref": "INC-84A2"}</code>) y la traza completa (<em>stack trace</em>) se escribe únicamente en el registro interno restringido, sin datos sensibles ni contraseñas.</p>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <ul>
+      <li><strong>Atributos de seguridad en cookies de sesión:</strong> <strong><code>Secure</code></strong> obliga al navegador a enviar la cookie solo por HTTPS; <strong><code>HttpOnly</code></strong> impide acceder a ella desde JavaScript (<code>document.cookie</code>), mitigando el robo de sesión mediante XSS; <strong><code>SameSite</code></strong> controla el envío en peticiones entre sitios: <code>Strict</code> (nunca entre sitios), <code>Lax</code> (permite navegación de primer nivel con <code>GET</code> seguro, valor equilibrado recomendado contra CSRF) y <code>None</code> (envía siempre, pero exige obligatoriamente <code>Secure</code>); <code>Domain</code> y <code>Path</code> acotan los hosts y rutas (el prefijo <code>__Host-</code> refuerza que sea <code>Secure</code>, <code>Path=/</code> y sin atributo <code>Domain</code>).</li>
+      <li><strong>Ciclo de vida de la sesión:</strong> ID generado con CSPRNG (alta entropía), <strong>regeneración del ID al autenticarse</strong> o al elevar privilegios (previene fijación de sesión), <em>timeouts</em> de inactividad y duración absoluta, revocación efectiva en servidor al cerrar sesión y prohibición de incluir el ID de sesión en la URL.</li>
+      <li><strong>Hashing de contraseñas (KDF adaptativos):</strong> se emplea un algoritmo lento con resistencia a GPU/ASIC y <strong><em>salt</em> aleatoria única por usuario</strong>. Recomendación OWASP vigente: <strong><code>Argon2id</code></strong> (primera opción; p. ej. ≥ 19 MiB de memoria, 2 iteraciones, paralelismo 1), <strong><code>scrypt</code></strong>, <strong><code>bcrypt</code></strong> (coste ≥ 10; ¡ojo: trunca en 72 bytes!) o <code>PBKDF2-HMAC-SHA256</code> (solo si se exige compatibilidad FIPS, con ≥ 600.000 iteraciones). Prohibidos <code>MD5</code>, <code>SHA-1</code> o <code>SHA-256</code> sin coste/sal, y nunca cifrado reversible para contraseñas.</li>
+      <li><strong>Protección de datos sensibles (A04:2025) y minimización:</strong> aplicar cifrado en tránsito (<strong>TLS 1.3</strong>, desactivando SSL/TLS 1.0/1.1) y en reposo (cifrado autenticado como <strong>AES-256-GCM</strong>). Practicar la <strong>minimización</strong>: no pedir datos superfluos ni devolver columnas internas innecesarias en APIs o justificantes. <strong>Enmascarar datos personales en <em>logs</em></strong> (evitar contraseñas, tokens, cookies, números de tarjeta o NIF completos) y mantener <strong>secretos fuera del código fuente</strong> (variables de entorno o gestor de secretos/vault, nunca subidos al repositorio Git).</li>
+      <li><strong>Gestión segura de errores (nueva categoría A10:2025):</strong> las excepciones no controladas deben <strong>fallar en cerrado (<em>fail closed</em>)</strong> denegando la operación, devolviendo mensajes genéricos con identificador de correlación, manteniendo el detalle técnico en logs protegidos y evitando cualquier exposición de <em>stack traces</em>, versiones de librerías o nombres de tablas SQL.</li>
+      <li><strong>Enlace con RGPD y ENS:</strong> el desarrollo seguro materializa los principios de <em>minimización</em> (art. 5.1.c), <em>protección de datos desde el diseño y por defecto</em> (art. 25) y <em>seguridad del tratamiento</em> (art. 32) del <strong>RGPD</strong> (desarrollados en detalle en el tema <strong>G-8</strong>), así como las medidas del <strong>ENS (RD 311/2022)</strong> detalladas en el tema <strong>III-7</strong> (<code>mp.info.1</code> datos personales, <code>mp.info.5</code> limpieza de documentos y <code>mp.s.2</code> protección de servicios web).</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas clásicas</p>
+    <ul>
+      <li><strong><code>HttpOnly</code> vs <code>Secure</code> vs <code>SameSite</code>:</strong> JS no lee la cookie → <strong><code>HttpOnly</code></strong> (mitiga robo por XSS); solo HTTPS → <strong><code>Secure</code></strong>; no enviar entre sitios → <strong><code>SameSite</code></strong> (mitiga CSRF).</li>
+      <li><strong><code>SHA-256</code> para contraseñas:</strong> es una función criptográfica segura para integridad y firma, pero <strong>inadecuada para contraseñas</strong> porque es demasiado rápida. Usar siempre <strong>Argon2id / bcrypt / scrypt</strong> con <em>salt</em> única.</li>
+      <li><strong>Exposición de <em>stack traces</em>:</strong> además de fuga de información (A02/A05 históricas), en <strong>OWASP Top 10:2025</strong> encaja directamente en la nueva <strong>A10:2025 (<em>Mishandling of Exceptional Conditions</em>)</strong>.</li>
+    </ul>
+  </div>
+
+  <!-- ==================== BLOQUE 5 · CHULETA FINAL ==================== -->
+  <h2 id="b5" class="section-heading page-break" data-toc="5. Hoja de referencia rápida (chuleta)" data-running="5. Hoja de referencia rápida">
+    <span class="sec-num">05</span>Hoja de referencia rápida (chuleta de examen)
+  </h2>
+
+  <div class="chuleta">
+    <div class="chuleta-grid">
+      <div class="chuleta-col">
+        <div class="chuleta-box">
+          <h4>1. Contraste y medidas clave WCAG 2.2</h4>
+          <table>
+            <thead>
+              <tr>
+                <th style="width:42%">Elemento / Criterio</th>
+                <th style="width:20%">AA</th>
+                <th style="width:16%">AAA</th>
+                <th style="width:22%">Regla</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Texto normal</strong> (<code>1.4.3/1.4.6</code>)</td><td><strong>4,5:1</strong></td><td>7:1</td><td>&lt;18 pt / &lt;14 pt neg.</td></tr>
+              <tr><td><strong>Texto grande</strong> (<code>1.4.3/1.4.6</code>)</td><td><strong>3:1</strong></td><td>4,5:1</td><td>≥24 px / 18,67 px neg.</td></tr>
+              <tr><td><strong>UI y gráficos</strong> (<code>1.4.11</code>)</td><td><strong>3:1</strong></td><td>—</td><td>Controles y foco</td></tr>
+              <tr><td><strong>Reflow</strong> (<code>1.4.10</code>) / Zoom (<code>1.4.4</code>)</td><td>320 px</td><td>—</td><td>Zoom 200 % / 400 %</td></tr>
+              <tr><td><strong>Objetivo táctil</strong> (<code>2.5.8</code>)</td><td><strong>24×24 px</strong></td><td>44×44 px</td><td>CSS px (<code>2.5.5</code> AAA)</td></tr>
+            </tbody>
+          </table>
+          <p class="note-small" style="margin:2pt 0 0 0;"><strong>Fórmula:</strong> <code>CR = (L<sub>clara</sub> + 0,05) / (L<sub>oscura</sub> + 0,05)</code> · <code>L = 0,2126·R<sub>l</sub> + 0,7152·G<sub>l</sub> + 0,0722·B<sub>l</sub></code> (umbral sRGB: <code>0,04045</code>). Ej.: <code>#767676/#FFF = 4,54:1</code> (✓) · <code>#777777/#FFF = 4,48:1</code> (✗) · <code>#595959/#FFF = 7,00:1</code> (AAA).</p>
+        </div>
+
+        <div class="chuleta-box">
+          <h4>2. Los 9 criterios nuevos de WCAG 2.2 (+ baja)</h4>
+          <table>
+            <thead>
+              <tr>
+                <th style="width:16%">Criterio</th>
+                <th style="width:10%">Niv.</th>
+                <th style="width:74%">Resumen operativo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>2.4.11</code></td><td><strong>AA</strong></td><td>Foco no oculto (mínimo): no tapado por barras fijas.</td></tr>
+              <tr><td><code>2.4.12</code></td><td>AAA</td><td>Foco no oculto (mejorado): 100 % visible.</td></tr>
+              <tr><td><code>2.4.13</code></td><td>AAA</td><td>Apariencia del foco: perímetro ≥2 px y contraste ≥3:1.</td></tr>
+              <tr><td><code>2.5.7</code></td><td><strong>AA</strong></td><td>Movimientos de arrastre con alternativa de un clic.</td></tr>
+              <tr><td><code>2.5.8</code></td><td><strong>AA</strong></td><td>Tamaño mínimo de objetivo: <strong>24 × 24 CSS px</strong>.</td></tr>
+              <tr><td><code>3.2.6</code></td><td><strong>A</strong></td><td>Ayuda consistente (mismo orden relativo).</td></tr>
+              <tr><td><code>3.3.7</code></td><td><strong>A</strong></td><td>Entrada redundante (autorrellenar / elegir dato previo).</td></tr>
+              <tr><td><code>3.3.8</code></td><td><strong>AA</strong></td><td>Autenticación accesible (sin puzzles/bloqueo pegar).</td></tr>
+              <tr><td><code>3.3.9</code></td><td>AAA</td><td>Autenticación accesible mejorada (sin excepciones).</td></tr>
+              <tr><td><code>4.1.1</code></td><td><s>A</s></td><td><strong>Parsing eliminado</strong> (<em>Void</em> en EN 301 549 V4.1.1).</td></tr>
+            </tbody>
+          </table>
+          <p class="note-small" style="margin:2pt 0 0 0;">EN 301 549: <strong>v3.2.1</strong> (WCAG 2.1 AA, citada en DOUE) → <strong>v4.1.1</strong> (09/2026, WCAG 2.2 AA, añade cláusula 10.7 y mapeo EAA).</p>
+        </div>
+      </div>
+
+      <div class="chuleta-col">
+        <div class="chuleta-box">
+          <h4>3. 10 heurísticas de Nielsen · ISO 9241 · RD 1112/2018</h4>
+          <ol style="margin:0 0 4pt 0; padding-left:14pt; font-size:7.6pt;">
+            <li>Visibilidad del estado del sistema.</li>
+            <li>Relación entre el sistema y el mundo real.</li>
+            <li>Control y libertad del usuario.</li>
+            <li>Consistencia y estándares.</li>
+            <li>Prevención de errores.</li>
+            <li><strong>Reconocimiento antes que recuerdo</strong> (¡no invertir!).</li>
+            <li>Flexibilidad y eficiencia de uso.</li>
+            <li>Diseño estético y minimalista.</li>
+            <li>Reconocer, diagnosticar y recuperarse de errores.</li>
+            <li>Ayuda y documentación.</li>
+          </ol>
+          <p class="note-small" style="margin:0 0 2pt 0;"><strong>ISO 9241-11:</strong> eficacia, eficiencia y satisfacción · <strong>ISO 9241-210:</strong> UX.</p>
+          <p class="note-small" style="margin:0;"><strong>RD 1112/2018:</strong> art. 3.2 (contenido amplio, incl. firma/pago) · art. 7 (carga despr., revisión anual) · art. 12.3 (20 días hábiles; STC 100/2019 no básico CCAA) · art. 15 (declaración anual) · art. 17.6 (1.ª rev.: <strong>2 años web / 3 años app</strong>). <strong>Ley 11/2023 (EAA):</strong> desde 28/06/2025. <strong>Lectores:</strong> NVDA/JAWS/Narrador (Win), Orca (Linux), VoiceOver (Apple), TalkBack (Android).</p>
+        </div>
+
+        <div class="chuleta-box">
+          <h4>4. OWASP Top 10:2025 vs 2021</h4>
+          <table>
+            <thead>
+              <tr>
+                <th style="width:12%">2025</th>
+                <th style="width:52%">Categoría (OWASP Top 10:2025)</th>
+                <th style="width:36%">Relación con 2021</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>A01</strong></td><td>Broken Access Control</td><td>A01 + absorbe <strong>SSRF (A10)</strong></td></tr>
+              <tr><td><strong>A02</strong></td><td>Security Misconfiguration</td><td>Sube desde A05 ↑</td></tr>
+              <tr><td><strong>A03</strong></td><td>Software Supply Chain Failures</td><td>Amplía A06 ↑</td></tr>
+              <tr><td><strong>A04</strong></td><td>Cryptographic Failures</td><td>Baja desde A02 ↓</td></tr>
+              <tr><td><strong>A05</strong></td><td>Injection (SQLi, XSS, cmd…)</td><td>Baja desde A03 ↓ (A1 2017)</td></tr>
+              <tr><td><strong>A06</strong></td><td>Insecure Design</td><td>Baja desde A04 ↓</td></tr>
+              <tr><td><strong>A07</strong></td><td>Authentication Failures</td><td>A07 (quita «Identification»)</td></tr>
+              <tr><td><strong>A08</strong></td><td>Software or Data Integrity Failures</td><td>A08 («and» → «or»)</td></tr>
+              <tr><td><strong>A09</strong></td><td>Security Logging &amp; Alerting Failures</td><td>A09 («Monitoring» → «Alerting»)</td></tr>
+              <tr><td><strong>A10</strong></td><td>Mishandling of Exceptional Cond.</td><td><strong>Nueva en 2025</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="chuleta-box" style="margin-top:4pt;">
+      <h4>5. Mapa rápido de defensas: cabecera / flag / control → ataque o riesgo que mitiga</h4>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:28%">Control / Cabecera / Flag</th>
+            <th style="width:30%">Ataque o riesgo que mitiga</th>
+            <th style="width:42%">Nota exacta de memoria para el test</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>PreparedStatement</code> / parametrización</td><td><strong>SQL Injection (A05)</strong></td><td>Separa plantilla SQL de valores; <em>allow-list</em> para <code>ORDER BY</code>.</td></tr>
+          <tr><td>Codificación contextual de salida</td><td><strong>XSS</strong> reflejado / almacenado / DOM</td><td>Defensa principal OWASP; escapes distintos en HTML, atrib., JS y URL.</td></tr>
+          <tr><td><code>Content-Security-Policy (CSP)</code></td><td>XSS e inyección de recursos</td><td>Restringe orígenes; <code>frame-ancestors</code> frena <em>clickjacking</em>.</td></tr>
+          <tr><td><code>X-Content-Type-Options: nosniff</code></td><td>XSS por <strong><em>MIME sniffing</em></strong></td><td>Impide «adivinar» el tipo MIME de archivos servidos o subidos.</td></tr>
+          <tr><td><code>X-Frame-Options: DENY/SAMEORIGIN</code></td><td><strong><em>Clickjacking</em></strong> (<em>UI redressing</em>)</td><td>Complementa a <code>frame-ancestors</code> en navegadores antiguos.</td></tr>
+          <tr><td><code>Strict-Transport-Security (HSTS)</code></td><td><em>Downgrade</em> HTTP / <em>SSL stripping</em></td><td>Fuerza HTTPS durante <code>max-age</code> segundos.</td></tr>
+          <tr><td><code>Referrer-Policy</code> / <code>Permissions-Policy</code></td><td>Fuga de URLs / abuso APIs navegador</td><td>Limita cabecera <code>Referer</code> y bloquea cámara/micrófono/geo.</td></tr>
+          <tr><td><code>CORS</code> (<code>Access-Control-Allow-Origin</code>)</td><td>Lectura cruzada desde scripts ajenos</td><td>Solo orígenes explícitos; no sustituye AuthN/AuthZ.</td></tr>
+          <tr><td>Cookie <code>HttpOnly</code> / <code>Secure</code> / <code>SameSite</code></td><td>Robo XSS / interceptación / <strong>CSRF</strong></td><td><code>HttpOnly</code> oculta a JS; <code>Secure</code> solo HTTPS; <code>SameSite</code> anti-CSRF.</td></tr>
+          <tr><td>Token anti-CSRF sincronizador</td><td><strong>CSRF</strong> (falsificación cruzada)</td><td>Aleatorio por sesión; complementa a <code>SameSite</code> y <code>Origin</code>.</td></tr>
+          <tr><td>AuthZ por objeto en cada petición</td><td><strong>IDOR / BOLA</strong> y escalado (A01)</td><td>RBAC/ABAC, denegar por defecto; <strong>401</strong> AuthN vs <strong>403</strong> AuthZ.</td></tr>
+          <tr><td>DTO explícito / <em>allow-list</em> URL+DNS</td><td><em>Mass assignment</em> / <strong>SSRF (A01)</strong></td><td>No enlazar JSON a ORM; bloquear redes internas/redirecciones.</td></tr>
+          <tr><td><strong>Argon2id</strong> / <code>bcrypt</code> / <code>scrypt</code> + <em>salt</em></td><td>Fuerza bruta y tablas arcoíris (A04)</td><td>MD5/SHA-1/SHA-256 sin coste son inseguros para contraseñas.</td></tr>
+          <tr><td>Magic bytes + UUID + fuera <em>webroot</em></td><td>Subida maliciosa / <em>path traversal</em></td><td>No fiarse de extensión ni <code>Content-Type</code>; servir como <code>attachment</code>.</td></tr>
+          <tr><td><em>Fail closed</em> + ref. error + logs masc.</td><td><strong>A10:2025</strong> / fuga de datos (A04/A09)</td><td>Cero <em>stack traces</em> al usuario; secretos en vault/entorno, no en Git.</td></tr>
+        </tbody>
+      </table>
+      <p class="note-small" style="margin:2pt 0 0 0;"><strong>Cautela práctica:</strong> <code>EN 301 549 V4.1.1</code> (09/2026) está publicada pero requiere cita en el DOUE para dar presunción legal de conformidad; mientras tanto, <code>V3.2.1</code> (WCAG 2.1 AA) sigue como suelo normativo del RD 1112/2018. Relación directa con <strong>G-8</strong> (RGPD) y <strong>III-7</strong> (ENS RD 311/2022: <code>mp.info.1</code>, <code>mp.info.5</code>, <code>mp.s.2</code>).</p>
+    </div>
+  </div>
+
+</body>
+</html>

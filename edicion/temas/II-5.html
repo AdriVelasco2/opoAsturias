@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>II-5 · Arquitecturas, HTTP, SOAP y REST</title>
+  <link rel="stylesheet" href="../editorial.css">
+  <style>
+    table.wrap-code { table-layout: fixed; }
+    table.wrap-code code { white-space: normal; overflow-wrap: break-word; }
+    pre.code-block.compact { font-size: 7.45pt; line-height: 1.36; padding: 5pt 7pt; }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== PORTADA / CABECERA LIMPIA ==================== -->
+  <header class="cover-header" data-code="II-5" data-block="Bloque II · Desarrollo de sistemas" data-title="II-5 · Arquitecturas, HTTP, SOAP y REST">
+    <p class="eyebrow">OpoAsturias · Cuerpo Técnico de Informática (Grupo B) · Turno libre</p>
+    <div class="title-row">
+      <span class="topic-badge">II-5</span>
+      <h1 class="doc-title">Arquitecturas de aplicaciones, HTTP, SOAP, REST e integración</h1>
+    </div>
+    <p class="meta-strip">
+      <span>Bloque II · Desarrollo de sistemas · Tema 5</span>
+      <span>Principado de Asturias · Convocatoria BOPA 11/12/2026 (2026-10112)</span>
+      <span>Estándares vigentes: HTTP RFC 9110–9114 · RFC 9457 · SOAP 1.2 · WSDL 1.1/2.0 · OpenAPI 3.1 · AsyncAPI 3.0 · OAuth 2.0/OIDC</span>
+    </p>
+  </header>
+
+  <section class="epigrafe-box">
+    <p class="epigrafe-label">Epígrafe oficial (Anexo II · BOPA)</p>
+    <p class="epigrafe-text">Arquitecturas de aplicaciones e integración de sistemas. Arquitecturas cliente-servidor, multicapa y orientadas a servicios. Componentes y operación. HTTP y HTTPS: peticiones, respuestas y códigos de estado. Servicios web SOAP y API REST. Mensajería, documentación de API y comprobación de parámetros y respuestas.</p>
+  </section>
+
+  <!-- Mapa visual del tema -->
+  <section class="topic-map">
+    <p class="topic-map-title">Mapa visual del tema · Del diseño de componentes distribuido a la integración y validación de APIs</p>
+    <svg viewBox="0 0 680 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa de bloques del tema II-5">
+      <defs>
+        <marker id="map-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,1 L7,4 L0,7 z" fill="#4a5568"/>
+        </marker>
+      </defs>
+      <rect x="4" y="8" width="124" height="78" rx="4" fill="#f5f8fc" stroke="#0f2942" stroke-width="1.2"/>
+      <rect x="4" y="8" width="124" height="20" rx="4" fill="#0f2942"/>
+      <text x="66" y="21" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" font-weight="700" fill="#ffffff">1. Arquitecturas</text>
+      <text x="66" y="39" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">2/3 capas vs n-tier físico</text>
+      <text x="66" y="51" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">MVC · MVVM · Hexagonal</text>
+      <text x="66" y="63" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">SOA · ESB · Microservicios</text>
+      <text x="66" y="75" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.2" fill="#4a5568">Gateway · Trazas · Escalado</text>
+
+      <line x1="128" y1="47" x2="140" y2="47" stroke="#4a5568" stroke-width="1.1" marker-end="url(#map-arr)"/>
+
+      <rect x="141" y="8" width="124" height="78" rx="4" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1.2"/>
+      <rect x="141" y="8" width="124" height="20" rx="4" fill="#2c7a7b"/>
+      <text x="203" y="21" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" font-weight="700" fill="#ffffff">2. HTTP y HTTPS</text>
+      <text x="203" y="39" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">HTTP/1.1 → 2 → 3 (QUIC)</text>
+      <text x="203" y="51" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">9 métodos · Idempotencia</text>
+      <text x="203" y="63" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">Códigos 1xx–5xx · RFC 9110</text>
+      <text x="203" y="75" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.2" fill="#4a5568">Caché · ETag · CORS · HSTS</text>
+
+      <line x1="265" y1="47" x2="277" y2="47" stroke="#4a5568" stroke-width="1.1" marker-end="url(#map-arr)"/>
+
+      <rect x="278" y="8" width="124" height="78" rx="4" fill="#fafbfd" stroke="#1e3a5f" stroke-width="1.2"/>
+      <rect x="278" y="8" width="124" height="20" rx="4" fill="#1e3a5f"/>
+      <text x="340" y="21" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" font-weight="700" fill="#ffffff">3. SOAP y REST</text>
+      <text x="340" y="39" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">SOAP 1.2 · WS-Security</text>
+      <text x="340" y="51" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">WSDL 1.1/2.0 · JAX-WS</text>
+      <text x="340" y="63" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">REST · Fielding · Richardson</text>
+      <text x="340" y="75" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.2" fill="#4a5568">RFC 9457 · GraphQL · gRPC</text>
+
+      <line x1="402" y1="47" x2="414" y2="47" stroke="#4a5568" stroke-width="1.1" marker-end="url(#map-arr)"/>
+
+      <rect x="415" y="8" width="124" height="78" rx="4" fill="#f5f8fc" stroke="#2b6cb0" stroke-width="1.2"/>
+      <rect x="415" y="8" width="124" height="20" rx="4" fill="#2b6cb0"/>
+      <text x="477" y="21" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" font-weight="700" fill="#ffffff">4. Mensajería</text>
+      <text x="477" y="39" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">Cola P2P vs Pub/Sub</text>
+      <text x="477" y="51" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">AMQP/RabbitMQ · Kafka</text>
+      <text x="477" y="63" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">At-least-once · DLQ · Outbox</text>
+      <text x="477" y="75" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.2" fill="#4a5568">Webhooks · ETL · CDC</text>
+
+      <line x1="539" y1="47" x2="551" y2="47" stroke="#4a5568" stroke-width="1.1" marker-end="url(#map-arr)"/>
+
+      <rect x="552" y="8" width="124" height="78" rx="4" fill="#fdfaf2" stroke="#b7791f" stroke-width="1.2"/>
+      <rect x="552" y="8" width="124" height="20" rx="4" fill="#b7791f"/>
+      <text x="614" y="21" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" font-weight="700" fill="#ffffff">5. Contratos y pruebas</text>
+      <text x="614" y="39" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">OpenAPI 3.1 · JSON Schema</text>
+      <text x="614" y="51" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">AsyncAPI · Contract-first</text>
+      <text x="614" y="63" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">curl · Postman · Newman</text>
+      <text x="614" y="75" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.2" fill="#4a5568">Pact · OWASP API Top 10</text>
+
+      <rect x="4" y="96" width="672" height="26" rx="3" fill="#edf2f7" stroke="#cbd5e1" stroke-width="0.8"/>
+      <text x="340" y="112" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.5" font-weight="600" fill="#0f2942">Hilo conductor: repartir responsabilidades → transportar con HTTP/HTTPS → formalizar contratos (SOAP/REST) → desacoplar con colas → probar y asegurar</text>
+    </svg>
+  </section>
+
+  <!-- Índice estructurado -->
+  <nav class="toc" aria-label="Índice del tema">
+    <p class="toc-title">Índice estructurado</p>
+    <ul class="toc-list">
+      <li class="toc-main"><a href="#b1">1. Arquitecturas cliente-servidor, multicapa, SOA y microservicios</a></li>
+      <li class="toc-sub"><a href="#b1-1">1.1 Cliente-servidor, capas lógicas, n-tier y patrones de código</a></li>
+      <li class="toc-sub"><a href="#b1-2">1.2 Arquitectura orientada a servicios (SOA) y composición</a></li>
+      <li class="toc-sub"><a href="#b1-3">1.3 Microservicios, componentes y operación distribuida</a></li>
+
+      <li class="toc-main"><a href="#b2">2. HTTP y HTTPS (RFC 9110–9114)</a></li>
+      <li class="toc-sub"><a href="#b2-1">2.1 Evolución HTTP/1.0 → HTTP/3, puertos y mensajes</a></li>
+      <li class="toc-sub"><a href="#b2-2">2.2 Métodos HTTP: seguridad, idempotencia y caché</a></li>
+      <li class="toc-sub"><a href="#b2-3">2.3 Códigos de estado HTTP (1xx–5xx) y diagnóstico</a></li>
+      <li class="toc-sub"><a href="#b2-4">2.4 Caché HTTP (RFC 9111), validación condicional y CORS</a></li>
+      <li class="toc-sub"><a href="#b2-5">2.5 HTTPS, TLS 1.3, HSTS, cookies y tokens Bearer/JWT</a></li>
+
+      <li class="toc-main"><a href="#b3">3. Servicios web SOAP y API REST</a></li>
+      <li class="toc-sub"><a href="#b3-1">3.1 SOAP 1.2, estilos y pila WS-* (WS-Security, UDDI, WSIL)</a></li>
+      <li class="toc-sub"><a href="#b3-2">3.2 WSDL 1.1 frente a 2.0 y herramientas Java (JAX-WS, CXF)</a></li>
+      <li class="toc-sub"><a href="#b3-3">3.3 REST (Fielding), madurez de Richardson y JAX-RS</a></li>
+      <li class="toc-sub"><a href="#b3-4">3.4 Diseño RESTful, RFC 9457, SOAP vs REST, GraphQL y gRPC</a></li>
+
+      <li class="toc-main"><a href="#b4">4. Mensajería e integración asíncrona</a></li>
+      <li class="toc-sub"><a href="#b4-1">4.1 Síncrono vs asíncrono, colas P2P, Pub/Sub, AMQP y Kafka</a></li>
+      <li class="toc-sub"><a href="#b4-2">4.2 Semántica de entrega, DLQ, webhooks, Outbox y CDC</a></li>
+
+      <li class="toc-main"><a href="#b5">5. Documentación, contratos y comprobación de APIs</a></li>
+      <li class="toc-sub"><a href="#b5-1">5.1 OpenAPI 3.1, AsyncAPI, RAML y contract-first</a></li>
+      <li class="toc-sub"><a href="#b5-2">5.2 Validación, pruebas de API y OWASP API Top 10 (2023)</a></li>
+
+      <li class="toc-main"><a href="#b6">6. Hoja de referencia rápida (chuleta)</a></li>
+    </ul>
+  </nav>
+
+  <!-- ==================== BLOQUE 1 ==================== -->
+  <h2 id="b1" class="section-heading page-break" data-toc="1. Arquitecturas cliente-servidor, multicapa, SOA y microservicios" data-running="1. Arquitecturas y operación">
+    <span class="sec-num">01</span>Arquitecturas cliente-servidor, multicapa, SOA y microservicios
+  </h2>
+
+  <p>En la Administración electrónica ningún sistema vive aislado. Un portal ciudadano de cita previa en el Principado de Asturias necesita consultar oficinas disponibles, validar la identidad del interesado, reservar una franja sin duplicarla, registrar un asiento de entrada y avisar por correo electrónico. Si toda esa lógica se apelmazase en un único programa rígido conectado directamente a la base de datos desde cada ordenador de oficina, un mínimo cambio normativo obligaría a reinstalar cientos de puestos y cualquier pico de solicitudes bloquearía el servicio entero. Por eso empezamos decidiendo <strong>cómo se reparten las responsabilidades</strong> entre procesos y máquinas antes de elegir protocolos o formatos de mensaje.</p>
+
+  <p>A lo largo de este tema usaremos como hilo conductor realista ese mismo escenario: una <strong>plataforma de reserva de citas previas en oficinas públicas</strong> (por ejemplo, <code>GET /oficinas/7/citas</code> y <code>POST /citas</code>), que nos permitirá seguir una petición desde el navegador del ciudadano hasta el servidor, la base de datos, un servicio SOAP heredado de registro y una cola de notificaciones por correo.</p>
+
+  <!-- 1.1 -->
+  <h3 id="b1-1" class="sub-heading" data-anchors="tai-li-2008-1-34 tai-li-2015-p1-b3-043 tai-li-2016-p1-b3-032 tai-pi-2015-p1-b3-021 tai-li-2008-1-36 tai-li-2015-p1-b3-039 tai-li-2015-p1-b3-041 tai-pi-2023-p1-027 tai-pi-2019-p2-s1-r2 repaso1-II-5-2-0 repaso1-II-5-2-1">
+    1.1 Cliente-servidor, capas lógicas (2, 3 y <em>n-tier</em>) y patrones de código
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Piensa en una oficina de registro presencial. Tú te acercas al mostrador y entregas un impreso: eres el <strong>cliente</strong>, el que inicia la petición y muestra el resultado que recibe. Detrás del mostrador, el funcionario comprueba que cumples los requisitos de la convocatoria: es la <strong>lógica de negocio</strong>. Y al fondo, el archivero guarda y recupera expedientes en las estanterías: es la <strong>capa de datos</strong>. Si la ciudadanía pudiera entrar directamente al sótano del archivo a tocar carpetas, perdería seguridad y coherencia; separar mostrador, tramitación y archivo permite cambiar los formularios o la forma de archivar sin desordenar toda la oficina.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Evolución de la aplicación de ayudas de una consejería</p>
+    <ol>
+      <li><strong>Dos capas (<em>client-server</em> clásico):</strong> un programa de escritorio instalado en el PC del gestor pinta la pantalla, comprueba la edad del solicitante y lanza directamente consultas SQL contra el servidor de base de datos. El <strong>cliente inicia</strong> el intercambio y el servidor de datos responde. Es sencillo con pocos usuarios internos, pero cualquier cambio en una regla de cálculo obliga a actualizar todos los puestos.</li>
+      <li><strong>Tres capas lógicas:</strong> se extrae la regla «<em>¿reúne el solicitante los requisitos para recibir la ayuda?</em>» a una <strong>capa de negocio</strong> intermedia. Ahora la <strong>presentación</strong> (<em>front-end</em>, HTML/CSS/JS en el navegador o app móvil) solo recoge datos y pinta respuestas; el servidor (<em>back-end</em>) aplica reglas en la capa de negocio y delega la lectura/escritura SQL en la capa de <strong>persistencia o datos</strong>.</li>
+      <li><strong>Despliegue físico (<em>tiers</em>):</strong> si el día que se abre el plazo entran diez veces más visitas, puedes desplegar cuatro réplicas del servidor web y de negocio detrás de un balanceador manteniendo un clúster de base de datos separado. Pasar de 1 a 4 réplicas idénticas añade capacidad, <em>no</em> una capa lógica nueva.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>En la arquitectura <strong>cliente-servidor</strong>, cliente y servidor son <strong>roles lógicos</strong> (procesos), no máquinas distintas: ambos pueden ejecutarse en el mismo ordenador (por ejemplo, un navegador conectando a un servidor local durante desarrollo). Sus rasgos definitorios son la separación entre solicitante y proveedor, el <strong>encapsulamiento de servicios</strong> (el cliente solo conoce la interfaz, no la implementación interna), el <strong>bajo acoplamiento</strong>, la interoperabilidad entre plataformas heterogéneas y la escalabilidad. Un supuesto «fuerte acoplamiento de sistemas» es justamente lo contrario de lo que busca.</p>
+
+    <p>Cuando se habla de arquitecturas <strong>multicapa</strong> o <strong>multinivel</strong>, conviene no confundir <em>layer</em> (<strong>capa lógica</strong> de código y responsabilidad) con <em>tier</em> (<strong>nivel físico</strong> de despliegue en nodos o procesos independientes):</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:20%">Modelo</th>
+          <th style="width:27%">Reparto de responsabilidades</th>
+          <th style="width:26%">Ventajas clave</th>
+          <th style="width:27%">Costes y límites reales</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Cliente fino / servidor grueso</strong></td>
+          <td>Cliente: solo presentación (p. ej. navegador ligero). Servidor: lógica y datos.</td>
+          <td>Actualizaciones centralizadas, bajo requisito en el puesto, mayor control de seguridad.</td>
+          <td>Mayor carga en servidor y dependencia continua de la red.</td>
+        </tr>
+        <tr>
+          <td><strong>Cliente grueso / pesado</strong></td>
+          <td>Cliente: presentación y gran parte de la lógica (app de escritorio nativa).</td>
+          <td>Respuesta local ágil, capacidad de trabajo desconectado parcial.</td>
+          <td>Despliegue y parcheo costosos; riesgo si confía reglas críticas al cliente.</td>
+        </tr>
+        <tr>
+          <td><strong>SPA (<em>Single-Page Application</em>)</strong></td>
+          <td>Cliente web descarga HTML/JS una vez y actualiza vistas llamando a APIs JSON.</td>
+          <td>Experiencia fluida sin recargas completas; separación clara <em>front-end / back-end</em>.</td>
+          <td>Requiere gestionar CORS, tokens en cliente, SEO/SSR y seguridad XSS/CSRF.</td>
+        </tr>
+        <tr>
+          <td><strong>3 capas lógicas</strong><br>(presentación / negocio / datos)</td>
+          <td>Cada capa solo dialoga con la contigua (<em>layered</em>). Pueden convivir en 1 nodo o en varios <em>tiers</em>.</td>
+          <td>Modularidad, mantenibilidad, escalabilidad independiente por capa, extensibilidad y aislamiento.</td>
+          <td><strong>Más saltos y latencia</strong>: cuando se distribuye en red, <strong>aumenta</strong> el tráfico total de comunicaciones.</td>
+        </tr>
+        <tr>
+          <td><strong><em>n-tier</em> físico</strong></td>
+          <td>Añade niveles explícitos: CDN, proxy inverso/web, app/negocio, caché, BD, mensajería.</td>
+          <td>Defensa en profundidad (DMZ vs red interna), escalado granular y resiliencia.</td>
+          <td>Mayor complejidad operativa, depuración distribuida y serialización entre nodos.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>Dentro de las capas de presentación y negocio aparecen tres familias de patrones arquitectónicos muy frecuentes en proyectos reales y en exámenes de desarrollo:</p>
+    <ul>
+      <li><strong>MVC (<em>Model-View-Controller</em>):</strong> el <em>Controller</em> recibe la petición del usuario, coordina al <em>Model</em> (datos y reglas de dominio) y selecciona la <em>View</em> (representación) que se devuelve. Clásico en aplicaciones web renderizadas en servidor.</li>
+      <li><strong>MVVM (<em>Model-View-ViewModel</em>):</strong> evoluciona MVC para interfaces ricas y SPAs; el <em>ViewModel</em> expone el estado observable de la pantalla y mediante enlace de datos (<em>data binding</em>) sincroniza automáticamente la <em>View</em> sin mezclar código de interfaz en el modelo.</li>
+      <li><strong>Arquitectura Hexagonal (Puertos y Adaptadores, Alistair Cockburn):</strong> coloca la lógica de dominio en el centro, aislada de detalles técnicos (web, SQL, colas, SOAP). El dominio define <strong>puertos</strong> (interfaces) y el exterior aporta <strong>adaptadores</strong> intercambiables (un controlador REST, un repositorio PostgreSQL, un cliente simulado para pruebas). Así cambiar de gestor de base de datos o de SOAP a REST no altera las reglas de negocio.</li>
+    </ul>
+
+    <p>Por último, al mover datos entre capas conviene distinguir dos objetos clásicos del ecosistema empresarial (especialmente Java EE / Jakarta EE y .NET): el <strong>DTO (<em>Data Transfer Object</em>, o <em>Transfer Object</em>)</strong> es una estructura simple <em>sin lógica de negocio</em> que agrupa varios campos para transferirlos entre capas o procesos en una sola llamada (reduciendo viajes remotos); por ejemplo, devolver en JSON un <code>CitaResumenDTO</code> sin exponer columnas internas de auditoría ni contraseñas. El <strong>DAO (<em>Data Access Object</em>)</strong>, en cambio, vive en la capa de persistencia y <em>encapsula</em> las operaciones de acceso a la base de datos (<code>findById</code>, <code>save</code>, <code>delete</code>) para ocultar el SQL o la tecnología de almacenamiento al negocio.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Cuatro confusiones típicas de tribunal: (1) las arquitecturas multinivel ofrecen modularidad, escalabilidad y extensibilidad, pero <strong>NO reducen el coste de comunicaciones ni el ancho de banda</strong>; al atravesar más niveles entre nodos aumentan los saltos de red y la latencia. (2) Las tres capas son una separación <strong>lógica</strong>: no exigen un mínimo de tres servidores físicos, y añadir réplicas idénticas escala horizontalmente pero no añade capas. (3) La regla que valida requisitos de una ayuda va siempre en la capa de <strong>negocio/dominio</strong>, nunca en presentación ni en datos. (4) No intercambies <strong>DTO</strong> (empaquetar datos para viajar entre capas, sin lógica de negocio) con <strong>DAO</strong> (encapsular el acceso a la persistencia).</p>
+  </div>
+
+  <!-- 1.2 -->
+  <h3 id="b1-2" class="sub-heading" data-anchors="tai-pi-2008-1-18 tai-li-2016-p1-b3-033 tai-li-2024-p2-s1-019 repaso1-II-5-2-2">
+    1.2 Arquitectura orientada a servicios (SOA) y composición: orquestación frente a coreografía
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>En una Administración pública conviven aplicaciones nacidas en décadas distintas: el padrón en Java, la contabilidad en .NET, el registro en un sistema propietario. Si cada aplicación se conecta directamente a las tablas internas de las demás, crearás una maraña imposible de cambiar (<em>integración punto a punto</em>): sustituir la contabilidad rompería diez sistemas. <strong>SOA</strong> resuelve esto obligando a cada sistema a ofrecer sus capacidades a través de <strong>servicios reutilizables con contratos claros e independientes de la plataforma</strong>, como ventanillas estandarizadas que ocultan cómo trabajan por dentro.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Interoperar con la Plataforma de Intermediación de Datos (PID)</p>
+    <ol>
+      <li><strong>Publicar:</strong> el organismo propietario de los datos de empadronamiento (<strong>proveedor de servicios</strong>) construye un servicio de consulta y publica su contrato formal (por ejemplo, un documento WSDL) en un <strong>registro de servicios</strong> (históricamente UDDI o un catálogo institucional).</li>
+      <li><strong>Descubrir:</strong> la consejería asturiana que tramita una beca (<strong>consumidor de servicios</strong>) localiza el servicio en el registro para conocer qué operaciones ofrece, qué parámetros exige y en qué dirección escucha.</li>
+      <li><strong>Vincular e invocar:</strong> el consumidor genera su cliente a partir del contrato y envía peticiones sin necesitar saber si el proveedor usa Oracle, Linux o Windows. El bajo acoplamiento permite que el proveedor cambie su base de datos interna sin afectar al consumidor mientras mantenga intacto el contrato.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>Una <strong>arquitectura orientada a servicios (SOA, <em>Service-Oriented Architecture</em>)</strong> organiza los sistemas combinando servicios <strong>autónomos, reutilizables, descubribles, interoperables y débilmente acoplados</strong>, expuestos mediante contratos estables e independientes de la tecnología subyacente. Su objetivo primordial es la <strong>reutilización e interoperabilidad</strong> en entornos heterogéneos y distribuidos. Por contraste, un <strong>acoplamiento fuerte</strong> a detalles internos de un servicio (por ejemplo, leer directamente su esquema de tablas o depender de la implementación de sus clases) impide sustituirlo o evolucionarlo sin romper a todos sus consumidores.</p>
+
+    <p>El modelo clásico de SOA se articula en el <strong>triángulo publicar-descubrir-vincular</strong> con <strong>cuatro componentes fundamentales</strong>: el propio <strong>servicio</strong> (unidad funcional con contrato), el <strong>proveedor de servicios</strong> (quien lo implementa y publica), el <strong>consumidor de servicios</strong> (quien lo localiza e invoca) y el <strong>registro de servicios</strong> (el directorio donde se publica y busca el contrato, p. ej. UDDI). Sobre esa base suele añadirse una infraestructura de mediación y composición:</p>
+    <ul>
+      <li><strong>ESB (<em>Enterprise Service Bus</em>):</strong> bus central inteligente encargado de enrutamiento basado en contenido, transformación de formatos (p. ej. XML ↔ JSON), mediación de protocolos (SOAP ↔ JMS), políticas de seguridad y auditoría. Su gran riesgo histórico es concentrar demasiado poder y lógica de negocio en un «bus monolítico» (<em>smart pipes, dumb endpoints</em>), creando un único punto de fallo y un cuello de botella organizativo.</li>
+      <li><strong>Orquestación (p. ej. WS-BPEL / BPMN ejecutable):</strong> existe un <strong>coordinador central</strong> (orquestador) que conoce el proceso completo de extremo a extremo e invoca secuencial o paralelamente a cada servicio («primero valida identidad, luego comprueba empadronamiento, después asienta el registro y al final notifica»). Es fácil de auditar y visualizar, aunque acopla el flujo al motor orquestador.</li>
+      <li><strong>Coreografía:</strong> <strong>no hay coordinador central</strong>. Cada servicio sabe únicamente qué eventos escuchar y qué eventos emitir cuando termina su tarea (p. ej., <em>CitaCreada</em> → lo escuchan Notificaciones y Estadísticas). Reduce el acoplamiento central, pero dificulta reconstruir el estado global del proceso si no se cuenta con trazabilidad distribuida.</li>
+    </ul>
+
+    <p>Conviene no confundir <strong>SOA con SOAP</strong>: SOA es un <em>paradigma o estilo arquitectónico</em> de integración empresarial; SOAP y WSDL fueron su realización histórica más habitual, pero hoy una arquitectura orientada a servicios puede implementarse igualmente mediante APIs REST, gRPC o eventos asíncronos.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Cuando un test pregunta por los <strong>cuatro componentes principales del modelo clásico SOA</strong>, la respuesta exacta es: <strong>servicio, proveedor de servicios, consumidor de servicios y registro de servicios</strong> (no sustituyas «registro» por «orquestador», «depurador» ni «comparador»: la orquestación con BPEL o el ESB son piezas añadidas para componer servicios, no el cuarto elemento básico del triángulo clásico). Además, recuerda que <strong>orquestación = director central</strong> (BPEL) mientras que <strong>coreografía = reacción descentralizada a eventos</strong>.</p>
+  </div>
+
+  <!-- 1.3 -->
+  <h3 id="b1-3" class="sub-heading" data-anchors="tai-li-2006-0-66 tai-pi-2018-p1-028 tai-li-2024-p1-046">
+    1.3 Monolito modular, microservicios, componentes y operación distribuida
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Imagina un ayuntamiento que gestiona urbanismo, padrón y multas. Un <strong>monolito modular</strong> es un solo edificio bien dividido por despachos internos: comunicarse entre despachos es tan rápido como andar por el pasillo y todo se reforma con un solo contrato de obra. Los <strong>microservicios</strong> son tres edificios independientes en barrios distintos: cada equipo puede ampliar su edificio o cambiar de horario sin molestar a los demás, pero ahora para tramitar una licencia hace falta enviar mensajeros por carretera, instalar centralitas, controlar el tráfico y asumir que un edificio puede estar cerrado mientras los otros abren.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Operar el servicio de citas ante un pico de tráfico</p>
+    <ol>
+      <li><strong>Proxy inverso y balanceo de carga:</strong> el ciudadano entra en <code>https://citas.asturias.es</code>. La petición llega primero al <strong>proxy inverso / balanceador de carga</strong>, que termina TLS, comprueba con <em>healthchecks</em> qué instancias están sanas y reparte el tráfico entre 4 réplicas del servicio (<strong>escalado horizontal</strong>).</li>
+      <li><strong>API Gateway:</strong> si detrás hay microservicios distintos (<code>Citas</code>, <code>Oficinas</code>, <code>Notificaciones</code>), el <strong>API Gateway</strong> ofrece una entrada única, valida el token JWT, aplica <em>rate limiting</em> (p. ej. 60 peticiones/minuto por cliente) e inyecta la cabecera de traza distribuida <code>traceparent</code>.</li>
+      <li><strong>Tolerancia a fallos y sesión sin estado:</strong> al reservar, <code>Citas</code> llama a <code>Notificaciones</code>. Si <code>Notificaciones</code> empieza a colgarse, un <strong><em>circuit breaker</em></strong> abre el circuito para dejar de esperar inútilmente y degrada enviando el aviso a una cola asíncrona. Como la sesión es <strong><em>stateless</em></strong> (viaja en el JWT o en un almacén compartido como Redis), da igual qué réplica atienda la siguiente petición del ciudadano.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>Un <strong>sistema distribuido</strong> reúne nodos independientes conectados por red que se presentan al usuario como un sistema único coherente. Sus propiedades clave son la <strong>escalabilidad</strong>, la <strong>transparencia</strong> (de acceso, ubicación, replicación, migración y fallos), la <strong>concurrencia</strong>, la <strong>tolerancia a fallos parciales</strong> y la <strong>heterogeneidad</strong>. Al escalar capacidad se distinguen dos estrategias complementarias:</p>
+    <ul>
+      <li><strong>Escalado vertical (<em>scale up</em>):</strong> ampliar los recursos de un <em>mismo</em> nodo (más CPU, más RAM, almacenamiento NVMe más rápido). Es simple y no exige rediseñar sesiones, pero topa con límites físicos de hardware, coste exponencial y mantiene un punto único de fallo.</li>
+      <li><strong>Escalado horizontal (<em>scale out</em>):</strong> añadir <em>más nodos o réplicas idénticas</em> y repartir la carga entre ellos con un balanceador (<em>round-robin</em>, menor número de conexiones, hash IP, ponderado). Aporta alta disponibilidad y elasticidad, pero obliga a resolver la gestión de sesiones, la consistencia de cachés y la coordinación de datos.</li>
+    </ul>
+
+    <p>En diseño de sistemas modernos se comparan tres estilos de descomposición según el tamaño del dominio y del equipo:</p>
+    <ul>
+      <li><strong>Monolito modular:</strong> una única unidad de despliegue organizada en módulos internos con fronteras estrictas y bajo acoplamiento. Conserva transacciones ACID locales, cero latencia de red entre módulos y operación sencilla; suele ser el punto de partida más sensato antes de fragmentar prematuramente.</li>
+      <li><strong>Microservicios:</strong> conjunto de servicios pequeños organizados en torno a <strong>contextos delimitados (<em>bounded contexts</em>, DDD)</strong>, con <strong>base de datos propia</strong> (<em>database per service</em>), despliegue autónomo e independiente, y filosofía <strong><em>smart endpoints and dumb pipes</em></strong> (la inteligencia reside en los extremos; la red o cola solo transporta mensajes, justo al revés del ESB pesado de SOA).</li>
+    </ul>
+
+    <p>Patrones y componentes imprescindibles de <strong>operación y arquitectura en microservicios</strong>:</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:22%">Componente / patrón</th>
+          <th style="width:45%">Función exacta y cómo opera</th>
+          <th style="width:33%">Cuidado / matiz operativo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>API Gateway</strong></td>
+          <td>Puerta única para clientes externos: enrutamiento, terminación TLS, autenticación central, <em>rate limiting</em>, agregación y traducción de protocolos.</td>
+          <td>Evitar convertirlo en un ESB monolítico con reglas de dominio. El servicio interno sigue validando autorización.</td>
+        </tr>
+        <tr>
+          <td><strong><em>Service Discovery</em></strong></td>
+          <td>Registro dinámico de instancias activas (dirección IP/puerto) en entornos elásticos (Consul, DNS interno/CoreDNS en Kubernetes).</td>
+          <td>Puede ser <em>client-side</em> (el cliente consulta el registro) o <em>server-side</em> (a través de un balanceador/proxy).</td>
+        </tr>
+        <tr>
+          <td><strong><em>Circuit Breaker</em></strong></td>
+          <td>Evita fallos en cascada con tres estados: <strong>Cerrado</strong> (normal) → <strong>Abierto</strong> (fallo rápido si se supera umbral) → <strong>Semiabierto</strong> (prueba unas peticiones antes de cerrar).</td>
+          <td>Se combina con <em>timeouts</em> explícitos, reintentos acotados con <em>backoff</em> y <em>bulkheads</em> (aislamiento de hilos/pools).</td>
+        </tr>
+        <tr>
+          <td><strong>Patrón <em>Saga</em></strong></td>
+          <td>Sustituye las transacciones distribuidas 2PC (costosas y bloqueantes) por una secuencia de transacciones locales con <strong>acciones de compensación</strong> si un paso falla.</td>
+          <td>Puede implementarse por <em>coreografía</em> (eventos) o por <em>orquestación</em>. No da aislamiento automático (consistencia eventual).</td>
+        </tr>
+        <tr>
+          <td><strong>Sesiones: <em>stateless</em> vs <em>sticky</em></strong></td>
+          <td><em>Sticky sessions</em> (afinidad de sesión) envían siempre al mismo nodo vía cookie; <em>stateless</em> guarda el contexto en el token (JWT) o en almacén compartido (Redis).</td>
+          <td>Si el nodo A guarda la sesión solo en su memoria y cae, con <em>sticky</em> se pierde el contexto; el escalado real prefiere <em>stateless</em>.</td>
+        </tr>
+        <tr>
+          <td><strong><em>Healthchecks</em></strong></td>
+          <td>Sondas HTTP diferenciadas: <strong><em>liveness</em></strong> (¿sigue vivo el proceso o hay que reiniciarlo?) y <strong><em>readiness</em></strong> (¿está listo para recibir tráfico del balanceador?).</td>
+          <td>Una sonda <em>liveness</em> no debe reiniciar el servicio por una caída temporal de una dependencia externa (usar <em>readiness</em>).</td>
+        </tr>
+        <tr>
+          <td><strong>Observabilidad y <code>traceparent</code></strong></td>
+          <td>Tres pilares: <strong>logs</strong> estructurados, <strong>métricas</strong> (latencia, errores, saturación) y <strong>trazas distribuidas</strong> (OpenTelemetry). W3C Trace Context propaga <code>traceparent</code>.</td>
+          <td>Formato <code>traceparent: 00-&lt;trace-id 32 hex&gt;-&lt;parent-id 16 hex&gt;-&lt;flags 2 hex&gt;</code>; permite correlacionar saltos entre servicios.</td>
+        </tr>
+        <tr>
+          <td><strong><em>Rate limiting</em></strong></td>
+          <td>Limita peticiones por cliente/IP/token (algoritmos <em>token bucket</em>, <em>leaky bucket</em>, ventana deslizante) para proteger frente a abusos y DoS.</td>
+          <td>Al superar la cuota responde <strong><code>429 Too Many Requests</code></strong> (RFC 6585), normalmente con <code>Retry-After</code>.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>En una cadena de llamadas distribuidas conviene recordar también la aritmética de la <strong>latencia y los fallos parciales</strong>: si un servicio de registro llama secuencialmente a Numeración (40 ms) y Archivo (90 ms), la latencia mínima es la suma (130 ms); si son independientes y se ejecutan en paralelo, la ruta crítica más lenta marca el tiempo (90 ms). Una dependencia obligatoria caída bloquea la operación, mientras que una tarea secundaria (correo de cortesía) debe desacoplarse en una cola.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Recuerda la pareja clásica: <strong>escalado vertical = ampliar CPU/RAM/disco de un mismo servidor</strong>; <strong>escalado horizontal = añadir más máquinas/instancias</strong> detrás de un balanceador. En sistemas distribuidos, desconfía de opciones que hablen de «falta de transparencia» o «imposibilidad de ejecutar la misma función en varias máquinas»: las propiedades reales son transparencia, escalabilidad, concurrencia y tolerancia a fallos. En microservicios, el <em>circuit breaker</em> pasa de <em>abierto</em> a <strong>semiabierto</strong> antes de volver a <em>cerrado</em>, y no es recomendable usar transacciones 2PC entre microservicios (para eso existe el patrón <strong>Saga</strong>).</p>
+  </div>
+
+  <figure class="diagram">
+    <svg viewBox="0 0 680 198" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arquitectura multicapa física con balanceador, API Gateway y microservicios">
+      <defs>
+        <marker id="arr-b1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,1 L7,4 L0,7 z" fill="#1e3a5f"/>
+        </marker>
+        <marker id="arr-b1-teal" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,1 L7,4 L0,7 z" fill="#2c7a7b"/>
+        </marker>
+      </defs>
+
+      <!-- Zonas -->
+      <rect x="6" y="8" width="110" height="176" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="3,2"/>
+      <text x="61" y="21" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" font-weight="700" fill="#64748b">CAPA PRESENTACIÓN</text>
+
+      <rect x="128" y="8" width="142" height="176" rx="4" fill="#f4fafa" stroke="#9bd2d2" stroke-dasharray="3,2"/>
+      <text x="199" y="21" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" font-weight="700" fill="#2c7a7b">DMZ / BORDE DE OPERACIÓN</text>
+
+      <rect x="282" y="8" width="248" height="176" rx="4" fill="#f5f8fc" stroke="#b8cde0" stroke-dasharray="3,2"/>
+      <text x="406" y="21" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" font-weight="700" fill="#1e3a5f">CAPA NEGOCIO (MICROSERVICIOS)</text>
+
+      <rect x="542" y="8" width="132" height="176" rx="4" fill="#fdfaf2" stroke="#e6d3a7" stroke-dasharray="3,2"/>
+      <text x="608" y="21" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" font-weight="700" fill="#8c5a11">PERSISTENCIA / EXTERNOS</text>
+
+      <!-- Clientes -->
+      <rect x="16" y="42" width="90" height="36" rx="3" fill="#ffffff" stroke="#0f2942" stroke-width="1"/>
+      <text x="61" y="57" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7" font-weight="700" fill="#0f2942">Navegador / SPA</text>
+      <text x="61" y="69" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6" fill="#4a5568">Cliente fino + JS</text>
+
+      <rect x="16" y="96" width="90" height="36" rx="3" fill="#ffffff" stroke="#0f2942" stroke-width="1"/>
+      <text x="61" y="111" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7" font-weight="700" fill="#0f2942">App móvil / API B2B</text>
+      <text x="61" y="123" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6" fill="#4a5568">Token Bearer JWT</text>
+
+      <!-- Edge -->
+      <rect x="140" y="38" width="118" height="44" rx="3" fill="#0f2942"/>
+      <text x="199" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" font-weight="700" fill="#ffffff">Balanceador / Proxy inv.</text>
+      <text x="199" y="65" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.9" fill="#e2e8f0">TLS 1.3 · HTTP/2–3</text>
+      <text x="199" y="75" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.7" fill="#cbd5e1">Healthcheck: /readyz</text>
+
+      <rect x="140" y="98" width="118" height="58" rx="3" fill="#2c7a7b"/>
+      <text x="199" y="114" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" font-weight="700" fill="#ffffff">API Gateway</text>
+      <text x="199" y="125" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.8" fill="#f0fafa">Enrutamiento · Auth JWT</text>
+      <text x="199" y="135" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.8" fill="#f0fafa">Rate limit (429)</text>
+      <text x="199" y="146" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.5" fill="#d1fae5">traceparent: 00-…</text>
+
+      <!-- Microservicios -->
+      <rect x="296" y="34" width="102" height="42" rx="3" fill="#ffffff" stroke="#1e3a5f" stroke-width="1.1"/>
+      <text x="347" y="49" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.9" font-weight="700" fill="#0f2942">MS Citas (×N réplicas)</text>
+      <text x="347" y="60" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.8" fill="#4a5568">Stateless · REST JSON</text>
+      <text x="347" y="70" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.6" fill="#2c7a7b">Escalado horizontal</text>
+
+      <rect x="296" y="88" width="102" height="40" rx="3" fill="#ffffff" stroke="#1e3a5f" stroke-width="1.1"/>
+      <text x="347" y="103" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.9" font-weight="700" fill="#0f2942">MS Oficinas</text>
+      <text x="347" y="114" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.8" fill="#4a5568">Catálogo + ETag/Caché</text>
+      <text x="347" y="123" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.5" fill="#64748b">Liveness: /healthz</text>
+
+      <rect x="416" y="34" width="102" height="42" rx="3" fill="#ffffff" stroke="#b7791f" stroke-width="1.1"/>
+      <text x="467" y="49" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" font-weight="700" fill="#8c5a11">Circuit Breaker</text>
+      <text x="467" y="60" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.7" fill="#4a5568">Cerrado → Abierto →</text>
+      <text x="467" y="70" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.7" fill="#4a5568">Semiabierto + Timeout</text>
+
+      <rect x="416" y="88" width="102" height="40" rx="3" fill="#ffffff" stroke="#2c7a7b" stroke-width="1.1"/>
+      <text x="467" y="103" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" font-weight="700" fill="#2c7a7b">MS Notificaciones</text>
+      <text x="467" y="114" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.8" fill="#4a5568">Consumidor asíncrono</text>
+      <text x="467" y="123" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.5" fill="#64748b">Idempotente</text>
+
+      <!-- Barra de observabilidad / discovery -->
+      <rect x="296" y="142" width="222" height="30" rx="3" fill="#edf2f7" stroke="#64748b" stroke-width="0.9"/>
+      <text x="407" y="155" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" font-weight="700" fill="#0f2942">Plano de control y observabilidad</text>
+      <text x="407" y="166" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.8" fill="#4a5568">Service Discovery (DNS/Consul) · Logs · Métricas · Trazas</text>
+
+      <!-- Persistencia -->
+      <rect x="554" y="34" width="108" height="34" rx="3" fill="#ffffff" stroke="#8c5a11" stroke-width="1"/>
+      <text x="608" y="49" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.6" font-weight="700" fill="#8c5a11">BD Citas (SQL)</text>
+      <text x="608" y="60" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.6" fill="#4a5568">Propia · Transaccional</text>
+
+      <rect x="554" y="78" width="108" height="30" rx="3" fill="#ffffff" stroke="#8c5a11" stroke-width="1"/>
+      <text x="608" y="92" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.6" font-weight="700" fill="#8c5a11">Redis (Caché/Estado)</text>
+      <text x="608" y="102" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.5" fill="#4a5568">TTL · Clave de cuota</text>
+
+      <rect x="554" y="118" width="108" height="28" rx="3" fill="#ffffff" stroke="#1e3a5f" stroke-width="1"/>
+      <text x="608" y="131" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.5" font-weight="700" fill="#1e3a5f">Broker (Kafka/AMQP)</text>
+      <text x="608" y="140" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.5" fill="#4a5568">Eventos CitaCreada</text>
+
+      <rect x="554" y="153" width="108" height="22" rx="3" fill="#f8fafc" stroke="#4a5568" stroke-width="0.9"/>
+      <text x="608" y="167" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" font-weight="700" fill="#4a5568">GEISER / PID (SOAP)</text>
+
+      <!-- Flechas -->
+      <line x1="106" y1="60" x2="138" y2="60" stroke="#1e3a5f" stroke-width="1.1" marker-end="url(#arr-b1)"/>
+      <line x1="106" y1="114" x2="138" y2="68" stroke="#1e3a5f" stroke-width="1" stroke-dasharray="2,2" marker-end="url(#arr-b1)"/>
+      <line x1="199" y1="82" x2="199" y2="96" stroke="#2c7a7b" stroke-width="1.1" marker-end="url(#arr-b1-teal)"/>
+      <text x="228" y="92" font-family="IBM Plex Sans, sans-serif" font-size="5.5" fill="#2c7a7b">HTTPS/443</text>
+
+      <line x1="258" y1="116" x2="294" y2="56" stroke="#1e3a5f" stroke-width="1" marker-end="url(#arr-b1)"/>
+      <line x1="258" y1="126" x2="294" y2="108" stroke="#1e3a5f" stroke-width="1" marker-end="url(#arr-b1)"/>
+
+      <line x1="398" y1="54" x2="414" y2="54" stroke="#8c5a11" stroke-width="1" marker-end="url(#arr-b1)"/>
+      <line x1="398" y1="64" x2="552" y2="49" stroke="#1e3a5f" stroke-width="0.9" marker-end="url(#arr-b1)"/>
+      <line x1="398" y1="106" x2="552" y2="92" stroke="#1e3a5f" stroke-width="0.9" marker-end="url(#arr-b1)"/>
+      <line x1="518" y1="62" x2="552" y2="160" stroke="#4a5568" stroke-width="0.9" stroke-dasharray="2,2" marker-end="url(#arr-b1)"/>
+      <line x1="554" y1="132" x2="520" y2="112" stroke="#2c7a7b" stroke-width="1" marker-end="url(#arr-b1-teal)"/>
+      <line x1="347" y1="76" x2="347" y2="140" stroke="#64748b" stroke-width="0.8" stroke-dasharray="2,2"/>
+    </svg>
+    <figcaption>Figura 1 · Despliegue físico multinivel (<em>n-tier</em>) con balanceador, API Gateway, microservicios sin estado, <em>circuit breaker</em>, persistencia por servicio y mensajería asíncrona.</figcaption>
+  </figure>
+
+  <!-- ==================== BLOQUE 2 ==================== -->
+  <h2 id="b2" class="section-heading page-break" data-toc="2. HTTP y HTTPS (RFC 9110–9114)" data-running="2. HTTP y HTTPS">
+    <span class="sec-num">02</span>HTTP y HTTPS: protocolo, métodos, códigos, caché y CORS
+  </h2>
+
+  <p>Una vez que sabemos en qué capa vive cada pieza, necesitamos el idioma común que viaja por la red. En la web y en las APIs modernas ese idioma es <strong>HTTP</strong> (<em>Hypertext Transfer Protocol</em>), cuya especificación vigente fue reorganizada por el IETF en junio de 2022 en cinco documentos clave: <strong>RFC 9110</strong> (semántica común: métodos, códigos, cabeceras y validación), <strong>RFC 9111</strong> (caché), <strong>RFC 9112</strong> (formato de mensajes HTTP/1.1), <strong>RFC 9113</strong> (HTTP/2) y <strong>RFC 9114</strong> (HTTP/3 sobre QUIC). Estas normas dejaron obsoleta la antigua RFC 2616 de 1999 y las RFC 7230–7235/7540.</p>
+
+  <!-- 2.1 -->
+  <h3 id="b2-1" class="sub-heading" data-anchors="tai-li-2019-p1-093 tai-li-2016-p1-b4-040 repaso1-II-5-1-0 repaso1-II-5-1-1 repaso1-II-5-1-2">
+    2.1 Evolución de HTTP/1.0 a HTTP/3 (QUIC), puertos IANA y anatomía de los mensajes
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Enviar peticiones HTTP por red se parece a transportar sobres por una autopista. En <strong>HTTP/1.0</strong> cada sobre obligaba a abrir un carril nuevo y cerrarlo al llegar. En <strong>HTTP/1.1</strong> el carril queda abierto para varios sobres seguidos, pero en fila india: si el primero se atasca, los demás esperan detrás (<em>head-of-line blocking</em>). <strong>HTTP/2</strong> trocea los sobres en paquetes binarios etiquetados y los envía mezclados por un mismo carril TCP (aun así, si TCP pierde un paquete, frena a todos los demás en ese carril). <strong>HTTP/3</strong> cambia la autopista TCP por <strong>QUIC sobre UDP</strong>: cada flujo viaja por su propio subcarril independiente, de modo que un paquete perdido ya no bloquea al resto.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Anatomía real de una petición y una respuesta HTTP/1.1</p>
+    <pre class="code-block compact">POST /citas HTTP/1.1
+Host: sede.asturias.es
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3I0MiJ9.firma_b64url
+Content-Length: 15
+
+{"oficina":"A"}</pre>
+    <ol>
+      <li><strong>Línea de inicio (<em>request line</em>):</strong> <code>POST</code> (método) + <code>/citas</code> (destino/URI) + <code>HTTP/1.1</code> (versión).</li>
+      <li><strong>Cabeceras (<em>headers</em>):</strong> pares <code>Nombre: valor</code> terminados en CRLF (<code>\r\n</code>). <code>Host</code> es <strong>obligatoria</strong> en HTTP/1.1 porque varios dominios comparten una misma IP. <code>Content-Type</code> describe el cuerpo que <em>envía el cliente</em>; <code>Accept</code> indica qué formato <em>desea recibir en la respuesta</em> (negociación proactiva de contenido). <code>Authorization</code> transporta credenciales.</li>
+      <li><strong>Línea en blanco + cuerpo:</strong> una línea vacía separa metadatos de carga útil. <code>Content-Length: 15</code> cuenta exactamente los 15 octetos de <code>{"oficina":"A"}</code> (sin incluir la línea en blanco).</li>
+    </ol>
+    <pre class="code-block compact">HTTP/1.1 201 Created
+Location: /citas/381
+Content-Type: application/json
+Content-Length: 32
+
+{"id":381,"estado":"confirmada"}</pre>
+    <p>En la respuesta, la línea de estado aporta versión, código numérico (<code>201</code>) y texto descriptivo opcional (en HTTP/2 y HTTP/3 el texto desaparece en la trama, solo viaja el número). La cabecera <strong><code>Location</code></strong> señala la URI del recurso recién creado (o el destino en una redirección <code>3xx</code>).</p>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>La evolución del transporte HTTP mantiene siempre intacta la <strong>semántica</strong> de métodos, cabeceras y códigos de estado de RFC 9110, cambiando únicamente cómo se codifican y transportan en la red:</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:14%">Versión / RFC</th>
+          <th style="width:16%">Transporte y puerto IANA</th>
+          <th style="width:16%">Formato en red y cabeceras</th>
+          <th style="width:54%">Avances clave y limitaciones reales</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>HTTP/1.0</strong><br>(RFC 1945)</td>
+          <td>TCP 80 (443 TLS)</td>
+          <td>Texto plano sin comprimir</td>
+          <td>Una petición por conexión TCP (cierre tras responder); alto coste de <em>handshakes</em>. No exigía <code>Host</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>HTTP/1.1</strong><br>(RFC 9112)</td>
+          <td>TCP 80 / 443<br>(<code>8080</code> alt.)</td>
+          <td>Texto plano sin comprimir</td>
+          <td>Conexiones <strong>persistentes</strong> (<em>keep-alive</em> por defecto), cabecera <code>Host</code> obligatoria, codificación por trozos (<em>chunked</em>), caché avanzada y <em>pipelining</em> (en desuso por <strong>HoL blocking HTTP</strong>).</td>
+        </tr>
+        <tr>
+          <td><strong>HTTP/2</strong><br>(RFC 9113, ex 7540)</td>
+          <td>TCP 443 (<code>h2</code> TLS) o 80 (<code>h2c</code> claro)</td>
+          <td><strong>Tramas binarias</strong> + compresión <strong>HPACK</strong></td>
+          <td><strong>Multiplexación</strong> de flujos bidireccionales en una sola conexión TCP, priorización de flujos y <em>server push</em> (ya <strong>en desuso/retirado</strong> en navegadores modernos). Sigue sufriendo <strong>HoL blocking en TCP</strong> si se pierde un segmento.</td>
+        </tr>
+        <tr>
+          <td><strong>HTTP/3</strong><br>(RFC 9114)</td>
+          <td><strong>UDP 443</strong><br>(<strong>QUIC</strong>, RFC 9000)</td>
+          <td>Tramas binarias + <strong>QPACK</strong></td>
+          <td><strong>TLS 1.3 integrado</strong> en el saludo QUIC (1-RTT, y <strong>0-RTT</strong> al reanudar —riesgo de <em>replay</em> solo apto para operaciones seguras/idempotentes—). Flujos independientes sin <strong>HoL blocking TCP</strong> y <strong>migración de conexión</strong> (<em>Connection ID</em>) al cambiar de Wi-Fi a 5G.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p><strong>Puertos IANA imprescindibles:</strong> <code>80/TCP</code> para HTTP en claro, <code>443/TCP</code> para HTTPS (HTTP/1.1 y HTTP/2 sobre TLS), <code>443/UDP</code> para HTTP/3 sobre QUIC y <code>8080/TCP</code> (registrado como <code>http-alt</code>, habitual en proxies y servidores de aplicaciones). Por eso <code>https://www.boe.es</code> equivale exactamente a <code>https://www.boe.es:443</code>.</p>
+
+    <p><strong>Negociación de contenido (<em>content negotiation</em>):</strong> permite que una misma URI (p. ej. <code>/expedientes/42</code>) se sirva en JSON, XML o PDF según las preferencias enviadas por el cliente: <code>Accept</code> (tipo MIME deseado), <code>Accept-Language</code> (idioma, p. ej. <code>es-ES</code>), <code>Accept-Encoding</code> (compresión: <code>gzip</code>, <code>br</code>, <code>zstd</code>). El servidor responde describiendo qué entregó realmente con <code>Content-Type</code>, <code>Content-Language</code> y <code>Content-Encoding</code>; si no puede satisfacer el <code>Accept</code> pedido, puede responder <strong><code>406 Not Acceptable</code></strong>. Cuando una respuesta varía según una cabecera de petición, debe declararlo en <strong><code>Vary</code></strong> (p. ej. <code>Vary: Accept, Accept-Encoding</code>) para no envenenar las cachés intermedias.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>No mezcles las dos direcciones de las cabeceras: <strong><code>Accept</code></strong> dice qué formato <em>espera recibir</em> el cliente; <strong><code>Content-Type</code></strong> describe el formato del cuerpo <em>que efectivamente viaja</em> en ese mensaje (si el servidor no soporta el tipo enviado en un <code>POST</code>, devuelve <code>415 Unsupported Media Type</code>, no <code>406</code>). Recuerda también los identificadores ALPN de HTTP/2 (<strong><code>h2</code></strong> con TLS, <strong><code>h2c</code></strong> en claro) y que <strong>HTTP/3 usa el puerto 443 sobre UDP (QUIC)</strong>, no TCP.</p>
+  </div>
+
+  <!-- 2.2 -->
+  <h3 id="b2-2" class="sub-heading" data-anchors="II-5-0 serie1-II-5-1 tai-li-2025-p1-051 tai-li-2018-p1-059 repaso1-II-5-0-0 repaso1-II-5-0-1 repaso1-II-5-0-2 repaso1-II-5-0-3 repaso1-II-5-0-4">
+    2.2 Métodos HTTP: matriz exacta de seguridad, idempotencia y cacheabilidad
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Un ascensor tiene botones distintos para consultar en qué planta está y para ordenarle que suba. Pulsar diez veces el botón de la planta 4 produce exactamente el mismo resultado que pulsarlo una vez (<strong>idempotencia</strong>): el ascensor acaba en la planta 4. En cambio, pulsar diez veces «emitir un ticket de turno» genera diez tickets distintos (<strong>no idempotente</strong>). En redes reales, donde un paquete se pierde y el cliente no sabe si el servidor llegó a procesarlo, distinguir si un método es seguro e idempotente decide si es prudente reintentarlo automáticamente o no.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Repetir peticiones sobre <code>/citas/381</code> y <code>/citas</code></p>
+    <ol>
+      <li><strong><code>GET /citas/381</code>:</strong> lee la representación. No altera el estado de negocio del servidor (aunque el servidor escriba una línea en el log de acceso) → <strong>seguro e idempotente</strong>.</li>
+      <li><strong><code>HEAD /citas/381</code>:</strong> pide exactamente los metadatos (cabeceras, <code>ETag</code>, <code>Content-Length</code>) que devolvería <code>GET</code>, pero <strong>sin transferir el cuerpo</strong>. Una respuesta <code>200 OK</code> con cuerpo vacío es totalmente válida en <code>HEAD</code>.</li>
+      <li><strong><code>POST /citas</code>:</strong> solicita crear un recurso nuevo cuyo ID asigna el servidor (p. ej. <code>/citas/381</code> y luego <code>/citas/382</code>). Si la respuesta se pierde y reintentas sin una clave de idempotencia, duplicas la cita → <strong>ni seguro ni idempotente</strong>.</li>
+      <li><strong><code>PUT /citas/381</code>:</strong> sustituye <em>por completo</em> la representación en una URI conocida (o la crea si no existía). Enviarlo 1 o 5 veces deja <code>/citas/381</code> con el mismo estado → <strong>no seguro, pero SÍ idempotente</strong>.</li>
+      <li><strong><code>PATCH /citas/381</code>:</strong> aplica una modificación <em>parcial</em>. Poner <code>{"telefono":"600111222"}</code> resulta idempotente, pero enviar una operación relativa tipo «añade +1 a intentos» produce efectos distintos cada vez → <strong>no garantiza idempotencia</strong> en general (RFC 5789).</li>
+      <li><strong><code>DELETE /citas/381</code>:</strong> la primera llamada borra el recurso y responde <code>204 No Content</code>; la segunda ya no lo encuentra y devuelve <code>404 Not Found</code>. <strong>¡Sigue siendo idempotente!</strong> La idempotencia se refiere al <em>efecto final previsto sobre el recurso</em> (ausente), no a que el código HTTP devuelto sea idéntico.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>El estándar <strong>RFC 9110</strong> define ocho métodos base (<code>GET</code>, <code>HEAD</code>, <code>POST</code>, <code>PUT</code>, <code>DELETE</code>, <code>CONNECT</code>, <code>OPTIONS</code>, <code>TRACE</code>), complementados por <strong><code>PATCH</code> (RFC 5789)</strong>. Formalmente, un método es <strong>seguro (<em>safe</em>)</strong> si su semántica es esencialmente de solo lectura (el cliente no solicita ni espera cambios de estado en el servidor), es <strong>idempotente</strong> si ejecutar <em>N</em> peticiones idénticas tiene el mismo efecto previsto en el estado del servidor que ejecutar una sola, y es <strong>cacheable</strong> si su respuesta puede almacenarse para reutilizarse en futuras peticiones (RFC 9111).</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:13%">Método</th>
+          <th style="width:26%">Semántica (RFC 9110 / 5789)</th>
+          <th style="width:9%">Seguro</th>
+          <th style="width:11%">Idempot.</th>
+          <th style="width:11%">Cacheable</th>
+          <th style="width:15%">Cuerpo petición</th>
+          <th style="width:15%">Cuerpo resp.</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>GET</code></td><td>Recuperar representación del recurso.</td><td><strong>Sí</strong></td><td><strong>Sí</strong></td><td><strong>Sí</strong></td><td>Sin semántica def.</td><td>Sí</td></tr>
+        <tr><td><code>HEAD</code></td><td>Idéntico a <code>GET</code>, pero solo cabeceras.</td><td><strong>Sí</strong></td><td><strong>Sí</strong></td><td><strong>Sí</strong></td><td>Sin semántica def.</td><td><strong>No</strong></td></tr>
+        <tr><td><code>POST</code></td><td>Procesar contenido (alta en colección, acción).</td><td>No</td><td>No</td><td>Solo explíc.*</td><td>Sí</td><td>Sí</td></tr>
+        <tr><td><code>PUT</code></td><td>Crear o <strong>reemplazar completo</strong> en URI conocida.</td><td>No</td><td><strong>Sí</strong></td><td>No</td><td>Sí</td><td>Opcional</td></tr>
+        <tr><td><code>PATCH</code></td><td><strong>Modificación parcial</strong> (JSON Patch/Merge Patch).</td><td>No</td><td>No**</td><td>No</td><td>Sí</td><td>Opcional</td></tr>
+        <tr><td><code>DELETE</code></td><td>Eliminar la asociación del recurso con la URI.</td><td>No</td><td><strong>Sí</strong></td><td>No</td><td>Sin semántica def.</td><td>Opcional</td></tr>
+        <tr><td><code>OPTIONS</code></td><td>Consultar métodos/opciones admitidos (y CORS).</td><td><strong>Sí</strong></td><td><strong>Sí</strong></td><td>No</td><td>Opcional</td><td>Opcional</td></tr>
+        <tr><td><code>TRACE</code></td><td>Eco de depuración del mensaje recibido.</td><td><strong>Sí</strong></td><td><strong>Sí</strong></td><td>No</td><td>No</td><td>Sí (eco)</td></tr>
+        <tr><td><code>CONNECT</code></td><td>Establecer túnel TCP extremo a extremo (proxy).</td><td>No</td><td>No</td><td>No</td><td>Túnel</td><td>Túnel</td></tr>
+      </tbody>
+    </table>
+    <p class="note-small">* <code>POST</code> solo es cacheable si la respuesta incluye información explícita de frescura (p. ej. <code>Cache-Control</code>/<code>Expires</code>) y rara vez se cachea en la práctica. ** <code>PATCH</code> no es seguro ni idempotente por definición general en RFC 5789; una operación concreta de parche sí puede diseñarse idempotente (p. ej. RFC 7396 <em>JSON Merge Patch</em> fijando valores absolutos), pero no puede asumirse en el contrato genérico. Todo método <strong>seguro</strong> es automáticamente <strong>idempotente</strong>.</p>
+    <p><strong>Métodos trampa que NO son estándar HTTP:</strong> <code>UPDATE</code> y <code>RETRIEVE</code> no existen en HTTP. <code>TRACK</code> fue un método propietario no estándar de Microsoft IIS (análogo a <code>TRACE</code>), deshabilitado habitualmente por riesgo de ataques <em>Cross-Site Tracing</em> (XST), al igual que <code>TRACE</code> suele desactivarse en producción.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Trampas de oro: (1) «¿Qué método es <strong>idempotente pero NO seguro</strong>?» → <strong><code>PUT</code></strong> o <strong><code>DELETE</code></strong>. (2) «¿Es <code>PATCH</code> idempotente en todos los casos?» → <strong>NO</strong> (solo si el documento de parche concreta una operación idempotente). (3) «Si el primer <code>DELETE</code> da <code>204</code> y el segundo <code>404</code>, ¿rompe la idempotencia?» → <strong>NO</strong>; la idempotencia exige el mismo <em>efecto en el servidor</em>, no el mismo código de respuesta. (4) En <code>HEAD</code>, devolver <code>200 OK</code> sin cuerpo es correcto; no hace falta cambiarlo a <code>204</code>.</p>
+  </div>
+
+  <!-- 2.3 -->
+  <h3 id="b2-3" class="sub-heading" data-anchors="II-5-1 II-5-2 II-5-3 II-5-4 II-5-5 II-5-6 II-5-7 II-5-8 II-5-9 tai24a-75 tai-li-2025-p1-076 tai-pi-2024-p1-043 tai-li-2025-p2-s1-016 tai-li-2016-p1-b4-042 tai-pi-2018-p1-029 tai-li-2024-p1-075 tai-li-2018-p1-094 tai-pi-2019-p2-s2-011 tai-li-2025-ext-p2-s1-020 tai-pi-2015-p1-b4-019 tai-li-2015-p1-b4-037 tai-li-2021-p1-074 tai-pi-2016-test-1-74 tai-li-2019-p2-s1-022 repaso1-II-5-4-0 repaso1-II-5-4-1 repaso1-II-5-4-2 repaso1-II-5-4-3 repaso1-II-5-4-4">
+    2.3 Códigos de estado HTTP (1xx–5xx) y diagnóstico de errores
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Cada respuesta HTTP empieza con un número de tres cifras cuyo primer dígito actúa como un semáforo rápido para máquinas y humanos: <strong><code>1xx</code></strong> significa «sigo en ello, espera»; <strong><code>2xx</code></strong>, «hecho, todo salió bien»; <strong><code>3xx</code></strong>, «mira en otro sitio o usa tu copia»; <strong><code>4xx</code></strong>, «el fallo viene de lo que enviaste tú (cliente)»; y <strong><code>5xx</code></strong>, «lo que enviaste parecía válido, pero yo (servidor o pasarela) fallé al atenderlo». Esa primera cifra permite que un proxy, un navegador o un cliente REST decida al instante si debe reintentar, corregir los datos o avisar a operaciones.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Recorrido de respuestas al reservar una cita</p>
+    <ol>
+      <li>Envías <code>POST /citas</code> sin cabecera <code>Authorization</code> → <strong><code>401 Unauthorized</code></strong> con <code>WWW-Authenticate: Bearer</code> (no sé quién eres).</li>
+      <li>Te autenticas como ciudadano normal e intentas borrar la agenda de otro usuario con <code>DELETE /citas/999</code> → <strong><code>403 Forbidden</code></strong> (sé quién eres, pero no tienes permiso).</li>
+      <li>Llamas a <code>GET /oficinas/7/citas</code> siendo una oficina existente sin citas ese día → <strong><code>200 OK</code></strong> con <code>[]</code>. Si la oficina <code>777</code> no existe → <strong><code>404 Not Found</code></strong>.</li>
+      <li>Llamas a <code>POST /citas</code> con JSON válido pero para el último hueco que acaba de ocupar otra persona un milisegundo antes → <strong><code>409 Conflict</code></strong>.</li>
+      <li>Tu reserva triunfa → <strong><code>201 Created</code></strong> y cabecera <code>Location: /citas/381</code>. Si en cambio solo se encola para generación de justificante diferida → <strong><code>202 Accepted</code></strong>.</li>
+      <li>Si la API está detrás de un balanceador Nginx y el proceso Java de detrás muere o responde basura → <strong><code>502 Bad Gateway</code></strong>; si el proceso tarda más que el <em>timeout</em> de Nginx → <strong><code>504 Gateway Timeout</code></strong>; si está en mantenimiento programado → <strong><code>503 Service Unavailable</code></strong> con <code>Retry-After: 120</code>.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>Catálogo de códigos de estado clave vigentes según <strong>RFC 9110</strong> (y extensiones citadas), con la cabecera obligatoria o habitual que acompaña a cada uno:</p>
+    <table class="wrap-code">
+      <thead>
+        <tr>
+          <th style="width:8%">Cód.</th>
+          <th style="width:24%">Nombre oficial</th>
+          <th style="width:45%">Significado exacto y cuándo devolverlo</th>
+          <th style="width:23%">Cabecera / matiz clave</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>100</code></td><td>Continue</td><td>Cabeceras iniciales aceptadas; el cliente puede enviar el cuerpo.</td><td>Tras <code>Expect: 100-continue</code>.</td></tr>
+        <tr><td><code>101</code></td><td>Switching Protocols</td><td>El servidor cambia de protocolo (p. ej. a WebSocket).</td><td><code>Upgrade: websocket</code>.</td></tr>
+        <tr><td><code>103</code></td><td>Early Hints</td><td>Pre-cabeceras provisionales para precargar recursos (RFC 8297).</td><td><code>Link</code> (preload).</td></tr>
+        <tr><td><code>200</code></td><td>OK</td><td>Éxito ordinario con representación en el cuerpo (salvo <code>HEAD</code>).</td><td>Más habitual en <code>GET/PUT/PATCH</code>.</td></tr>
+        <tr><td><code>201</code></td><td>Created</td><td>Éxito y se ha creado uno o más recursos nuevos.</td><td><strong><code>Location</code></strong> con URI creada.</td></tr>
+        <tr><td><code>202</code></td><td>Accepted</td><td>Petición aceptada para proceso diferido/asíncrono; no terminada aún.</td><td>Devolver URL de seguimiento.</td></tr>
+        <tr><td><code>204</code></td><td>No Content</td><td>Éxito <strong>sin cuerpo</strong> de respuesta (no intentar parsear JSON).</td><td>Típico en <code>DELETE</code> / <code>PUT</code>.</td></tr>
+        <tr><td><code>205</code></td><td>Reset Content</td><td>Éxito; pide al cliente reiniciar el formulario o vista.</td><td>Sin cuerpo.</td></tr>
+        <tr><td><code>206</code></td><td>Partial Content</td><td>Entrega parcial solicitada por rango (descargas reanudables/vídeo).</td><td><code>Range</code> / <code>Content-Range</code>.</td></tr>
+        <tr><td><code>207</code></td><td>Multi-Status</td><td><strong>WebDAV (RFC 4918):</strong> cuerpo XML con varios estados por recurso.</td><td>Operaciones por lotes WebDAV.</td></tr>
+        <tr><td><code>301</code></td><td>Moved Permanently</td><td>Traslado permanente. Históricamente los clientes cambian <code>POST→GET</code>.</td><td><code>Location</code> · SEO actualiza.</td></tr>
+        <tr><td><code>302</code></td><td>Found</td><td>Traslado temporal. Históricamente suele cambiar <code>POST→GET</code>.</td><td><code>Location</code>.</td></tr>
+        <tr><td><code>303</code></td><td>See Other</td><td>Redirige explícitamente a consultar otra URI con <strong><code>GET</code></strong>.</td><td>Patrón <em>PRG</em> tras <code>POST</code>.</td></tr>
+        <tr><td><code>304</code></td><td>Not Modified</td><td>La copia en caché sigue vigente tras petición condicional.</td><td>Sin cuerpo (<code>ETag</code>/<code>Date</code>).</td></tr>
+        <tr><td><code>307</code></td><td>Temporary Redirect</td><td>Traslado temporal <strong>conservando método y cuerpo</strong> originales.</td><td><code>Location</code> (no cambia a GET).</td></tr>
+        <tr><td><code>308</code></td><td>Permanent Redirect</td><td>Traslado permanente <strong>conservando método y cuerpo</strong> originales.</td><td><code>Location</code> (RFC 9110).</td></tr>
+        <tr><td><code>400</code></td><td>Bad Request</td><td>Petición mal formada o sintaxis inválida (JSON roto, parámetro ilegal).</td><td>No reintentar sin corregir.</td></tr>
+        <tr><td><code>401</code></td><td>Unauthorized</td><td>Falta <strong>autenticación</strong> válida (el nombre engaña: = no autenticado).</td><td><strong><code>WWW-Authenticate</code></strong> oblig.</td></tr>
+        <tr><td><code>403</code></td><td>Forbidden</td><td>Petición entendida pero <strong>sin autorización / permiso</strong>.</td><td>Reautenticarse no lo arregla.</td></tr>
+        <tr><td><code>404</code></td><td>Not Found</td><td>Recurso inexistente (o existencia ocultada por seguridad).</td><td>≠ colección vacía (<code>200 []</code>).</td></tr>
+        <tr><td><code>405</code></td><td>Method Not Allowed</td><td>El método HTTP es válido, pero ese recurso no lo admite.</td><td><strong><code>Allow</code></strong> obligatoria.</td></tr>
+        <tr><td><code>406</code></td><td>Not Acceptable</td><td>No hay representación compatible con el <code>Accept</code> del cliente.</td><td>Negociación de salida.</td></tr>
+        <tr><td><code>407</code></td><td>Proxy Auth Required</td><td>El <strong>proxy</strong> intermedio exige autenticarse antes de reenviar.</td><td><code>Proxy-Authenticate</code>.</td></tr>
+        <tr><td><code>408</code></td><td>Request Timeout</td><td>El servidor dejó de esperar a que llegara la petición completa.</td><td>Idempotentes reintentables.</td></tr>
+        <tr><td><code>409</code></td><td>Conflict</td><td>Conflicto con el estado actual del recurso (duplicado, plaza ocupada).</td><td>Petición válida en sintaxis.</td></tr>
+        <tr><td><code>410</code></td><td>Gone</td><td>Recurso eliminado <strong>permanentemente</strong> sin nueva ubicación.</td><td>Más explícito que <code>404</code>.</td></tr>
+        <tr><td><code>412</code></td><td>Precondition Failed</td><td>Fallo en precondición condicional (p. ej. <code>If-Match</code> obsoleto).</td><td>Concurrencia optimista.</td></tr>
+        <tr><td><code>413</code></td><td>Content Too Large</td><td>Cuerpo de petición superior al límite del servidor (antes <em>Payload Too Large</em>).</td><td>Subidas de adjuntos.</td></tr>
+        <tr><td><code>415</code></td><td>Unsupported Media Type</td><td>Formato de cuerpo enviado (<code>Content-Type</code>) no soportado.</td><td>P. ej. XML donde exige JSON.</td></tr>
+        <tr><td><code>422</code></td><td>Unprocessable Content</td><td>Sintaxis y JSON válidos, pero fallan reglas semánticas de validación.</td><td>RFC 9110 §15.5.21 (ex 4918).</td></tr>
+        <tr><td><code>429</code></td><td>Too Many Requests</td><td>Exceso de peticiones del cliente (<em>rate limiting</em>, RFC 6585).</td><td><strong><code>Retry-After</code></strong> opcional.</td></tr>
+        <tr><td><code>500</code></td><td>Internal Server Error</td><td>Error genérico inesperado dentro del servidor (excepción no controlada).</td><td>No filtrar <em>stack traces</em>.</td></tr>
+        <tr><td><code>501</code></td><td>Not Implemented</td><td>El servidor no soporta el método o funcionalidad necesaria.</td><td>≠ <code>405</code> (el recurso no admite).</td></tr>
+        <tr><td><code>502</code></td><td>Bad Gateway</td><td>Pasarela/proxy recibió una respuesta <strong>inválida</strong> del <em>upstream</em>.</td><td>App trasera caída/corrupta.</td></tr>
+        <tr><td><code>503</code></td><td>Service Unavailable</td><td>Indisponibilidad temporal global (mantenimiento o sobrecarga).</td><td><strong><code>Retry-After</code></strong> (seg. o fecha).</td></tr>
+        <tr><td><code>504</code></td><td>Gateway Timeout</td><td>Pasarela/proxy <strong>agotó el tiempo</strong> esperando respuesta del <em>upstream</em>.</td><td>App trasera lenta/bloqueada.</td></tr>
+      </tbody>
+    </table>
+    <p>Nota sobre la historia de las normas: en un test antiguo puede mencionarse <code>RFC 2616</code>, hoy sustituida por <strong>RFC 9110</strong> (que además renombró <code>413</code> a <em>Content Too Large</em> y <code>422</code> a <em>Unprocessable Content</em>). El significado funcional de los códigos clásicos se mantiene intacto.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Cuatro duelos favoritos del tribunal: (1) <strong><code>401</code> (no autenticado, falta credencial válida) vs <code>403</code> (autenticado pero sin permiso)</strong>. (2) <strong><code>301/302</code> (pueden cambiar <code>POST→GET</code>) vs <code>307/308</code> (preservan método y cuerpo)</strong>. (3) <strong><code>429</code> (cuota excedida por ese cliente / <em>rate limiting</em>) vs <code>503</code> (el servidor entero no puede atender por mantenimiento o sobrecarga)</strong>. (4) <strong><code>502</code> (respuesta inválida del servidor ascendente) vs <code>504</code> (el ascendente no respondió a tiempo)</strong>. Y si el recurso se crea correctamente en un <code>POST</code>, es <strong><code>201 Created</code></strong> (no <code>200</code> ni <code>204</code>).</p>
+  </div>
+
+  <!-- 2.4 -->
+  <h3 id="b2-4" class="sub-heading" data-anchors="repaso1-II-5-1-4">
+    2.4 Caché HTTP (RFC 9111), validación condicional y CORS
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Si el catálogo de oficinas de Asturias apenas cambia una vez al mes, descargar los mismos 200 KB en cada clic desperdicia ancho de banda y carga al servidor. La <strong>caché HTTP</strong> es como poner una etiqueta de versión (<code>ETag</code>) en la carpeta que ya tienes guardada en tu mesa: antes de pedir una fotocopia nueva, preguntas «¿sigue vigente la versión <code>"v17"</code>?». Si la respuesta es «sí» (<code>304 Not Modified</code>), ni siquiera te vuelven a mandar el papel. En paralelo, el navegador impone una frontera de seguridad (<em>same-origin</em>) para que una web maliciosa abierta en otra pestaña no lea datos de tu intranet con tus cookies: <strong>CORS</strong> es la autorización explícita que el servidor de la API concede a orígenes concretos.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Actualización optimista con <code>ETag</code> y preflight CORS</p>
+    <ol>
+      <li><strong>Lectura inicial:</strong> el cliente ejecuta <code>GET /oficinas/7</code> y recibe <code>200 OK</code> con <code>ETag: "a91f"</code> y <code>Cache-Control: private, max-age=60</code>.</li>
+      <li><strong>Revalidación condicional (caché):</strong> pasados 60 segundos, envía <code>GET /oficinas/7</code> con <strong><code>If-None-Match: "a91f"</code></strong>. Como no cambió, el servidor responde <strong><code>304 Not Modified</code> sin cuerpo</strong> y el cliente reutiliza su copia.</li>
+      <li><strong>Escritura condicional (evitar pisar cambios ajenos):</strong> dos funcionarios editan la misma oficina. El primero lee <code>"a91f"</code> y actualiza con <code>PUT /oficinas/7</code> + <strong><code>If-Match: "a91f"</code></strong> → éxito (<code>200</code>, nuevo <code>ETag: "b02c"</code>). Cuando el segundo envía su <code>PUT</code> con el viejo <code>If-Match: "a91f"</code>, recibe <strong><code>412 Precondition Failed</code></strong> y debe recargar antes de sobrescribir.</li>
+      <li><strong>Preflight CORS desde una SPA en <code>https://portal.asturias.es</code> hacia <code>https://api.asturias.es</code>:</strong> al enviar <code>PUT</code> con <code>Authorization</code> y <code>Content-Type: application/json</code>, el navegador lanza primero una petición automática <strong><code>OPTIONS</code></strong>. Solo si el servidor devuelve <code>Access-Control-Allow-Origin: https://portal.asturias.es</code> (y los métodos/cabeceras permitidos), el navegador envía la petición <code>PUT</code> real.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>Caché HTTP (RFC 9111):</strong> las respuestas pueden almacenarse en cachés <em>privadas</em> (navegador) o <em>compartidas</em> (proxies inversos, CDN). Las directivas esenciales de <strong><code>Cache-Control</code></strong> son:</p>
+    <ul>
+      <li><strong><code>public</code> / <code>private</code>:</strong> <code>public</code> permite cachear en proxies/CDN compartidos; <code>private</code> restringe la copia al navegador del usuario (obligatorio para respuestas con datos personales si se cachean).</li>
+      <li><strong><code>no-cache</code> vs <code>no-store</code>:</strong> <strong><code>no-cache</code> SÍ guarda la copia</strong>, pero obliga a revalidarla con el servidor antes de reutilizarla. <strong><code>no-store</code> prohíbe almacenar</strong> la respuesta en disco o memoria de caché (datos muy sensibles, tokens).</li>
+      <li><strong><code>max-age=N</code> / <code>s-maxage=N</code>:</strong> segundos de frescura (en caché privada/general y en caché compartida, respectivamente).</li>
+      <li><strong><code>must-revalidate</code> / <code>immutable</code>:</strong> la primera prohíbe servir copias caducadas si el origen no responde; la segunda indica que el recurso versionado no cambiará mientras sea fresco (p. ej. <code>app.9f3a.js</code>).</li>
+    </ul>
+    <p>Los <strong>validadores</strong> permiten comprobar frescura sin descargar el cuerpo: <strong><code>ETag</code></strong> (etiqueta opaca de versión: <em>fuerte</em> <code>"abc"</code> exige equivalencia byte a byte; <em>débil</em> <code>W/"abc"</code> equivalencia semántica) se empareja con <code>If-None-Match</code> (en <code>GET/HEAD</code> → <code>304</code>) o <code>If-Match</code> (en modificaciones → <code>412</code>). <strong><code>Last-Modified</code></strong> (fecha HTTP) se empareja con <code>If-Modified-Since</code> / <code>If-Unmodified-Since</code> (precisión de 1 segundo; prioridad inferior a <code>ETag</code>). Con <strong><code>Vary</code></strong> se declaran las cabeceras de petición que condicionan la representación cacheada.</p>
+
+    <p><strong>CORS (<em>Cross-Origin Resource Sharing</em>, estándar WHATWG Fetch):</strong> el navegador aplica la <strong>política del mismo origen (SOP)</strong>: dos URLs tienen distinto origen si difiere cualquiera de estos tres elementos: <strong>esquema</strong> (<code>http/https</code>), <strong>host</strong> (dominio) o <strong>puerto</strong>. CORS no restringe peticiones <code>curl</code> o servidor-a-servidor; lo exige el <em>navegador</em> mediante dos flujos:</p>
+    <ul>
+      <li><strong>Petición simple:</strong> únicamente <code>GET</code>, <code>HEAD</code> o <code>POST</code> con cabeceras seguras y <code>Content-Type</code> en <code>text/plain</code>, <code>application/x-www-form-urlencoded</code> o <code>multipart/form-data</code>. El navegador envía directamente la petición con <code>Origin</code> y bloquea leer la respuesta en JS si falta <code>Access-Control-Allow-Origin</code>.</li>
+      <li><strong>Petición previa (<em>preflight</em>):</strong> cualquier <code>PUT</code>, <code>PATCH</code>, <code>DELETE</code>, <code>Content-Type: application/json</code> o cabecera personalizada (p. ej. <code>Authorization</code>, <code>Idempotency-Key</code>) dispara un <strong><code>OPTIONS</code></strong> previo con <code>Origin</code>, <code>Access-Control-Request-Method</code> y <code>Access-Control-Request-Headers</code>. El servidor responde <code>204</code>/<code>200</code> incluyendo: <code>Access-Control-Allow-Origin</code>, <code>Access-Control-Allow-Methods</code>, <code>Access-Control-Allow-Headers</code>, opcionalmente <code>Access-Control-Allow-Credentials: true</code>, <code>Access-Control-Max-Age</code> (cachea el <em>preflight</em>) y <code>Access-Control-Expose-Headers</code> (para leer p. ej. <code>ETag</code> o <code>Location</code> desde JS).</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Tres trampas de oro: (1) <strong><code>Cache-Control: no-cache</code> NO impide almacenar en caché</strong>; obliga a revalidar antes de usar. Para prohibir guardar datos sensibles hay que usar <strong><code>no-store</code></strong>. (2) En CORS con <strong><code>Access-Control-Allow-Credentials: true</code></strong>, está <strong>prohibido</strong> usar el comodín <code>Access-Control-Allow-Origin: *</code>; debe devolverse el origen exacto. (3) CORS <strong>no sustituye</strong> a la autenticación ni protege frente a clientes no-navegador (<code>curl</code>, scripts): es una relajación controlada de la política del mismo origen del navegador.</p>
+  </div>
+
+  <figure class="diagram">
+    <svg viewBox="0 0 680 202" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Secuencia CORS preflight y revalidación condicional con ETag">
+      <defs>
+        <marker id="seq-r" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,1 L7,4 L0,7 z" fill="#1e3a5f"/>
+        </marker>
+        <marker id="seq-l" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,1 L7,4 L0,7 z" fill="#2c7a7b"/>
+        </marker>
+      </defs>
+
+      <!-- Actores -->
+      <rect x="34" y="6" width="150" height="26" rx="3" fill="#0f2942"/>
+      <text x="109" y="18" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.9" font-weight="700" fill="#ffffff">Navegador / SPA</text>
+      <text x="109" y="27" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.3" fill="#cbd5e1">https://portal.asturias.es</text>
+
+      <rect x="496" y="6" width="150" height="26" rx="3" fill="#2c7a7b"/>
+      <text x="571" y="18" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.9" font-weight="700" fill="#ffffff">API REST (HTTPS/TLS)</text>
+      <text x="571" y="27" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.3" fill="#d1fae5">https://api.asturias.es</text>
+
+      <!-- Líneas de vida -->
+      <line x1="109" y1="32" x2="109" y2="195" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>
+      <line x1="571" y1="32" x2="571" y2="195" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>
+
+      <!-- Fase 1: Preflight CORS -->
+      <rect x="14" y="40" width="652" height="52" rx="2" fill="#fdfaf2" fill-opacity="0.65" stroke="#e6d3a7" stroke-width="0.8"/>
+      <text x="20" y="50" font-family="IBM Plex Sans, sans-serif" font-size="5.8" font-weight="700" fill="#8c5a11">A · PREFLIGHT CORS (distinto origen + PUT / JSON / Authorization)</text>
+      <line x1="109" y1="62" x2="569" y2="62" stroke="#1e3a5f" stroke-width="1.1" marker-end="url(#seq-r)"/>
+      <text x="340" y="59" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.9" fill="#0f2942">OPTIONS /oficinas/7  |  Origin: https://portal.asturias.es  |  AC-Request-Method: PUT</text>
+
+      <line x1="571" y1="81" x2="111" y2="81" stroke="#2c7a7b" stroke-width="1.1" stroke-dasharray="3,2" marker-end="url(#seq-l)"/>
+      <text x="340" y="78" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.7" fill="#2c7a7b">204 No Content  |  AC-Allow-Origin: https://portal.asturias.es  |  Allow-Methods: GET,PUT  |  Max-Age: 600</text>
+
+      <!-- Fase 2: Lectura inicial con ETag -->
+      <rect x="14" y="99" width="652" height="44" rx="2" fill="#f5f8fc" fill-opacity="0.7" stroke="#cbd5e1" stroke-width="0.8"/>
+      <text x="20" y="109" font-family="IBM Plex Sans, sans-serif" font-size="5.8" font-weight="700" fill="#1e3a5f">B · PRIMERA LECTURA (almacena copia + validador ETag)</text>
+      <line x1="109" y1="120" x2="569" y2="120" stroke="#1e3a5f" stroke-width="1.1" marker-end="url(#seq-r)"/>
+      <text x="340" y="117" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.9" fill="#0f2942">GET /oficinas/7  |  Accept: application/json  |  Authorization: Bearer eyJ…</text>
+
+      <line x1="571" y1="136" x2="111" y2="136" stroke="#2c7a7b" stroke-width="1.1" marker-end="url(#seq-l)"/>
+      <text x="340" y="133" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.8" fill="#2c7a7b">200 OK  |  ETag: "a91f"  |  Cache-Control: private, max-age=60  |  { JSON 180 B }</text>
+
+      <!-- Fase 3: Revalidación condicional -->
+      <rect x="14" y="150" width="652" height="42" rx="2" fill="#f4fafa" fill-opacity="0.75" stroke="#9bd2d2" stroke-width="0.8"/>
+      <text x="20" y="160" font-family="IBM Plex Sans, sans-serif" font-size="5.8" font-weight="700" fill="#2c7a7b">C · REVALIDACIÓN CONDICIONAL (tras caducar max-age=60) → ahorro de cuerpo</text>
+      <line x1="109" y1="171" x2="569" y2="171" stroke="#1e3a5f" stroke-width="1.1" marker-end="url(#seq-r)"/>
+      <text x="340" y="168" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.9" fill="#0f2942">GET /oficinas/7  |  If-None-Match: "a91f"</text>
+
+      <line x1="571" y1="186" x2="111" y2="186" stroke="#2c7a7b" stroke-width="1.1" stroke-dasharray="3,2" marker-end="url(#seq-l)"/>
+      <text x="340" y="183" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.8" fill="#2c7a7b">304 Not Modified  |  ETag: "a91f"  |  (SIN CUERPO → reutiliza caché local)</text>
+    </svg>
+    <figcaption>Figura 2 · Diagrama de secuencia HTTP/HTTPS: petición previa CORS (<em>preflight</em> <code>OPTIONS</code>), primera lectura con <code>ETag</code> y revalidación condicional con respuesta <code>304 Not Modified</code> sin cuerpo.</figcaption>
+  </figure>
+
+  <!-- 2.5 -->
+  <h3 id="b2-5" class="sub-heading" data-anchors="tai-li-2023-p1-076 tai-li-2024-p2-s2-003 tai-li-2018-p1-092 tai-pi-2019-p1-048 tai-li-2015-p2-s2-036 tai-li-2025-ext-p1-076 tai-li-2025-ext-p2-s1-013 repaso1-II-5-1-3 repaso1-II-5-3-4">
+    2.5 HTTPS, TLS 1.3, HSTS, cookies seguras y tokens Bearer / JWT
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>HTTP normal envía los datos como una postal abierta que cualquiera en el camino (Wi-Fi pública, router comprometido) puede leer o alterar. <strong>HTTPS</strong> mete esa postal dentro de una valija blindada (<strong>TLS</strong>) tras comprobar el carné oficial del servidor (su certificado X.509). Ahora bien, un canal cifrado <em>solo</em> protege el viaje entre extremos: la aplicación sigue necesitando guardar la sesión del usuario de forma segura (cookies blindadas o tokens <strong>JWT</strong>) y comprobar sus permisos en cada petición.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Dos formas habituales de autenticar peticiones sobre HTTPS</p>
+    <ol>
+      <li><strong>Sesión web clásica con cookie segura:</strong> el servidor responde al inicio de sesión con:
+        <code>Set-Cookie: sid=8f9a…; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=1800</code>. El navegador la enviará automáticamente en cada petición HTTPS al dominio, pero ningún script malicioso en JS podrá leerla gracias a <code>HttpOnly</code>.</li>
+      <li><strong>API REST / SPA sin estado con Bearer JWT (RFC 6750 / RFC 7519):</strong> tras autenticarse en el servidor de identidad (OAuth 2.0 / OpenID Connect), el cliente añade en cada llamada la cabecera <code>Authorization: Bearer &lt;header&gt;.&lt;payload&gt;.&lt;signature&gt;</code>. Sus tres segmentos separados por puntos van en Base64URL (no cifrados, solo firmados): la cabecera casi siempre empieza por <strong><code>eyJ</code></strong> porque codifica <code>{"</code>.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>HTTPS y TLS 1.3 (remisión de detalle criptográfico a III-4):</strong> HTTPS ejecuta HTTP sobre <strong>TLS</strong> en el puerto estándar <strong><code>443/TCP</code></strong> (y <code>443/UDP</code> con QUIC en HTTP/3). En TLS moderno (TLS 1.3, RFC 8446), el servidor envía su <strong>certificado X.509</strong>; el navegador solo necesita la <strong>clave pública</strong> contenida en él (la <strong>clave privada nunca abandona el servidor</strong>) para verificar la cadena de certificación, el nombre de dominio y la firma del saludo. Mediante intercambio efímero Diffie-Hellman (ECDHE) se acuerdan <strong>claves simétricas de sesión</strong> con confidencialidad hacia delante (<em>Perfect Forward Secrecy</em>) que cifran y garantizan la integridad de todo el tráfico HTTP (TLS 1.3 eliminó el antiguo intercambio de claves estático RSA).</p>
+
+    <p><strong>Puerto 80 y HSTS (RFC 6797):</strong> siguiendo la recomendación del <strong>Centro Criptológico Nacional (CCN)</strong> para servicios públicos web, conviene mantener abierto el puerto <strong><code>TCP/80</code> únicamente para redirigir automáticamente</strong> (<code>301</code>/<code>308</code>) todo tráfico <code>http://</code> hacia <code>https://</code>, sin servir contenido en claro. Se refuerza con la cabecera <strong>HSTS</strong>:</p>
+    <pre class="code-block compact">Strict-Transport-Security: max-age=31536000; includeSubDomains; preload</pre>
+    <p><code>max-age</code> obliga al navegador a usar exclusivamente HTTPS durante ese periodo (en segundos), <code>includeSubDomains</code> extiende la regla a subdominios y <code>preload</code> permite inscribir el dominio en las listas precargadas de los navegadores, impidiendo ataques de degradación (<em>SSL stripping</em>) incluso en la primera visita.</p>
+
+    <p><strong>Atributos de seguridad en <code>Set-Cookie</code> (RFC 6265):</strong> <strong><code>HttpOnly</code></strong> impide el acceso desde JavaScript (<code>document.cookie</code>), mitigando el robo de sesión por <strong>XSS</strong>; <strong><code>Secure</code></strong> restringe el envío al canal cifrado HTTPS; <strong><code>SameSite</code></strong> (<code>Strict</code>, <code>Lax</code>, <code>None</code>) controla el envío en peticiones de terceros sitios para mitigar <strong>CSRF</strong> (<code>None</code> exige <code>Secure</code>); <strong><code>Domain</code></strong> y <strong><code>Path</code></strong> delimitan el ámbito; y <strong><code>Expires</code>/<code>Max-Age</code></strong> fijan la caducidad (si se omiten, es una <em>cookie de sesión</em> que se borra al cerrar el navegador).</p>
+
+    <p><strong>OAuth 2.0, OpenID Connect (OIDC) y JWT:</strong> OAuth 2.0 (RFC 6749; mejores prácticas consolidadas en <strong>RFC 9700</strong>, que descartan los flujos <em>Implicit</em> y <em>Password/ROPC</em> en favor de <em>Authorization Code + PKCE</em>) es un marco de <strong>autorización delegada</strong>; <strong>OIDC</strong> añade encima una capa estándar de <strong>autenticación</strong> mediante el <code>id_token</code> (siempre un <strong>JWT</strong>). Un JWT estándar (JWS, RFC 7515/7519) consta de <code>cabecera.carga_útil.firma</code> en Base64URL: <strong>cualquiera puede decodificar la carga útil</strong> si no se usa JWE, así que nunca deben incluirse contraseñas ni datos altamente sensibles en sus <em>claims</em>. En el servidor se valida firma, emisor (<code>iss</code>), audiencia (<code>aud</code>), expiración (<code>exp</code>) y algoritmo permitido (evitar <code>alg: none</code>).</p>
+
+    <p><strong>Nota normativa de contexto (ENS · RD 311/2022):</strong> en las Administraciones públicas, las medidas <code>op.ext.4</code> (autorización previa y documentación expresa de cada interconexión; aplicable desde categoría MEDIA y con refuerzo de coordinación R1 en ALTA), <code>mp.com.2</code> (confidencialidad en tránsito mediante VPN/cifrado y algoritmos autorizados CCN) y <code>mp.com.3</code> (integridad y autenticidad del extremo remoto, prevención de alteración, inyección y secuestro de sesión) justifican por qué ninguna API administrativa debe exponerse en claro ni sin control mutuo de identidad y trazabilidad.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Tres clásicos de test: (1) <strong><code>HttpOnly</code></strong> protege frente a <strong>XSS</strong> (impide leer la cookie desde <code>document.cookie</code>); <strong><code>Secure</code></strong> es el que exige <strong>HTTPS/TLS</strong> (¡no los cruces!). (2) La recomendación del <strong>CCN</strong> ante un servidor HTTPS es <strong>mantener el puerto TCP/80 solo para redirigir a HTTPS</strong>, complementado con <strong>HSTS</strong>. (3) Un <strong>JWT</strong> está <em>firmado</em> (JWS), <strong>NO cifrado</strong> por defecto: se transporta en <code>Authorization: Bearer eyJ…</code> y sus tres partes separadas por puntos usan Base64URL. (4) En HTTPS, la <strong>clave privada del servidor nunca se envía al navegador</strong>.</p>
+  </div>
+
+  <!-- ==================== BLOQUE 3 ==================== -->
+  <h2 id="b3" class="section-heading page-break" data-toc="3. Servicios web SOAP y API REST" data-running="3. SOAP y API REST">
+    <span class="sec-num">03</span>Servicios web SOAP y API REST
+  </h2>
+
+  <p>Sobre HTTP y HTTPS conviven hoy dos grandes tradiciones de integración de aplicaciones. En el sector público español siguen muy presentes los <strong>servicios web SOAP/WSDL</strong> en plataformas troncales de interoperabilidad (como <strong>GEISER</strong>, <strong>Notifica</strong> o la validación clásica de <strong>Cl@ve</strong>), donde priman los contratos XML estrictos y la firma de extremo a extremo en el propio mensaje. Al mismo tiempo, las nuevas sedes electrónicas, apps móviles y microservicios se construyen mayoritariamente como <strong>APIs REST</strong> sobre JSON, más ligeras y directas sobre la semántica HTTP. Un técnico de Grupo B debe leer, diseñar y depurar ambos mundos sin mezclar sus capas.</p>
+
+  <!-- 3.1 -->
+  <h3 id="b3-1" class="sub-heading" data-anchors="tai-li-2025-ext-p1-047 tai-li-2015-p1-b3-042 tai-pi-2023-p2-s1-010 tai-li-2019-p1-061 tai-li-2007-0-63 tai-li-2024-p2-s1-015 tai-pi-2019-p2-s1-012 tai-li-2023-p1-051 tai-li-2015-p1-b3-038 tai-li-2023-p1-052 tai-pi-2021-p1-030 tai-pi-2021-p2-s1-011 tai-li-2021-p1-049 repaso1-II-5-3-0">
+    3.1 Protocolo SOAP 1.2, estilos y pila WS-* (WS-Security, UDDI, WSIL)
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Imagina un burofax administrativo que debe pasar por tres oficinas distintas (un registro municipal, un proxy de seguridad y un servidor ministerial) antes de llegar a su destinatario. Aunque el camión que lo lleva vaya blindado (<strong>TLS</strong>), en cada oficina abren el camión para repartir la carga. Si quieres demostrar ante un juez que nadie cambió ni una coma del escrito por el camino, firmas el propio documento dentro del sobre lacrado (<strong>WS-Security</strong>). Esa es la filosofía de <strong>SOAP</strong>: todo —la firma, el destino lógico, la petición y el fallo— viaja empaquetado en un sobre XML autosuficiente, independiente del protocolo de transporte.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Petición y fallo <code>Fault</code> en SOAP 1.2</p>
+    <pre class="code-block compact">&lt;soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope"&gt;
+  &lt;soap:Header&gt;
+    &lt;!-- WS-Security: firma XML Signature, cifrado XML Encryption y token X.509/SAML --&gt;
+  &lt;/soap:Header&gt;
+  &lt;soap:Body&gt;
+    &lt;c:RegistrarCita xmlns:c="https://sede.asturias.es/citas"&gt;
+      &lt;c:Oficina&gt;7&lt;/c:Oficina&gt;
+      &lt;c:Fecha&gt;2026-12-28&lt;/c:Fecha&gt;
+    &lt;/c:RegistrarCita&gt;
+  &lt;/soap:Body&gt;
+&lt;/soap:Envelope&gt;</pre>
+    <p>Si la franja no existe, SOAP 1.2 responde con un elemento <strong><code>&lt;soap:Fault&gt;</code> dentro del <code>&lt;soap:Body&gt;</code></strong> (no fuera), usando <code>Code</code> (p. ej. <code>soap:Sender</code> o <code>soap:Receiver</code>), <code>Reason</code> (texto legible) y opcionalmente <code>Detail</code>:</p>
+    <pre class="code-block compact">&lt;soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope"&gt;
+  &lt;soap:Body&gt;
+    &lt;soap:Fault&gt;
+      &lt;soap:Code&gt;&lt;soap:Value&gt;soap:Sender&lt;/soap:Value&gt;&lt;/soap:Code&gt;
+      &lt;soap:Reason&gt;&lt;soap:Text xml:lang="es"&gt;Franja no disponible&lt;/soap:Text&gt;&lt;/soap:Reason&gt;
+      &lt;soap:Detail&gt;&lt;c:Codigo xmlns:c="https://sede.asturias.es/citas"&gt;PLAZA_OCUPADA&lt;/c:Codigo&gt;&lt;/soap:Detail&gt;
+    &lt;/soap:Fault&gt;
+  &lt;/soap:Body&gt;
+&lt;/soap:Envelope&gt;</pre>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>SOAP</strong> (<em>Simple Object Access Protocol</em>; en 1.2 las siglas ya no se expanden oficialmente) es un protocolo de mensajería basado estrictamente en <strong>XML</strong> e <strong>independiente del transporte</strong> (suele viajar sobre HTTP/HTTPS con <code>POST</code>, pero también puede usar JMS o SMTP). Su <strong>última versión es SOAP 1.2</strong>, Recomendación del <strong>W3C</strong> de 2003 (2.ª edición, 2007). <em>No existen SOAP 2.0 ni 2.1.</em> La tabla recoge las diferencias esenciales entre las dos versiones históricas:</p>
+    <table class="wrap-code">
+      <thead>
+        <tr>
+          <th style="width:22%">Aspecto</th>
+          <th style="width:38%">SOAP 1.1 (2000 · W3C Note)</th>
+          <th style="width:40%">SOAP 1.2 (2003/2007 · W3C Rec.)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Namespace del sobre</strong></td><td><code>http://schemas.xmlsoap.org/soap/envelope/</code></td><td><code>http://www.w3.org/2003/05/soap-envelope</code></td></tr>
+        <tr><td><strong><code>Content-Type</code> HTTP</strong></td><td><code>text/xml</code> + cabecera <code>SOAPAction</code> obligatoria</td><td><code>application/soap+xml</code> (parámetro <code>action</code>)</td></tr>
+        <tr><td><strong>Elementos del <code>Fault</code></strong></td><td><code>faultcode</code>, <code>faultstring</code>, <code>faultactor</code>, <code>detail</code></td><td><code>Code</code>, <code>Reason</code>, <code>Node</code>, <code>Role</code>, <code>Detail</code></td></tr>
+        <tr><td><strong>Estilos de enlace</strong></td><td>Admitía <em>RPC/encoded</em> (problemático para validar)</td><td>Prioriza <strong><em>Document/Literal</em></strong> (estándar WS-I BP)</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>Anatomía exacta del mensaje SOAP:</strong> elemento raíz obligatorio <strong><code>Envelope</code></strong>; dentro, <strong><code>Header</code> opcional</strong> (metadatos de control: seguridad, enrutamiento, transacciones) y <strong><code>Body</code> obligatorio</strong> (carga útil de la operación o elemento <strong><code>Fault</code></strong> en caso de error). No existe ninguna etiqueta <code>&lt;Title&gt;</code> en SOAP. En los <em>estilos de mensaje</em>, <strong><em>RPC/encoded</em></strong> quedó obsoleto y prohibido por WS-I Basic Profile porque incrusta reglas de codificación difíciles de validar con XSD; hoy se emplea <strong><em>Document/Literal</em></strong> (y su variante <strong><em>Document/Literal wrapped</em></strong>), que permite validar todo el cuerpo directamente contra un esquema XML (XSD).</p>
+
+    <p><strong>La pila clásica de servicios web y estándares WS-* (W3C y OASIS):</strong></p>
+    <ul>
+      <li><strong>Triángulo clásico:</strong> <strong>SOAP</strong> (protocolo de mensajes XML, W3C), <strong>WSDL</strong> (lenguaje XML de descripción del contrato, W3C) y <strong>UDDI</strong> (<em>Universal Description, Discovery and Integration</em>, OASIS: registro <em>centralizado</em> para publicar y descubrir servicios con <em>páginas blancas</em> —quién—, <em>amarillas</em> —categoría— y <em>verdes</em> —contrato WSDL técnico—). Los registros UDDI públicos cerraron en 2006, aunque sigue siendo el estándar clásico de referencia.</li>
+      <li><strong>WSIL y WS-I:</strong> <strong>WSIL</strong> (<em>Web Services Inspection Language</em>, IBM/Microsoft, 2001) ofrece descubrimiento <strong>descentralizado</strong> mediante documentos de inspección en cada servidor (alternativo o complementario a UDDI). <strong>WS-I</strong> (<em>Web Services Interoperability Organization</em>) promovía la interoperabilidad entre plataformas y lenguajes mediante perfiles (como <em>Basic Profile</em>).</li>
+      <li><strong>WS-Security (OASIS):</strong> protege el <em>propio mensaje SOAP extremo a extremo</em> aunque atraviese intermediarios que terminen TLS. Integra <strong>XML Signature</strong> (integridad/autenticidad), <strong>XML Encryption</strong> (confidencialidad selectiva de nodos) y tokens de seguridad: <code>UsernameToken</code>, <strong><code>BinarySecurityToken</code></strong> (certificados X.509, tickets Kerberos) y perfiles para aserciones <strong>SAML</strong> (OASIS: lenguaje XML de aserciones de autenticación, atributos y autorización para SSO federado). Es la tecnología habitual en servicios SOAP de la AGE como <strong>GEISER</strong>.</li>
+      <li><strong>Extensiones WS-* clave:</strong> <strong>WS-SecureConversation</strong> (OASIS: establece contextos de seguridad compartidos y deriva claves para evitar re-autenticar con criptografía asimétrica en cada mensaje de una conversación), <strong>WS-Addressing</strong> (añade metadatos de direccionamiento y correlación independientes del transporte), <strong>WS-Policy</strong> (expresa requisitos y capacidades del servicio), <strong>WS-Federation</strong> (federa identidades entre dominios de confianza) y <strong>MTOM</strong> (<em>Message Transmission Optimization Mechanism</em>: envía adjuntos binarios de forma eficiente sin el sobrecoste de Base64 inline).</li>
+    </ul>
+    <p class="note-small">Nota de despiste habitual: siglas como <strong>HEVC</strong> (H.265) designan compresión de vídeo y no guardan relación alguna con los servicios web. Asimismo, <strong>UDDI</strong> pertenece al ecosistema SOAP/WSDL, <strong>no</strong> a REST.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Cuatro preguntas fijas de tribunal: (1) Última versión de SOAP = <strong>SOAP 1.2</strong> (Recomendación W3C; <code>application/soap+xml</code>; no existe SOAP 2.0). (2) Si una petición SOAP debe conservar su firma <em>tras pasar por un intermediario que termina TLS</em>, la respuesta es <strong>WS-Security</strong> (no WSDL ni TLS). (3) Diferencia fina OASIS: <strong><code>BinarySecurityToken</code></strong> codifica certificados X.509/Kerberos; <strong>WS-SecureConversation</strong> comparte contextos de seguridad y deriva claves entre varios mensajes; <strong>SAML</strong> transporta aserciones XML de identidad/SSO. (4) <strong>WSIL</strong> es descubrimiento <em>descentralizado</em> alternativo a UDDI; <strong>WS-I</strong> es la organización de interoperabilidad.</p>
+  </div>
+
+  <!-- 3.2 -->
+  <h3 id="b3-2" class="sub-heading" data-anchors="tai-li-2008-1-35 tai-li-2018-p1-060 tai-li-2019-p1-059 tai-pi-2008-1-19 tai-pi-2019-p1-031 tai-li-2025-p1-050 tai-li-2015-p2-s1-018 tai-li-2016-p1-b3-034 tai-li-2024-p2-s1-008 tai-li-2025-ext-p2-s1-008 tai-li-2015-p1-b3-040 repaso1-II-5-3-1">
+    3.2 Contratos WSDL 1.1 frente a 2.0 y herramientas Java (JAX-WS, CXF, Axis2)
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>SOAP explica <em>cómo se construye el sobre</em>, pero no dice qué trámites admite una ventanilla ni qué casillas son obligatorias. <strong>WSDL</strong> es el folleto oficial legible por máquinas que describe ese servicio: primero enumera <em>en abstracto</em> qué datos y operaciones existen (el «qué»), y después especifica <em>en concreto</em> por qué protocolo, formato y dirección URL se invocan (el «cómo y dónde»). Gracias a ese contrato, herramientas automáticas generan el código del cliente en Java, C# o Python sin escribir XML a mano.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Leer un WSDL 1.1 y generar el cliente en Java</p>
+    <pre class="code-block compact">&lt;definitions xmlns="http://schemas.xmlsoap.org/wsdl/" ...&gt;
+  &lt;types&gt;        &lt;!-- Esquema XSD: tipos SolicitudCita, RespuestaCita, ErrorCita --&gt; &lt;/types&gt;
+  &lt;message name="RegistrarReq"&gt;&lt;part name="body" element="tns:SolicitudCita"/&gt;&lt;/message&gt;
+  &lt;portType name="CitasPortType"&gt;
+    &lt;operation name="RegistrarCita"&gt;&lt;input message="tns:RegistrarReq"/&gt;...&lt;/operation&gt;
+  &lt;/portType&gt;
+  &lt;binding name="CitasSoapBinding" type="tns:CitasPortType"&gt;
+    &lt;soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/&gt;
+  &lt;/binding&gt;
+  &lt;service name="CitasService"&gt;
+    &lt;port name="CitasPort" binding="tns:CitasSoapBinding"&gt;
+      &lt;soap:address location="https://sede.asturias.es/ws/citas"/&gt;
+    &lt;/port&gt;
+  &lt;/service&gt;
+&lt;/definitions&gt;</pre>
+    <p>A partir de un fichero <code>notifica.wsdl</code>, un equipo Java genera automáticamente las clases del cliente en el paquete <code>notificaciones</code> con:</p>
+    <pre class="code-block compact">wsimport -p notificaciones notifica.wsdl        # JAX-WS (JDK 8; en Java 11+ vía plugin Maven/dependencia)
+wsdl2java -p notificaciones notifica.wsdl       # Apache CXF / Apache Axis2</pre>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>WSDL</strong> (<em>Web Services Description Language</em>) es un lenguaje basado en <strong>XML</strong> mantenido por el W3C para describir contratos de servicios web separando estrictamente la <strong>parte abstracta</strong> (tipos y operaciones) de la <strong>parte concreta</strong> (protocolo, formato y dirección de red). Es fundamental dominar la equivalencia entre <strong>WSDL 1.1</strong> (Note 2001, aún mayoritario en legados) y <strong>WSDL 2.0</strong> (Recomendación W3C 2007):</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:16%">Capa</th>
+          <th style="width:22%">WSDL 1.1</th>
+          <th style="width:22%">WSDL 2.0 (W3C 2007)</th>
+          <th style="width:40%">Qué describe exactamente</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Abstracta</td><td><code>&lt;types&gt;</code></td><td><code>&lt;types&gt;</code></td><td>Tipos de datos definidos mediante XML Schema (XSD).</td></tr>
+        <tr><td>Abstracta</td><td><code>&lt;message&gt;</code></td><td><em>(eliminado)</em></td><td>En 2.0 las operaciones referencian directamente elementos XSD.</td></tr>
+        <tr><td>Abstracta</td><td><code>&lt;portType&gt;</code></td><td><strong><code>&lt;interface&gt;</code></strong></td><td>Conjunto abstracto de operaciones (admite herencia en 2.0).</td></tr>
+        <tr><td>Concreta</td><td><strong><code>&lt;binding&gt;</code></strong></td><td><strong><code>&lt;binding&gt;</code></strong></td><td>Protocolo y formato concreto (p. ej. SOAP 1.2 sobre HTTP).</td></tr>
+        <tr><td>Concreta</td><td><code>&lt;service&gt; / &lt;port&gt;</code></td><td><code>&lt;service&gt; / <strong>&lt;endpoint&gt;</strong></code></td><td>Agrupa los puntos finales y fija la URL real (dirección).</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>Tipos de operación / Patrones de intercambio (MEP):</strong> WSDL 1.1 define cuatro operaciones según quién inicia y si hay respuesta: <strong><em>one-way</em></strong> (el servicio solo recibe), <strong><em>request-response</em></strong> (recibe y responde), <strong><em>solicit-response</em></strong> (el servicio envía y espera respuesta) y <strong><em>notification</em></strong> (el servicio solo envía). WSDL 2.0 los generaliza como <strong>MEP (<em>Message Exchange Patterns</em>)</strong> estandarizados, entre ellos <code>in-only</code>, <code>robust-in-only</code> e <code>in-out</code>.</p>
+
+    <p><strong>Ecosistema Java para servicios SOAP (muy preguntado en TAI/Grupo B):</strong></p>
+    <ul>
+      <li><strong>JAX-WS</strong> (hoy <em>Jakarta XML Web Services</em>): API estándar Java para SOAP. Anotaciones principales: <code>@WebService</code> (clase/interfaz), <strong><code>@WebMethod(operationName="...")</code></strong> (expone el método y fija el nombre de operación publicado en el WSDL), <code>@WebParam</code> (parámetro) y <code>@WebResult</code> (personaliza el elemento XML de salida, <em>no</em> el nombre de la operación).</li>
+      <li><strong>Implementaciones y motores:</strong> <strong>Metro</strong> (implementación de referencia de GlassFish), <strong>Apache CXF</strong> (implementa tanto <strong>JAX-WS</strong> como <strong>JAX-RS</strong>; incluye <code>wsdl2java</code>) y <strong>Apache Axis2</strong> (motor nuclear de servicios web que soporta SOAP/WSDL y REST, sucesor de Axis). <em>No confundir</em> con <strong>Jersey</strong> (referencia de JAX-RS/REST), ni con proyectos Apache de otros ámbitos como <strong>Flink</strong> (<em>streaming</em> de datos), <strong>Xalan</strong> (procesador XSLT) o <strong>Xerces</strong> (analizador XML).</li>
+      <li><strong>Herramientas CLI de JDK 8 (retiradas en Java 11 por JEP 320, hoy vía dependencias/plugins Maven):</strong> <strong><code>wsimport -p &lt;paquete&gt; &lt;wsdl&gt;</code></strong> genera el <em>cliente</em> desde un WSDL; <code>wsgen</code> genera artefactos desde código Java (enfoque <em>code-first</em>); <code>xjc</code> compila un XSD a clases JAXB; <code>schemagen</code> genera un XSD desde clases Java.</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Distingue sin dudar: (1) En WSDL, <strong><code>&lt;binding&gt;</code></strong> especifica el <em>protocolo y formato de mensajes</em> (no <code>types</code> ni <code>portType</code>); <strong><code>portType</code> (1.1) → <code>interface</code> (2.0)</strong> y <strong><code>port</code> (1.1) → <code>endpoint</code> (2.0)</strong>. (2) En JAX-WS, el nombre de la operación en el WSDL se cambia con <strong><code>@WebMethod(operationName = "...")</code></strong>, no con <code>@WebResult</code>. (3) Para generar clases cliente desde <code>servicio.wsdl</code> en un paquete concreto: <strong><code>wsimport -p paquete servicio.wsdl</code></strong> (no <code>wsgen</code>, ni <code>xjc</code>, ni <code>schemagen</code>). (4) <strong>Jersey</strong> es JAX-RS (REST); <strong>Metro / Axis2 / CXF</strong> implementan JAX-WS (SOAP).</p>
+  </div>
+
+  <!-- 3.3 -->
+  <h3 id="b3-3" class="sub-heading" data-anchors="tai-li-2025-ext-p1-049 tai-li-2024-p1-047 tai24a-47 tai-li-2019-p1-060 tai-pi-2015-p1-b3-023 tai-li-2016-p1-b3-023 tai-pi-2019-p1-030 repaso1-II-5-3-2">
+    3.3 Estilo arquitectónico REST (Fielding), madurez de Richardson y JAX-RS
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Cuando navegas por una web no aprendes un protocolo distinto para cada página: todas usan direcciones (<strong>URLs</strong>), acciones estándar (hacer clic para leer, enviar un formulario) y enlaces que te guían al siguiente paso. <strong>REST</strong> traslada exactamente esa misma sencillez al diálogo entre máquinas. En vez de inventar un verbo XML distinto por cada servicio (<code>obtenerUsuarioPorId</code>, <code>borrarCitaUrgente</code>), expones <strong>recursos</strong> con sustantivos (<code>/citas/381</code>), los manipulas con los métodos propios de HTTP (<code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>PATCH</code>, <code>DELETE</code>) y te apoyas en los códigos de estado que ya entiende toda la infraestructura web (cachés, proxies y balanceadores).</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Evolución del mismo servicio por los niveles de Richardson (0 → 3)</p>
+    <ol>
+      <li><strong>Nivel 0 (<em>Swamp of POX</em> / túnel RPC):</strong> un único extremo <code>POST /api</code> donde el cuerpo JSON/XML dice <code>{"accion":"obtenerCita","id":381}</code>. Siempre devuelve <code>200 OK</code> aunque haya fallado. (Equivale al uso de HTTP solo como transporte ciego).</li>
+      <li><strong>Nivel 1 (Recursos):</strong> cada entidad tiene su URI propia (<code>POST /citas/381</code>, <code>POST /oficinas/7</code>), pero sigue usándose un único verbo HTTP (<code>POST</code>) para todo.</li>
+      <li><strong>Nivel 2 (Verbos HTTP + códigos de estado):</strong> se usan correctamente <code>GET /citas/381</code> → <code>200</code>, <code>POST /citas</code> → <code>201 + Location</code>, <code>DELETE /citas/381</code> → <code>204</code>, <code>404</code>, <code>409</code>. Es el nivel real de la mayoría de las APIs REST comerciales.</li>
+      <li><strong>Nivel 3 (HATEOAS · <em>Hypermedia Controls</em>):</strong> la respuesta incluye enlaces accionables que descubren qué transiciones admite el estado actual del recurso:
+        <code>{"id":381,"estado":"confirmada","_links":{"self":{"href":"/citas/381"},"cancelar":{"href":"/citas/381/cancelaciones","method":"POST"}}}</code>.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>REST</strong> (<em>Representational State Transfer</em>), definido por <strong>Roy Fielding</strong> en su tesis doctoral de 2000, <strong>NO es un protocolo ni un lenguaje de documentación</strong>, sino un <strong>estilo arquitectónico</strong> orientado a recursos, compuesto por <strong>seis restricciones</strong> (cinco obligatorias y una opcional):</p>
+    <ol>
+      <li><strong>Cliente-servidor:</strong> separación de interfaz de usuario y almacenamiento/lógica para que evolucionen de forma independiente.</li>
+      <li><strong>Sin estado (<em>stateless</em>):</strong> el servidor <em>no conserva el contexto de conversación/sesión del cliente entre peticiones</em>. Cada petición contiene toda la información necesaria (credenciales/token, parámetros, formato) para ser comprendida y procesada aisladamente. <strong>Importante:</strong> esto <em>no</em> impide que el servidor almacene recursos, expedientes o datos de negocio en su base de datos.</li>
+      <li><strong>Cacheable:</strong> toda respuesta debe indicar explícita o implícitamente si puede almacenarse en caché (RFC 9111), mejorando rendimiento y escalabilidad.</li>
+      <li><strong>Interfaz uniforme:</strong> el rasgo central que distingue a REST de un simple RPC HTTP. Comprende <strong>cuatro subrestricciones</strong>: (a) <em>identificación de recursos</em> mediante URIs; (b) <em>manipulación a través de representaciones</em> (JSON, XML, HTML, texto… —no existe obligación de usar solo JSON—); (c) <em>mensajes autodescriptivos</em> (cabeceras MIME, códigos de estado); y (d) <em>hipermedia como motor del estado de la aplicación</em> (<strong>HATEOAS</strong>).</li>
+      <li><strong>Sistema en capas (<em>layered system</em>):</strong> el cliente no puede saber si habla directamente con el servidor final o con un proxy inverso, balanceador, caché o API Gateway intermedio.</li>
+      <li><strong>Código bajo demanda (<em>opcional</em>):</strong> el servidor puede ampliar temporalmente la funcionalidad del cliente enviando código ejecutable (p. ej. JavaScript).</li>
+    </ol>
+
+    <p><strong>Representaciones y soporte Java (JAX-RS):</strong> REST admite <em>múltiples formatos</em> (JSON es el más ligero y común en móviles/web, pero <strong>XML, YAML, HTML o PDF</strong> son igual de válidos si se negocian con <code>Accept</code> y <code>Content-Type</code>). De hecho, devolver JSON por HTTP sin respetar URIs ni verbos no convierte a una API en REST. En Java empresarial, el estándar para crear servicios REST es <strong>JAX-RS</strong> (hoy <em>Jakarta RESTful Web Services</em>, paquete <code>jakarta.ws.rs</code>, sucesor de JSR 311/339/370), con anotaciones declarativas como <code>@Path("/citas")</code>, <code>@GET</code>, <code>@POST</code>, <code>@Produces("application/json")</code> y <code>@PathParam("id")</code>. Su implementación de referencia es <strong>Jersey</strong>, junto a alternativas como <strong>RESTEasy</strong> y <strong>Apache CXF</strong>.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Descarta al instante estos bulos de test: (1) «REST es un protocolo del W3C» → <strong>Falso</strong>: es un <em>estilo arquitectónico</em> (Fielding, 2000). (2) «REST prohíbe XML o solo admite JSON» → <strong>Falso</strong>: admite cualquier representación negociada (JSON, XML, HTML…). (3) «Sin estado significa que el servidor no tiene base de datos» → <strong>Falso</strong>: no guarda <em>estado de sesión del cliente</em> entre peticiones, pero sí persiste los recursos de negocio. (4) «Una API REST solo puede ir sobre HTTP o FTP» → en REST sobre la web se apoya en HTTP; no es un protocolo de transporte ni usa FTP como interfaz uniforme. (5) <strong>JAX-RS = REST (Jersey)</strong>; <strong>JAX-WS = SOAP (Metro)</strong>.</p>
+  </div>
+
+  <!-- 3.4 -->
+  <h3 id="b3-4" class="sub-heading">
+    3.4 Diseño RESTful práctico, errores RFC 9457, SOAP vs REST, GraphQL y gRPC
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Conocer la teoría de REST no basta para evitar APIs caóticas llenas de rutas inconsistentes (<code>/getCitas</code>, <code>/borrar_oficina</code>), respuestas con 50.000 filas de golpe o errores genéricos tipo <code>{"err":"mal"}</code> que obligan al desarrollador a adivinar qué falló. Un diseño RESTful maduro aplica convenciones claras de nombrado, paginación, versionado y reporte estructurado de errores, y sabe también cuándo conviene apartarse de REST hacia alternativas modernas como <strong>GraphQL</strong> o <strong>gRPC</strong>.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Buenas rutas, paginación y error <code>RFC 9457</code></p>
+    <pre class="code-block compact">GET /v1/oficinas/7/citas?estado=confirmada&amp;sort=-fecha&amp;limit=20&amp;cursor=eyJpZCI6NDAwfQ
+POST /v1/citas/381/cancelaciones    # acción de negocio modelada como subrecurso sustantivo</pre>
+    <p>Cuando se intenta reservar una franja ya ocupada, el servidor responde <code>409 Conflict</code> con <code>Content-Type: application/problem+json</code> (<strong>RFC 9457</strong>, que sustituye a RFC 7807):</p>
+    <pre class="code-block compact">{
+  "type": "https://sede.asturias.es/errores/plaza-ocupada",
+  "title": "Conflicto de disponibilidad",
+  "status": 409,
+  "detail": "La franja 2026-12-28T10:00 en la oficina 7 ya no tiene plazas libres.",
+  "instance": "/v1/citas/intentos/8a91c",
+  "oficinaId": 7
+}</pre>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>Convenciones esenciales de diseño RESTful:</strong></p>
+    <ul>
+      <li><strong>URIs como sustantivos en plural:</strong> <code>/oficinas</code>, <code>/oficinas/7/citas</code> (jerarquía cuando existe dependencia clara), evitando verbos en la ruta (<code>/crearCita</code>) y <em>trailing slashes</em> inconsistentes. Las transiciones complejas se modelan como subrecursos (<code>POST /citas/381/cancelaciones</code>) o cambios de estado controlados.</li>
+      <li><strong>Paginación, filtrado y ordenación:</strong> nunca devolver colecciones sin límite. <em>Offset/limit</em> (<code>?offset=40&amp;limit=20</code>) es simple y permite saltar a la página N, pero degrada en tablas grandes (<code>OFFSET</code> lento) y duplica/salta filas si hay inserciones simultáneas. <strong><em>Cursor / keyset</em></strong> (<code>?after=id_400&amp;limit=20</code>) mantiene rendimiento constante apoyado en índice y estabilidad ante cambios concurrentes (no permite salto directo a la página 50).</li>
+      <li><strong>Versionado:</strong> al introducir cambios incompatibles (<em>breaking changes</em>) se versiona por <strong>URI</strong> (<code>/v1/citas</code>, muy explícito y fácil de cachear), por <strong>cabecera personalizada / negociación de medio</strong> (<code>Accept: application/vnd.asturias.cita.v2+json</code>, más fiel a REST puro pero menos visible) o por <em>query parameter</em> (<code>?version=2</code>).</li>
+      <li><strong>Errores estándar (RFC 9457, julio 2023):</strong> define <em>Problem Details</em> en <code>application/problem+json</code> (o <code>+xml</code>) con cinco campos estándar: <code>type</code> (URI identificativa del tipo de error), <code>title</code> (resumen estable legible), <code>status</code> (código HTTP), <code>detail</code> (explicación de la ocurrencia concreta sin filtrar trazas internas) e <code>instance</code> (URI de esta ocurrencia), admitiendo miembros de extensión propios.</li>
+    </ul>
+
+    <p><strong>Comparativa integral: SOAP vs REST (y alternativas GraphQL y gRPC):</strong></p>
+    <table class="wrap-code">
+      <thead>
+        <tr>
+          <th style="width:18%">Criterio</th>
+          <th style="width:27%">SOAP 1.2 + WSDL</th>
+          <th style="width:27%">REST (HTTP + JSON)</th>
+          <th style="width:28%">GraphQL / gRPC (panorama)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Naturaleza</strong></td><td>Protocolo estricto de mensajería.</td><td>Estilo arquitectónico sobre HTTP.</td><td><strong>GraphQL:</strong> lenguaje de consultas/API.<br><strong>gRPC:</strong> framework RPC moderno (CNCF).</td></tr>
+        <tr><td><strong>Formato</strong></td><td>Exclusivamente XML (<em>Envelope</em>).</td><td>Flexible (JSON habitual, XML, PDF…).</td><td><strong>GraphQL:</strong> JSON.<br><strong>gRPC:</strong> <strong>Protobuf binario</strong> (compacto).</td></tr>
+        <tr><td><strong>Transporte</strong></td><td>Independiente (HTTP, JMS, SMTP).</td><td>HTTP/HTTPS (aprovecha caché y verbos).</td><td><strong>GraphQL:</strong> HTTP (1 endpoint <code>POST</code>).<br><strong>gRPC:</strong> <strong>HTTP/2</strong> (<em>streaming</em> bidir.).</td></tr>
+        <tr><td><strong>Contrato</strong></td><td>WSDL + XSD (tipado muy fuerte).</td><td>OpenAPI 3.1 / JSON Schema.</td><td><strong>GraphQL:</strong> SDL tipado.<br><strong>gRPC:</strong> archivo IDL <code>.proto</code>.</td></tr>
+        <tr><td><strong>Seguridad</strong></td><td>TLS + <strong>WS-Security</strong> (extremo a extremo).</td><td>TLS + OAuth 2.0 / OIDC / JWT.</td><td>TLS / mTLS (muy común en interno).</td></tr>
+        <tr><td><strong>Cuándo elegir</strong></td><td>Banca, seguros, AGE heredada (GEISER/Notifica), requisitos WS-*.</td><td>APIs públicas, móviles, web, microservicios externos, caché HTTP.</td><td><strong>GraphQL:</strong> frontends con vistas variables (evita <em>over/under-fetching</em>). <strong>gRPC:</strong> microservicios internos de baja latencia.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Ojo a los estándares actuales: el formato estándar de errores JSON en APIs HTTP es <strong>RFC 9457</strong> (<code>application/problem+json</code>), que en 2023 actualizó y sustituyó a RFC 7807. En paginación, recuerda la ventaja del <strong><em>cursor/keyset</em></strong> frente a <em>offset</em> ante inserciones concurrentes y millones de filas. Y en la terna moderna: <strong>GraphQL</strong> resuelve el <em>over-fetching / under-fetching</em> en un único endpoint con consultas declarativas (cuidado: pierde la caché HTTP nativa por URL), mientras que <strong>gRPC</strong> usa <strong>HTTP/2 + Protocol Buffers</strong> (no JSON por defecto).</p>
+  </div>
+
+  <figure class="diagram">
+    <svg viewBox="0 0 680 166" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparativa arquitectónica SOAP WSDL frente a REST OpenAPI">
+      <!-- Panel SOAP -->
+      <rect x="8" y="8" width="322" height="150" rx="4" fill="#f8fafc" stroke="#1e3a5f" stroke-width="1.2"/>
+      <rect x="8" y="8" width="322" height="22" rx="4" fill="#1e3a5f"/>
+      <text x="169" y="22" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.4" font-weight="700" fill="#ffffff">SOAP 1.2 + WSDL + WS-Security (Orientado a operaciones)</text>
+
+      <rect x="20" y="40" width="92" height="44" rx="3" fill="#ffffff" stroke="#0f2942" stroke-width="0.9"/>
+      <text x="66" y="55" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.7" font-weight="700" fill="#0f2942">Contrato WSDL</text>
+      <text x="66" y="66" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.6" fill="#4a5568">types (XSD) · interface</text>
+      <text x="66" y="76" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.6" fill="#4a5568">binding · endpoint</text>
+
+      <rect x="128" y="38" width="114" height="72" rx="3" fill="#edf2f7" stroke="#0f2942" stroke-width="1"/>
+      <text x="185" y="49" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.9" font-weight="700" fill="#0f2942">&lt;Envelope&gt; XML</text>
+      <rect x="135" y="54" width="100" height="22" rx="2" fill="#fdfaf2" stroke="#b7791f" stroke-width="0.8"/>
+      <text x="185" y="64" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.5" font-weight="700" fill="#8c5a11">&lt;Header&gt; opc.</text>
+      <text x="185" y="72" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5" fill="#8c5a11">WS-Security / SAML / Addr.</text>
+      <rect x="135" y="80" width="100" height="24" rx="2" fill="#ffffff" stroke="#1e3a5f" stroke-width="0.8"/>
+      <text x="185" y="90" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.5" font-weight="700" fill="#1e3a5f">&lt;Body&gt; oblig.</text>
+      <text x="185" y="99" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5" fill="#4a5568">Operación o &lt;Fault&gt;</text>
+
+      <rect x="256" y="40" width="64" height="44" rx="3" fill="#ffffff" stroke="#4a5568" stroke-width="0.9"/>
+      <text x="288" y="55" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" font-weight="700" fill="#0f2942">Servidor</text>
+      <text x="288" y="66" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.5" fill="#4a5568">JAX-WS / CXF</text>
+      <text x="288" y="76" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.5" fill="#4a5568">Axis2 / Metro</text>
+
+      <line x1="112" y1="62" x2="127" y2="62" stroke="#4a5568" stroke-width="0.9" stroke-dasharray="2,2"/>
+      <line x1="242" y1="62" x2="255" y2="62" stroke="#1e3a5f" stroke-width="1"/>
+
+      <rect x="20" y="119" width="300" height="28" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.7"/>
+      <text x="170" y="131" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.9" font-weight="700" fill="#1e3a5f">Transporte independiente: HTTP POST (application/soap+xml) · JMS · SMTP</text>
+      <text x="170" y="141" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.5" fill="#4a5568">Registro histórico: UDDI (central) / WSIL (descentral.) · Ej.: GEISER, Notifica</text>
+
+      <!-- Panel REST -->
+      <rect x="350" y="8" width="322" height="150" rx="4" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1.2"/>
+      <rect x="350" y="8" width="322" height="22" rx="4" fill="#2c7a7b"/>
+      <text x="511" y="22" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.4" font-weight="700" fill="#ffffff">REST + OpenAPI 3.1 + RFC 9457 (Orientado a recursos)</text>
+
+      <rect x="362" y="40" width="92" height="44" rx="3" fill="#ffffff" stroke="#2c7a7b" stroke-width="0.9"/>
+      <text x="408" y="55" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.7" font-weight="700" fill="#2c7a7b">OpenAPI 3.1</text>
+      <text x="408" y="66" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.6" fill="#4a5568">YAML / JSON · paths</text>
+      <text x="408" y="76" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.6" fill="#4a5568">JSON Schema 2020-12</text>
+
+      <rect x="468" y="38" width="118" height="72" rx="3" fill="#e6f4f4" stroke="#2c7a7b" stroke-width="1"/>
+      <text x="527" y="49" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.9" font-weight="700" fill="#2c7a7b">Interfaz uniforme HTTP</text>
+      <text x="527" y="61" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.3" fill="#0f2942">GET /v1/oficinas/7/citas</text>
+      <text x="527" y="72" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.3" fill="#0f2942">POST /v1/citas → 201</text>
+      <text x="527" y="83" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.3" fill="#0f2942">PUT · PATCH · DELETE</text>
+      <rect x="476" y="89" width="102" height="15" rx="2" fill="#ffffff" stroke="#b7791f" stroke-width="0.7"/>
+      <text x="527" y="99" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5" fill="#8c5a11">Error: application/problem+json</text>
+
+      <rect x="600" y="40" width="60" height="44" rx="3" fill="#ffffff" stroke="#4a5568" stroke-width="0.9"/>
+      <text x="630" y="55" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" font-weight="700" fill="#0f2942">API REST</text>
+      <text x="630" y="66" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.5" fill="#4a5568">JAX-RS/Jersey</text>
+      <text x="630" y="76" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.5" fill="#4a5568">Sin estado</text>
+
+      <line x1="454" y1="62" x2="467" y2="62" stroke="#4a5568" stroke-width="0.9" stroke-dasharray="2,2"/>
+      <line x1="586" y1="62" x2="599" y2="62" stroke="#2c7a7b" stroke-width="1"/>
+
+      <rect x="362" y="119" width="298" height="28" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.7"/>
+      <text x="511" y="131" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.9" font-weight="700" fill="#2c7a7b">HTTP/HTTPS directo (caché ETag · códigos 1xx–5xx · Bearer JWT / OAuth 2.0)</text>
+      <text x="511" y="141" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.5" fill="#4a5568">Representación: JSON (habitual), XML, HTML, PDF · Richardson 0–3 (HATEOAS)</text>
+    </svg>
+    <figcaption>Figura 3 · Comparativa estructural entre el modelo SOAP 1.2 / WSDL / WS-Security orientado a operaciones y el estilo REST / OpenAPI 3.1 / RFC 9457 orientado a recursos.</figcaption>
+  </figure>
+
+  <!-- ==================== BLOQUE 4 ==================== -->
+  <h2 id="b4" class="section-heading page-break" data-toc="4. Mensajería e integración asíncrona" data-running="4. Mensajería asíncrona">
+    <span class="sec-num">04</span>Mensajería e integración asíncrona entre sistemas
+  </h2>
+
+  <p>En una llamada HTTP síncrona (REST o SOAP), el cliente queda bloqueado esperando a que el servidor conteste y ambos deben estar activos al mismo tiempo. Eso funciona perfecto cuando necesitas leer en pantalla las plazas libres ahora mismo, pero resulta frágil cuando una acción desencadena tareas lentas o secundarias: generar un PDF firmado, mandar mil correos de aviso o replicar un asiento hacia estadística. La <strong>mensajería asíncrona</strong> introduce un intermediario (<em>broker</em>) que desacopla <em>cuándo</em> se produce un mensaje de <em>cuándo y quién</em> lo procesa, absorbiendo picos de tráfico y tolerando caídas temporales de los destinatarios.</p>
+
+  <!-- 4.1 -->
+  <h3 id="b4-1" class="sub-heading" data-anchors="repaso1-II-5-2-3 repaso1-II-5-2-4">
+    4.1 Síncrono vs asíncrono, colas P2P, publicación/suscripción, AMQP y Kafka
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Piensa en dos escenas cotidianas. Una <strong>cola de trabajo (punto a punto)</strong> es la fila de una ventanilla con tres funcionarios: cada ciudadano que entra es atendido por <em>uno solo</em> de ellos, y una vez resuelto sale de la fila (ideal para repartir tareas pesadas entre varios trabajadores). Un sistema de <strong>publicación y suscripción (tópico)</strong> es un tablón de anuncios o emisora de boletines: cuando se publica «Se ha confirmado la cita 381», <em>todos</em> los suscriptores interesados (Notificaciones, Estadística, Auditoría) reciben su propia copia sin quitarse el mensaje unos a otros.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Dos destinos distintos tras confirmar <code>POST /citas</code></p>
+    <ol>
+      <li><strong>Cola de trabajo (AMQP / RabbitMQ):</strong> el servicio <code>Citas</code> publica un mensaje <code>GenerarPDFJustificante</code> en una cola. Existen 3 réplicas (<em>consumidores competidores</em>) del trabajador de PDFs; el <em>broker</em> entrega cada trabajo a una sola réplica y lo elimina al recibir su confirmación (<code>ack</code>). Si llegan 5.000 solicitudes en un minuto, esperan ordenadamente en la cola sin tumbar la API (<em>backpressure</em>).</li>
+      <li><strong>Publicación/suscripción con log particionado (Apache Kafka):</strong> <code>Citas</code> publica el evento <code>CitaConfirmada</code> en el tópico <code>citas.eventos</code> (con 3 particiones, usando <code>oficinaId</code> como clave para preservar el orden de cada oficina). Dos <em>consumer groups</em> distintos —<code>cg-correos</code> y <code>cg-estadisticas</code>— leen el mismo evento de forma independiente avanzando cada uno su propio <strong><em>offset</em></strong>. Si estadística falla o necesita recalcular los últimos 3 días, rebobina su <em>offset</em> y vuelve a reproducir los eventos (<em>replay</em>).</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>La mensajería desacopla tanto en el <strong>tiempo</strong> (el emisor no espera y el receptor puede estar caído) como en el <strong>espacio</strong> (el emisor desconoce cuántas réplicas escuchan y en qué IP). Se materializa en tres estándares/tecnologías clave que debes distinguir con precisión:</p>
+    <table class="wrap-code">
+      <thead>
+        <tr>
+          <th style="width:18%">Tecnología</th>
+          <th style="width:20%">Modelo / Primitivas</th>
+          <th style="width:32%">Arquitectura interna y retención</th>
+          <th style="width:30%">Caso de uso idóneo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>JMS</strong><br>(Jakarta Messaging)</td>
+          <td>API Java estándar (no protocolo de red): <code>Queue</code> y <code>Topic</code>.</td>
+          <td>La implementación concreta (ActiveMQ Artemis, IBM MQ) aporta el protocolo y almacenamiento.</td>
+          <td>Aplicaciones Java EE / Jakarta EE empresariales con brokers tradicionales.</td>
+        </tr>
+        <tr>
+          <td><strong>AMQP 0-9-1</strong><br>(RabbitMQ)</td>
+          <td>Productor → <strong><em>Exchange</em></strong> (<code>direct</code>, <code>fanout</code>, <code>topic</code>, <code>headers</code>) → <em>Binding</em> → <strong><em>Queue</em></strong>.</td>
+          <td><strong><em>Broker</em> inteligente, consumidor sencillo:</strong> enruta, gestiona prioridades y <strong>borra</strong> el mensaje tras el <code>ack</code> del consumidor.</td>
+          <td>Colas de tareas, enrutamiento complejo, baja latencia puntual, RPCS asíncronos.</td>
+        </tr>
+        <tr>
+          <td><strong>Apache Kafka</strong><br>(<em>event streaming</em>)</td>
+          <td><strong>Tópicos</strong> divididos en <strong>particiones</strong> ordenadas + <strong><em>consumer groups</em></strong>.</td>
+          <td><strong><em>Broker</em> sencillo, consumidor inteligente:</strong> log inmutable (<em>append-only</em>) persistido en disco; el mensaje <strong>no se borra al leer</strong> (retención por tiempo/tamaño). Cada grupo rastrea su <strong><em>offset</em></strong>.</td>
+          <td>Flujos masivos de eventos, auditoría, <em>event sourcing</em>, CDC, reprocesamiento histórico (<em>replay</em>).</td>
+        </tr>
+      </tbody>
+    </table>
+    <p><strong>Regla clave de paralelismo en Kafka:</strong> dentro de un mismo <em>consumer group</em>, cada partición solo puede asignarse a <strong>un consumidor a la vez</strong> (por eso tener más consumidores que particiones deja consumidores ociosos). Entre <em>consumer groups</em> distintos, todos reciben una copia lógica completa del tópico (combinando así pub/sub y reparto de carga en un mismo mecanismo). El <strong>orden estricto</strong> solo se garantiza <em>dentro de una misma partición</em>, no globalmente entre particiones distintas.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Distingue las tres trampas clásicas: (1) <strong>Cola P2P</strong> = cada mensaje lo procesa <em>un solo consumidor</em> (reparto competitivo de tareas); <strong>Pub/Sub</strong> = cada suscriptor interesado recibe <em>su copia</em> del evento. (2) En <strong>RabbitMQ/AMQP</strong> el productor publica siempre en un <strong><em>exchange</em></strong> (no directamente en la cola), y el mensaje se elimina tras confirmarse; en <strong>Kafka</strong> los mensajes permanecen según la política de retención y cada <em>consumer group</em> avanza su propio <strong><em>offset</em></strong>. (3) En Kafka, el orden se garantiza solo <strong>por partición</strong>, y el paralelismo máximo de un grupo es igual al <strong>número de particiones</strong> del tópico.</p>
+  </div>
+
+  <!-- 4.2 -->
+  <h3 id="b4-2" class="sub-heading">
+    4.2 Semántica de entrega, DLQ, idempotencia, webhooks, Outbox y patrones ETL/CDC
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Imagina que un trabajador de oficina lee un sobre de la bandeja, registra la cita en la base de datos y justo antes de marcar «hecho» en la lista se va la luz. Al volver la electricidad, el sistema cree que nadie ha tramitado ese sobre y lo vuelve a entregar. En redes distribuidas <em>siempre</em> pueden ocurrir fallos entre guardar el resultado y confirmar al <em>broker</em>. Por eso la ingeniería de integración no asume que «cada mensaje llegará mágicamente una sola vez», sino que diseña <strong>consumidores idempotentes</strong>, colas de incidencias (<strong>DLQ</strong>) y escritura atómica (<strong><em>Outbox</em></strong>).</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · <em>Transactional Outbox</em> + reentrega + DLQ</p>
+    <ol>
+      <li><strong>Problema de doble escritura:</strong> si <code>Citas</code> guarda la cita en PostgreSQL y acto seguido intenta publicar en Kafka, un corte de red entre ambos pasos deja una cita <em>creada sin evento</em> (inconsistencia silenciosa).</li>
+      <li><strong>Patrón <em>Outbox</em>:</strong> dentro de la <strong>misma transacción SQL local</strong>, <code>Citas</code> inserta la fila en la tabla <code>citas</code> y el evento <code>CitaConfirmada</code> (con un <code>event_id</code> UUID único) en la tabla <code>outbox</code>. Un proceso emisor (o <strong>CDC</strong> leyendo el WAL) lee los pendientes y los publica en el <em>broker</em>.</li>
+      <li><strong>Consumidor idempotente:</strong> si el emisor cae antes de marcar el evento como enviado, lo reenvía (entrega <strong><em>at-least-once</em></strong>). El consumidor comprueba el <code>event_id</code> en una tabla de procesados y lo descarta si ya se aplicó, evitando enviar dos correos.</li>
+      <li><strong>Mensajes venenosos y DLQ:</strong> si un mensaje está corrupto o falla reiteradamente, se reintenta con <strong><em>exponential backoff + jitter</em></strong> (1 s, 2 s, 4 s… más retardo aleatorio) y, tras <em>N</em> intentos fallidos, se desvía a una <strong><em>Dead-Letter Queue</em> (DLQ)</strong> para revisión manual sin atascar al resto de la cola.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>Semántica de entrega en mensajería:</strong></p>
+    <ul>
+      <li><strong><em>At-most-once</em> (como máximo una vez):</strong> el consumidor confirma (<code>ack</code>) antes de procesar o no se reintenta. Rápido, <strong>puede perder mensajes</strong> pero nunca los duplica (válido para métricas no críticas o telemetría).</li>
+      <li><strong><em>At-least-once</em> (al menos una vez):</strong> el <code>ack</code> manual solo se envía <em>después</em> de completar y persistir el efecto. <strong>No pierde mensajes, pero puede duplicarlos</strong> ante caídas o <em>timeouts</em>. Es la garantía práctica habitual en producción, combinada siempre con <strong>idempotencia</strong>.</li>
+      <li><strong><em>Exactly-once</em> (exactamente una vez):</strong> muy costosa y acotada al perímetro interno del propio <em>broker</em> (p. ej. transacciones nativas Kafka-a-Kafka). De extremo a extremo frente a bases externas o SMTP, suele conseguirse mediante <em>at-least-once</em> + <strong>clave de deduplicación / <code>Idempotency-Key</code></strong>.</li>
+    </ul>
+
+    <p><strong>Patrones complementarios de integración empresarial:</strong></p>
+    <ul>
+      <li><strong><em>Idempotency-Key</em> (en APIs HTTP <code>POST</code>):</strong> el cliente genera un UUID único por intención de negocio y lo envía en la cabecera; el servidor guarda la clave asociada al solicitante, al <em>hash</em> del cuerpo y a la respuesta devuelta. Si se reintenta tras un <em>timeout</em>, recupera la misma respuesta sin duplicar el alta.</li>
+      <li><strong><em>Webhooks</em> (<em>reverse APIs</em>):</strong> el servidor notifica eventos a una URL HTTPS registrada por el consumidor mediante <code>POST</code>. Buenas prácticas imprescindibles: firmar el cuerpo con <strong>HMAC-SHA256</strong> en una cabecera (con <em>timestamp</em> para evitar <em>replay</em>), responder rápidamente <code>2xx</code> y procesar en segundo plano, reintentar con <em>backoff</em> exponencial y proteger contra <strong>SSRF</strong> validando destinos.</li>
+      <li><strong>ESB vs ETL/ELT vs CDC:</strong> un <strong>ESB</strong> integra servicios en tiempo real mediando protocolos/formatos (típico de SOA clásico). <strong>ETL / ELT</strong> (<em>Extract-Transform-Load</em> / <em>Extract-Load-Transform</em>) mueve grandes volúmenes por lotes periódicos hacia almacenes analíticos (<em>data warehouse / data lake</em>). <strong>CDC (<em>Change Data Capture</em>, p. ej. Debezium)</strong> captura en casi tiempo real cada <code>INSERT/UPDATE/DELETE</code> desde el registro de transacciones de la base de datos (<em>WAL / binlog</em>) y lo publica como flujo de eventos, evitando sondeos pesados (<em>polling</em>).</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Cuatro puntos clave: (1) Con <strong><em>at-least-once</em></strong> no se pierden mensajes pero <strong>pueden llegar duplicados</strong>; la defensa obligatoria es un <strong>consumidor idempotente</strong>. (2) Un <code>ack</code> del <em>broker</em> solo indica que el mensaje fue entregado/desencolado según su configuración; <em>no prueba por sí solo</em> que la lógica funcional haya terminado si se hizo <em>auto-ack</em>. (3) Una <strong>DLQ (<em>Dead-Letter Queue</em>)</strong> aísla mensajes con fallos permanentes o expirados para inspección sin bloquear la cola principal. (4) El <strong>patrón <em>Outbox</em></strong> resuelve la inconsistencia entre actualizar la BD local y publicar el evento en el <em>broker</em> (sin recurrir a 2PC).</p>
+  </div>
+
+  <figure class="diagram">
+    <svg viewBox="0 0 680 186" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cola punto a punto frente a Kafka con consumer groups, DLQ y patrón Outbox">
+      <defs>
+        <marker id="arr-m" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,1 L7,4 L0,7 z" fill="#1e3a5f"/>
+        </marker>
+        <marker id="arr-o" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,1 L7,4 L0,7 z" fill="#b7791f"/>
+        </marker>
+      </defs>
+
+      <!-- Izquierda: Outbox + Cola P2P AMQP -->
+      <rect x="6" y="8" width="322" height="170" rx="4" fill="#f8fafc" stroke="#1e3a5f" stroke-width="1.1"/>
+      <rect x="6" y="8" width="322" height="20" rx="4" fill="#1e3a5f"/>
+      <text x="167" y="21" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7" font-weight="700" fill="#ffffff">Patrón Outbox + Cola P2P (AMQP / RabbitMQ)</text>
+
+      <!-- Productor + TX -->
+      <rect x="16" y="40" width="84" height="62" rx="3" fill="#ffffff" stroke="#0f2942" stroke-width="1"/>
+      <text x="58" y="53" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" font-weight="700" fill="#0f2942">MS Citas (TX local)</text>
+      <rect x="22" y="58" width="72" height="16" rx="2" fill="#edf2f7" stroke="#cbd5e1"/>
+      <text x="58" y="69" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.3" fill="#1a202c">INSERT citas</text>
+      <rect x="22" y="78" width="72" height="16" rx="2" fill="#f4fafa" stroke="#2c7a7b"/>
+      <text x="58" y="89" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.3" fill="#2c7a7b">INSERT outbox</text>
+
+      <!-- Exchange + Queue -->
+      <rect x="118" y="46" width="52" height="34" rx="3" fill="#f5f8fc" stroke="#2b6cb0" stroke-width="1"/>
+      <text x="144" y="61" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.2" font-weight="700" fill="#2b6cb0">Exchange</text>
+      <text x="144" y="71" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.1" fill="#4a5568">direct/topic</text>
+
+      <rect x="182" y="48" width="60" height="30" rx="2" fill="#edf2f7" stroke="#0f2942" stroke-width="0.9"/>
+      <line x1="202" y1="48" x2="202" y2="78" stroke="#94a3b8"/>
+      <line x1="222" y1="48" x2="222" y2="78" stroke="#94a3b8"/>
+      <text x="192" y="66" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.4" fill="#0f2942">m3</text>
+      <text x="212" y="66" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.4" fill="#0f2942">m2</text>
+      <text x="232" y="66" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.4" fill="#0f2942">m1</text>
+      <text x="212" y="43" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.5" font-weight="700" fill="#0f2942">Queue (1 msg → 1 worker)</text>
+
+      <!-- Workers -->
+      <rect x="258" y="38" width="58" height="22" rx="2" fill="#ffffff" stroke="#2c7a7b"/>
+      <text x="287" y="51" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.8" font-weight="700" fill="#2c7a7b">Worker A</text>
+      <rect x="258" y="66" width="58" height="22" rx="2" fill="#ffffff" stroke="#2c7a7b"/>
+      <text x="287" y="79" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.8" font-weight="700" fill="#2c7a7b">Worker B</text>
+
+      <!-- DLQ -->
+      <rect x="150" y="114" width="164" height="32" rx="3" fill="#fdfaf2" stroke="#b7791f" stroke-width="1"/>
+      <text x="232" y="128" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" font-weight="700" fill="#8c5a11">DLQ (Dead-Letter Queue)</text>
+      <text x="232" y="139" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.3" fill="#4a5568">Tras N reintentos (backoff + jitter) → revisión</text>
+
+      <line x1="100" y1="74" x2="116" y2="64" stroke="#1e3a5f" stroke-width="1" marker-end="url(#arr-m)"/>
+      <line x1="170" y1="63" x2="180" y2="63" stroke="#1e3a5f" stroke-width="1" marker-end="url(#arr-m)"/>
+      <line x1="242" y1="56" x2="256" y2="49" stroke="#1e3a5f" stroke-width="0.9" marker-end="url(#arr-m)"/>
+      <line x1="242" y1="68" x2="256" y2="76" stroke="#1e3a5f" stroke-width="0.9" marker-end="url(#arr-m)"/>
+      <line x1="287" y1="88" x2="287" y2="112" stroke="#b7791f" stroke-width="1" stroke-dasharray="2,2" marker-end="url(#arr-o)"/>
+      <text x="255" y="104" font-family="IBM Plex Sans, sans-serif" font-size="5" fill="#8c5a11">nack / error</text>
+      <text x="167" y="164" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.6" fill="#4a5568">Semántica habitual: at-least-once + ack manual + clave idempotencia</text>
+
+      <!-- Derecha: Apache Kafka -->
+      <rect x="346" y="8" width="328" height="170" rx="4" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1.1"/>
+      <rect x="346" y="8" width="328" height="20" rx="4" fill="#2c7a7b"/>
+      <text x="510" y="21" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7" font-weight="700" fill="#ffffff">Pub/Sub con log particionado (Apache Kafka)</text>
+
+      <rect x="356" y="64" width="60" height="36" rx="3" fill="#ffffff" stroke="#0f2942" stroke-width="1"/>
+      <text x="386" y="79" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" font-weight="700" fill="#0f2942">Productor</text>
+      <text x="386" y="90" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.1" fill="#4a5568">key = oficinaId</text>
+
+      <!-- Tópico y 3 particiones -->
+      <text x="488" y="42" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.9" font-weight="700" fill="#0f2942">Tópico: citas.eventos (retención 7 días)</text>
+
+      <rect x="434" y="48" width="108" height="18" rx="2" fill="#edf2f7" stroke="#1e3a5f" stroke-width="0.9"/>
+      <text x="441" y="60" font-family="JetBrains Mono, monospace" font-size="5.2" fill="#0f2942">P0: [0][1][2][3][4] →</text>
+
+      <rect x="434" y="72" width="108" height="18" rx="2" fill="#edf2f7" stroke="#1e3a5f" stroke-width="0.9"/>
+      <text x="441" y="84" font-family="JetBrains Mono, monospace" font-size="5.2" fill="#0f2942">P1: [0][1][2][3]    →</text>
+
+      <rect x="434" y="96" width="108" height="18" rx="2" fill="#edf2f7" stroke="#1e3a5f" stroke-width="0.9"/>
+      <text x="441" y="108" font-family="JetBrains Mono, monospace" font-size="5.2" fill="#0f2942">P2: [0][1][2]       →</text>
+
+      <!-- Consumer groups -->
+      <rect x="562" y="42" width="102" height="44" rx="3" fill="#ffffff" stroke="#1e3a5f" stroke-width="1"/>
+      <text x="613" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.8" font-weight="700" fill="#1e3a5f">CG: cg-correos</text>
+      <text x="613" y="65" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.1" fill="#4a5568">C1 (P0,P1) · C2 (P2)</text>
+      <text x="613" y="76" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5" fill="#2c7a7b">offset P0=4 P1=3 P2=2</text>
+
+      <rect x="562" y="94" width="102" height="42" rx="3" fill="#ffffff" stroke="#8c5a11" stroke-width="1"/>
+      <text x="613" y="106" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.8" font-weight="700" fill="#8c5a11">CG: cg-estadistica</text>
+      <text x="613" y="117" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.1" fill="#4a5568">C1 (P0,P1,P2) · Replay</text>
+      <text x="613" y="128" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5" fill="#8c5a11">offset P0=1 P1=0 P2=1</text>
+
+      <line x1="416" y1="75" x2="432" y2="57" stroke="#1e3a5f" stroke-width="0.9" marker-end="url(#arr-m)"/>
+      <line x1="416" y1="82" x2="432" y2="81" stroke="#1e3a5f" stroke-width="0.9" marker-end="url(#arr-m)"/>
+      <line x1="416" y1="89" x2="432" y2="105" stroke="#1e3a5f" stroke-width="0.9" marker-end="url(#arr-m)"/>
+
+      <line x1="542" y1="57" x2="560" y2="57" stroke="#1e3a5f" stroke-width="0.9" marker-end="url(#arr-m)"/>
+      <line x1="542" y1="81" x2="560" y2="66" stroke="#1e3a5f" stroke-width="0.9" marker-end="url(#arr-m)"/>
+      <line x1="542" y1="105" x2="560" y2="115" stroke="#b7791f" stroke-width="0.9" marker-end="url(#arr-o)"/>
+
+      <text x="510" y="152" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.6" fill="#0f2942">Orden garantizado solo dentro de cada partición · No borra al leer</text>
+      <text x="510" y="164" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.5" fill="#4a5568">Cada consumer group recibe copia completa y gestiona su propio offset</text>
+    </svg>
+    <figcaption>Figura 4 · Mensajería asíncrona: patrón <em>Outbox</em> con cola punto a punto (AMQP/RabbitMQ) y DLQ frente al log particionado inmutable con <em>consumer groups</em> y <em>offsets</em> independientes en Apache Kafka.</figcaption>
+  </figure>
+
+  <!-- ==================== BLOQUE 5 ==================== -->
+  <h2 id="b5" class="section-heading page-break" data-toc="5. Documentación, contratos y comprobación de APIs" data-running="5. Documentación y testing">
+    <span class="sec-num">05</span>Documentación, contratos y comprobación de APIs
+  </h2>
+
+  <p>Una API mal documentada obliga a adivinar nombres de campos, códigos de error y formatos de fecha leyendo el código fuente o llamando por teléfono al equipo proveedor. Peor aún: sin comprobaciones sistemáticas, un cambio aparentemente inocente —pasar un campo opcional a obligatorio o devolver un string donde se esperaba un entero— rompe en silencio a las aplicaciones cliente. En este último bloque cerramos el ciclo con los lenguajes de especificación de contratos (<strong>OpenAPI 3.1</strong>, <strong>AsyncAPI</strong>, <strong>RAML</strong>), la validación y prueba exhaustiva de parámetros y respuestas, y los diez riesgos de seguridad específicos de APIs (<strong>OWASP API Security Top 10 · 2023</strong>).</p>
+
+  <!-- 5.1 -->
+  <h3 id="b5-1" class="sub-heading" data-anchors="tai-li-2025-ext-p2-s1-019 tai-li-2024-p2-s1-012 repaso1-II-5-3-3">
+    5.1 OpenAPI 3.1 / 3.0, AsyncAPI, RAML y enfoque <em>contract-first</em> frente a <em>code-first</em>
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Antes de levantar una pared entre dos edificios, los arquitectos firman un plano con las cotas exactas de puertas y tuberías. En APIs HTTP, ese plano oficial legible por personas y por ordenadores es <strong>OpenAPI</strong> (antes Swagger). A partir de un único archivo <code>openapi.yaml</code> o <code>openapi.json</code> puedes generar la documentación interactiva web (Swagger UI), crear servidores falsos (<em>mocks</em>) para que el equipo de <em>front-end</em> avance en paralelo, validar automáticamente peticiones en el API Gateway y generar clientes tipados.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Fragmento real de <code>openapi.yaml</code> en OpenAPI 3.1.0</p>
+    <pre class="code-block compact">openapi: 3.1.0
+info:
+  title: API de Cita Previa · Principado de Asturias
+  version: 1.0.0
+servers:
+  - url: https://api.asturias.es/v1
+paths:
+  /oficinas/{id}/citas:
+    get:
+      summary: Lista citas de una oficina
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer, minimum: 1 }
+        - name: fecha
+          in: query
+          required: false
+          schema: { type: string, format: date }
+      responses:
+        "200":
+          description: Lista de citas (puede ser vacía [])
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Cita" } }
+        "404": { description: Oficina no encontrada }
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer, bearerFormat: JWT }
+  schemas:
+    Cita:
+      type: object
+      required: [id, oficinaId, fecha]
+      additionalProperties: false
+      properties:
+        id: { type: integer }
+        oficinaId: { type: integer }
+        fecha: { type: string, format: date }
+        observaciones: { type: ["string", "null"] }  # JSON Schema 2020-12 en OAS 3.1</pre>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>OpenAPI Specification (OAS):</strong> estándar abierto de la <em>Linux Foundation / OpenAPI Initiative</em> (evolución de Swagger 2.0). Un documento OpenAPI se serializa exclusivamente en <strong>YAML o JSON</strong> (por ejemplo <code>openapi.yaml</code> u <code>openapi.json</code>), <em>no</em> en HTML ni XML. Herramientas como <strong>Swagger UI</strong> o <strong>Redoc</strong> leen ese archivo para renderizar la documentación HTML interactiva. Sus secciones troncales son: <code>openapi</code>, <code>info</code>, <code>servers</code>, <code>paths</code> (rutas y operaciones HTTP), <code>parameters</code> (<code>path</code> —siempre <code>required: true</code>—, <code>query</code>, <code>header</code>, <code>cookie</code>), <code>requestBody</code>, <code>responses</code> (por código HTTP), <code>components</code> (esquemas y respuestas reutilizables vía <code>$ref</code>) y <code>securitySchemes</code> (<code>http/bearer</code>, <code>apiKey</code>, <code>oauth2</code>, <code>openIdConnect</code>).</p>
+
+    <p><strong>Salto clave OpenAPI 3.0 → 3.1 (2021; parche 3.1.1 en 2024):</strong> OAS 3.0 usaba un subconjunto propio de JSON Schema Draft 04 (p. ej. exigía <code>nullable: true</code>). <strong>OAS 3.1 alcanza alineación 100 % con JSON Schema Draft 2020-12</strong>: desaparece <code>nullable: true</code> y se usa <code>type: ["string", "null"]</code>; incorpora <code>webhooks</code> nativos al mismo nivel que <code>paths</code>; admite <code>examples</code> múltiples y JSON Schema completo (<code>const</code>, <code>if/then/else</code>). Conviene distinguir además la <em>ausencia de una clave</em> en el JSON frente a su presencia con valor <code>null</code>.</p>
+
+    <p><strong>Otros lenguajes de descripción de APIs (y qué NO lo es):</strong></p>
+    <ul>
+      <li><strong>RAML</strong> (<em>RESTful API Modeling Language</em>): lenguaje basado en YAML para describir APIs REST (alternativa histórica a OpenAPI).</li>
+      <li><strong>WSDL:</strong> lenguaje XML para describir servicios web SOAP.</li>
+      <li><strong>AsyncAPI (3.0):</strong> homólogo de OpenAPI para <strong>arquitecturas dirigidas por eventos y mensajería</strong> (Kafka, RabbitMQ/AMQP, MQTT, WebSockets). AsyncAPI 3.0 separa <code>channels</code> (direcciones/tópicos y <code>messages</code>) de <code>operations</code> (<code>send</code>/<code>receive</code>).</li>
+      <li><strong>Trampa frecuente:</strong> <strong>REST NO es un lenguaje de documentación</strong> (es un estilo arquitectónico).</li>
+    </ul>
+
+    <p><strong>Estrategias de desarrollo y evolución del contrato:</strong></p>
+    <ul>
+      <li><strong><em>Contract-first</em> (o <em>design-first</em>):</strong> se diseña y acuerda primero el archivo OpenAPI/WSDL/AsyncAPI antes de programar; permite trabajo en paralelo (<em>front</em> con <em>mocks</em>, <em>back</em> implementando) y APIs más coherentes.</li>
+      <li><strong><em>Code-first</em>:</strong> se escriben primero los controladores/anotaciones en Java/Python/C# y se genera el contrato automáticamente. Más ágil para equipos pequeños internos, pero propenso a acoplar la API a clases internas y romper clientes sin querer.</li>
+      <li><strong>Compatibilidad hacia atrás:</strong> añadir un campo opcional suele ser seguro (<em>non-breaking</em>, clientes tolerantes). Eliminar un campo requerido, renombrar propiedades, cambiar formatos horarios sin aviso o pasar un campo opcional a obligatorio son <strong><em>breaking changes</em></strong> que exigen versionado y periodo de convivencia/deprecación.</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Dos preguntas literales de tribunal: (1) «¿Qué formatos utiliza un documento de especificación OpenAPI/Swagger?» → <strong>YAML y JSON</strong> (<em>no</em> XML ni HTML; HTML lo generan Swagger UI/Redoc <em>a partir</em> del YAML/JSON). (2) «¿Cuál de estos NO sirve para documentar servicios web: RAML, REST, WSDL, OpenAPI?» → <strong>REST</strong> (es un estilo arquitectónico, no un lenguaje de documentación). Y recuerda la diferencia 3.0 vs 3.1: <strong>OpenAPI 3.1</strong> es 100 % compatible con <strong>JSON Schema 2020-12</strong>.</p>
+  </div>
+
+  <!-- 5.2 -->
+  <h3 id="b5-2" class="sub-heading" data-anchors="tai-li-2025-ext-p2-s1-017">
+    5.2 Comprobación de parámetros y respuestas, testing de APIs y OWASP API Top 10 (2023)
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Probar solo el «camino feliz» (enviar datos perfectos y ver un <code>200 OK</code>) no demuestra que una API esté lista para producción. El verdadero peligro aparece cuando un usuario mete una fecha imposible (<code>2026-02-30</code>), envía texto donde esperaba un número, llama sin token, intenta consultar el expediente de otro ciudadano usando su ID o lanza 200 peticiones por segundo. La comprobación sistemática de APIs audita tanto la <strong>entrada</strong> como la <strong>salida</strong>, las fronteras de error y la seguridad de negocio.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Batería mínima de pruebas con <code>curl</code> sobre <code>/v1/citas</code></p>
+    <pre class="code-block compact"># 1. Alta válida (esperado: 201 Created + Location + JSON válido)
+curl -i -sS -X POST https://api.asturias.es/v1/citas \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" -H "Accept: application/json" \
+  -H "Idempotency-Key: 9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d" \
+  -d '{"oficinaId":7,"fecha":"2026-12-28"}'
+
+# 2. Comprobación de tipo de medio no soportado (esperado: 415)
+curl -i -sS -X POST https://api.asturias.es/v1/citas \
+  -H "Authorization: Bearer $TOKEN" -H "Content-Type: text/plain" -d 'oficina=7'
+
+# 3. Revalidación condicional de caché (esperado: 304 Not Modified sin cuerpo)
+curl -i -sS https://api.asturias.es/v1/oficinas/7 -H 'If-None-Match: "a91f"'</pre>
+    <p>Flags clave de <code>curl</code>: <code>-i</code> (muestra cabeceras de respuesta + cuerpo), <code>-I</code> (envía petición <code>HEAD</code>), <code>-X</code> (método), <code>-H</code> (cabecera), <code>-d</code> (cuerpo de datos), <code>-sS</code> (silencioso pero muestra errores), <code>-v</code> (traza detallada TLS/HTTP), <code>--fail</code> (código de salida no cero si HTTP ≥ 400).</p>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>Lista de verificación de entrada y salida:</strong> antes de procesar se comprueba <em>obligatoriedad</em>, <em>tipos</em>, <em>formatos</em> (ISO 8601, UUID, NIF), <em>límites/rangos</em> (<em>boundary testing</em>: <code>0</code>, <code>-1</code>, longitud máxima+1), <em>enumeraciones</em> y rechazo de propiedades inesperadas (<code>additionalProperties: false</code>). Después de invocar se valida no solo el código HTTP, sino también <strong><code>Content-Type</code></strong> (nunca parsear como JSON un HTML de error de un proxy ni un <code>204</code> vacío), cabeceras contractuales (<code>Location</code>, <code>ETag</code>, <code>Allow</code>, <code>Retry-After</code>), esquema JSON de salida y efectos reales en persistencia y mensajería (no duplicar reservas ni eventos).</p>
+
+    <p><strong>Herramientas y tipos de prueba de APIs:</strong></p>
+    <ul>
+      <li><strong>Postman (y Newman en CI/CD):</strong> para enviar un cuerpo JSON se selecciona <strong><code>Body → raw → JSON</code></strong> (que añade automáticamente <code>Content-Type: application/json</code>). Los otros modos de cuerpo son <code>none</code> (sin cuerpo), <code>form-data</code> (multipart, formularios y subida de ficheros), <code>x-www-form-urlencoded</code> (pares clave=valor codificados), <code>binary</code> (un archivo binario) y <code>GraphQL</code>. <strong>Newman</strong> ejecuta las colecciones Postman desde línea de comandos en <em>pipelines</em> CI/CD.</li>
+      <li><strong>Niveles de prueba:</strong> <em>unitarias</em> (lógica de negocio aislada), <em>integración</em> (API + BD + broker reales o en contenedores), <strong><em>contract testing</em> (p. ej. Pact, guiado por el consumidor)</strong> para verificar que proveedor y consumidores no rompan el contrato sin levantar todo el ecosistema, <em>humo</em> (<em>smoke tests</em> tras despliegue), <em>carga y estrés</em> (k6, JMeter: latencia p95/p99, saturación) y <strong><em>mocking</em></strong> (Prism/WireMock desde OpenAPI para probar escenarios <code>503/504/429</code>).</li>
+      <li><strong>Matriz obligatoria de códigos límite en pruebas:</strong> comprobar explícitamente <code>400</code> (JSON mal formado), <code>401</code> (sin token o expirado), <code>403</code> (rol insuficiente o acceso a recurso ajeno), <code>404</code> (ID inexistente vs <code>200 []</code> en colección vacía), <code>409</code> (conflicto concurrente/duplicado), <code>412</code> (<code>If-Match</code> obsoleto), <code>415</code> (<code>Content-Type</code> erróneo), <code>422</code> (JSON válido con regla/formato inválido) y <code>429</code> (exceso de cuota).</li>
+    </ul>
+
+    <p><strong>Nota de seguridad · OWASP API Security Top 10 (edición vigente 2023):</strong> los riesgos específicos más frecuentes al validar APIs son <strong>API1 · BOLA</strong> (<em>Broken Object Level Authorization</em>: cambiar <code>/citas/381</code> por <code>/citas/382</code> y leer la cita de otro ciudadano —el fallo n.º 1—), <strong>API2 · Broken Authentication</strong> (tokens débiles, ausencia de validación de firma/expiración JWT), <strong>API3 · BOPLA</strong> (<em>Broken Object Property Level Authorization</em>: combina exposición excesiva de campos en la respuesta y <em>mass assignment</em> al aceptar p. ej. <code>"rol":"admin"</code> en un <code>PATCH</code>), <strong>API4 · Unrestricted Resource Consumption</strong> (sin paginación ni <em>rate limiting</em>), <strong>API5 · BFLA</strong> (autorización rota a nivel de función: un ciudadano llama a <code>DELETE /admin/oficinas/7</code>), API6 (abuso de flujos de negocio sensibles), API7 (<strong>SSRF</strong>), API8 (mala configuración de CORS/TLS/cabeceras), API9 (inventario inadecuado: APIs antiguas <code>/v1</code> olvidadas / <em>shadow APIs</em>) y API10 (consumo inseguro de APIs de terceros).</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Recuerda estos tres puntos exactos: (1) En <strong>Postman</strong>, un cuerpo JSON se envía con <strong><code>Body → raw</code></strong> (tipo JSON), no con <code>x-www-form-urlencoded</code> ni <code>form-data</code>. (2) Ante un fallo de red o <em>timeout</em> en un <code>POST</code> de alta, <strong>no reintentes ciegamente</strong>: consulta primero por la referencia de operación o usa <strong><code>Idempotency-Key</code></strong>. (3) En <strong>OWASP API Top 10 (2023)</strong>, cambiar el ID de la URL para acceder a datos ajenos es <strong>API1: BOLA</strong>; inyectar campos privilegiados como <code>rol</code> o devolver campos secretos en JSON es <strong>API3: BOPLA</strong>; permitir que un rol bajo ejecute una operación administrativa es <strong>API5: BFLA</strong>.</p>
+  </div>
+
+  <!-- ==================== BLOQUE 6 · CHULETA FINAL ==================== -->
+  <h2 id="b6" class="section-heading page-break" data-toc="6. Hoja de referencia rápida (chuleta)" data-running="6. Hoja de referencia rápida">
+    <span class="sec-num">06</span>Hoja de referencia rápida (chuleta de examen)
+  </h2>
+
+  <div class="chuleta">
+    <div class="chuleta-box">
+      <h4>1. Métodos HTTP (RFC 9110 / RFC 5789)</h4>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:12%">Método</th>
+            <th style="width:31%">Acción principal</th>
+            <th style="width:10%">Seguro</th>
+            <th style="width:13%">Idempot.</th>
+            <th style="width:13%">Cacheable</th>
+            <th style="width:21%">Detalle clave</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>GET</code></td><td>Leer representación de recurso</td><td><strong>Sí</strong></td><td><strong>Sí</strong></td><td><strong>Sí</strong></td><td>Sin efectos de negocio.</td></tr>
+          <tr><td><code>HEAD</code></td><td>Solo cabeceras de <code>GET</code></td><td><strong>Sí</strong></td><td><strong>Sí</strong></td><td><strong>Sí</strong></td><td><code>200</code> sin cuerpo válido.</td></tr>
+          <tr><td><code>POST</code></td><td>Procesar / alta en colección</td><td>No</td><td>No</td><td>Solo explíc.</td><td>Suele dar <code>201 + Location</code>.</td></tr>
+          <tr><td><code>PUT</code></td><td>Crear o reemplazar completo</td><td>No</td><td><strong>Sí</strong></td><td>No</td><td>URI conocida del recurso.</td></tr>
+          <tr><td><code>PATCH</code></td><td>Modificación parcial</td><td>No</td><td>No*</td><td>No</td><td>*RFC 5789: no garantizada.</td></tr>
+          <tr><td><code>DELETE</code></td><td>Eliminar recurso</td><td>No</td><td><strong>Sí</strong></td><td>No</td><td><code>204</code> → <code>404</code> sigue idemp.</td></tr>
+          <tr><td><code>OPTIONS</code></td><td>Métodos admitidos / CORS</td><td><strong>Sí</strong></td><td><strong>Sí</strong></td><td>No</td><td><em>Preflight</em> CORS.</td></tr>
+          <tr><td><code>TRACE</code></td><td>Eco de petición (depuración)</td><td><strong>Sí</strong></td><td><strong>Sí</strong></td><td>No</td><td>Desactivar (XST).</td></tr>
+          <tr><td><code>CONNECT</code></td><td>Túnel TCP a través de proxy</td><td>No</td><td>No</td><td>No</td><td>HTTPS vía proxy.</td></tr>
+        </tbody>
+      </table>
+      <p class="note-small" style="margin:0;"><code>UPDATE</code> y <code>RETRIEVE</code> no existen. <code>TRACK</code> es no estándar (Microsoft IIS). Todo método <strong>seguro</strong> es <strong>idempotente</strong>.</p>
+    </div>
+
+    <div class="chuleta-box">
+      <h4>2. Códigos de estado HTTP clave (1xx–5xx · RFC 9110)</h4>
+      <table class="wrap-code">
+        <thead>
+          <tr>
+            <th style="width:10%">Clase</th>
+            <th style="width:90%">Códigos esenciales y cabecera asociada</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong><code>1xx</code></strong></td><td><strong>100</strong> Continue · <strong>101</strong> Switching Protocols (<code>Upgrade</code>) · <strong>103</strong> Early Hints (<code>Link</code>).</td></tr>
+          <tr><td><strong><code>2xx</code></strong></td><td><strong>200</strong> OK · <strong>201</strong> Created (<code>Location</code>) · <strong>202</strong> Accepted (asíncrono) · <strong>204</strong> No Content (sin cuerpo) · <strong>205</strong> Reset Content · <strong>206</strong> Partial Content (<code>Content-Range</code>) · <strong>207</strong> Multi-Status (WebDAV, RFC 4918).</td></tr>
+          <tr><td><strong><code>3xx</code></strong></td><td><strong>301</strong> Moved Perm. · <strong>302</strong> Found (<em>ambos suelen cambiar POST→GET</em>) · <strong>303</strong> See Other (forzar <code>GET</code>) · <strong>304</strong> Not Modified (caché, sin cuerpo) · <strong>307</strong> Temp. Redirect · <strong>308</strong> Perm. Redirect (<em>307/308 conservan método y cuerpo</em>).</td></tr>
+          <tr><td><strong><code>4xx</code></strong></td><td><strong>400</strong> Bad Req. (sintaxis) · <strong>401</strong> Unauth. (<em>no autenticado</em>, <code>WWW-Authenticate</code>) · <strong>403</strong> Forbidden (<em>sin permiso</em>) · <strong>404</strong> Not Found · <strong>405</strong> Method Not Allowed (<code>Allow</code>) · <strong>406</strong> Not Acceptable (<code>Accept</code>) · <strong>407</strong> Proxy Auth · <strong>408</strong> Req. Timeout · <strong>409</strong> Conflict · <strong>410</strong> Gone · <strong>412</strong> Precondition Failed (<code>If-Match</code>) · <strong>413</strong> Content Too Large · <strong>415</strong> Unsupported Media Type (<code>Content-Type</code>) · <strong>422</strong> Unprocessable Content (semántica) · <strong>429</strong> Too Many Req. (<em>rate limit</em>, <code>Retry-After</code>).</td></tr>
+          <tr><td><strong><code>5xx</code></strong></td><td><strong>500</strong> Internal Error · <strong>501</strong> Not Implemented · <strong>502</strong> Bad Gateway (<em>resp. inválida upstream</em>) · <strong>503</strong> Service Unavailable (mantenimiento, <code>Retry-After</code>) · <strong>504</strong> Gateway Timeout (<em>tiempo agotado upstream</em>).</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="chuleta-grid">
+      <div class="chuleta-col">
+        <div class="chuleta-box">
+          <h4>3. HTTP/1.1 → 2 → 3 y estándares</h4>
+          <ul>
+            <li><strong>HTTP/1.1 (RFC 9112):</strong> TCP 80/443 (<code>8080</code> alt.), texto, <em>keep-alive</em>, <code>Host</code>, <em>chunked</em>, HoL HTTP.</li>
+            <li><strong>HTTP/2 (RFC 9113):</strong> TCP 443 (<code>h2</code>/<code>h2c</code>), binario, multiplex., HPACK, <em>push</em> deprecado, HoL TCP.</li>
+            <li><strong>HTTP/3 (RFC 9114):</strong> <strong>UDP 443 (QUIC)</strong>, TLS 1.3, QPACK, 0-RTT, sin HoL TCP, migración.</li>
+            <li><strong>Caché (RFC 9111):</strong> <code>no-cache</code> = revalida; <code>no-store</code> = no guarda; <code>If-None-Match</code> → <code>304</code>; <code>If-Match</code> → <code>412</code>; <code>Vary</code>.</li>
+            <li><strong>CORS:</strong> <em>preflight</em> <code>OPTIONS</code>; si <code>Credentials: true</code>, prohibido <code>Allow-Origin: *</code>.</li>
+            <li><strong>Otros RFC:</strong> <code>5789</code> PATCH · <code>6585</code> 429 · <code>6750</code> Bearer · <code>6797</code> HSTS · <code>7519</code> JWT · <code>9457</code> Problem Details (<code>application/problem+json</code>) · <code>9700</code> OAuth 2.0 BCP.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="chuleta-col">
+        <div class="chuleta-box">
+          <h4>4. SOAP/WSDL vs REST y mensajería</h4>
+          <ul>
+            <li><strong>SOAP 1.2 (W3C Rec.):</strong> <code>application/soap+xml</code>, <code>Envelope/Header(opc.)/Body/Fault</code>. Última versión (no 2.0).</li>
+            <li><strong>WSDL 1.1 → 2.0:</strong> <code>portType → interface</code>; <code>port → endpoint</code>; <code>binding</code> = protocolo y formato.</li>
+            <li><strong>Pila WS-*:</strong> UDDI (reg. central), WSIL (descentral.), WS-I (interop.), <strong>WS-Security</strong> (firma/cifrado XML + X.509/SAML en mensaje), WS-SecureConversation.</li>
+            <li><strong>Java:</strong> JAX-WS (SOAP: Metro/CXF/Axis2, <code>wsimport -p</code>, <code>@WebMethod</code>) vs JAX-RS (REST: Jersey).</li>
+            <li><strong>REST (Fielding):</strong> 6 restr., <em>stateless</em> (sin sesión). Richardson: 0 POX · 1 Recursos · 2 Verbos · 3 HATEOAS.</li>
+            <li><strong>Mensajería:</strong> P2P (1 consumidor/msg) vs Pub/Sub (copia a todos). RabbitMQ (<em>exchange→queue</em>) vs Kafka (log particionado, <em>offset</em>, <em>replay</em>). <em>At-least-once</em> + idempotencia + DLQ + <em>Outbox</em>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="chuleta-box" style="margin-top:4pt;">
+      <h4>5. Seis trampas rápidas de última hora y verificación de APIs</h4>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:20%">Tema / Trampa</th>
+            <th style="width:36%">Regla exacta</th>
+            <th style="width:44%">Error típico que debes descartar</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong><code>401</code> vs <code>403</code></strong></td><td><code>401</code> = no autenticado · <code>403</code> = sin permiso.</td><td>Creer que <code>401</code> impide reautenticar o que vale para permisos.</td></tr>
+          <tr><td><strong>Cookies seguras</strong></td><td><code>HttpOnly</code> → mitiga XSS · <code>Secure</code> → solo HTTPS · <code>SameSite</code> → CSRF.</td><td>Confundir <code>HttpOnly</code> con exigir cifrado TLS.</td></tr>
+          <tr><td><strong>Documentar API</strong></td><td>OpenAPI 3.1 (<strong>YAML/JSON</strong>, JSON Schema 2020-12), RAML, WSDL, AsyncAPI.</td><td>Incluir <strong>REST</strong> o HTML/XML como formato fuente de OpenAPI.</td></tr>
+          <tr><td><strong>Arquitectura 3 capas</strong></td><td>Modularidad, escalado y aislamiento. <strong>Aumenta</strong> saltos de red.</td><td>Afirmar que multicapa «reduce el tráfico de comunicaciones».</td></tr>
+          <tr><td><strong>SOA clásico</strong></td><td>4 componentes: servicio, proveedor, consumidor y <strong>registro</strong>.</td><td>Sustituir «registro» por «orquestador» o confundir DTO con DAO.</td></tr>
+          <tr><td><strong>Postman / OWASP</strong></td><td>JSON en Postman = <code>Body → raw → JSON</code>. <code>API1</code> BOLA · <code>API3</code> BOPLA · <code>API5</code> BFLA.</td><td>Enviar JSON con <code>x-www-form-urlencoded</code> o reintentar <code>POST</code> sin clave.</td></tr>
+        </tbody>
+      </table>
+      <p class="note-small" style="margin:2pt 0 0 0;"><strong>Cautelas prácticas de contraste:</strong> los códigos <code>400</code> frente a <code>422</code> y el soporte de <code>PATCH</code> idempotente varían según el diseño de cada API; en examen prevalecen RFC 9110–9114, RFC 9457, W3C SOAP 1.2 / WSDL 2.0 y OAS OpenAPI 3.1. Los detalles criptográficos profundos de TLS/X.509 y la federación SAML/OIDC se desarrollan en el tema III-4.</p>
+    </div>
+  </div>
+
+</body>
+</html>
