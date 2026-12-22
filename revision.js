@@ -34,44 +34,32 @@ window.studyReview = {
   contents: {
   "G-1": [
     [
-      "La Constitución de 1978",
-      1
-    ],
-    [
-      "Derechos y libertades",
+      "1. Encaje y Título Preliminar (arts. 1–9)",
       2
     ],
     [
-      "Garantías y suspensión",
-      3
-    ],
-    [
-      "Derechos, deberes y política social",
-      4
-    ],
-    [
-      "Organización territorial",
-      5
-    ],
-    [
-      "Cómo se protege cada derecho",
+      "2. Título I · Derechos y deberes (arts. 10–52)",
       6
     ],
     [
-      "Derechos, deberes y niveles de protección",
-      7
+      "3. Garantías y suspensión (arts. 53–55)",
+      16
     ],
     [
-      "Organización del Estado y de las comunidades autónomas",
-      9
+      "4. Título VIII · Organización territorial (arts. 137–158)",
+      22
     ],
     [
-      "Ejemplo resuelto · Competencias y controles",
-      10
+      "5. Supuesto práctico y test de entrenamiento",
+      32
     ],
     [
-      "Constitución española",
-      11
+      "6. Soluciones justificadas",
+      35
+    ],
+    [
+      "7. Hoja de referencia rápida (chuleta)",
+      37
     ]
   ],
   "G-10": [
@@ -126,82 +114,62 @@ window.studyReview = {
   ],
   "G-2": [
     [
-      "Identidad y territorio de Asturias",
-      1
-    ],
-    [
-      "Instituciones de autogobierno",
+      "1. Génesis, reformas y Título Preliminar (arts. 1–9)",
       2
     ],
     [
-      "La Junta y la producción normativa",
-      3
-    ],
-    [
-      "Competencias del Principado",
-      4
-    ],
-    [
-      "Elección y control político",
-      5
-    ],
-    [
-      "Del título competencial a la decisión",
-      6
-    ],
-    [
-      "Cómo identificar el alcance de una competencia",
+      "2. Título I · Competencias del Principado (arts. 10–21)",
       7
     ],
     [
-      "Ejemplo resuelto · Aplicación institucional",
-      7
+      "3. Títulos II y II bis · Órganos (arts. 22–35 quater)",
+      13
     ],
     [
-      "Estatuto de Autonomía para Asturias",
-      8
+      "4. Entrenamiento práctico: supuesto y test Grupo B",
+      22
+    ],
+    [
+      "5. Soluciones justificadas",
+      25
+    ],
+    [
+      "6. Hoja de referencia rápida (chuleta)",
+      27
     ]
   ],
   "G-3": [
     [
-      "Presidencia y Consejo de Gobierno",
-      1
-    ],
-    [
-      "Estructura de una consejería",
+      "1. El Presidente del Principado (Ley 6/1984)",
       2
     ],
     [
-      "Funcionamiento colegiado",
-      3
-    ],
-    [
-      "Distribución de funciones",
-      4
-    ],
-    [
-      "Cese y continuidad",
-      5
-    ],
-    [
-      "Decidir quién actúa en cada fase",
-      6
-    ],
-    [
-      "Órgano colegiado y ejecución del acuerdo",
-      7
-    ],
-    [
-      "Ejemplo resuelto · Reorganización de un servicio",
-      7
-    ],
-    [
-      "Ley 6/1984 · Presidencia y Consejo de Gobierno",
+      "2. Consejo de Gobierno, Consejeros y Junta General",
       8
     ],
     [
-      "Ley 8/1991 · Organización administrativa",
-      16
+      "3. Potestad reglamentaria, forma y jerarquía",
+      15
+    ],
+    [
+      "4. Principios y estructura administrativa (Ley 8/1991)",
+      19
+    ],
+    [
+      "5. Administración institucional, colegiados y competencias",
+      25
+    ],
+    [
+      "6. Supuesto práctico y test de entrenamiento",
+      31
+    ],
+    [
+      "7. Soluciones justificadas",
+      34
+    ],
+    [
+      "8. Hoja de referencia rápida (chuleta)",
+      36
     ]
   ],
   "G-4": [
@@ -1514,8 +1482,8 @@ window.studyReview = {
   ]
 },
   pages: {
-  "tai24a-1": 4,
-  "tai24a-2": 19,
+  "tai24a-1": 13,
+  "tai24a-2": 18,
   "tai24a-10": 15,
   "tai24a-16": 2,
   "tai24a-17": 17,
@@ -1530,8 +1498,8 @@ window.studyReview = {
   "tai24a-59": 2,
   "tai24a-60": 9,
   "tai24a-75": 7,
-  "G-2-0": 2,
-  "G-3-0": 1,
+  "G-2-0": 14,
+  "G-3-0": 8,
   "G-5-0": 1,
   "G-6-0": 1,
   "G-7-0": 3,
@@ -1593,18 +1561,18 @@ window.studyReview = {
   "II-5-7": 7,
   "II-5-8": 7,
   "II-5-9": 7,
-  "serie1-G-1-1": 1,
-  "serie1-G-1-2": 5,
-  "serie1-G-1-3": 2,
-  "serie1-G-1-4": 7,
-  "serie1-G-2-1": 1,
-  "serie1-G-2-2": 5,
-  "serie1-G-2-3": 4,
-  "serie1-G-2-4": 1,
-  "serie1-G-3-1": 1,
+  "serie1-G-1-1": 2,
+  "serie1-G-1-2": 22,
+  "serie1-G-1-3": 6,
+  "serie1-G-1-4": 18,
+  "serie1-G-2-1": 3,
+  "serie1-G-2-2": 18,
+  "serie1-G-2-3": 7,
+  "serie1-G-2-4": 2,
+  "serie1-G-3-1": 4,
   "serie1-G-3-2": 4,
   "serie1-G-3-3": 4,
-  "serie1-G-3-4": 2,
+  "serie1-G-3-4": 21,
   "serie1-G-4-1": 2,
   "serie1-G-4-2": 6,
   "serie1-G-4-3": 7,
@@ -1732,50 +1700,50 @@ window.studyReview = {
   "repaso1-III-5-4-2": 12,
   "repaso1-III-5-4-3": 11,
   "repaso1-III-5-4-4": 8,
-  "tai-li-2021-p1-008": 7,
-  "tai-li-2023-p1-019": 7,
-  "tai-li-2016-p1-004": 7,
-  "tai-li-2024-p1-001": 8,
-  "tai-li-2016-p1-003": 8,
-  "tai-li-2019-p1-001": 8,
-  "tai-li-2015-p1-001": 8,
-  "tai-li-2021-p1-001": 8,
-  "tai-li-2016-p1-011": 8,
-  "tai-li-2024-p1-002": 8,
-  "tai-li-2025-p1-002": 9,
-  "tai-li-2015-p1-003": 9,
-  "tai-li-2025-ext-p1-002": 9,
-  "tai-li-2023-p1-002": 9,
-  "tai-li-2016-p1-006": 9,
-  "tai-li-2016-p1-009": 9,
-  "tai-li-2015-p1-006": 9,
-  "tai-li-2015-p1-008": 10,
-  "tai-li-2016-p1-002": 10,
+  "tai-li-2021-p1-008": 2,
+  "tai-li-2023-p1-019": 18,
+  "tai-li-2016-p1-004": 18,
+  "tai-li-2024-p1-001": 13,
+  "tai-li-2016-p1-003": 14,
+  "tai-li-2019-p1-001": 10,
+  "tai-li-2015-p1-001": 10,
+  "tai-li-2021-p1-001": 13,
+  "tai-li-2016-p1-011": 5,
+  "tai-li-2024-p1-002": 17,
+  "tai-li-2025-p1-002": 5,
+  "tai-li-2015-p1-003": 17,
+  "tai-li-2025-ext-p1-002": 20,
+  "tai-li-2023-p1-002": 20,
+  "tai-li-2016-p1-006": 29,
+  "tai-li-2016-p1-009": 24,
+  "tai-li-2015-p1-006": 29,
+  "tai-li-2015-p1-008": 24,
+  "tai-li-2016-p1-002": 2,
   "repaso1-G-1-0-0": 2,
-  "repaso1-G-1-0-1": 2,
-  "repaso1-G-1-0-2": 2,
-  "repaso1-G-1-0-3": 2,
-  "repaso1-G-1-0-4": 2,
-  "repaso1-G-1-1-0": 3,
-  "repaso1-G-1-1-1": 3,
-  "repaso1-G-1-1-2": 3,
-  "repaso1-G-1-1-3": 3,
-  "repaso1-G-1-1-4": 3,
-  "repaso1-G-1-2-0": 4,
-  "repaso1-G-1-2-1": 4,
-  "repaso1-G-1-2-2": 4,
-  "repaso1-G-1-2-3": 4,
-  "repaso1-G-1-2-4": 4,
-  "repaso1-G-1-3-0": 5,
-  "repaso1-G-1-3-1": 5,
-  "repaso1-G-1-3-2": 5,
-  "repaso1-G-1-3-3": 5,
-  "repaso1-G-1-3-4": 5,
-  "repaso1-G-1-4-0": 6,
-  "repaso1-G-1-4-1": 6,
-  "repaso1-G-1-4-2": 6,
-  "repaso1-G-1-4-3": 6,
-  "repaso1-G-1-4-4": 6,
+  "repaso1-G-1-0-1": 3,
+  "repaso1-G-1-0-2": 3,
+  "repaso1-G-1-0-3": 3,
+  "repaso1-G-1-0-4": 5,
+  "repaso1-G-1-1-0": 8,
+  "repaso1-G-1-1-1": 8,
+  "repaso1-G-1-1-2": 8,
+  "repaso1-G-1-1-3": 8,
+  "repaso1-G-1-1-4": 8,
+  "repaso1-G-1-2-0": 10,
+  "repaso1-G-1-2-1": 10,
+  "repaso1-G-1-2-2": 10,
+  "repaso1-G-1-2-3": 10,
+  "repaso1-G-1-2-4": 10,
+  "repaso1-G-1-3-0": 10,
+  "repaso1-G-1-3-1": 10,
+  "repaso1-G-1-3-2": 10,
+  "repaso1-G-1-3-3": 13,
+  "repaso1-G-1-3-4": 13,
+  "repaso1-G-1-4-0": 22,
+  "repaso1-G-1-4-1": 22,
+  "repaso1-G-1-4-2": 24,
+  "repaso1-G-1-4-3": 26,
+  "repaso1-G-1-4-4": 26,
   "tai-li-2019-p1-017": 7,
   "tai-li-2024-p1-016": 7,
   "tai-pi-2019-p1-004": 7,
@@ -1816,55 +1784,55 @@ window.studyReview = {
   "repaso1-G-10-4-2": 6,
   "repaso1-G-10-4-3": 6,
   "repaso1-G-10-4-4": 6,
-  "repaso1-G-2-0-0": 1,
-  "repaso1-G-2-0-1": 1,
-  "repaso1-G-2-0-2": 1,
-  "repaso1-G-2-0-3": 1,
-  "repaso1-G-2-0-4": 1,
-  "repaso1-G-2-1-0": 3,
-  "repaso1-G-2-1-1": 3,
-  "repaso1-G-2-1-2": 3,
-  "repaso1-G-2-1-3": 3,
-  "repaso1-G-2-1-4": 3,
-  "repaso1-G-2-2-0": 3,
-  "repaso1-G-2-2-1": 3,
-  "repaso1-G-2-2-2": 3,
-  "repaso1-G-2-2-3": 3,
-  "repaso1-G-2-2-4": 3,
-  "repaso1-G-2-3-0": 5,
-  "repaso1-G-2-3-1": 5,
-  "repaso1-G-2-3-2": 5,
-  "repaso1-G-2-3-3": 5,
-  "repaso1-G-2-3-4": 5,
-  "repaso1-G-2-4-0": 6,
-  "repaso1-G-2-4-1": 6,
-  "repaso1-G-2-4-2": 6,
-  "repaso1-G-2-4-3": 6,
-  "repaso1-G-2-4-4": 6,
-  "repaso1-G-3-0-0": 2,
-  "repaso1-G-3-0-1": 2,
-  "repaso1-G-3-0-2": 2,
-  "repaso1-G-3-0-3": 2,
-  "repaso1-G-3-0-4": 2,
-  "repaso1-G-3-1-0": 3,
-  "repaso1-G-3-1-1": 3,
-  "repaso1-G-3-1-2": 3,
-  "repaso1-G-3-1-3": 3,
-  "repaso1-G-3-1-4": 3,
-  "repaso1-G-3-2-0": 4,
-  "repaso1-G-3-2-1": 4,
-  "repaso1-G-3-2-2": 4,
-  "repaso1-G-3-2-3": 4,
-  "repaso1-G-3-2-4": 4,
-  "repaso1-G-3-3-0": 5,
-  "repaso1-G-3-3-1": 5,
-  "repaso1-G-3-3-2": 5,
-  "repaso1-G-3-3-3": 5,
-  "repaso1-G-3-3-4": 5,
-  "repaso1-G-3-4-0": 6,
+  "repaso1-G-2-0-0": 3,
+  "repaso1-G-2-0-1": 3,
+  "repaso1-G-2-0-2": 3,
+  "repaso1-G-2-0-3": 3,
+  "repaso1-G-2-0-4": 3,
+  "repaso1-G-2-1-0": 14,
+  "repaso1-G-2-1-1": 18,
+  "repaso1-G-2-1-2": 18,
+  "repaso1-G-2-1-3": 15,
+  "repaso1-G-2-1-4": 15,
+  "repaso1-G-2-2-0": 14,
+  "repaso1-G-2-2-1": 18,
+  "repaso1-G-2-2-2": 14,
+  "repaso1-G-2-2-3": 14,
+  "repaso1-G-2-2-4": 18,
+  "repaso1-G-2-3-0": 7,
+  "repaso1-G-2-3-1": 7,
+  "repaso1-G-2-3-2": 7,
+  "repaso1-G-2-3-3": 7,
+  "repaso1-G-2-3-4": 7,
+  "repaso1-G-2-4-0": 2,
+  "repaso1-G-2-4-1": 15,
+  "repaso1-G-2-4-2": 15,
+  "repaso1-G-2-4-3": 15,
+  "repaso1-G-2-4-4": 15,
+  "repaso1-G-3-0-0": 8,
+  "repaso1-G-3-0-1": 4,
+  "repaso1-G-3-0-2": 8,
+  "repaso1-G-3-0-3": 12,
+  "repaso1-G-3-0-4": 10,
+  "repaso1-G-3-1-0": 21,
+  "repaso1-G-3-1-1": 21,
+  "repaso1-G-3-1-2": 21,
+  "repaso1-G-3-1-3": 21,
+  "repaso1-G-3-1-4": 22,
+  "repaso1-G-3-2-0": 19,
+  "repaso1-G-3-2-1": 8,
+  "repaso1-G-3-2-2": 10,
+  "repaso1-G-3-2-3": 19,
+  "repaso1-G-3-2-4": 19,
+  "repaso1-G-3-3-0": 19,
+  "repaso1-G-3-3-1": 19,
+  "repaso1-G-3-3-2": 19,
+  "repaso1-G-3-3-3": 19,
+  "repaso1-G-3-3-4": 22,
+  "repaso1-G-3-4-0": 2,
   "repaso1-G-3-4-1": 6,
-  "repaso1-G-3-4-2": 6,
-  "repaso1-G-3-4-3": 6,
+  "repaso1-G-3-4-2": 13,
+  "repaso1-G-3-4-3": 13,
   "repaso1-G-3-4-4": 6,
   "tai-li-2024-p1-010": 8,
   "tai-pi-2021-p1-006": 8,
