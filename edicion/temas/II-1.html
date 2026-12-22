@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>II-1 · Modelado y diseño de bases de datos</title>
+  <link rel="stylesheet" href="../editorial.css">
+</head>
+<body>
+
+  <!-- ==================== PORTADA / CABECERA LIMPIA ==================== -->
+  <header class="cover-header" data-code="II-1" data-block="Bloque II · Desarrollo de sistemas" data-title="II-1 · Modelado y diseño de bases de datos">
+    <p class="eyebrow">OpoAsturias · Cuerpo Técnico de Informática (Grupo B) · Turno libre</p>
+    <div class="title-row">
+      <span class="topic-badge">II-1</span>
+      <h1 class="doc-title">Modelado y diseño de bases de datos</h1>
+    </div>
+    <p class="meta-strip">
+      <span>Bloque II · Desarrollo de sistemas · Tema 1</span>
+      <span>Principado de Asturias · Convocatoria BOPA 11/12/2026 (2026-10112)</span>
+      <span>Estándares de referencia: ANSI/SPARC · Métrica v3 (E/R extendido) · SQL ISO/IEC 9075 · RFC 8259 (JSON)</span>
+    </p>
+  </header>
+
+  <section class="epigrafe-box">
+    <p class="epigrafe-label">Epígrafe oficial (Anexo II · BOPA)</p>
+    <p class="epigrafe-text">Modelado de datos, metodologías y reglas. Entidades, atributos, relaciones y cardinalidades. Diseño lógico y físico de bases de datos. Modelo relacional, claves, restricciones, integridad referencial y normalización.</p>
+  </section>
+
+  <!-- Mapa visual del tema -->
+  <section class="topic-map">
+    <p class="topic-map-title">Mapa visual del tema · Del requisito ciudadano al almacenamiento físico optimizado</p>
+    <svg viewBox="0 0 680 132" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa de bloques del tema II-1">
+      <defs>
+        <marker id="map-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,1 L7,4 L0,7 z" fill="#4a5568"/>
+        </marker>
+      </defs>
+      <rect x="4" y="8" width="122" height="78" rx="4" fill="#f5f8fc" stroke="#0f2942" stroke-width="1.2"/>
+      <rect x="4" y="8" width="122" height="20" rx="4" fill="#0f2942"/>
+      <text x="65" y="21" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.2" font-weight="700" fill="#ffffff">1. ANSI/SPARC y fases</text>
+      <text x="65" y="40" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">Externo · Conceptual · Interno</text>
+      <text x="65" y="53" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">Indep. lógica y física</text>
+      <text x="65" y="66" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">Metodologías y reglas</text>
+      <text x="65" y="79" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.2" fill="#4a5568">Diccionario de datos</text>
+
+      <line x1="126" y1="47" x2="139" y2="47" stroke="#4a5568" stroke-width="1.1" marker-end="url(#map-arr)"/>
+
+      <rect x="141" y="8" width="124" height="78" rx="4" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1.2"/>
+      <rect x="141" y="8" width="124" height="20" rx="4" fill="#2c7a7b"/>
+      <text x="203" y="21" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.2" font-weight="700" fill="#ffffff">2. Modelo ER / EER</text>
+      <text x="203" y="40" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">Fuertes, débiles y atributos</text>
+      <text x="203" y="53" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">Grado, roles y (min,max)</text>
+      <text x="203" y="66" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">Chen vs Pata de Gallo</text>
+      <text x="203" y="79" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.2" fill="#4a5568">Jerarquías (t/p, d/s) y U</text>
+
+      <line x1="265" y1="47" x2="278" y2="47" stroke="#4a5568" stroke-width="1.1" marker-end="url(#map-arr)"/>
+
+      <rect x="280" y="8" width="126" height="78" rx="4" fill="#fafbfd" stroke="#1e3a5f" stroke-width="1.2"/>
+      <rect x="280" y="8" width="126" height="20" rx="4" fill="#1e3a5f"/>
+      <text x="343" y="21" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.2" font-weight="700" fill="#ffffff">3. Modelo relacional</text>
+      <text x="343" y="40" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">Codd (0–12) · NULL / 3VL</text>
+      <text x="343" y="53" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">Claves, PK/FK y MATCH</text>
+      <text x="343" y="66" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">Transformación ER → tablas</text>
+      <text x="343" y="79" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.2" fill="#4a5568">Álgebra (σ π × ∪ − ⋈ ÷)</text>
+
+      <line x1="406" y1="47" x2="419" y2="47" stroke="#4a5568" stroke-width="1.1" marker-end="url(#map-arr)"/>
+
+      <rect x="421" y="8" width="124" height="78" rx="4" fill="#fdfaf2" stroke="#b7791f" stroke-width="1.2"/>
+      <rect x="421" y="8" width="124" height="20" rx="4" fill="#8c5a11"/>
+      <text x="483" y="21" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.2" font-weight="700" fill="#ffffff">4. Normalización</text>
+      <text x="483" y="40" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">DF · Armstrong · X+ · Fm</text>
+      <text x="483" y="53" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">1FN · 2FN · 3FN · FNBC</text>
+      <text x="483" y="66" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">Sin pérdida (Chase) y DFs</text>
+      <text x="483" y="79" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.2" fill="#4a5568">DMV/4FN · JD/5FN · DKNF</text>
+
+      <line x1="545" y1="47" x2="558" y2="47" stroke="#4a5568" stroke-width="1.1" marker-end="url(#map-arr)"/>
+
+      <rect x="560" y="8" width="116" height="78" rx="4" fill="#f5f8fc" stroke="#4a5568" stroke-width="1.2"/>
+      <rect x="560" y="8" width="116" height="20" rx="4" fill="#4a5568"/>
+      <text x="618" y="21" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.2" font-weight="700" fill="#ffffff">5. Diseño físico</text>
+      <text x="618" y="40" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">Páginas, heap y clúster</text>
+      <text x="618" y="53" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">B+, Hash, Bitmap, GIN/GiST</text>
+      <text x="618" y="66" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">Particionado y vistas mat.</text>
+      <text x="618" y="79" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.2" fill="#4a5568">Kimball · NoSQL · CAP</text>
+
+      <rect x="4" y="98" width="672" height="26" rx="3" fill="#edf2f7" stroke="#cbd5e1" stroke-width="0.8"/>
+      <text x="340" y="114" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.6" font-weight="600" fill="#0f2942">Hilo conductor: entender reglas de negocio → abstraer en ER/EER → traducir y consultar en relacional → depurar anomalías → optimizar en disco</text>
+    </svg>
+  </section>
+
+  <!-- Índice estructurado -->
+  <nav class="toc" aria-label="Índice del tema">
+    <p class="toc-title">Índice estructurado</p>
+    <ul class="toc-list">
+      <li class="toc-main"><a href="#b1">1. Arquitectura ANSI/SPARC, metodologías y fases</a></li>
+      <li class="toc-sub"><a href="#b1-1">1.1 Arquitectura ANSI/SPARC e independencia de datos</a></li>
+      <li class="toc-sub"><a href="#b1-2">1.2 Fases de diseño, metodologías y reglas de negocio</a></li>
+
+      <li class="toc-main"><a href="#b2">2. Modelado Entidad-Relación (ER) y Extendido (EER)</a></li>
+      <li class="toc-sub"><a href="#b2-1">2.1 Entidades fuertes, débiles, dominios y atributos</a></li>
+      <li class="toc-sub"><a href="#b2-2">2.2 Relaciones, grado, cardinalidades y notaciones</a></li>
+      <li class="toc-sub"><a href="#b2-3">2.3 Extensiones EER y Métrica v3: jerarquías y U</a></li>
+
+      <li class="toc-main"><a href="#b3">3. Modelo relacional, integridad, álgebra y paso a tablas</a></li>
+      <li class="toc-sub"><a href="#b3-1">3.1 Fundamentos, NULL/3VL y reglas 0–12 de Codd</a></li>
+      <li class="toc-sub"><a href="#b3-2">3.2 Claves, integridad, restricciones y MATCH</a></li>
+      <li class="toc-sub"><a href="#b3-3">3.3 Transformación ER/EER → modelo relacional</a></li>
+      <li class="toc-sub"><a href="#b3-4">3.4 Álgebra relacional y cálculo relacional</a></li>
+
+      <li class="toc-main"><a href="#b4">4. Dependencias funcionales y normalización (1FN–5FN)</a></li>
+      <li class="toc-sub"><a href="#b4-1">4.1 Anomalías, DF, Armstrong, cierre y Fm</a></li>
+      <li class="toc-sub"><a href="#b4-2">4.2 Formas normales: 1FN, 2FN, 3FN y FNBC</a></li>
+      <li class="toc-sub"><a href="#b4-3">4.3 Sin pérdida, preservación, 4FN, 5FN y DKNF</a></li>
+
+      <li class="toc-main"><a href="#b5">5. Diseño físico, índices, dimensional y NoSQL</a></li>
+      <li class="toc-sub"><a href="#b5-1">5.1 Almacenamiento, índices, particionado y optimización</a></li>
+      <li class="toc-sub"><a href="#b5-2">5.2 Modelado dimensional (Kimball), NoSQL y CAP/BASE</a></li>
+
+      <li class="toc-main"><a href="#b6">6. Hoja de referencia rápida (chuleta)</a></li>
+    </ul>
+  </nav>
+
+  <!-- ==================== BLOQUE 1 ==================== -->
+  <h2 id="b1" class="section-heading page-break" data-toc="1. Arquitectura ANSI/SPARC, metodologías y fases" data-running="1. ANSI/SPARC y fases">
+    <span class="sec-num">01</span>Arquitectura ANSI/SPARC, metodologías y fases de diseño
+  </h2>
+
+  <p>En cualquier Administración pública los datos sobreviven a los programas. Una aplicación de tramitación electrónica se renueva cada pocos años, los discos cambian cada década y los equipos de desarrollo rotan; sin embargo, los expedientes, los censos, las subvenciones y las actas de asistencia deben seguir siendo coherentes y comprensibles durante toda su vida legal. Por esa razón, el diseño de bases de datos no arranca abriendo una consola SQL ni eligiendo un motor comercial: comienza separando en capas <em>qué necesita ver cada usuario</em>, <em>qué significa la información de forma global</em> y <em>cómo se guarda físicamente en disco</em>.</p>
+
+  <!-- 1.1 -->
+  <h3 id="b1-1" class="sub-heading" data-anchors="tai-li-2006-0-53 tai-li-2007-0-47 tai-li-2015-p1-b3-008 tai-pi-2009-test-1-36 tai-li-2016-p1-049">
+    1.1 Arquitectura ANSI/SPARC e independencia de datos
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Imagina un gran archivo público en Oviedo. La ciudadanía solo puede mirar por una ventanilla el resumen de su expediente, mientras que el personal de contabilidad ve una carpeta distinta con importes y facturas: son distintas <strong>vistas parciales</strong> sobre la misma realidad. Por debajo existe un <strong>catálogo único de la organización</strong> donde cada expediente tiene un registro maestro sin contradicciones. Y en el sótano, los archiveros deciden si guardan esas carpetas en estanterías móviles, ordenadas por año o con pestañas de colores para tardar menos en encontrarlas. Si mañana el sótano reorganiza sus estanterías, ni el catálogo maestro ni las ventanillas deberían enterarse.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Dos cambios distintos en el sistema de ayudas del Principado</p>
+    <ol>
+      <li><strong>Cambio físico (nivel interno):</strong> la base de datos de expedientes tarda demasiado en buscar solicitudes por concejo y fecha. El equipo administrador sustituye el almacenamiento secuencial en disco (<em>heap</em>) por un índice en árbol B+ y mueve los adjuntos a un espacio de tablas en SSD NVMe. Como el esquema conceptual no varía, <em>todas</em> las consultas y vistas del portal de transparencia y de tramitación siguen devolviendo exactamente lo mismo sin recompilar ni una línea de aplicación. Esto demuestra la <strong>independencia física</strong>.</li>
+      <li><strong>Cambio lógico (nivel conceptual):</strong> una reforma normativa obliga a añadir la columna <code>canal_entrada</code> y a dividir una tabla de datos de contacto en dos relaciones separadas para evitar duplicados. Si la vista SQL utilizada por el departamento de estadística sigue exponiendo las mismas columnas mediante una proyección y unión equivalente, esa aplicación no se rompe. Esto ilustra la <strong>independencia lógica</strong>.</li>
+      <li><strong>Vista particular (nivel externo):</strong> una consejería necesita publicar en datos abiertos el estado de las subvenciones sin mostrar NIF ni teléfonos. Se crea una vista que proyecta únicamente expediente, línea de ayuda, concejo e importe: esa representación parcial pertenece al <strong>nivel externo</strong>.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>En 1975 (con informe final consolidado en 1978), el grupo de estudio <strong>ANSI/X3/SPARC</strong> propuso la arquitectura clásica en <strong>tres niveles de abstracción</strong>, cuya secuencia desde el soporte físico hasta el usuario es <strong>interno → conceptual → externo</strong> (y en sentido de diseño o abstracción descendente, externo → conceptual → interno). Entre niveles adyacentes el SGBD mantiene <strong>correspondencias (<em>mappings</em>)</strong> que traducen las operaciones de forma transparente:</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%">Nivel ANSI/SPARC</th>
+          <th style="width:27%">Qué describe exactamente</th>
+          <th style="width:31%">Correspondencia y quién interactúa</th>
+          <th style="width:24%">Ejemplo en SGBD SQL</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Nivel externo</strong><br>(o de vistas)</td>
+          <td>Múltiples esquemas externos o vistas parciales adaptadas a cada perfil de usuario o aplicación, ocultando columnas o filas irrelevantes o protegidas.</td>
+          <td><strong>Correspondencia externo–conceptual.</strong> Usuarios finales, aplicaciones cliente y servicios web.</td>
+          <td><code>CREATE VIEW v_transparencia AS SELECT ...</code> (proyección/selección/unión).</td>
+        </tr>
+        <tr>
+          <td><strong>Nivel conceptual</strong><br>(lógico global)</td>
+          <td>Estructura lógica global y única de toda la base de datos: entidades, atributos, relaciones, tipos de datos y restricciones de integridad, sin detalles de disco.</td>
+          <td>Aísla las vistas del almacenamiento físico. Administradores y diseñadores de datos.</td>
+          <td>Esquema de tablas base, claves primarias, claves ajenas, <code>UNIQUE</code> y <code>CHECK</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Nivel interno</strong><br>(físico)</td>
+          <td>Representación física real en almacenamiento secundario: organización de ficheros, bloques/páginas, compresión, particionado, rutas de acceso e índices.</td>
+          <td><strong>Correspondencia conceptual–interna.</strong> Motor de almacenamiento y DBA.</td>
+          <td>Árboles B+, <em>tablespaces</em>, índices hash/bitmap, particiones por rango.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>El objetivo fundamental de esta separación es garantizar los dos tipos clásicos de <strong>independencia de datos</strong>: la <strong>independencia física</strong> (capacidad de modificar el nivel interno —índices, organización de ficheros, dispositivos— sin alterar el esquema conceptual ni los esquemas externos) y la <strong>independencia lógica</strong> (capacidad de modificar el esquema conceptual —añadir atributos o nuevas entidades— sin afectar a los programas ni vistas externas que no los necesiten). La independencia lógica suele ser <em>más difícil</em> de mantener cuando se eliminan o dividen atributos ya consumidos por vistas existentes.</p>
+    <p>Cuando <strong>Edgar F. Codd</strong> presentó el modelo relacional en 1970, persiguió precisamente cinco metas de diseño que encajan con esta arquitectura: <strong>independencia física</strong>, <strong>independencia lógica</strong>, <strong>flexibilidad</strong> (ofrecer a cada usuario la vista adecuada), <strong>uniformidad</strong> (todos los datos representados en una única estructura lógica: la relación o tabla) y <strong>sencillez</strong>.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Tres preguntas recurrentes en pruebas tipo test: (1) la arquitectura ANSI/SPARC solo tiene <strong>tres niveles</strong> —externo, conceptual e interno—; <em>no</em> existe un nivel «sintáctico» ni un nivel «de dispositivo». (2) Al preguntar por la secuencia <em>desde la representación física hasta las vistas</em>, el orden correcto es <strong>interno → conceptual → externo</strong> (cuidado con leerlo al revés). (3) En los objetivos clásicos del modelo relacional de Codd figuran independencia física y lógica, <em>no</em> una supuesta «independencia conceptual». Sustituir un fichero secuencial por un índice B+ sin romper consultas es siempre <strong>independencia física</strong>.</p>
+  </div>
+
+  <!-- 1.2 -->
+  <h3 id="b1-2" class="sub-heading" data-anchors="tai-li-2015-p1-b3-005 tai-pi-2015-p1-b3-004 repaso1-II-1-4-0 repaso1-II-1-4-1 repaso1-II-1-4-2">
+    1.2 Fases de diseño (conceptual → lógico → físico), metodologías y reglas de negocio
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Construir un edificio sigue un orden lógico: primero el arquitecto dibuja la distribución de estancias y pasillos con quien vivirá allí, sin discutir marcas de ladrillos; luego el ingeniero calcula planos estructurales y cargas; y por último el constructor elige materiales, conducciones y aislamientos para que aguante el uso diario. En bases de datos ocurre exactamente igual: si empiezas decidiendo índices o particiones antes de aclarar qué es un «expediente» o si un ciudadano puede presentar dos solicitudes al mismo tiempo, acabarás optimizando un diseño equivocado.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Diseñar el registro de cursos de formación del IAAP de Asturias</p>
+    <ol>
+      <li><strong>Diseño conceptual (independiente del SGBD):</strong> el equipo analiza las normas de la convocatoria con el personal gestor y plasma en un diagrama Entidad-Relación las reglas del negocio: «cada curso se imparte en varias ediciones», «una persona puede matricularse en varias ediciones», «cada edición consta de sesiones numeradas desde 1 dentro de esa edición». Aquí todavía no hay tablas, ni tipos <code>VARCHAR</code>, ni motores PostgreSQL u Oracle.</li>
+      <li><strong>Diseño lógico (adaptado al modelo relacional, pero no al motor físico):</strong> ese diagrama se traduce a relaciones (<code>Curso</code>, <code>Edicion</code>, <code>Persona</code>, <code>Matricula</code>, <code>Sesion</code>), se fijan claves primarias, claves candidatas, claves ajenas y restricciones de integridad, y se verifica la normalización (habitualmente 3FN o FNBC) para eliminar redundancias y anomalías.</li>
+      <li><strong>Diseño físico (optimizado para un SGBD y carga reales):</strong> ahora sí se elige el motor (por ejemplo, PostgreSQL 17), se definen tipos concretos, se crean índices compuestos pensados para las consultas reales (por ejemplo, <code>(id_edicion, fecha)</code> para emitir listas diarias de asistencia), se evalúa si conviene particionar el histórico por año y, solo si las mediciones lo justifican, se aplica una desnormalización controlada.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>Las tres fases secuenciales clásicas —recogidas tanto en la literatura internacional (Elmasri-Navathe, Connolly-Begg) como en la metodología española <strong>Métrica v3</strong> (procesos <em>ASI</em> para el modelo conceptual/lógico de datos y <em>DSI</em> para el diseño físico)— separan responsabilidades con precisión:</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:17%">Fase</th>
+          <th style="width:24%">Dependencia tecnológica</th>
+          <th style="width:35%">Entregables y decisiones propias</th>
+          <th style="width:24%">Qué NO se decide todavía</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Diseño conceptual</strong></td>
+          <td><strong>Independiente del modelo de datos y del SGBD.</strong></td>
+          <td>Recogida de requisitos, visión estática del dominio, diagrama E/R o E/R extendido, reglas de negocio y catálogo de metadatos iniciales.</td>
+          <td>Tablas, SQL, claves ajenas, índices, particiones o servidores.</td>
+        </tr>
+        <tr>
+          <td><strong>Diseño lógico</strong></td>
+          <td>Dependiente del <em>modelo</em> (p. ej. relacional), independiente del SGBD concreto.</td>
+          <td>Esquemas relacionales, dominios lógicos, claves primarias/alternativas/foráneas, normalización (1FN–5FN/FNBC) y reglas de integridad.</td>
+          <td>Páginas de disco, B+-Tree, <em>tablespaces</em>, compresión o <em>fillfactor</em>.</td>
+        </tr>
+        <tr>
+          <td><strong>Diseño físico</strong></td>
+          <td><strong>Dependiente del SGBD concreto y del hardware.</strong></td>
+          <td>DDL real, tipos físicos, organización de ficheros, índices, particionado, vistas materializadas, estimación de volumen y desnormalización controlada.</td>
+          <td>Redefinición arbitraria de reglas del negocio sin volver al conceptual.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p><strong>Metodologías de construcción del esquema conceptual:</strong></p>
+    <ul>
+      <li><strong>Descendente (<em>top-down</em>):</strong> parte de las entidades y asociaciones más generales del dominio y las refina progresivamente en subtipos y atributos. Funciona muy bien en sistemas nuevos donde el equipo comprende primero la visión global.</li>
+      <li><strong>Ascendente (<em>bottom-up</em>):</strong> recoge atributos, formularios y dependencias funcionales concretas (por ejemplo, hojas de cálculo o partes en papel) y los agrupa hasta construir entidades y relaciones. Es ideal para normalizar y migrar sistemas heredados.</li>
+      <li><strong>Mixta / de dentro afuera (<em>inside-out</em>):</strong> identifica primero el conjunto nuclear de conceptos más importantes (p. ej. <code>Expediente</code>) y expande el esquema hacia fuera en oleadas sucesivas, integrando vistas parciales de cada unidad administrativa.</li>
+    </ul>
+    <p><strong>Integración de vistas y conflictos semánticos:</strong> al fusionar modelos parciales de varias consejerías o departamentos es imprescindible depurar cuatro conflictos: <strong>sinónimos</strong> (dos nombres distintos para el mismo concepto, p. ej. <code>Solicitante</code> e <code>Interesado</code>), <strong>homónimos</strong> (el mismo nombre para conceptos distintos, p. ej. <code>Usuario</code> como persona física frente a cuenta de acceso), <strong>conflictos de dominio/tipo</strong> (NIF con guion frente a sin guion) y <strong>diferencias de granularidad</strong> (dato diario frente a dato mensual). Unir tablas solo porque comparten nombre de columna puede convertir una relación <code>1:N</code> en una falsa equivalencia.</p>
+    <p><strong>Reglas de negocio y diccionario de datos:</strong> las reglas de negocio se dividen en <em>estructurales</em> (quedan plasmadas en cardinalidades, claves y dominios del esquema, p. ej. «todo expediente pertenece a una única unidad») y <em>dinámicas o procedimentales</em> (exigen control transaccional, disparadores o lógica de aplicación, p. ej. «el número de admitidos no superará la capacidad de la edición»). Todo el modelo se documenta en el <strong>diccionario de datos (catálogo o repositorio de metadatos)</strong>, que registra nombre, descripción semántica, origen, dominio, formato, nulidad, reglas y propietario de cada elemento.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Recuerda siempre el orden inalterable <strong>conceptual → lógico → físico</strong>. Las preguntas trampa suelen mezclar actividades entre fases: por ejemplo, asignar la creación de <strong>índices, particiones o páginas de almacenamiento</strong> al diseño conceptual o al lógico es erróneo (son decisiones del <strong>diseño físico</strong>), igual que hablar de «tablas SQL» dentro del modelo conceptual puro (la tabla pertenece al <strong>diseño lógico relacional</strong>). No confundas tampoco los <strong>homónimos</strong> (mismo nombre, distinto significado) con los <strong>sinónimos</strong> (distinto nombre, mismo significado).</p>
+  </div>
+
+  <!-- SVG 1: Arquitectura ANSI/SPARC + Fases de diseño -->
+  <figure class="diagram">
+    <svg viewBox="0 0 680 226" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arquitectura ANSI/SPARC en tres niveles y correspondencia con las fases de diseño conceptual, lógico y físico">
+      <defs>
+        <marker id="d1-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,1 L7,4 L0,7 z" fill="#1e3a5f"/>
+        </marker>
+        <marker id="d1-teal" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,1 L7,4 L0,7 z" fill="#2c7a7b"/>
+        </marker>
+      </defs>
+
+      <!-- Panel izquierdo: ANSI/SPARC -->
+      <rect x="8" y="8" width="388" height="210" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+      <rect x="8" y="8" width="388" height="20" rx="4" fill="#0f2942"/>
+      <text x="202" y="21" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.6" font-weight="700" fill="#ffffff">Arquitectura ANSI/SPARC (1975–1978) · 3 niveles de abstracción</text>
+
+      <!-- Nivel externo -->
+      <rect x="22" y="38" width="108" height="36" rx="3" fill="#e6f4f4" stroke="#2c7a7b" stroke-width="1"/>
+      <text x="76" y="52" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.9" font-weight="700" fill="#2c7a7b">Vista A · Ciudadanía</text>
+      <text x="76" y="64" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6" fill="#1a202c">Sin NIF ni teléfono</text>
+
+      <rect x="142" y="38" width="110" height="36" rx="3" fill="#e6f4f4" stroke="#2c7a7b" stroke-width="1"/>
+      <text x="197" y="52" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.9" font-weight="700" fill="#2c7a7b">Vista B · Tramitación</text>
+      <text x="197" y="64" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6" fill="#1a202c">Expediente + estado</text>
+
+      <rect x="264" y="38" width="118" height="36" rx="3" fill="#e6f4f4" stroke="#2c7a7b" stroke-width="1"/>
+      <text x="323" y="52" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.9" font-weight="700" fill="#2c7a7b">Vista C · Estadística</text>
+      <text x="323" y="64" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6" fill="#1a202c">Agregados por concejo</text>
+
+      <!-- Independencia lógica -->
+      <line x1="76" y1="74" x2="145" y2="99" stroke="#2c7a7b" stroke-width="0.9" marker-end="url(#d1-teal)" marker-start="url(#d1-teal)"/>
+      <line x1="197" y1="74" x2="197" y2="99" stroke="#2c7a7b" stroke-width="0.9" marker-end="url(#d1-teal)" marker-start="url(#d1-teal)"/>
+      <line x1="323" y1="74" x2="250" y2="99" stroke="#2c7a7b" stroke-width="0.9" marker-end="url(#d1-teal)" marker-start="url(#d1-teal)"/>
+      <rect x="128" y="80" width="144" height="14" rx="2" fill="#ffffff" stroke="#2c7a7b" stroke-width="0.7"/>
+      <text x="200" y="89.5" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" font-weight="700" fill="#2c7a7b">Independencia lógica (vistas)</text>
+
+      <!-- Nivel conceptual -->
+      <rect x="22" y="101" width="360" height="38" rx="3" fill="#eef4fb" stroke="#1e3a5f" stroke-width="1.1"/>
+      <text x="202" y="116" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.4" font-weight="700" fill="#0f2942">NIVEL CONCEPTUAL · Esquema lógico global único</text>
+      <text x="202" y="129" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" fill="#4a5568">Tablas base, atributos, dominios, claves PK/FK y reglas de integridad</text>
+
+      <!-- Independencia física -->
+      <line x1="202" y1="139" x2="202" y2="162" stroke="#1e3a5f" stroke-width="1.1" marker-end="url(#d1-arr)" marker-start="url(#d1-arr)"/>
+      <rect x="120" y="144" width="164" height="14" rx="2" fill="#ffffff" stroke="#1e3a5f" stroke-width="0.7"/>
+      <text x="202" y="153.5" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" font-weight="700" fill="#1e3a5f">Independencia física (almacenamiento)</text>
+
+      <!-- Nivel interno -->
+      <rect x="22" y="164" width="360" height="38" rx="3" fill="#fdfaf2" stroke="#b7791f" stroke-width="1.1"/>
+      <text x="202" y="179" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.4" font-weight="700" fill="#8c5a11">NIVEL INTERNO · Organización física en disco</text>
+      <text x="202" y="192" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" fill="#4a5568">Páginas de 8 KiB, heap / clúster, índices B+ / Hash / Bitmap, particiones y compresión</text>
+
+      <!-- Nota pie izquierdo -->
+      <text x="202" y="212" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.9" fill="#64748b">Orden físico → usuario: Interno → Conceptual → Externo</text>
+
+      <!-- Panel derecho: Fases de diseño -->
+      <rect x="412" y="8" width="260" height="210" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+      <rect x="412" y="8" width="260" height="20" rx="4" fill="#2c7a7b"/>
+      <text x="542" y="21" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.6" font-weight="700" fill="#ffffff">Metodología de diseño (3 fases)</text>
+
+      <rect x="426" y="38" width="232" height="44" rx="3" fill="#ffffff" stroke="#2c7a7b" stroke-width="1"/>
+      <text x="542" y="52" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.2" font-weight="700" fill="#2c7a7b">1. Diseño conceptual (ER / EER)</text>
+      <text x="542" y="64" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.2" fill="#1a202c">Independiente del SGBD y del hardware</text>
+      <text x="542" y="75" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6" fill="#64748b">Top-down · Bottom-up · Integración de vistas</text>
+
+      <line x1="542" y1="82" x2="542" y2="97" stroke="#2c7a7b" stroke-width="1.1" marker-end="url(#d1-teal)"/>
+
+      <rect x="426" y="99" width="232" height="44" rx="3" fill="#eef4fb" stroke="#1e3a5f" stroke-width="1"/>
+      <text x="542" y="113" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.2" font-weight="700" fill="#0f2942">2. Diseño lógico (Relacional)</text>
+      <text x="542" y="125" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.2" fill="#1a202c">Transformación ER → tablas, claves e integridad</text>
+      <text x="542" y="136" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6" fill="#64748b">Normalización (1FN → 3FN / FNBC / 4FN)</text>
+
+      <line x1="542" y1="143" x2="542" y2="158" stroke="#1e3a5f" stroke-width="1.1" marker-end="url(#d1-arr)"/>
+
+      <rect x="426" y="160" width="232" height="44" rx="3" fill="#fdfaf2" stroke="#b7791f" stroke-width="1"/>
+      <text x="542" y="174" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.2" font-weight="700" fill="#8c5a11">3. Diseño físico (SGBD concreto)</text>
+      <text x="542" y="186" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.2" fill="#1a202c">DDL, índices, particionado y vistas mat.</text>
+      <text x="542" y="197" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6" fill="#64748b">Optimización y desnormalización controlada</text>
+
+      <!-- Flecha puente diccionario -->
+      <line x1="396" y1="120" x2="425" y2="120" stroke="#1e3a5f" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#d1-arr)"/>
+      <line x1="396" y1="182" x2="425" y2="182" stroke="#8c5a11" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#d1-arr)"/>
+      <text x="542" y="214" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.9" fill="#64748b">Transversal a las 3 fases: diccionario de datos y reglas</text>
+    </svg>
+    <figcaption>Figura 1 · Arquitectura ANSI/SPARC (tres niveles y dos independencias de datos) frente al flujo metodológico de diseño conceptual, lógico y físico.</figcaption>
+  </figure>
+
+  <!-- ==================== BLOQUE 2 ==================== -->
+  <h2 id="b2" class="section-heading page-break" data-toc="2. Modelado Entidad-Relación (ER) y Extendido (EER)" data-running="2. Modelado ER y EER">
+    <span class="sec-num">02</span>Modelado Entidad-Relación (ER) y Extendido (EER)
+  </h2>
+
+  <p>Una vez comprendido en qué capa nos movemos, toca aprender a dibujar la realidad sin depender todavía de ningún lenguaje SQL. El <strong>modelo Entidad-Relación</strong>, propuesto por Peter Chen en 1976 y ampliado posteriormente como <strong>E/R Extendido (EER)</strong> en obras como Elmasri-Navathe y en la metodología oficial española <strong>Métrica v3</strong>, actúa como lenguaje común entre los responsables funcionales de una consejería y los técnicos informáticos. Su eficacia reside en distinguir con nitidez tres preguntas: qué objetos existen, qué características los describen y cómo se vinculan entre sí.</p>
+
+  <!-- 2.1 -->
+  <h3 id="b2-1" class="sub-heading" data-anchors="tai-li-2023-p1-036 tai-li-2025-ext-p1-035 tai-li-2025-p1-039 tai-pi-2021-p1-019 tai-li-2015-p1-b3-006 tai-li-2006-0-45 tai25-39 repaso1-II-1-0-0 repaso1-II-1-0-1 repaso1-II-1-4-4">
+    2.1 Entidades fuertes, entidades débiles, dominios y tipos de atributos
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Si entras en una biblioteca municipal de Gijón, distingues enseguida los <em>objetos protagonistas</em> sobre los que se llevan fichas —un socio, un libro, una sala— de las <em>características</em> que se apuntan en cada ficha —nombre, fecha de nacimiento, prioridad— y de la <em>gama de valores legales</em> que cada casilla admite —por ejemplo, la prioridad solo del 1 al 5—. Pero hay objetos que <em>no tienen sentido ni nombre propio sin su dueño</em>: la «línea 2» no dice nada hasta que aclaras que es la línea 2 del pedido 4820. Ese objeto subordinado es una <strong>entidad débil</strong>.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Expedientes, actuaciones y atributos en el Principado</p>
+    <ol>
+      <li><strong>Entidad fuerte frente a entidad débil:</strong> un <code>Expediente</code> administrativo tiene existencia propia e identificador global único (<code>id_expediente</code>): es una <strong>entidad regular o fuerte</strong>. Cada <code>Actuación</code> (informe, requerimiento, resolución) se numera correlativamente «1, 2, 3…» <em>dentro de su expediente</em>. El número <code>1</code> se repite en todos los expedientes: <code>num_act</code> es un <strong>discriminante (clave parcial)</strong> y <code>Actuación</code> es una <strong>entidad débil por identificación</strong> respecto a su propietaria <code>Expediente</code>. (Si una entidad no puede existir sin otra pero sí posee identificador propio global, habría dependencia solo de <em>existencia</em>).</li>
+      <li><strong>Dominio frente a significado:</strong> el atributo <code>prioridad</code> toma sus valores del dominio de enteros <code>{1, 2, 3, 4, 5}</code>. Tanto <code>fecha_registro</code> como <code>fecha_nacimiento</code> pueden compartir el dominio <code>Fecha</code>, aunque tengan significados completamente distintos.</li>
+      <li><strong>Clasificación de atributos de <code>Persona</code>:</strong> <code>id_persona</code> es <strong>identificador (clave)</strong>; <code>dirección</code> (calle, número, CP, concejo) es <strong>compuesto</strong> porque nos interesa filtrar por concejo; <code>teléfono</code> es <strong>multivalorado</strong> si guardamos varios números por persona; <code>fecha_nacimiento</code> es <strong>almacenado</strong> y <strong>monovalorado</strong>; y <code>edad</code> es <strong>derivado</strong>, porque se calcula a partir de la fecha de nacimiento y una fecha de corte (guardar la edad fija en una columna la vuelve obsoleta cada cumpleaños).</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>En la definición literal de <strong>Métrica v3</strong>, una <strong>entidad</strong> es <em>«aquel objeto, real o abstracto, acerca del cual se desea almacenar información en la base de datos»</em>. Conviene distinguir el <strong>tipo de entidad</strong> (la categoría genérica, p. ej. <code>Expediente</code>) de la <strong>ocurrencia o instancia</strong> (un expediente concreto, como el 2026/00142). En Métrica v3 las entidades cumplen tres requisitos: existencia propia en el dominio, capacidad de distinguir cada ocurrencia de las demás y conjunto homogéneo de atributos para todas sus ocurrencias. Se dividen en <strong>regulares (fuertes)</strong> y <strong>débiles</strong> (con <em>dependencia en existencia</em> —su ocurrencia carece de sentido sin la del propietario— y, en el caso más estricto, <em>dependencia en identificación</em> —requiere la clave del propietario más su discriminante parcial para identificarse—).</p>
+    <p>Un <strong>dominio</strong> es un <em>conjunto nominado de valores homogéneos, finitos o infinitos, con existencia propia e independiente de cualquier entidad, relación o atributo</em> (Métrica v3). Cada atributo se define sobre <strong>un único dominio</strong> (no sobre «diversos dominios»), que fija el conjunto válido de valores admisibles (restricción de dominio). El <strong>atributo</strong> es toda propiedad o característica que describe a un tipo de entidad o a un tipo de relación (p. ej. <code>nota</code> o <code>fecha</code> en <code>Matricula</code>).</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:20%">Tipo de atributo</th>
+          <th style="width:36%">Definición precisa</th>
+          <th style="width:19%">Notación Chen</th>
+          <th style="width:25%">Ejemplo típico</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Simple vs Compuesto</strong></td>
+          <td>El simple es indivisible para el dominio; el compuesto se subdivide en componentes con significado propio.</td>
+          <td>Elipse única vs elipse con elipses hijas.</td>
+          <td><code>DNI</code> vs<br><code>Dirección</code> (calle, nº, CP)</td>
+        </tr>
+        <tr>
+          <td><strong>Monovalorado vs Multivalorado</strong></td>
+          <td>El monovalorado toma un solo valor por ocurrencia; el multivalorado admite varios valores simultáneos.</td>
+          <td>Elipse simple vs <strong>elipse doble</strong>.</td>
+          <td><code>fecha_nac</code> vs<br><code>teléfonos</code></td>
+        </tr>
+        <tr>
+          <td><strong>Almacenado vs Derivado</strong></td>
+          <td>El almacenado es dato base persistente; el derivado se calcula a partir de otros atributos o la fecha de corte.</td>
+          <td>Línea continua vs <strong>elipse discontinua</strong>.</td>
+          <td><code>fecha_nac</code> vs<br><code>edad</code></td>
+        </tr>
+        <tr>
+          <td><strong>Identificador (clave)</strong></td>
+          <td>Conjunto mínimo de atributos que identifica unívocamente cada ocurrencia (<em>identificador principal</em> en Métrica v3).</td>
+          <td>Nombre <strong>subrayado</strong> continuo.</td>
+          <td><code><u>codigo_curso</u></code></td>
+        </tr>
+        <tr>
+          <td><strong>Discriminante (parcial)</strong></td>
+          <td>Distingue ocurrencias de una entidad débil que pertenecen a una misma entidad propietaria fuerte.</td>
+          <td>Subrayado <strong>discontinuo</strong>.</td>
+          <td><code>num_linea</code> en<br><code>LineaPedido</code></td>
+        </tr>
+        <tr>
+          <td><strong>Opcional vs Obligatorio</strong></td>
+          <td>Indica si una ocurrencia puede carecer de valor en ese atributo (cardinalidad mínima 0 frente a 1).</td>
+          <td>Etiqueta <code>(0,1)</code> o nulabilidad documentada.</td>
+          <td><code>segundo_apellido</code></td>
+        </tr>
+      </tbody>
+    </table>
+    <p>En la notación gráfica clásica de Chen, la entidad fuerte se dibuja como un <strong>rectángulo simple</strong>, la entidad débil como un <strong>doble rectángulo</strong>, la relación normal como un <strong>rombo simple</strong> y la relación identificadora (que une propietaria y débil) como un <strong>doble rombo</strong>.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Memoriza sin titubeos los cuatro símbolos clásicos de Chen (Elmasri-Navathe): <strong>elipse discontinua = derivado</strong> (la edad calculada desde fecha de nacimiento), <strong>elipse doble = multivaluado</strong>, <strong>subrayado = clave</strong> y <strong>elipses colgando = compuesto</strong>. Y tres afirmaciones trampa de Métrica v3: (1) un atributo se define sobre <em>un</em> dominio (no varios); (2) el dominio tiene <em>existencia propia</em> (no depende de la entidad); y (3) no confundas <strong>dominio</strong> (valores admisibles de un atributo) con <strong>cardinalidad</strong> (participación o número de tuplas) ni con <strong>entidad</strong> (objeto real o abstracto).</p>
+  </div>
+
+  <!-- 2.2 -->
+  <h3 id="b2-2" class="sub-heading" data-anchors="tai-li-2015-p1-b3-001 tai-li-2019-p1-040 tai-li-2024-p1-031 tai-pi-2023-p1-017 tai-li-2016-p1-b3-003 tai-pi-2015-p1-b3-002 tai-li-2024-p2-s1-004 tai-pi-2019-p2-s1-001 tai-pi-2019-p2-s1-002 tai-pi-2015-p2-s1-002 tai-pi-2018-p2-s1-007 repaso1-II-1-0-2 repaso1-II-1-0-3 repaso1-II-1-0-4">
+    2.2 Relaciones, grado, roles, cardinalidades <code>(min,max)</code> y notaciones Chen vs Pata de Gallo
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Un almacén de fichas aisladas no sirve para responder «¿qué ficheros acompaña a esta beca?» o «¿cuántas unidades de este artículo pidió cada consejería?». Las <strong>relaciones</strong> (o interrelaciones) son los hilos que cosen entidades entre sí. Pero no basta con tirar una línea: para proteger la realidad hay que leer la línea <em>en los dos sentidos</em> y preguntar dos cosas en cada extremo: «¿puede quedarse sin pareja?» (<strong>mínimo: 0 opcional o 1 obligatorio</strong>) y «¿con cuántos puede emparejarse a la vez?» (<strong>máximo: 1 o N</strong>).</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Leer ambos sentidos y evitar la trampa del historial</p>
+    <ol>
+      <li><strong>Solicitud de beca y ficheros adjuntos:</strong> una <code>SolicitudBeca</code> puede entregarse sin adjuntos todavía o con varios adjuntos → mínimo <code>0</code>, máximo <code>N</code>. Cada <code>FicheroAdjunto</code> pertenece obligatoriamente a una sola solicitud → mínimo <code>1</code>, máximo <code>1</code>. Tipo de correspondencia: <strong>1:N</strong> (uno a muchos) entre <code>SolicitudBeca</code> (lado 1) y <code>FicheroAdjunto</code> (lado N).</li>
+      <li><strong>Franjas horarias y tipos de zona de aparcamiento:</strong> un <code>TipoZona</code> (por ejemplo, «zona azul») tiene definidas varias franjas (09:00–15:00 y 17:00–20:00), mientras que cada <code>FranjaHoraria</code> pertenece a un único tipo de zona. ¡Cuidado con el orden al redactarlo! «1:N entre <code>TipoZona</code> y <code>FranjaHoraria</code>» significa <em>un</em> <code>TipoZona</code> con <em>muchas</em> <code>FranjaHoraria</code>.</li>
+      <li><strong>Atributo propio de la relación N:M:</strong> en un sistema de pedidos, un <code>Pedido</code> contiene varios <code>Artículo</code> y un <code>Artículo</code> aparece en muchos <code>Pedido</code> (correspondencia <strong>N:M</strong>). La <code>cantidad</code> no es del pedido ni del artículo por separado, sino de la pareja: es un <strong>atributo de la relación</strong>. Igual ocurre con la <code>nota</code> y la <code>fecha</code> de una matrícula.</li>
+      <li><strong>Máximo simultáneo frente a máximo histórico:</strong> si un puesto de trabajo de un ayuntamiento solo puede estar ocupado por una persona <em>en este momento</em>, pero queremos conservar el histórico de quienes lo ocuparon en años anteriores, declarar «1:1» o hacer único el puesto destruiría la historia. Se modela la relación con fechas de vigencia (<code>fecha_inicio</code>, <code>fecha_fin</code>) —o una entidad intermedia <code>Asignación</code>—, separando el máximo simultáneo (1) del máximo histórico (N).</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>En <strong>Métrica v3</strong>, un tipo de relación (o interrelación) se caracteriza por su <strong>nombre</strong>, su <strong>grado</strong>, su <strong>tipo de correspondencia</strong> y la <strong>cardinalidad</strong> de cada entidad participante (además del <em>rol</em> o papel que desempeña cada entidad cuando la relación es reflexiva o participan varias del mismo tipo):</p>
+    <ul>
+      <li><strong>Grado de una relación:</strong> es el <em>número de tipos de entidad</em> que participan en ella. Puede ser <strong>unaria o reflexiva</strong> (grado 1: una entidad se relaciona consigo misma, p. ej. <code>Empleado</code> con roles <em>subordinado</em> y <em>supervisor</em>; ¡ojo!, la integridad referencial no impide ciclos mutuos A→B→A), <strong>binaria</strong> (grado 2, la más frecuente), <strong>ternaria</strong> (grado 3, p. ej. <code>Proveedor–Producto–Sede</code> con <code>cantidad</code>: <em>no</em> equivale a tres binarias independientes porque perderías qué proveedor suministró qué producto a qué sede concreta) o en general <strong>n-aria</strong>.</li>
+      <li><strong>Tipo de correspondencia (Métrica v3):</strong> es el <em>número máximo</em> de ocurrencias de cada tipo de entidad que pueden intervenir en una ocurrencia de la relación: <strong><code>1:1</code></strong>, <strong><code>1:N</code></strong> o <strong><code>N:M</code> (<code>M:N</code>)</strong>.</li>
+      <li><strong>Cardinalidad en E/R (Métrica v3):</strong> representa la <em>participación mínima y máxima</em> <code>(min, max)</code> de cada tipo de entidad en la relación. Si <code>min = 0</code> la participación es <strong>opcional (parcial)</strong>; si <code>min ≥ 1</code> la participación es <strong>obligatoria (total)</strong>. Su valor máximo coincide con el tipo de correspondencia del lado opuesto.</li>
+    </ul>
+
+    <p><strong>¡La gran trampa notacional: Chen / Métrica v3 frente a Pata de Gallo (<em>Crow's Foot</em>)!</strong></p>
+    <p>Al leer un diagrama en un examen o herramienta CASE, los pares <code>(min, max)</code> cambian de extremo según la convención adoptada («mira aquí» frente a «mira enfrente»). Veamos cómo se dibuja <em>exactamente la misma regla</em>: «una oficina tiene de 0 a muchos expedientes; cada expediente pertenece exactamente a 1 oficina»:</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:22%">Notación</th>
+          <th style="width:25%">Lectura espacial</th>
+          <th style="width:30%">Cómo se anota <code>Oficina – Expediente</code></th>
+          <th style="width:23%">Uso habitual</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Métrica v3 / Batini / ISO</strong><br>(participación <code>(min,max)</code>)</td>
+          <td><strong>«Mira aquí» (<em>look-here</em>):</strong> el par junto a <code>A</code> indica cuántas veces participa <em>cada</em> <code>A</code> en la relación.</td>
+          <td><code>Oficina —(0,n)— ◇ —(1,1)— Expediente</code><br>(El tipo de correspondencia <code>1:N</code> suele escribirse sobre el rombo).</td>
+          <td>Oposiciones españolas, Métrica v3 y textos universitarios (Silberschatz).</td>
+        </tr>
+        <tr>
+          <td><strong>Chen clásico (razón en línea)</strong><br>(Elmasri-Navathe razón)</td>
+          <td><strong>«Mira enfrente» (<em>look-across</em>):</strong> pone el <em>máximo</em> del destino junto a cada entidad.</td>
+          <td><code>Oficina —1— ◇ —N— Expediente</code><br>(Opcional/obligatorio se marca con línea simple / doble línea).</td>
+          <td>Manuales anglosajones (Elmasri-Navathe) para mostrar <code>1:N</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Pata de gallo</strong><br>(<em>Crow's foot</em> / Barker / IE)</td>
+          <td><strong>«Mira enfrente» (<em>look-across</em>):</strong> los símbolos junto a <code>B</code> dicen cuántos <code>B</code> se asocian a un <code>A</code>.</td>
+          <td><code>Oficina ||————○&lt; Expediente</code><br>(<code>||</code> = exactamente 1; <code>○&lt;</code> = cero o muchos).</td>
+          <td>Herramientas CASE (ERwin, MySQL Workbench, DBeaver, pgModeler).</td>
+        </tr>
+        <tr>
+          <td><strong>UML (clases)</strong></td>
+          <td><strong>«Mira enfrente»:</strong> multiplicidad en el extremo opuesto.</td>
+          <td><code>Oficina 1 ———— 0..* Expediente</code><br>(¡El rombo UML es agregación/composición, no relación!).</td>
+          <td>Diseño orientado a objetos (no E/R estricto).</td>
+        </tr>
+      </tbody>
+    </table>
+    <p><em>Truco infalible en examen:</em> nunca memorices solo dónde está la <code>N</code> sin preguntar si el diagrama usa <code>(min,max)</code> de Métrica v3 o símbolos de pata de gallo. En <strong>Métrica v3</strong>, lees literalmente <em>desde</em> la entidad que toca el par: «una <code>Oficina</code> tiene <code>(0,n)</code> expedientes». En <strong>pata de gallo</strong>, lees cruzando la línea: «una <code>Oficina</code> → (miras el extremo de <code>Expediente</code>: <code>○&lt;</code>) → cero o muchos expedientes».</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Cuatro confusiones típicas de tribunal: (1) no mezcles <strong>grado</strong> (cuántas <em>entidades</em> intervienen en una relación: 1 reflexiva, 2 binaria, 3 ternaria) con <strong>cardinalidad</strong> (cuántas <em>ocurrencias</em> se asocian). (2) En <strong>Métrica v3</strong>, <strong>tipo de correspondencia</strong> = <em>solo máximos</em> (<code>1:1</code>, <code>1:N</code>, <code>M:N</code>), mientras que <strong>cardinalidad</strong> = <em>mínimo y máximo</em> (la participación de cada entidad). (3) Al decir «una relación 1:N entre <code>Interventor</code> y <code>Ayuntamiento</code>», lee el orden literal: <em>un</em> interventor atiende <em>muchos</em> ayuntamientos; la clave ajena irá en el lado N (<code>Ayuntamiento</code>). (4) El rombo de UML significa agregación/composición, jamás una relación E/R de Chen.</p>
+  </div>
+
+  <!-- 2.3 -->
+  <h3 id="b2-3" class="sub-heading" data-anchors="tai-li-2024-p1-033 tai-li-2025-ext-p1-036 tai-pi-2018-p2-s1-008 tai-pi-2019-p1-022">
+    2.3 Extensiones EER y Métrica v3: jerarquías, categorías, agregación y asociación
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>El modelo E/R básico de rectángulos y rombos se queda corto en cuanto aparece la vida real de una organización. Un <code>Vehículo</code> público puede ser un <code>Turismo</code> (con plazas) o una <code>Furgoneta</code> (con tara máxima); todos comparten matrícula y bastidor, pero repetir esos atributos en dos tablas independientes duplica trabajo y rompe la visión global. Otras veces necesitas colgar un rombo <em>de otro rombo</em> (por ejemplo, una inspección que evalúa la asignación concreta de un técnico a un proyecto). Para resolver esa riqueza expresiva nacen las extensiones del <strong>E/R Extendido (EER)</strong>.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Clasificar usuarios del portal y auditar asignaciones</p>
+    <ol>
+      <li><strong>Jerarquía total y solapada (<code>Usuario</code> → <code>Gestor</code> / <code>Solicitante</code>):</strong> un requisito afirma: «todos los usuarios registrados son gestores o solicitantes, y un gestor también puede ser solicitante de un curso». Dos preguntas independientes: ¿hay algún <code>Usuario</code> que no pertenezca a ningún subtipo? <strong>No</strong> → jerarquía <strong>total</strong> (doble línea en Métrica v3). ¿Puede un mismo <code>Usuario</code> ser a la vez <code>Gestor</code> y <code>Solicitante</code>? <strong>Sí</strong> → jerarquía <strong>solapada</strong> (círculo u <code>O</code> en el triángulo).</li>
+      <li><strong>Agregación (auditar una relación):</strong> los <code>Técnico</code> trabajan en <code>Proyecto</code> mediante la relación <code>Asignado</code> (N:M). Si una <code>Auditoría</code> quiere evaluar la relación completa «técnico X asignado al proyecto Y» (y no al técnico suelto ni al proyecto suelto), se envuelve <code>Técnico–Asignado–Proyecto</code> en un rectángulo envolvente llamado <strong>agregación</strong>, que ya puede relacionarse con <code>Auditoría</code>.</li>
+      <li><strong>Asociación (Métrica v3):</strong> una <code>Empresa</code> proveedora y un <code>Curso</code> de formación pertenecen normalmente a dominios independientes, pero coyunturalmente una empresa puede patrocinar o impartir una sesión concreta: en Métrica v3 esa relación puntual entre dominios distintos recibe el nombre específico de <strong>asociación</strong>.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>Las cinco extensiones del Modelo E/R Extendido recogidas literalmente en Métrica v3:</strong></p>
+    <ol>
+      <li><strong>Generalización (abajo → arriba):</strong> abstrae un tipo de entidad de nivel superior (<strong>supertipo</strong>) reuniendo los atributos y relaciones comunes de varios tipos de entidad (<strong>subtipos</strong>). Por ejemplo, abstraer <code>Persona</code> a partir de <code>Estudiante</code> y <code>Profesor</code>.</li>
+      <li><strong>Especialización (arriba → abajo):</strong> operación inversa; descompone un <strong>supertipo</strong> en uno o varios <strong>subtipos</strong> que <strong>heredan</strong> todos los atributos y relaciones del supertipo y añaden los suyos propios (p. ej. <code>Vehículo</code> → <code>Turismo</code>, <code>Furgoneta</code>). Si la pertenencia depende de un atributo concreto del supertipo, este se llama <strong>atributo discriminante</strong> y se anota junto al triángulo.</li>
+      <li><strong>Categorías / uniones (<code>U</code>):</strong> define un subtipo formado como la <em>unión</em> de varios tipos de entidad potencialmente heterogéneos y de claves distintas (por ejemplo, un <code>Propietario</code> puede ser una <code>Persona</code>, una <code>Empresa</code> o un <code>Organismo</code>). En Métrica v3 se marca con una <strong><code>U</code></strong> en el triángulo.</li>
+      <li><strong>Agregación:</strong> construye un nuevo tipo de entidad de nivel superior como composición de otras entidades y su relación, permitiendo tratar el conjunto como una unidad y relacionarlo con otras entidades (ya que el E/R básico prohíbe enlazar una relación con otra relación).</li>
+      <li><strong>Asociación:</strong> relaciona dos tipos de entidades que normalmente pertenecen a <em>dominios independientes</em> pero que <em>coyunturalmente se asocian</em>.</li>
+    </ol>
+
+    <p><strong>Clasificación ortogonal de las jerarquías («es_un» / <em>IS-A</em>) y simbología exacta de Métrica v3:</strong></p>
+    <p>Toda jerarquía se evalúa sobre <strong>dos ejes independientes</strong> (completitud y exclusividad), dando cuatro combinaciones posibles: <code>t/d</code>, <code>t/s</code>, <code>p/d</code> y <code>p/s</code>.</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:20%">Eje / Restricción</th>
+          <th style="width:20%">Modalidad</th>
+          <th style="width:35%">Significado exacto</th>
+          <th style="width:25%">Símbolo en Métrica v3</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Completitud</strong><br>(¿todos en algún subtipo?)</td>
+          <td><strong>Total</strong> (obligatoria)</td>
+          <td>Toda ocurrencia del supertipo debe pertenecer al menos a un subtipo.</td>
+          <td><strong>Doble línea</strong> entre supertipo y triángulo invertido.</td>
+        </tr>
+        <tr>
+          <td><strong>Completitud</strong></td>
+          <td><strong>Parcial</strong> (opcional)</td>
+          <td>Pueden existir ocurrencias del supertipo que no estén en ningún subtipo.</td>
+          <td><strong>Línea simple</strong> entre supertipo y triángulo invertido.</td>
+        </tr>
+        <tr>
+          <td><strong>Exclusividad</strong><br>(¿en más de un subtipo?)</td>
+          <td><strong>Disjunta</strong> (excluyente)</td>
+          <td>Cada ocurrencia del supertipo puede pertenecer como máximo a <strong>un</strong> subtipo.</td>
+          <td>Letra <strong><code>d</code></strong> dentro del triángulo invertido.</td>
+        </tr>
+        <tr>
+          <td><strong>Exclusividad</strong></td>
+          <td><strong>Solapada</strong> (inclusiva)</td>
+          <td>Una ocurrencia del supertipo puede pertenecer a <strong>varios</strong> subtipos a la vez.</td>
+          <td>Círculo o letra <strong><code>O</code></strong> dentro del triángulo invertido.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Recuerda que en Métrica v3 la jerarquía se dibuja con un <strong>triángulo invertido</strong> (base paralela al rectángulo del supertipo y vértice apuntando hacia los subtipos), usando la etiqueta genérica <em>Es_un</em>. En Elmasri-Navathe, en lugar de triángulo invertido suele emplearse un círculo con <code>d</code> (disjunta), <code>o</code> (solapada) o <code>u</code> (categoría/unión) y arcos con forma de «∪» indicando la orientación hacia el subtipo.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Cuidado con dos inversiones clásicas de enunciado: (1) la <strong>generalización</strong> va de subtipos a <strong>supertipo</strong>; la <strong>especialización</strong> va del supertipo a los <strong>subtipos</strong> (son los <em>subtipos</em> los que heredan del supertipo, nunca al revés). (2) La pareja <strong>total/parcial</strong> es completamente independiente de <strong>disjunta/solapada</strong>: «todo usuario es gestor o solicitante, y un gestor puede ser solicitante» es <strong>total y solapada</strong>. Memoriza el triángulo invertido de Métrica v3: <strong><code>d</code></strong> = disjunta, <strong><code>O</code> / círculo</strong> = solapada, <strong><code>U</code></strong> = unión por categorías, <strong>doble línea superior</strong> = total.</p>
+  </div>
+
+  <!-- SVG 2: Diagrama ER/EER + Comparación de notaciones + paso a tablas -->
+  <figure class="diagram">
+    <svg viewBox="0 0 680 278" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama E/R extendido con entidad débil, relación N:M y jerarquía Métrica v3, comparación de notaciones y paso a tablas">
+      <defs>
+        <marker id="d2-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,1 L7,4 L0,7 z" fill="#1e3a5f"/>
+        </marker>
+      </defs>
+
+      <!-- Zona superior: E/R + EER completo -->
+      <rect x="6" y="6" width="668" height="164" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+      <rect x="6" y="6" width="668" height="18" rx="4" fill="#0f2942"/>
+      <text x="340" y="18" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.3" font-weight="700" fill="#ffffff">Ejemplo E/R Extendido (notación Chen / Métrica v3) · Fuerte, débil, N:M con atributo y jerarquía total solapada</text>
+
+      <!-- Entidad Fuerte: Expediente -->
+      <rect x="24" y="42" width="102" height="32" rx="2" fill="#eef4fb" stroke="#0f2942" stroke-width="1.3"/>
+      <text x="75" y="61" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.6" font-weight="700" fill="#0f2942">EXPEDIENTE</text>
+      <!-- Atributo clave y derivado -->
+      <line x1="48" y1="42" x2="48" y2="33" stroke="#0f2942" stroke-width="0.9"/>
+      <ellipse cx="48" cy="30" rx="24" ry="7" fill="#ffffff" stroke="#0f2942" stroke-width="0.9"/>
+      <text x="48" y="32" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.6" text-decoration="underline" fill="#0f2942">id_exp</text>
+      <line x1="102" y1="42" x2="108" y2="33" stroke="#2c7a7b" stroke-width="0.9" stroke-dasharray="2,1.5"/>
+      <ellipse cx="112" cy="30" rx="22" ry="7" fill="#f4fafa" stroke="#2c7a7b" stroke-width="0.9" stroke-dasharray="2.5,1.5"/>
+      <text x="112" y="32" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.5" fill="#2c7a7b">dias_abierto</text>
+
+      <!-- Relación identificadora (doble rombo) -->
+      <line x1="126" y1="58" x2="162" y2="58" stroke="#0f2942" stroke-width="1.1"/>
+      <text x="142" y="53" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.8" font-weight="600" fill="#1e3a5f">(1,n)</text>
+      <polygon points="184,41 206,58 184,75 162,58" fill="#ffffff" stroke="#0f2942" stroke-width="1.1"/>
+      <polygon points="184,45 201,58 184,71 167,58" fill="none" stroke="#0f2942" stroke-width="0.9"/>
+      <text x="184" y="60" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.7" font-weight="700" fill="#0f2942">Contiene</text>
+      <text x="184" y="38" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.5" fill="#64748b">1:N</text>
+      <line x1="206" y1="58" x2="244" y2="58" stroke="#0f2942" stroke-width="1.1"/>
+      <text x="225" y="53" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.8" font-weight="600" fill="#1e3a5f">(1,1)</text>
+
+      <!-- Entidad Débil: Actuación (doble rectángulo) -->
+      <rect x="244" y="42" width="100" height="32" rx="2" fill="#fdfaf2" stroke="#8c5a11" stroke-width="1.2"/>
+      <rect x="247" y="45" width="94" height="26" rx="1" fill="none" stroke="#8c5a11" stroke-width="0.9"/>
+      <text x="294" y="61" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.4" font-weight="700" fill="#8c5a11">ACTUACIÓN</text>
+      <!-- Discriminante -->
+      <line x1="294" y1="42" x2="294" y2="33" stroke="#8c5a11" stroke-width="0.9"/>
+      <ellipse cx="294" cy="30" rx="26" ry="7" fill="#ffffff" stroke="#8c5a11" stroke-width="0.9"/>
+      <text x="294" y="32" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.4" fill="#8c5a11">num_act (parcial)</text>
+      <line x1="275" y1="33.5" x2="313" y2="33.5" stroke="#8c5a11" stroke-width="0.6" stroke-dasharray="2,1.5"/>
+
+      <!-- Relación N:M debajo: Usuario — Participa — Expediente -->
+      <line x1="75" y1="74" x2="75" y2="112" stroke="#1e3a5f" stroke-width="1.1"/>
+      <text x="90" y="96" font-family="JetBrains Mono, monospace" font-size="5.7" font-weight="600" fill="#1e3a5f">(1,n)</text>
+      <polygon points="75,112 104,129 75,146 46,129" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1.1"/>
+      <text x="75" y="131" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.8" font-weight="700" fill="#2c7a7b">Participa</text>
+      <text x="28" y="131" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.5" fill="#64748b">N:M</text>
+      <!-- Atributo de la relación: fecha -->
+      <line x1="104" y1="129" x2="128" y2="129" stroke="#2c7a7b" stroke-width="0.9"/>
+      <ellipse cx="152" cy="129" rx="24" ry="8" fill="#ffffff" stroke="#2c7a7b" stroke-width="0.9"/>
+      <text x="152" y="131" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.6" fill="#2c7a7b">fecha · rol</text>
+      <!-- Hacia Usuario -->
+      <line x1="75" y1="146" x2="75" y2="160" stroke="#1e3a5f" stroke-width="1.1"/>
+      <line x1="75" y1="160" x2="440" y2="160" stroke="#1e3a5f" stroke-width="1.1"/>
+      <line x1="440" y1="160" x2="440" y2="74" stroke="#1e3a5f" stroke-width="1.1"/>
+      <text x="424" y="92" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.7" font-weight="600" fill="#1e3a5f">(0,n)</text>
+
+      <!-- Supertipo: Usuario + Jerarquía Métrica v3 Total Solapada -->
+      <rect x="404" y="42" width="102" height="32" rx="2" fill="#eef4fb" stroke="#0f2942" stroke-width="1.3"/>
+      <text x="455" y="61" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.6" font-weight="700" fill="#0f2942">USUARIO</text>
+      <!-- Atributo multivalorado teléfono -->
+      <line x1="506" y1="54" x2="538" y2="48" stroke="#0f2942" stroke-width="0.9"/>
+      <ellipse cx="566" cy="44" rx="28" ry="9" fill="#ffffff" stroke="#0f2942" stroke-width="0.9"/>
+      <ellipse cx="566" cy="44" rx="24.5" ry="6.5" fill="none" stroke="#0f2942" stroke-width="0.7"/>
+      <text x="566" y="46" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.4" fill="#0f2942">teléfonos</text>
+
+      <!-- Doble línea (total) hacia triángulo invertido -->
+      <line x1="506" y1="62" x2="535" y2="85" stroke="#0f2942" stroke-width="1"/>
+      <line x1="509" y1="59" x2="538" y2="82" stroke="#0f2942" stroke-width="1"/>
+      <!-- Triángulo invertido Métrica v3 con O (solapada) -->
+      <polygon points="520,83 564,83 542,107" fill="#ffffff" stroke="#2c7a7b" stroke-width="1.2"/>
+      <text x="542" y="95" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.8" font-weight="700" fill="#2c7a7b">O</text>
+      <text x="598" y="91" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.5" font-weight="600" fill="#2c7a7b">Total (doble línea)</text>
+      <text x="598" y="99" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.5" font-weight="600" fill="#2c7a7b">Solapada (O)</text>
+
+      <!-- Subtipos -->
+      <line x1="533" y1="98" x2="514" y2="117" stroke="#2c7a7b" stroke-width="1"/>
+      <line x1="551" y1="98" x2="594" y2="117" stroke="#2c7a7b" stroke-width="1"/>
+      <rect x="468" y="117" width="84" height="27" rx="2" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1"/>
+      <text x="510" y="133" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.9" font-weight="700" fill="#2c7a7b">GESTOR</text>
+      <rect x="566" y="117" width="90" height="27" rx="2" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1"/>
+      <text x="611" y="133" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.9" font-weight="700" fill="#2c7a7b">SOLICITANTE</text>
+
+      <!-- Leyenda pequeña EER -->
+      <text x="275" y="112" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.7" fill="#64748b">Elipse discontinua = derivado · Elipse doble = multivaluado</text>
+      <text x="275" y="122" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.7" fill="#64748b">Doble rectángulo = débil · Triángulo: d disjunta · O solapada · U unión</text>
+
+      <!-- Zona inferior izquierda: Comparación Chen vs Crow's Foot -->
+      <rect x="6" y="178" width="320" height="94" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+      <rect x="6" y="178" width="320" height="17" rx="4" fill="#1e3a5f"/>
+      <text x="166" y="189.5" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7" font-weight="700" fill="#ffffff">Trampa de extremos: Métrica v3 vs Pata de Gallo</text>
+
+      <!-- Métrica v3 -->
+      <text x="16" y="210" font-family="IBM Plex Sans, sans-serif" font-size="6.2" font-weight="700" fill="#0f2942">Métrica v3 (mira aquí):</text>
+      <rect x="16" y="216" width="66" height="20" rx="2" fill="#eef4fb" stroke="#0f2942" stroke-width="0.9"/>
+      <text x="49" y="229" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" font-weight="600" fill="#0f2942">OFICINA</text>
+      <line x1="82" y1="226" x2="132" y2="226" stroke="#0f2942" stroke-width="0.9"/>
+      <text x="98" y="222" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6" font-weight="700" fill="#b7791f">(0,n)</text>
+      <polygon points="146,216 160,226 146,236 132,226" fill="#ffffff" stroke="#0f2942" stroke-width="0.9"/>
+      <text x="146" y="228" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.2" fill="#0f2942">1:N</text>
+      <line x1="160" y1="226" x2="210" y2="226" stroke="#0f2942" stroke-width="0.9"/>
+      <text x="193" y="222" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6" font-weight="700" fill="#b7791f">(1,1)</text>
+      <rect x="210" y="216" width="76" height="20" rx="2" fill="#eef4fb" stroke="#0f2942" stroke-width="0.9"/>
+      <text x="248" y="229" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" font-weight="600" fill="#0f2942">EXPEDIENTE</text>
+
+      <!-- Crow's Foot -->
+      <text x="16" y="248" font-family="IBM Plex Sans, sans-serif" font-size="6.2" font-weight="700" fill="#2c7a7b">Pata de gallo (mira enfrente):</text>
+      <rect x="16" y="251" width="66" height="16" rx="2" fill="#f4fafa" stroke="#2c7a7b" stroke-width="0.9"/>
+      <text x="49" y="261.5" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" font-weight="600" fill="#2c7a7b">OFICINA</text>
+      <line x1="82" y1="259" x2="210" y2="259" stroke="#2c7a7b" stroke-width="1"/>
+      <!-- || exact 1 next to OFICINA -->
+      <line x1="90" y1="254" x2="90" y2="264" stroke="#2c7a7b" stroke-width="1.2"/>
+      <line x1="95" y1="254" x2="95" y2="264" stroke="#2c7a7b" stroke-width="1.2"/>
+      <!-- o< zero or many next to EXPEDIENTE -->
+      <circle cx="194" cy="259" r="3" fill="#ffffff" stroke="#2c7a7b" stroke-width="1.1"/>
+      <line x1="197" y1="259" x2="210" y2="254" stroke="#2c7a7b" stroke-width="1.1"/>
+      <line x1="197" y1="259" x2="210" y2="264" stroke="#2c7a7b" stroke-width="1.1"/>
+      <rect x="210" y="251" width="76" height="16" rx="2" fill="#f4fafa" stroke="#2c7a7b" stroke-width="0.9"/>
+      <text x="248" y="261.5" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" font-weight="600" fill="#2c7a7b">EXPEDIENTE</text>
+      <text x="306" y="242" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.6" font-weight="700" fill="#8c5a11">Misma</text>
+      <text x="306" y="250" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.6" font-weight="700" fill="#8c5a11">regla</text>
+
+      <!-- Zona inferior derecha: Traducción directa a tablas -->
+      <rect x="336" y="178" width="338" height="94" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+      <rect x="336" y="178" width="338" height="17" rx="4" fill="#2c7a7b"/>
+      <text x="505" y="189.5" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7" font-weight="700" fill="#ffffff">Resultado lógico relacional (tablas, PK y FK)</text>
+      <text x="346" y="208" font-family="JetBrains Mono, monospace" font-size="6.1" fill="#0f2942"><tspan font-weight="700">Expediente</tspan>(<tspan text-decoration="underline">id_exp</tspan>, ...)</text>
+      <text x="346" y="220" font-family="JetBrains Mono, monospace" font-size="6.1" fill="#8c5a11"><tspan font-weight="700">Actuacion</tspan>(<tspan text-decoration="underline">id_exp</tspan><tspan font-size="5.2">[FK]</tspan>, <tspan text-decoration="underline">num_act</tspan>, ...)</text>
+      <text x="346" y="232" font-family="JetBrains Mono, monospace" font-size="6.1" fill="#2c7a7b"><tspan font-weight="700">Participa</tspan>(<tspan text-decoration="underline">id_usr</tspan><tspan font-size="5.2">[FK]</tspan>, <tspan text-decoration="underline">id_exp</tspan><tspan font-size="5.2">[FK]</tspan>, fecha, rol)</text>
+      <text x="346" y="244" font-family="JetBrains Mono, monospace" font-size="6.1" fill="#0f2942"><tspan font-weight="700">Usuario</tspan>(<tspan text-decoration="underline">id_usr</tspan>, ...) · <tspan font-weight="700">Telefono</tspan>(<tspan text-decoration="underline">id_usr</tspan><tspan font-size="5.2">[FK]</tspan>, <tspan text-decoration="underline">num</tspan>)</text>
+      <text x="346" y="256" font-family="JetBrains Mono, monospace" font-size="6.1" fill="#1e3a5f"><tspan font-weight="700">Gestor</tspan>(<tspan text-decoration="underline">id_usr</tspan><tspan font-size="5.2">[FK]</tspan>, ...) · <tspan font-weight="700">Solicitante</tspan>(<tspan text-decoration="underline">id_usr</tspan><tspan font-size="5.2">[FK]</tspan>, ...)</text>
+      <text x="346" y="267" font-family="IBM Plex Sans, sans-serif" font-size="5.5" fill="#64748b">Atributo derivado (dias_abierto) no se almacena en el esquema lógico base.</text>
+    </svg>
+    <figcaption>Figura 2 · Diagrama E/R Extendido completo (Métrica v3), comparación visual frente a Pata de Gallo (<em>crow's foot</em>) y paso exacto al esquema relacional.</figcaption>
+  </figure>
+
+  <!-- ==================== BLOQUE 3 ==================== -->
+  <h2 id="b3" class="section-heading page-break" data-toc="3. Modelo relacional, integridad, álgebra y paso a tablas" data-running="3. Modelo relacional y álgebra">
+    <span class="sec-num">03</span>Modelo relacional, claves, integridad y álgebra relacional
+  </h2>
+
+  <p>Si el diagrama E/R es el boceto conceptual para hablar con el negocio, el <strong>modelo relacional</strong> es la teoría matemática rigurosa que sostiene casi todas las bases de datos administrativas desde hace más de medio siglo. En lugar de inventar punteros físicos distintos para cada aplicación, propone una única estructura —la <strong>relación</strong> o tabla— acompañada de reglas universales de integridad y de lenguajes formales para consultar conjuntos completos de filas de una sola vez.</p>
+
+  <!-- 3.1 -->
+  <h3 id="b3-1" class="sub-heading" data-anchors="tai-li-2015-p1-b3-011 tai-li-2007-0-50 tai-li-2025-p1-038 tai-li-2016-p1-050 tai-li-2008-1-06 tai-li-2021-p1-034 tai-pi-2021-p1-021 tai-pi-2018-p1-021 tai-li-2019-p1-r5 tai-li-2015-p1-050 tai25-38">
+    3.1 Fundamentos del modelo relacional, vocabulario, <code>NULL</code>/3VL y reglas 0–12 de Codd
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Antes de 1970, los datos vivían en estructuras jerárquicas o en red llenas de «cables internos»: para responder una pregunta nueva había que programar un recorrido manual puntero a puntero. <strong>Edgar F. Codd</strong> dio la vuelta al problema organizando toda la información en hojas rectangulares homogéneas (tablas) donde las filas no guardan orden oculto ni se repiten, y donde un «no sé» (<code>NULL</code>) jamás se confunde con un cero ni con una casilla en blanco.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Grado, cardinalidad y trampas de <code>NULL</code></p>
+    <ol>
+      <li><strong>Medir una tabla:</strong> imagina la relación <code>Solicitud</code> con 6 columnas (atributos) y 83 filas (tuplas). Su <strong>grado</strong> es <code>6</code> y su <strong>cardinalidad</strong> es <code>83</code>. Si eliminamos 12 filas y añadimos 1 columna nueva, la cardinalidad pasa a <code>71</code> y el grado a <code>7</code>. (Análogo sencillo: 4 columnas y 7 filas → grado 4, cardinalidad 7; 6 atributos y 12 tuplas → grado 6, cardinalidad 12).</li>
+      <li><strong>Lógica trivaluada con <code>NULL</code>:</strong> en una tabla de importes hay una fila cuyo campo <code>importe</code> es <code>NULL</code> (ausencia de valor conocido o aplicable, distinto de <code>0</code> y de la cadena vacía <code>''</code>). Si ejecutamos <code>WHERE importe = NULL</code> o <code>WHERE importe &lt;&gt; NULL</code>, SQL evalúa ambos predicados como <strong><code>UNKNOWN</code> (desconocido)</strong> y <em>no devuelve ninguna fila</em>. La única forma correcta es <code>WHERE importe IS NULL</code> (o <code>IS NOT NULL</code>).</li>
+      <li><strong>La trampa de <code>NOT IN</code>:</strong> si preguntas <code>3 NOT IN (1, 2, NULL)</code>, SQL lo expande a <code>3 &lt;&gt; 1 AND 3 &lt;&gt; 2 AND 3 &lt;&gt; NULL</code> → <code>TRUE AND TRUE AND UNKNOWN</code> → <code>UNKNOWN</code>. La condición no es verdadera y devuelve <em>cero filas</em>.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>Origen y vocabulario formal:</strong> <strong>Edgar F. Codd</strong> (investigador de IBM) presentó el modelo relacional en <strong>1970</strong> en el artículo <em>«A Relational Model of Data for Large Shared Data Banks»</em> (<em>Communications of the ACM</em>), sentando también las bases del álgebra relacional, el cálculo relacional y la normalización. Una <strong>relación</strong> matemática <code>R(A₁:D₁, …, Aₙ:Dₙ)</code> se compone de una <strong>intensión</strong> (el esquema fijo: nombre y atributos con sus dominios) y una <strong>extensión</strong> (el conjunto cambiante de <strong>tuplas</strong> en un instante dado). Sus propiedades teóricas estrictas son:</p>
+    <ul>
+      <li><strong>Valores atómicos:</strong> cada celda contiene un único valor del dominio (sin listas ni relaciones anidadas en 1FN clásica).</li>
+      <li><strong>Sin tuplas duplicadas:</strong> es un conjunto matemático (<em>set</em>). En SQL real las tablas y resultados admiten <em>multiconjuntos (bags)</em> con duplicados salvo que exista clave primaria o se indique <code>DISTINCT</code>.</li>
+      <li><strong>Sin orden intrínseco:</strong> ni las filas ni las columnas tienen posición garantizada; cualquier orden de presentación exige <code>ORDER BY</code>.</li>
+      <li><strong>Nombres de atributo únicos</strong> dentro de cada relación.</li>
+      <li><strong>Grado vs Cardinalidad:</strong> el <strong>grado</strong> (aridad) cuenta <em>atributos/columnas</em>; la <strong>cardinalidad</strong> cuenta <em>tuplas/filas</em>. (No confundir esta cardinalidad relacional con la multiplicidad E/R).</li>
+    </ul>
+
+    <p><strong>Lógica trivaluada (3VL) en SQL estándar:</strong> el marcador especial <code>NULL</code> (tratado sistemáticamente según la regla 3 de Codd) obliga a añadir el valor lógico <strong><code>UNKNOWN</code> (desconocido)</strong> junto a <code>TRUE</code> y <code>FALSE</code>. En SQL:</p>
+    <ul>
+      <li><code>NOT UNKNOWN = UNKNOWN</code> (negar algo desconocido sigue siendo desconocido).</li>
+      <li><code>FALSE AND UNKNOWN = FALSE</code>; <code>TRUE AND UNKNOWN = UNKNOWN</code>.</li>
+      <li><code>TRUE OR UNKNOWN = TRUE</code>; <code>FALSE OR UNKNOWN = UNKNOWN</code>.</li>
+      <li>La cláusula <code>WHERE</code> solo conserva filas cuya expresión valga <strong><code>TRUE</code></strong>; en cambio, una restricción <code>CHECK</code> solo rechaza filas cuya expresión valga <strong><code>FALSE</code></strong> (por tanto, deja pasar <code>UNKNOWN</code>).</li>
+    </ul>
+
+    <p><strong>Las 12 reglas de Codd (1985) más la regla 0 (fundamental):</strong> Codd definió 13 criterios estrictos para calificar un SGBD como verdaderamente relacional (en la práctica, motores como <strong>PostgreSQL</strong> —SGBD <em>objeto-relacional</em> de código abierto con SQL, ACID, vistas, disparadores y procedimientos— cumplen la inmensa mayoría, aunque ningún producto comercial cumple el 100 % al pie de la letra):</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:9%">N.º</th>
+          <th style="width:28%">Nombre de la regla</th>
+          <th style="width:63%">Exigencia exacta</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>0</strong></td><td>Regla fundamental</td><td>El SGBD debe gestionar la BD íntegramente mediante sus capacidades relacionales.</td></tr>
+        <tr><td><strong>1</strong></td><td>De la información</td><td>Toda la información se representa lógicamente como valores en tablas.</td></tr>
+        <tr><td><strong>2</strong></td><td>Acceso garantizado</td><td>Todo dato atómico es accesible combinando tabla, valor de clave primaria y columna.</td></tr>
+        <tr><td><strong>3</strong></td><td>Tratamiento sistemático de nulos</td><td>Los valores <code>NULL</code> (desconocido/inaplicable) se manejan de modo uniforme e independiente del tipo.</td></tr>
+        <tr><td><strong>4</strong></td><td>Catálogo dinámico en línea</td><td>El esquema/diccionario se describe relacionalmente y se consulta con el mismo lenguaje SQL.</td></tr>
+        <tr><td><strong>5</strong></td><td>Sublenguaje de datos completo</td><td>Al menos un lenguaje completo (SQL) cubre definición (DDL), vistas, manipulación (DML), integridad y transacciones.</td></tr>
+        <tr><td><strong>6</strong></td><td>Actualización de vistas</td><td>Toda vista que sea teóricamente actualizable debe poder serlo por el sistema.</td></tr>
+        <tr><td><strong>7</strong></td><td>Operaciones de alto nivel</td><td><code>INSERT</code>, <code>UPDATE</code> y <code>DELETE</code> operan sobre conjuntos de filas en una sola orden, no solo fila a fila.</td></tr>
+        <tr><td><strong>8</strong></td><td>Independencia física</td><td>Cambios de almacenamiento o índices no afectan a aplicaciones ni al nivel lógico.</td></tr>
+        <tr><td><strong>9</strong></td><td>Independencia lógica</td><td>Cambios en tablas base que conserven información no afectan a vistas ni aplicaciones.</td></tr>
+        <tr><td><strong>10</strong></td><td>Independencia de integridad</td><td>Las restricciones se guardan en el catálogo (no enterradas en el código cliente).</td></tr>
+        <tr><td><strong>11</strong></td><td>Independencia de distribución</td><td>El usuario y las aplicaciones operan igual tanto si los datos residen en un nodo como distribuidos.</td></tr>
+        <tr><td><strong>12</strong></td><td>Regla de no subversión</td><td>Ningún interfaz de bajo nivel (fila a fila) puede saltarse las reglas de integridad ni seguridad.</td></tr>
+      </tbody>
+    </table>
+    <p>Nota sobre gestores modernos: junto a SGBD relacionales clásicos (PostgreSQL, MySQL, MariaDB, Oracle, SQL Server, SAP MaxDB), existen almacenes SQL analíticos en la nube como Snowflake (distinto del esquema dimensional en copo de nieve, aunque compartan nombre).</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Dos trampas muy frecuentes en test: (1) respecto a las <strong>12 reglas de Codd</strong>, memoriza especialmente la <strong>3</strong> (nulos), la <strong>4</strong> (catálogo dinámico), la <strong>5</strong> (sublenguaje DDL+DML), la <strong>7</strong> (inserción/actualización/borrado de alto nivel por conjuntos), la <strong>8/9</strong> (independencia física/lógica), la <strong>11</strong> (independencia de la <em>distribución</em>) y la <strong>12</strong> (no subversión). <em>No</em> existen reglas de «integridad de paridad» ni de «cardinalidad de las entidades». (2) No confundas a Codd (relacional) con Hamming (códigos correctores), Ritchie (C/Unix) ni Adleman (RSA). Y en SQL, jamás compares contra <code>NULL</code> con <code>=</code> ni <code>&lt;&gt;</code>: usa siempre <code>IS NULL</code>.</p>
+  </div>
+
+  <!-- 3.2 -->
+  <h3 id="b3-2" class="sub-heading" data-anchors="tai-li-2015-p1-b3-010 tai-li-2006-0-52 tai-li-2024-p1-028 tai-li-2025-ext-p1-037 tai-pi-2008-1-03 tai-li-2007-0-56 tai-pi-2009-test-1-33 tai-pi-2021-p1-017 tai-pi-2025-p1-036 tai-li-2016-p1-b3-005 tai-li-2016-p1-b3-006 tai-li-2019-p1-044 tai-pi-2010-test-1-30 tai-pi-2016-test-1-51 tai24a-28 repaso1-II-1-1-0 repaso1-II-1-1-1 repaso1-II-1-1-2 repaso1-II-1-1-3 repaso1-II-1-1-4 repaso1-II-1-2-0 repaso1-II-1-2-1 repaso1-II-1-2-2 repaso1-II-1-2-3 repaso1-II-1-2-4">
+    3.2 Claves, integridad (dominio, entidad, referencial), restricciones SQL y <code>MATCH</code>
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Si no impones candados en la propia base de datos, tarde o temprano una carga masiva o un fallo de programación creará dos ciudadanos con el mismo DNI, una matrícula apuntando a un curso borrado o una factura con importe negativo. Las <strong>claves</strong> dan identidad unívoca y tienden puentes fiables entre tablas; las <strong>reglas de integridad y restricciones SQL</strong> actúan como portero automático 24×7 que impide que entre basura sin importar qué programa se conecte.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Clave primaria compuesta, borrados y <code>CHECK</code> con nulos</p>
+    <ol>
+      <li><strong>Integridad de entidad en clave compuesta:</strong> en una tabla <code>CuentaSede</code> con <code>PRIMARY KEY (sede, cuenta)</code>, insertar <code>(1, 2)</code> y luego <code>(1, 3)</code> es válido porque son parejas distintas. Intentar insertar <code>(2, NULL)</code> <strong>vulnera la integridad de entidad</strong>: la prohibición de <code>NULL</code> se aplica individualmente a <em>cada columna</em> de la clave primaria, no solo a la pareja completa.</li>
+      <li><strong>Acciones referenciales al borrar una fila padre:</strong> si <code>Expediente</code> referencia a <code>Oficina</code> con <code>ON DELETE RESTRICT</code>, borrar una oficina que aún tenga expedientes se <strong>rechaza</strong> de inmediato. Si un <code>Empleado</code> permite estar temporalmente sin oficina asignada (columna anulable) y declara <code>ON DELETE SET NULL</code>, al borrar su oficina la fila del empleado se conserva con <code>id_oficina = NULL</code>. En cambio, las <code>Actuación</code> de un borrador podrían llevar <code>ON DELETE CASCADE</code> para desaparecer junto al borrador (¡peligroso si son expedientes con valor histórico!).</li>
+      <li><strong>Peligro de <code>CHECK</code> sin <code>NOT NULL</code>:</strong> si declaras <code>importe NUMERIC CHECK (importe &gt; 0)</code> y un alta omite el importe (<code>NULL</code>), la comparación <code>NULL &gt; 0</code> evalúa a <code>UNKNOWN</code> y el <code>CHECK</code> <strong>lo acepta</strong>. Para exigir un importe presente y positivo hay que combinar <strong><code>NOT NULL CHECK (importe &gt; 0)</code></strong>.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>1. Jerarquía completa de claves relacionales:</strong></p>
+    <ul>
+      <li><strong>Superclave:</strong> cualquier conjunto de atributos que identifica unívocamente cada tupla de una relación (puede contener atributos sobrantes). Como una relación matemática no admite tuplas duplicadas, el conjunto de <em>todos</em> los atributos es siempre superclave; por tanto, <strong>toda relación tiene al menos una clave candidata</strong>.</li>
+      <li><strong>Clave candidata (CK):</strong> superclave <strong>mínima</strong> (si retiras cualquiera de sus atributos, deja de identificar de modo único). Puede ser simple o compuesta, y una relación puede tener varias.</li>
+      <li><strong>Clave primaria (PK):</strong> clave candidata elegida por el diseñador como identificador principal (<code>PRIMARY KEY</code>). Nunca admite valores <code>NULL</code>.</li>
+      <li><strong>Clave alternativa (AK):</strong> cada clave candidata que <em>no</em> fue elegida como primaria; se protege en SQL con <code>UNIQUE NOT NULL</code>.</li>
+      <li><strong>Clave natural vs clave subrogada (artificial):</strong> una clave natural procede del dominio (p. ej. <code>(oficina, año, numero)</code>); una subrogada es un identificador técnico sin significado (entero autoincremental o UUID) útil para claves ajenas cortas y estables. <em>Regla de oro:</em> añadir una clave subrogada <strong>jamás</strong> exime de declarar <code>UNIQUE</code> sobre la clave natural para conservar la regla de negocio.</li>
+      <li><strong>Clave foránea / ajena / externa (FK):</strong> columna o conjunto de columnas cuyos valores deben coincidir con los de una clave primaria (o clave candidata <code>UNIQUE</code>) de otra relación o de la misma tabla (autorreferencia). Su rasgo definitorio es esa <strong>referencia</strong> que implementa la integridad referencial; <em>puede repetirse</em> (en relaciones <code>1:N</code>) y <em>puede ser nula</em> si la participación es opcional.</li>
+    </ul>
+
+    <p><strong>2. Las tres reglas básicas de integridad del modelo relacional (+ restricciones de usuario):</strong></p>
+    <ul>
+      <li><strong>Integridad de dominio:</strong> cada valor pertenece al dominio declarado (tipo, longitud, formato, rango) de su atributo.</li>
+      <li><strong>Integridad de entidad:</strong> <em>ningún atributo que forme parte de la clave primaria</em> puede tomar valor <code>NULL</code>.</li>
+      <li><strong>Integridad referencial:</strong> todo valor <em>no nulo</em> de una clave ajena debe coincidir con un valor existente de la clave referenciada (PK o candidata <code>UNIQUE</code>) en la tabla padre. Evita registros «huérfanos».</li>
+      <li><strong>Restricciones semánticas (de negocio / usuario):</strong> reglas específicas del dominio (p. ej., <code>fecha_fin &gt; fecha_inicio</code>, cupo máximo de plazas).</li>
+    </ul>
+
+    <p><strong>3. Restricciones declarativas SQL y acciones referenciales (<code>ON DELETE</code> / <code>ON UPDATE</code>):</strong></p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:22%">Restricción / Acción</th>
+          <th style="width:45%">Comportamiento exacto en SQL estándar</th>
+          <th style="width:33%">Matiz crítico / Caso de uso</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>NOT NULL</code></td><td>Impide almacenar ausencia de valor en la columna.</td><td>Imprescindible junto a <code>CHECK</code> y FK obligatoria.</td></tr>
+        <tr><td><code>UNIQUE</code></td><td>Impide duplicados entre valores informados.</td><td>En SQL estándar/PostgreSQL permite varios <code>NULL</code> (SQL Server solo 1 por defecto; <code>UNIQUE NULLS NOT DISTINCT</code> en PG15+).</td></tr>
+        <tr><td><code>CHECK (cond.)</code></td><td>Rechaza la fila únicamente si la condición da <code>FALSE</code>.</td><td><code>UNKNOWN</code> pasa el control: combinar con <code>NOT NULL</code>.</td></tr>
+        <tr><td><code>RESTRICT</code></td><td>Impide borrar/actualizar padre si existen hijos que lo referencian.</td><td>Comprobación <strong>inmediata</strong> antes de acabar el comando (no diferible en PostgreSQL).</td></tr>
+        <tr><td><code>NO ACTION</code></td><td>Impide dejar huérfanos, igual que <code>RESTRICT</code>, pero al final.</td><td>Es el valor por defecto; puede diferirse al final de sentencia o de transacción (<code>DEFERRABLE</code>).</td></tr>
+        <tr><td><code>CASCADE</code></td><td>Propaga el borrado o la actualización a todas las filas hijas.</td><td>Solo si el ciclo de vida del hijo depende estrictamente del padre (p. ej. líneas de borrador).</td></tr>
+        <tr><td><code>SET NULL</code></td><td>Pone a <code>NULL</code> la FK en las filas hijas afectadas.</td><td>Exige que la columna FK <strong>admita nulos</strong>. Conserva historial sin vínculo.</td></tr>
+        <tr><td><code>SET DEFAULT</code></td><td>Asigna el valor <code>DEFAULT</code> a la FK en las filas hijas.</td><td>Ese valor por defecto debe existir en la tabla padre.</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>4. Correspondencia de claves foráneas compuestas en SQL (ISO/IEC 9075):</strong> cuando una FK abarca varias columnas <code>(a, b)</code> que admiten <code>NULL</code>, existen tres modos de comprobación:</p>
+    <ul>
+      <li><strong><code>MATCH SIMPLE</code> (por defecto en SQL):</strong> si <em>algún</em> componente de la FK es <code>NULL</code> (p. ej. <code>(2, NULL)</code>), la regla se da por satisfecha <em>sin buscar</em> coincidencia en la tabla padre. Solo exige existencia si todos son no nulos.</li>
+      <li><strong><code>MATCH FULL</code>:</strong> exige que <em>o bien todos</em> los componentes sean <code>NULL</code>, <em>o bien todos</em> sean no nulos y exista la pareja exacta en el padre. Rechaza valores parcialmente nulos como <code>(2, NULL)</code>.</li>
+      <li><strong><code>MATCH PARTIAL</code></strong> (definido en el estándar SQL, pero poco implementado en gestores reales): exige que los componentes no nulos coincidan con esa parte de alguna fila existente en el padre.</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Cuatro trampas de test muy rentables: (1) distingue <strong>integridad de entidad</strong> (aplica a la <em>clave primaria</em>: sin nulos) de <strong>integridad referencial</strong> (aplica a la <em>clave ajena</em>: todo valor no nulo existe en el padre; sí puede repetirse y sí puede ser nula si el esquema lo admite). (2) Una clave foránea puede referenciar una clave candidata <code>UNIQUE</code> (no exclusivamente la PK) y puede apuntar a la <em>misma tabla</em>. (3) Con <strong><code>MATCH SIMPLE</code></strong>, <code>(2, NULL)</code> es <strong>válido</strong> sin consultar el padre; con <strong><code>MATCH FULL</code></strong> se <strong>rechaza</strong>. (4) En <code>PRIMARY KEY (a, b)</code>, ninguna de las dos columnas admite <code>NULL</code>.</p>
+  </div>
+
+  <!-- 3.3 -->
+  <h3 id="b3-3" class="sub-heading" data-anchors="II-1-0 tai-pi-2008-1-02 tai-pi-2010-test-1-17 tai-pi-2015-p2-s1-003 tai-pi-2015-p2-s1-004 tai-pi-2019-p2-s1-003 tai-li-2015-p2-s1-r1 tai-li-2019-p2-s1-007 repaso1-II-1-4-3">
+    3.3 Reglas exactas de transformación ER/EER → modelo relacional
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Un diagrama E/R lleno de rombos, elipses dobles y triángulos es magnífico para pensar, pero PostgreSQL solo entiende <strong>tablas, columnas, claves primarias y claves ajenas</strong>. Traducir un modelo conceptual a tablas no es cuestión de gusto: existe un recetario determinista que evita tanto perder información como llenar la base de columnas vacías o listas pegadas con comas.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Traducir un fragmento municipal real</p>
+    <ol>
+      <li><strong>Cadena de dos relaciones <code>1:N</code>:</strong> cada <code>Municipio</code> tiene muchas <code>Calle</code>, y cada <code>Calle</code> se divide en muchos <code>TramoCalle</code>. Aplicando la regla «en <code>1:N</code>, la PK del lado 1 viaja como FK al lado N»: <code>Calle</code> recibe <code>id_municipio [FK]</code>, y <code>TramoCalle</code> recibe <code>id_calle [FK]</code>. Resultado: <code>Calle(<u>id_calle</u>, id_municipio [FK], nombre)</code> y <code>TramoCalle(<u>id_tramo</u>, id_calle [FK], ...)</code>. (Lo mismo ocurre entre <code>Interventor (1)</code> y <code>Auxiliar (N)</code>: <code>id_interventor</code> va en <code>Auxiliar</code> con <code>NOT NULL</code> si todo auxiliar tiene interventor asignado).</li>
+      <li><strong>Atributo compuesto frente a multivalorado:</strong> <code>DIRECCIÓN</code> se aplana directamente en columnas simples (<code>calle, numero, cp, ciudad</code>) y el nombre compuesto desaparece. En cambio, <code>teléfonos</code> (multivalorado) crea una tabla aparte <code>PersonaTelefono(<u>id_persona</u> [FK], <u>telefono</u>)</code>.</li>
+      <li><strong>Clave natural ternaria de negocio:</strong> si cada deuda tributaria se identifica por municipio, acreedor y ejercicio económico, la tabla <code>Deuda(<u>id_municipio</u> [FK], <u>id_acreedor</u> [FK], <u>ejercicio</u>, importe)</code> tiene clave primaria compuesta de tres columnas; el importe depende de la terna completa y la tabla nace ya en 3FN.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>Tabla maestra de transformación E/R y E/R Extendido → modelo relacional:</strong></p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:22%">Construcción E/R / EER</th>
+          <th style="width:52%">Regla exacta de paso a tablas relacionales</th>
+          <th style="width:26%">PK / FK / Restricciones clave</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Entidad fuerte</strong></td>
+          <td>Una tabla propia con sus atributos simples.</td>
+          <td>PK = identificador principal; AK = <code>UNIQUE NOT NULL</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Entidad débil</strong><br>(identificación)</td>
+          <td>Una tabla propia que incluye sus atributos más la PK de la entidad propietaria fuerte.</td>
+          <td>PK compuesta = <code>(PK_propietaria, discriminante)</code>; FK <code>NOT NULL</code> hacia propietaria.</td>
+        </tr>
+        <tr>
+          <td><strong>Atributo compuesto</strong></td>
+          <td>Se descompone en sus <strong>atributos simples</strong> como columnas; el compuesto desaparece.</td>
+          <td>Mantiene 1FN sin crear tabla adicional.</td>
+        </tr>
+        <tr>
+          <td><strong>Atributo multivalorado</strong></td>
+          <td>Se crea una <strong>tabla nueva</strong> con la PK de la entidad + el atributo multivalorado.</td>
+          <td>PK = <code>(PK_entidad, valor)</code>; FK <code>NOT NULL</code> a entidad.</td>
+        </tr>
+        <tr>
+          <td><strong>Atributo derivado</strong></td>
+          <td>No se almacena en el esquema lógico base (se calcula en vistas/consultas).</td>
+          <td>Solo se persiste en desnormalización física justificada.</td>
+        </tr>
+        <tr>
+          <td><strong>Relación binaria <code>1:1</code></strong></td>
+          <td>Tres opciones: (a) PK de un extremo como FK <code>UNIQUE</code> en el lado de participación opcional/total según nulos; (b) fusionar ambas tablas si es <code>(1,1)–(1,1)</code>; (c) tabla propia si es <code>(0,1)–(0,1)</code> muy dispersa.</td>
+          <td>Si va FK, es obligatorio declarar <strong><code>UNIQUE</code></strong> para impedir <code>1:N</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Relación binaria <code>1:N</code></strong></td>
+          <td>La PK del lado <code>1</code> se propaga como <strong>FK al lado <code>N</code></strong>, junto con los atributos de la relación.</td>
+          <td>FK <code>NOT NULL</code> si la participación del lado N es obligatoria <code>(1,1)</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Relación binaria <code>N:M</code></strong></td>
+          <td>Se crea una <strong>tabla puente (intermedia)</strong> con ambas PKs y los atributos propios de la relación (p. ej. <code>fecha</code>, <code>nota</code>, <code>cantidad</code>).</td>
+          <td>PK = <code>(PK_A, PK_B)</code> (si no se repite pareja; si hay histórico añadir <code>fecha_ini</code> o id).</td>
+        </tr>
+        <tr>
+          <td><strong>Unaria / Reflexiva</strong></td>
+          <td>En <code>1:N</code> (supervisor): FK autorreferencial en la misma tabla (nullable para la raíz). En <code>N:M</code> (prerrequisitos): tabla puente con dos FKs hacia la misma tabla.</td>
+          <td>La FK no evita ciclos (A→B→A); requiere control extra.</td>
+        </tr>
+        <tr>
+          <td><strong>Ternaria (<code>A, B, C</code>)</strong></td>
+          <td>Tabla propia con las tres FKs más atributos de relación. Si es <code>N:M:P</code> → PK = <code>(A,B,C)</code>. Si es <strong><code>1:N:M</code></strong> (donde fijando <code>B,C</code> solo hay un <code>A</code>) → PK = <code>(B,C)</code>.</td>
+          <td>No sustituir por 3 binarias salvo que no haya dependencia ternaria real.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p><strong>Las estrategias clásicas para transformar jerarquías (generalización/especialización EER):</strong></p>
+    <ul>
+      <li><strong>1. Tabla única (<em>Single Table Inheritance</em>):</strong> una sola tabla con atributos del supertipo, todos los atributos de todos los subtipos (con <code>NULL</code> cuando no aplican) y una columna discriminante de tipo (o varias booleanas si es <em>solapada</em>). Cero <em>joins</em>, pero muchos nulos y difícil aplicar <code>NOT NULL</code> específicos de subtipo.</li>
+      <li><strong>2. Tabla por supertipo + tabla por subtipo (<em>Class Table Inheritance</em>):</strong> una tabla para el supertipo (p. ej. <code>Vehiculo(<u>id_veh</u>, matricula, marca)</code>) y una por cada subtipo compartiendo la misma clave como <strong>PK y FK</strong> (<code>Turismo(<u>id_veh</u>[FK], plazas)</code>, <code>Furgoneta(<u>id_veh</u>[FK], tara)</code>). Es la más limpia y normalizada: admite cualquier combinación (<em>total/parcial, disjunta/solapada</em>) sin nulos innecesarios. Eso sí, el SQL básico no impide por sí solo que un mismo <code>id_veh</code> aparezca en dos subtipos si fuera disjunta ni garantiza la existencia obligatoria si fuera total (requiere discriminador + FK compuesta o disparador).</li>
+      <li><strong>3. Tabla por subtipo eliminando el supertipo (<em>Concrete Table Inheritance</em>):</strong> una tabla independiente por subtipo repitiendo todos los atributos comunes (<code>Turismo(<u>id_veh</u>, matricula, plazas)</code>, <code>Furgoneta(<u>id_veh</u>, matricula, tara)</code>). Válida <em>únicamente</em> cuando la jerarquía es <strong>total y disjunta</strong>; en otro caso duplica datos comunes (si es solapada) o deja sin sitio a los ejemplares solo del supertipo (si es parcial), y complica consultar la lista global de vehículos (exige <code>UNION</code>).</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Distingue sin vacilar <strong>atributo compuesto</strong> (se aplana en columnas en la <em>misma</em> tabla; no genera tabla nueva) frente a <strong>atributo multivalorado</strong> (<em>sí</em> genera tabla nueva con PK compuesta). En una relación <strong><code>1:N</code></strong>, la clave ajena va siempre en el lado <strong><code>N</code></strong> (por ejemplo, en <code>Incidencia</code> apuntando a <code>Oficina</code>, o en <code>Municipio</code> apuntando a <code>Provincia</code>), jamás como una lista de IDs separada por comas en el lado 1. Y en una jerarquía transformada con tabla por supertipo y por subtipo, recuerda que cada subtipo usa la PK del supertipo como <strong>PK y FK simultáneamente</strong>.</p>
+  </div>
+
+  <!-- 3.4 -->
+  <h3 id="b3-4" class="sub-heading" data-anchors="tai-li-2008-1-05 tai-li-2015-p1-b3-009 tai-pi-2015-p1-b3-003 tai-pi-2014-test-1-25">
+    3.4 Álgebra relacional y cálculo relacional
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Antes de que existiera la sintaxis amigable de SQL, Codd necesitaba una forma matemática exacta de transformar tablas en otras tablas sin ambigüedades. El <strong>álgebra relacional</strong> funciona como una línea de montaje con piezas de juguete (<em>lenguaje procedimental</em>): coges una tabla, filtras filas, recortas columnas, cruzas con otra tabla y obtienes una tabla nueva. El <strong>cálculo relacional</strong>, en cambio, es como pedir un deseo formal (<em>lenguaje declarativo</em>): describes <em>qué</em> filas cumplen una fórmula lógica, sin decir en qué orden fabricarlas.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Diferencia y división (<code>÷</code>) «técnicos con TODOS los cursos»</p>
+    <ol>
+      <li><strong>Diferencia de conjuntos (<code>A − B</code>):</strong> dos relaciones compatibles <code>A</code> y <code>B</code> tienen <code>23</code> y <code>17</code> tuplas distintas y comparten <code>9</code>. La diferencia <code>A − B</code> conserva las tuplas de <code>A</code> que no están en <code>B</code>: <code>23 − 9 = 14</code>. Atención: <code>B − A = 17 − 9 = 8</code> (la diferencia <strong>no es conmutativa</strong>).</li>
+      <li><strong>División relacional (<code>R ÷ S</code>):</strong> sea <code>R(tecnico, curso)</code> con <code>{(Ana,ENS), (Ana,SQL), (Ana,ENI), (Brais,ENS), (Brais,ENI), (Clara,ENS), (Clara,SQL), (Clara,ENI), (Clara,RGPD), (Diego,SQL)}</code> y <code>S(curso) = {ENS, SQL, ENI}</code>. Queremos saber qué técnicos han hecho <em>todos</em> los cursos de <code>S</code>. Paso 1: candidatos <code>π_tecnico(R) = {Ana, Brais, Clara, Diego}</code>. Paso 2: todas las parejas exigibles <code>π_tecnico(R) × S</code> (4 × 3 = 12 parejas). Paso 3: parejas que <em>faltan</em> <code>(π_tecnico(R) × S) − R = {(Brais,SQL), (Diego,ENI), (Diego,ENS)}</code>. Paso 4: descalificados <code>π_tecnico(...) = {Brais, Diego}</code>. Paso 5: restar a los candidatos → <strong><code>{Ana, Clara}</code></strong>. (No importa que Clara haya cursado además <code>RGPD</code>).</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>El álgebra relacional es un lenguaje <strong>cerrado</strong> (la salida de cada operación es siempre otra relación, permitiendo componer expresiones) y <strong>procedimental</strong>. Codd demostró que el conjunto mínimo de <strong>5 operaciones primitivas (fundamentales)</strong> es <code>{σ, π, ∪, −, ×}</code> (junto al <strong>renombrado <code>ρ</code></strong>, habitualmente citado como sexta básica porque es indispensable para cambiar nombres de atributos o autorreunir una tabla consigo misma). Con ellas se definen todas las operaciones <strong>derivadas</strong>:</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%">Operador (símbolo)</th>
+          <th style="width:13%">Clase</th>
+          <th style="width:36%">Efecto exacto / equivalencia en primitivas</th>
+          <th style="width:33%">Grado y cardinalidad (<code>|R|=m, |S|=n</code>)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Selección</strong> (<code>σ_P(R)</code>)</td><td>Primitiva</td><td>Filtra <em>filas (tuplas)</em> que cumplen predicado <code>P</code>. Análogo a <code>WHERE</code>.</td><td>Grado igual a <code>R</code>; card. <code>0..m</code>.</td></tr>
+        <tr><td><strong>Proyección</strong> (<code>π_L(R)</code>)</td><td>Primitiva</td><td>Conserva <em>columnas</em> de <code>L</code> y <strong>elimina duplicados</strong> en álgebra clásica (SQL conserva salvo <code>DISTINCT</code>).</td><td>Grado = <code>|L|</code>; card. <code>1..m</code> (si <code>m≥1</code>).</td></tr>
+        <tr><td><strong>Unión</strong> (<code>R ∪ S</code>)</td><td>Primitiva</td><td>Tuplas en <code>R</code> o en <code>S</code> (sin duplicados). Exige <em>compatibilidad de unión</em> (mismo grado y dominios).</td><td>Grado igual; card. <code>max(m,n)..m+n</code>.</td></tr>
+        <tr><td><strong>Diferencia</strong> (<code>R − S</code>)</td><td>Primitiva</td><td>Tuplas de <code>R</code> ausentes en <code>S</code>. No conmutativa; exige compatibilidad de unión.</td><td>Grado igual; card. <code>max(0,m−n)..m</code>.</td></tr>
+        <tr><td><strong>Prod. cartesiano</strong> (<code>R × S</code>)</td><td>Primitiva</td><td>Combina cada tupla de <code>R</code> con cada tupla de <code>S</code> (concatenación).</td><td>Grado = <code>gR+gS</code>; card. = <code>m × n</code>.</td></tr>
+        <tr><td><strong>Renombrado</strong> (<code>ρ_X(R)</code>)</td><td>Básica aux.</td><td>Asigna nuevo nombre a la relación y/o a sus atributos (imprescindible en autorreuniones).</td><td>Grado y card. inalterados.</td></tr>
+        <tr><td><strong>Intersección</strong> (<code>R ∩ S</code>)</td><td>Derivada</td><td>Tuplas comunes: <strong><code>R − (R − S)</code></strong>. Compatible de unión y conmutativa.</td><td>Grado igual; card. <code>0..min(m,n)</code>.</td></tr>
+        <tr><td><strong>Reunión theta</strong> (<code>R ⋈_θ S</code>)</td><td>Derivada</td><td><code>σ_θ(R × S)</code>. Equirreunión (<code>=</code>) es caso particular.</td><td>Grado = <code>gR+gS</code>; card. <code>0..m×n</code>.</td></tr>
+        <tr><td><strong>Reunión natural</strong> (<code>R ⋈ S</code>)</td><td>Derivada</td><td>Equirreunión por atributos homónimos proyectando una sola copia de cada columna común.</td><td>Grado = <code>gR+gS−|comunes|</code>.</td></tr>
+        <tr><td><strong>División</strong> (<code>R ÷ S</code>)</td><td>Derivada</td><td><code>π_X(R) − π_X((π_X(R) × S) − R)</code> donde <code>X = attrs(R) − attrs(S)</code> y <code>attrs(S) ⊂ attrs(R)</code>.</td><td>Grado = <code>|X|</code>; card. <code>0..|π_X(R)|</code>.</td></tr>
+        <tr><td><strong>Ext. / Agrupación</strong> (<code>⟕ ⟖ ⟗ γ ⋉</code>)</td><td>Extendida</td><td>Reuniones externas (izq./der./completa, rellenan con <code>NULL</code>), semireunión (<code>⋉</code>), antireunión (<code>▷</code>) y agrupación/agregados (<code>γ</code>).</td><td><code>⟕</code> conserva al menos <code>m</code> filas.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Contraste con el cálculo relacional y completitud de Codd:</strong> existen dos variantes <em>declarativas</em> de lógica de predicados de primer orden: el <strong>cálculo relacional de tuplas (TRC)</strong> —<code>{t | P(t)}</code>, base conceptual de SQL y QUEL— y el <strong>cálculo relacional de dominios (DRC)</strong> —<code>{&lt;x₁,…,xₙ&gt; | P(x₁,…,xₙ)}</code>, base conceptual de QBE—. Codd demostró que el álgebra relacional básica y el cálculo relacional <em>seguro</em> tienen exactamente el mismo poder expresivo: a todo lenguaje al menos tan expresivo como ellos se le denomina <strong>relacionalmente completo</strong>. (Observación: el álgebra clásica <em>sin</em> extensión recursiva no puede expresar cierres transitivos arbitrarios, como «todos los jefes indirectos a cualquier nivel»; en SQL moderno eso requiere <code>WITH RECURSIVE</code>).</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Clásicos de test sobre álgebra relacional: (1) las operaciones <strong>primitivas</strong> son <strong><code>σ, π, ∪, −, ×</code></strong> (más <code>ρ</code>); <strong>intersección (<code>∩</code>), reunión (<code>⋈</code>) y división (<code>÷</code>) son derivadas</strong>, y la agrupación (<code>γ</code>) es extendida. (2) Para obtener únicamente los <em>valores distintos</em> de una columna se usa <strong>proyección (<code>π</code>)</strong>, no selección (<code>σ</code>): la proyección en álgebra clásica elimina duplicados. (3) La diferencia <strong>no es conmutativa</strong>: <code>|A − B| = |A| − |A ∩ B|</code>, jamás <code>|A| − |B|</code>. (4) En un test, reconoce siempre la palabra <strong>«todos / para cada»</strong> como señal inequívoca de <strong>división (<code>÷</code>)</strong>.</p>
+  </div>
+
+  <!-- ==================== BLOQUE 4 ==================== -->
+  <h2 id="b4" class="section-heading page-break" data-toc="4. Dependencias funcionales y normalización (1FN–5FN)" data-running="4. Dependencias y normalización">
+    <span class="sec-num">04</span>Dependencias funcionales y normalización (1FN a 5FN/FNBC)
+  </h2>
+
+  <p>Tener tablas creadas a partir de un diagrama E/R no garantiza que estén sanas. Si una misma tabla mezcla datos de alumnos, de cursos, de profesores y de sus despachos, cada actualización se convierte en un campo de minas donde un descuido deja dos despachos distintos para el mismo docente. La <strong>normalización</strong> es el conjunto de reglas formales —construido sobre las <strong>dependencias funcionales</strong>— que detecta esas mezclas peligrosas y descompone las relaciones de forma quirúrgica, sin perder ni inventar ni una sola fila.</p>
+
+  <!-- 4.1 -->
+  <h3 id="b4-1" class="sub-heading" data-anchors="tai-li-2007-0-53 tai-li-2016-p1-b3-004 tai-li-2018-p1-041 tai-li-2018-p1-042 tai-li-2021-p1-037 tai-pi-2014-test-1-24">
+    4.1 Anomalías, dependencias funcionales, axiomas de Armstrong, cierre <code>X+</code> y recubrimiento mínimo
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Imagina guardar en una única hoja de cálculo las matrículas de formación junto con el nombre del alumno, el título del curso, el profesor y su despacho. Si el profesor cambia de despacho, hay que corregir <em>ochenta filas</em>; si te dejas una sin cambiar, la hoja se contradice a sí misma (<strong>anomalía de actualización</strong>). Si quieres dar de alta un curso nuevo antes de que nadie se matricule, no puedes porque falta el DNI del alumno (<strong>anomalía de inserción</strong>). Y si se da de baja el único alumno matriculado en un curso, pierdes de paso el nombre y el profesor de ese curso (<strong>anomalía de borrado</strong>). Normalizar existe para curar esas tres enfermedades.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Cierre de atributos <code>X+</code> y búsqueda sistemática de claves</p>
+    <p>Sea <code>R(A, B, C, D)</code> con dependencias funcionales <code>F = { A → B, B → C, AC → D }</code>:</p>
+    <ol>
+      <li><strong>Clasificar atributos según dónde aparecen en <code>F</code>:</strong> <strong><code>L</code></strong> (solo en la izquierda o en ningún lado; imprescindibles en toda clave): <code>A</code>. <strong><code>LR</code></strong> (ambos lados): <code>B, C</code>. <strong><code>R</code></strong> (solo derecha, nunca en clave mínima): <code>D</code>.</li>
+      <li><strong>Calcular el cierre del núcleo <code>A+</code>:</strong> empezamos con <code>{A}</code>. Por <code>A → B</code> añadimos <code>B</code> → <code>{A, B}</code>. Por <code>B → C</code> añadimos <code>C</code> → <code>{A, B, C}</code>. Como ya tenemos <code>A</code> y <code>C</code>, por <code>AC → D</code> añadimos <code>D</code> → <strong><code>A+ = {A, B, C, D}</code></strong>.</li>
+      <li><strong>Conclusión:</strong> <code>A</code> alcanza <em>todos</em> los atributos y es minimal (no se puede quitar nada): la <strong>única clave candidata es <code>{A}</code></strong>. Conjuntos como <code>AC</code> o <code>AB</code> son <em>superclaves</em>, pero contienen atributos redundantes.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>1. Dependencia funcional (DF):</strong> dado un esquema <code>R</code> y dos subconjuntos de atributos <code>X, Y ⊆ R</code>, decimos que <strong><code>Y</code> depende funcionalmente de <code>X</code> (<code>X → Y</code>)</strong> si, para <em>todo estado válido posible</em> de la relación, cualesquiera dos tuplas que coincidan en <code>X</code> deben coincidir también en <code>Y</code>. En la formulación de Métrica v3: «a cada valor de <code>X</code> le corresponde un único valor de <code>Y</code>». Es una <strong>propiedad semántica (intensional)</strong> invariante en el tiempo: <em>no</em> puede demostrarse mirando una sola tabla de ejemplo (la ausencia de duplicados hoy podría ser casualidad), aunque una instancia con un contraejemplo sí basta para refutarla. Además, no todas las reglas de integridad son DF (existen dominios, FK, <code>CHECK</code>, DMV y JD).</p>
+    <ul>
+      <li><strong>Trivial:</strong> <code>Y ⊆ X</code> (siempre se cumple, p. ej. <code>AB → A</code>).</li>
+      <li><strong>Completa (plena):</strong> <code>X → Y</code> y ningún subconjunto propio <code>X' ⊂ X</code> determina <code>Y</code>. Si existe <code>X' ⊂ X</code> con <code>X' → Y</code>, es <strong>parcial</strong>.</li>
+      <li><strong>Transitiva:</strong> <code>X → Y</code> a través de <code>Z</code> cuando existen <code>X → Z</code> y <code>Z → Y</code>, sin que <code>Z → X</code> ni <code>Z ⊆ X</code> ni <code>Y ⊆ Z</code>.</li>
+    </ul>
+
+    <p><strong>2. Axiomas de Armstrong (sanos y completos para deducir el cierre lógico <code>F+</code>):</strong></p>
+    <ul>
+      <li><strong>Reflexividad (primitivo):</strong> si <code>Y ⊆ X</code>, entonces <code>X → Y</code>.</li>
+      <li><strong>Aumentación (primitivo):</strong> si <code>X → Y</code>, entonces <code>XZ → YZ</code>.</li>
+      <li><strong>Transitividad (primitivo):</strong> si <code>X → Y</code> y <code>Y → Z</code>, entonces <code>X → Z</code>.</li>
+      <li><em>Reglas derivadas útiles:</em> <strong>Unión</strong> (<code>X→Y, X→Z ⇒ X→YZ</code>), <strong>Descomposición</strong> (<code>X→YZ ⇒ X→Y, X→Z</code>) y <strong>Pseudotransitividad</strong> (<code>X→Y, YW→Z ⇒ XW→Z</code>).</li>
+    </ul>
+
+    <p><strong>3. Algoritmos mecánicos esenciales para papel:</strong></p>
+    <ul>
+      <li><strong>Cierre de atributos <code>X+</code>:</strong> iniciar <code>res = X</code>; repetir mientras cambie: si existe <code>L → R</code> en <code>F</code> con <code>L ⊆ res</code>, hacer <code>res = res ∪ R</code>. (Evita calcular el exponencial <code>F+</code>).</li>
+      <li><strong>Todas las claves candidatas:</strong> todo atributo <strong>no presente en ninguna derecha</strong> no trivial debe estar en <em>toda</em> clave candidata (llamémoslo <code>Core</code>). Si <code>Core+ = U</code>, <code>Core</code> es la única clave. Si no, se prueban combinaciones crecientes de atributos <code>LR</code> añadidas a <code>Core</code>, descartando superconjuntos de claves ya halladas.</li>
+      <li><strong>Recubrimiento mínimo / canónico (<code>Fm</code>):</strong> conjunto equivalente a <code>F</code> sin redundancias, obtenido en <strong>3 pasos estrictos</strong>: (1) <em>Descomponer derechas</em> en un solo atributo (<code>X → A</code>) y eliminar triviales; (2) <em>Eliminar atributos extraños en la izquierda</em>: para cada <code>X → A</code> y cada <code>x ∈ X</code>, si <code>A ∈ (X − {x})+</code> bajo el conjunto actual, sustituir <code>X</code> por <code>X − {x}</code>; (3) <em>Eliminar dependencias redundantes</em>: para cada <code>X → A</code>, si <code>A ∈ X+</code> calculado <em>sin esa dependencia</em>, borrarla. (<em>Nota:</em> el recubrimiento mínimo puede no ser único según el orden de prueba).</li>
+    </ul>
+    <p><em>Mini-verificación:</em> en <code>R(A,B,C,D,E,F)</code> con <code>{A→BC, B→C, AB→D, D→E, E→D}</code>, el paso 1 da <code>{A→B, A→C, B→C, AB→D, D→E, E→D}</code>. Paso 2: en <code>AB→D</code>, <code>A+</code> contiene <code>B</code> y <code>C</code>, luego <code>B</code> es extraño y queda <code>A→D</code>. Paso 3: sin <code>A→C</code>, todavía <code>A→B→C</code> deduce <code>C</code>, luego <code>A→C</code> es redundante. Resultado canónico: <strong><code>{A→B, B→C, A→D, D→E, E→D}</code></strong> (y la única clave candidata es <code>AF</code>, pues <code>F</code> no aparece en ninguna DF).</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Dos errores letales en tests conceptuales y prácticos: (1) el objetivo de la normalización es minimizar la redundancia y evitar anomalías de inserción, modificación y borrado —<strong>NO</strong> «reducir las relaciones entre tablas» (normalizar suele <em>aumentar</em> el número de tablas y <em>joins</em>) ni resolver bloqueos o alta disponibilidad. (2) Al hallar <code>Fm</code>, respeta siempre el orden <strong>1) derechas simples → 2) quitar atributos extraños en izquierda → 3) quitar DF redundantes</strong>: si eliminas DF antes de simplificar izquierdas puedes dejar atributos sobrantes ocultos.</p>
+  </div>
+
+  <!-- 4.2 -->
+  <h3 id="b4-2" class="sub-heading" data-anchors="serie1-II-1-1 tai-li-2008-1-03 tai-li-2021-p2-s1-015 tai-li-2024-p1-032 tai-li-2021-p1-036 tai-pi-2009-test-1-15 tai-pi-2015-p2-s1-r2 tai-pi-2010-test-1-23 repaso1-II-1-3-0 repaso1-II-1-3-1 repaso1-II-1-3-2 repaso1-II-1-3-3">
+    4.2 Formas normales clásicas: 1FN, 2FN, 3FN y FNBC (Boyce-Codd)
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>La regla nemotécnica más famosa de bases de datos —acuñada por William Kent para recordar hasta 3FN— resume el objetivo de cada escalón como un juramento ante un juez: todo atributo no clave debe depender de <strong>la clave</strong> (1FN: datos atómicos), de <strong>toda la clave</strong> (2FN: sin dependencias parciales), y de <strong>nada más que la clave</strong> (3FN: sin dependencias transitivas). Cuando la excepción para atributos que forman parte de alguna clave candidata todavía deja hueco para anomalías, sube un escalón más: <strong>FNBC</strong>.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Dos casos reales de examen de 1FN a FNBC</p>
+    <ol>
+      <li><strong>De 1FN hasta 3FN (Interventores y Auxiliares):</strong> sea <code>Asignación(<u>IDInterventor</u>, <u>idAuxiliar</u>, emailInterventor, tipoUsuario, tipoPermiso, emailAuxiliar)</code> con <code>IDInterventor → emailInterventor</code>, <code>idAuxiliar → tipoUsuario, tipoPermiso, emailAuxiliar</code> y <code>tipoUsuario → tipoPermiso</code>. La única clave candidata es <code>(IDInterventor, idAuxiliar)</code>. Falla ya <strong>2FN</strong> por las dependencias parciales de cada mitad de la clave. Al pasar a <strong>2FN</strong> queda: <code>T1(<u>IDInterventor, idAuxiliar</u>)</code>, <code>T2(<u>IDInterventor</u>, emailInterventor)</code> y <code>T3(<u>idAuxiliar</u>, tipoUsuario, tipoPermiso, emailAuxiliar)</code>. <em>¡Ojo!</em> En <code>T3</code> persiste <code>tipoUsuario → tipoPermiso</code> (dependencia transitiva): es <strong>2FN pero no 3FN</strong>. Para llegar a <strong>3FN</strong> (y FNBC) se separa <code>T3a(<u>idAuxiliar</u>, tipoUsuario, emailAuxiliar)</code> y <code>T3b(<u>tipoUsuario</u>, tipoPermiso)</code>.</li>
+      <li><strong>3FN sí, pero FNBC no (<code>Docencia</code>):</strong> sea <code>R(A, B, C)</code> con <code>AB → C</code> y <code>C → B</code> (piensa en <code>A=alumno, B=materia, C=docente</code>, donde cada docente imparte una sola materia). Calculamos claves candidatas: <strong><code>AB</code> y <code>AC</code></strong>. Por tanto, los tres atributos <code>A, B, C</code> son <strong>primos</strong>. En <code>C → B</code>, <code>C</code> no es superclave, pero el lado derecho <code>B</code> sí es primo: así que <strong>cumple 3FN</strong>. Sin embargo, como <code>C</code> no es superclave, <strong>viola FNBC</strong>.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>Las formas normales son <strong>estrictamente acumulativas (jerárquicas)</strong>: toda relación en FNBC está en 3FN, toda 3FN en 2FN y toda 2FN en 1FN. Por tanto, si una tabla guarda dos teléfonos separados por punto y coma (<code>'916666666;917777777'</code>) en una sola celda, <strong>ni siquiera está en 1FN</strong> (ni en ninguna superior).</p>
+    <p>Llamamos <strong>atributo primo (principal)</strong> al que pertenece a <em>alguna</em> clave candidata (aunque no sea la primaria elegida), y <strong>atributo no primo (no principal)</strong> al que no pertenece a ninguna.</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:12%">Forma</th>
+          <th style="width:45%">Condición exacta (Métrica v3 y definición formal)</th>
+          <th style="width:43%">Qué elimina / Caso típico que la rompe</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1FN</strong></td>
+          <td>Valores <strong>atómicos</strong> (un solo valor del dominio por celda) y ausencia de grupos repetitivos.</td>
+          <td>Listas (<code>tel1;tel2</code>), arrays o columnas <code>Tel1, Tel2, Tel3</code>. Solución: tabla hija con FK.</td>
+        </tr>
+        <tr>
+          <td><strong>2FN</strong></td>
+          <td>1FN y ningún atributo <strong>no primo</strong> depende parcialmente de <strong>ninguna</strong> clave candidata (dependencia completa).</td>
+          <td>Si <em>todas</em> las claves candidatas son simples (1 atributo), está en 2FN automáticamente. Ejemplo clásico que falla: <code>R(A,B,C)</code> con clave <code>AB</code> y <code>A → C</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>3FN</strong></td>
+          <td><em>Clásica (Métrica v3):</em> 2FN y sin dependencias transitivas de no primos respecto de una clave.<br><em>Formal exacta (Zaniolo):</em> para toda DF no trivial <code>X → A</code> (con <code>A ∉ X</code>), <strong><code>X</code> es superclave o <code>A</code> es atributo primo</strong>.</td>
+          <td><code>R(A,B,C,D)</code> con clave <code>AB</code>, <code>AB → C</code> y <code>C → D</code>: es 2FN pero falla 3FN (<code>C</code> no es superclave y <code>D</code> no es primo).</td>
+        </tr>
+        <tr>
+          <td><strong>FNBC</strong><br>(Boyce-Codd)</td>
+          <td>Para toda DF no trivial <code>X → A</code> (con <code>A ∉ X</code>), <strong><code>X</code> es superclave</strong> (se elimina la excepción para atributos primos de 3FN).</td>
+          <td><code>R(A,B,C)</code> con <code>AB → C, C → B</code> (claves <code>AB, AC</code>): es 3FN pero <strong>no FNBC</strong> porque <code>C</code> no es superclave.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p><em>Precisiones de rigor sobre FNBC y 3FN:</em> (1) La condición correcta de FNBC exige que el determinante sea una <strong>superclave</strong> (no estrictamente una clave candidata, pues puede llevar atributos extra aunque toda superclave contenga alguna clave candidata). (2) La definición formal de 3FN coincide con la de Métrica v3 cuando no hay claves candidatas solapadas, y la supera en precisión cuando sí las hay: en <code>R(A,B,C)</code> con <code>AB→C, C→B</code>, la tabla <em>sí</em> es 3FN porque <code>B</code> es primo.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Cuatro trampas seguras en exámenes de oposición: (1) para responder «¿cuál es la forma normal <em>más alta</em> alcanzada?», comprueba siempre en orden <code>1FN → 2FN → 3FN → FNBC</code> y párate en la última que se cumpla (si falla 3FN pero cumple 2FN, la respuesta es <strong>2FN</strong>, no «1FN»). (2) Recuerda que una relación en <strong>3FN también está en 2FN y en 1FN</strong> (son acumulativas). (3) Al verificar 2FN, comprueba <strong>todas las claves candidatas</strong>, no solo la primaria, y recuerda que si un atributo depende parcialmente pero es <em>primo</em>, no viola 2FN (ni 3FN). (4) En FNBC, la palabra exacta es <strong>«superclave»</strong> (no «clave candidata»).</p>
+  </div>
+
+  <!-- 4.3 -->
+  <h3 id="b4-3" class="sub-heading" data-anchors="tai-pi-2010-test-1-19 tai-li-2018-p1-040 tai-li-2019-p1-043 repaso1-II-1-3-4">
+    4.3 Descomposición sin pérdida, preservación de dependencias y formas superiores (4FN, 5FN, DKNF)
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Cortar una tabla grande en trozos pequeños es fácil; lo difícil es hacerlo sin romper nada. Imagina recortar un listado de envíos <code>(A, libro, norte)</code> y <code>(B, libro, sur)</code> en dos mitades: <code>(oficina, producto)</code> y <code>(producto, zona)</code>. Cuando intentes volver a pegarlos por <code>producto</code>, aparecerán dos envíos inventados que jamás ocurrieron: <code>(A, libro, sur)</code> y <code>(B, libro, norte)</code>. Esa aparición de filas fantasma se llama <strong>descomposición con pérdida (tuplas espurias)</strong>.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · 3FN vs FNBC, DMV (4FN) y caso cíclico (5FN)</p>
+    <ol>
+      <li><strong>Descomposición binaria sin pérdida:</strong> en <code>R(A,B,C,D)</code> con clave única <code>AB</code> y dependencias <code>A → C</code> y <code>AB → D</code>, al separar en <code>AC</code> y <code>ABD</code> la intersección es <code>{A}</code>. Como <code>A → C</code> implica <code>A → AC</code> (<code>A</code> es clave de <code>AC</code>), la reunión natural reconstruye exactamente <code>R</code> <strong>sin pérdida</strong>. (En cambio, <code>AD</code> y <code>BC</code> tienen intersección vacía y multiplican todas las combinaciones).</li>
+      <li><strong>Independencia en 4FN (DMV):</strong> si una persona domina <code>3</code> idiomas (<code>Inglés, Asturianu, Francés</code>) y posee <code>4</code> certificados <em>independientes</em> (<code>ITIL, AWS, SQL, LPIC</code>), meterlos juntos en <code>PersonaIdiomaCert</code> obliga a guardar <code>3 × 4 = 12</code> combinaciones. Separar en <code>PersonaIdioma</code> (3 filas) y <code>PersonaCertificacion</code> (4 filas) reduce a <code>7</code> filas sin pérdida. <em>¡Atención!</em> Si cada certificado acreditase un idioma concreto, las dos columnas <em>no</em> serían independientes y no aplicaría la separación.</li>
+      <li><strong>Dependencia de unión cíclica en 5FN:</strong> sea <code>Suministra(Proveedor, Producto, Proyecto)</code> con filas <code>{(S1,P1,J2), (S1,P2,J1), (S2,P1,J1), (S1,P1,J1)}</code> bajo la regla «si S provee P, P se usa en J y S trabaja en J, entonces S provee P a J». Unir solo dos proyecciones (<code>SP ⋈ PJ</code>) introduce la espuria <code>(S2,P1,J2)</code>; unir las <strong>tres</strong> (<code>SP ⋈ PJ ⋈ SJ</code>) reconstruye exactamente la relación original.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>1. Propiedades de una buena descomposición <code>ρ = {R₁, …, Rₖ}</code> de <code>R</code>:</strong></p>
+    <ul>
+      <li><strong>Reunión sin pérdida (<em>lossless join</em>):</strong> para toda instancia legal, <code>R₁ ⋈ … ⋈ Rₖ = R</code> (sin tuplas espurias).
+        <br><em>Regla binaria exacta (<code>R₁, R₂</code>):</em> es sin pérdida si y solo si <code>(R₁ ∩ R₂) → (R₁ − R₂)</code> o <code>(R₁ ∩ R₂) → (R₂ − R₁)</code> pertenece a <code>F+</code> (equivale a que la intersección sea superclave de <code>R₁</code> o de <code>R₂</code>).
+        <br><em>Prueba general del <strong>Chase</strong> (≥ 3 esquemas):</em> se construye una matriz de <code>k</code> filas (una por <code>Rᵢ</code>) y <code>n</code> columnas (una por atributo). Se escribe <code>aⱼ</code> si el atributo está en <code>Rᵢ</code> y <code>bᵢⱼ</code> si falta. Se aplican iterativamente las DF de <code>F</code>: si dos filas coinciden en la izquierda, se igualan en la derecha (prefiriendo siempre <code>aⱼ</code>). La descomposición es sin pérdida <strong>si y solo si al terminar aparece alguna fila compuesta enteramente por símbolos <code>a</code></strong>.</li>
+      <li><strong>Preservación de dependencias:</strong> cada DF de <code>F</code> puede comprobarse localmente dentro de alguna tabla resultante, es decir, <code>(∪ᵢ π_Rᵢ(F))+ = F+</code> (sin hacer <em>joins</em> costosos para validar integridad).</li>
+      <li><strong>El gran compromiso 3FN vs FNBC:</strong> toda relación admite siempre una descomposición en <strong>3FN sin pérdida Y que preserva dependencias</strong> (<em>algoritmo de síntesis de Bernstein</em>: construir una tabla por cada LHS del recubrimiento mínimo, eliminar subconjuntos y, si ninguna contiene una clave candidata de <code>R</code>, añadir una tabla con una clave candidata). Por el contrario, toda relación admite una descomposición en <strong>FNBC sin pérdida, pero NO siempre preserva dependencias</strong> (ejemplo: en <code>R(A,B,C)</code> con <code>AB→C, C→B</code>, separar en <code>BC</code> y <code>AC</code> alcanza FNBC sin pérdida pero pierde la verificación local de <code>AB→C</code>).</li>
+    </ul>
+
+    <p><strong>2. Dependencias multivaloradas (DMV), dependencias de unión (JD) y formas normales superiores:</strong></p>
+    <ul>
+      <li><strong>Dependencia multivalorada (<code>X ↠ Y</code>):</strong> existe cuando, fijado <code>X</code>, el conjunto de valores de <code>Y</code> es completamente independiente del resto de atributos <code>R − (X ∪ Y)</code>. Es <em>trivial</em> si <code>Y ⊆ X</code> o <code>X ∪ Y = R</code>. Toda DF es una DMV particular (<code>X → Y ⇒ X ↠ Y</code>). Las DMV aparecen siempre en parejas (<code>X ↠ Y</code> y <code>X ↠ R − X − Y</code>).</li>
+      <li><strong>4FN (cuarta forma normal, Fagin 1977):</strong> está en FNBC y para toda <strong>DMV no trivial <code>X ↠ Y</code></strong>, <code>X</code> es superclave. Elimina redundancias producidas por dos hechos multivalorados independientes en la misma tabla.</li>
+      <li><strong>Dependencia de unión (JD, <code>⋈[R₁, …, Rₙ]</code>):</strong> indica que <code>R</code> puede reconstruirse sin pérdida mediante la reunión natural de sus proyecciones <code>R₁, …, Rₙ</code> (una DMV es el caso particular de <code>n = 2</code>).</li>
+      <li><strong>5FN o PJNF (quinta forma normal / proyección-unión):</strong> está en 4FN y <strong>toda dependencia de unión está implicada por las claves candidatas</strong> (es decir, no puede descomponerse sin pérdida en más tablas más pequeñas salvo mediante sus claves candidatas).</li>
+      <li><strong>DKNF (Forma Normal Dominio-Clave, Fagin 1981):</strong> ideal teórico en el que <em>toda</em> restricción de integridad es consecuencia lógica únicamente de restricciones de dominio y de definiciones de clave (aún sin algoritmo general de descomposición para cualquier esquema real).</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Memoriza la escalera completa de un vistazo: <strong>1FN</strong> atomicidad → <strong>2FN</strong> sin dependencias parciales → <strong>3FN</strong> sin transitivas (determinante superclave o destino primo) → <strong>FNBC</strong> todo determinante es superclave → <strong>4FN</strong> sin DMV no triviales (dos proyecciones) → <strong>5FN</strong> sin dependencias de unión no implicadas por claves (proyección-unión, ≥3 proyecciones). Y nunca olvides el teorema clave: <strong>3FN</strong> siempre garantiza <em>sin pérdida + preservación de DF</em>; <strong>FNBC</strong> siempre garantiza <em>sin pérdida</em>, pero puede sacrificar la preservación.</p>
+  </div>
+
+  <!-- SVG 3: Escalera de normalización 1FN -> 5FN -> DKNF -->
+  <figure class="diagram">
+    <svg viewBox="0 0 680 186" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Escalera visual de formas normales desde 1FN hasta 5FN y DKNF">
+      <defs>
+        <marker id="d3-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,1 L7,4 L0,7 z" fill="#1e3a5f"/>
+        </marker>
+      </defs>
+
+      <rect x="6" y="6" width="668" height="174" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="340" y="22" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.6" font-weight="700" fill="#0f2942">Escalera acumulativa de normalización (cada peldaño exige cumplir todos los anteriores)</text>
+
+      <!-- Peldaño 1: 1FN -->
+      <rect x="16" y="114" width="84" height="54" rx="3" fill="#eef4fb" stroke="#0f2942" stroke-width="1.1"/>
+      <rect x="16" y="114" width="84" height="16" rx="3" fill="#0f2942"/>
+      <text x="58" y="125" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">1FN</text>
+      <text x="58" y="141" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.9" font-weight="600" fill="#0f2942">Atomicidad</text>
+      <text x="58" y="151" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.4" fill="#4a5568">Sin grupos</text>
+      <text x="58" y="159" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.4" fill="#4a5568">repetitivos</text>
+
+      <!-- Peldaño 2: 2FN -->
+      <rect x="110" y="99" width="84" height="69" rx="3" fill="#eef4fb" stroke="#1e3a5f" stroke-width="1.1"/>
+      <rect x="110" y="99" width="84" height="16" rx="3" fill="#1e3a5f"/>
+      <text x="152" y="110" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">2FN</text>
+      <text x="152" y="127" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.9" font-weight="600" fill="#1e3a5f">Sin DF parciales</text>
+      <text x="152" y="138" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.4" fill="#4a5568">No primos dep.</text>
+      <text x="152" y="147" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.4" fill="#4a5568">de toda la clave</text>
+      <text x="152" y="158" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.1" fill="#64748b">Auto si CK simple</text>
+
+      <!-- Peldaño 3: 3FN -->
+      <rect x="204" y="83" width="90" height="85" rx="3" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1.1"/>
+      <rect x="204" y="83" width="90" height="16" rx="3" fill="#2c7a7b"/>
+      <text x="249" y="94" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">3FN</text>
+      <text x="249" y="111" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.9" font-weight="600" fill="#2c7a7b">Sin transitivas</text>
+      <text x="249" y="122" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.4" fill="#1a202c">X → A no trivial:</text>
+      <text x="249" y="132" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.4" fill="#1a202c">X superclave</text>
+      <text x="249" y="141" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.4" fill="#1a202c">ó A primo</text>
+      <text x="249" y="156" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.1" font-weight="600" fill="#2c7a7b">Sin pérd. + Pres. DF</text>
+
+      <!-- Peldaño 4: FNBC -->
+      <rect x="304" y="67" width="90" height="101" rx="3" fill="#fdfaf2" stroke="#b7791f" stroke-width="1.1"/>
+      <rect x="304" y="67" width="90" height="16" rx="3" fill="#8c5a11"/>
+      <text x="349" y="78" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">FNBC</text>
+      <text x="349" y="95" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.9" font-weight="600" fill="#8c5a11">Boyce-Codd</text>
+      <text x="349" y="106" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.4" fill="#1a202c">X → A no trivial:</text>
+      <text x="349" y="116" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.4" font-weight="700" fill="#8c5a11">X superclave</text>
+      <text x="349" y="128" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.2" fill="#4a5568">(quita excepción</text>
+      <text x="349" y="137" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.2" fill="#4a5568">de destino primo)</text>
+      <text x="349" y="156" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.0" font-weight="600" fill="#8c5a11">Puede perder DFs</text>
+
+      <!-- Peldaño 5: 4FN -->
+      <rect x="404" y="53" width="84" height="115" rx="3" fill="#eef4fb" stroke="#1e3a5f" stroke-width="1.1"/>
+      <rect x="404" y="53" width="84" height="16" rx="3" fill="#1e3a5f"/>
+      <text x="446" y="64" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">4FN</text>
+      <text x="446" y="81" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.9" font-weight="600" fill="#1e3a5f">Sin DMV</text>
+      <text x="446" y="92" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.4" fill="#1a202c">X ↠ Y no trivial:</text>
+      <text x="446" y="102" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.4" fill="#1a202c">X superclave</text>
+      <text x="446" y="117" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.1" fill="#4a5568">2 hechos multi-</text>
+      <text x="446" y="126" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.1" fill="#4a5568">valorados indep.</text>
+      <text x="446" y="143" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.0" fill="#64748b">Persona-Idioma-</text>
+      <text x="446" y="152" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.0" fill="#64748b">Certificación</text>
+
+      <!-- Peldaño 6: 5FN -->
+      <rect x="498" y="40" width="84" height="128" rx="3" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1.1"/>
+      <rect x="498" y="40" width="84" height="16" rx="3" fill="#2c7a7b"/>
+      <text x="540" y="51" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">5FN (PJNF)</text>
+      <text x="540" y="69" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.9" font-weight="600" fill="#2c7a7b">Proyección-unión</text>
+      <text x="540" y="81" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.3" fill="#1a202c">Toda dep. de unión</text>
+      <text x="540" y="90" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.3" fill="#1a202c">(JD) implicada por</text>
+      <text x="540" y="99" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.3" fill="#1a202c">claves candidatas</text>
+      <text x="540" y="119" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.1" fill="#4a5568">Caso cíclico</text>
+      <text x="540" y="128" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.1" fill="#4a5568">de 3 o más</text>
+      <text x="540" y="137" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.1" fill="#4a5568">proyecciones</text>
+      <text x="540" y="153" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.0" fill="#64748b">S-P-J (3 binarias)</text>
+
+      <!-- Peldaño 7: DKNF -->
+      <rect x="592" y="30" width="72" height="138" rx="3" fill="#ffffff" stroke="#64748b" stroke-width="1" stroke-dasharray="3,2"/>
+      <rect x="592" y="30" width="72" height="16" rx="3" fill="#64748b"/>
+      <text x="628" y="41" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#ffffff">DKNF</text>
+      <text x="628" y="61" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.7" font-weight="600" fill="#4a5568">Dominio-Clave</text>
+      <text x="628" y="75" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.2" fill="#4a5568">Toda restricción</text>
+      <text x="628" y="84" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.2" fill="#4a5568">se deduce solo</text>
+      <text x="628" y="93" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.2" fill="#4a5568">de dominios</text>
+      <text x="628" y="102" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.2" fill="#4a5568">y claves</text>
+      <text x="628" y="128" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="4.9" fill="#64748b">(Marco teórico</text>
+      <text x="628" y="136" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="4.9" fill="#64748b">Fagin, 1981)</text>
+
+      <!-- Etiqueta de eje -->
+      <path d="M22,95 L290,42" fill="none" stroke="#1e3a5f" stroke-width="0.9" marker-end="url(#d3-arr)"/>
+      <text x="148" y="60" text-anchor="middle" transform="rotate(-11, 148, 60)" font-family="IBM Plex Sans, sans-serif" font-size="5.8" font-weight="600" fill="#1e3a5f">Menos redundancia · Más tablas y JOINs</text>
+    </svg>
+    <figcaption>Figura 3 · Escalera de formas normales: 1FN → 2FN → 3FN → FNBC → 4FN → 5FN → DKNF, destacando qué anomalía o dependencia elimina cada nivel.</figcaption>
+  </figure>
+
+  <!-- ==================== BLOQUE 5 ==================== -->
+  <h2 id="b5" class="section-heading page-break" data-toc="5. Diseño físico, índices, dimensional y NoSQL" data-running="5. Diseño físico y alternativas">
+    <span class="sec-num">05</span>Diseño físico, índices, optimización y modelos alternativos
+  </h2>
+
+  <p>Una vez que el esquema lógico es limpio, íntegro y sin anomalías, llega el momento de bajar al hierro real: discos, memoria, árboles de búsqueda y carga de trabajo. Un diseño físico acertado decide si una consulta ciudadana responde en 3 milisegundos o en 40 segundos, y al mismo tiempo evita sobrecargar cada escritura con índices innecesarios. En este último bloque cubrimos también los dos contrastes que suelen aparecer en convocatorias modernas: el <strong>modelado dimensional</strong> para analítica (OLAP) y las familias <strong>NoSQL</strong> junto al teorema CAP.</p>
+
+  <!-- 5.1 -->
+  <h3 id="b5-1" class="sub-heading" data-anchors="tai-li-2024-p2-s1-017 tai-pi-2021-p1-020">
+    5.1 Almacenamiento físico, tipos de índices, selectividad, particionado y desnormalización controlada
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Un índice de base de datos funciona igual que el índice alfabético al final de un manual grueso de 800 páginas: si buscas el capítulo sobre «B+-Tree», en lugar de leer desde la página 1 hasta el final (<em>barrido secuencial</em>), consultas el índice en tres saltos y vas directo a la página correcta. Pero mantener ese índice tiene un precio: cada vez que añades, mueves o borras un párrafo del libro, también debes actualizar el índice. Si una consulta necesita leer el 80 % del libro entero, ir página por página resulta mucho más barato que saltar continuamente entre el índice y el texto.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Elegir un índice compuesto y calcular saltos en B+-Tree</p>
+    <ol>
+      <li><strong>Regla del prefijo más a la izquierda:</strong> la tabla <code>Actuación</code> guarda <strong>10 millones de filas</strong>. La consulta más frecuente busca expedientes de una <code>oficina</code> en un rango de <code>fecha</code> (<code>WHERE oficina = 'OV-01' AND fecha BETWEEN ...</code>). Un índice B+ compuesto <strong><code>(oficina, fecha)</code></strong> mantiene juntas las filas de cada oficina y ordenadas cronológicamente dentro de ella: resuelve ambos filtros de golpe. En cambio, una consulta que filtre <em>solo</em> por <code>fecha</code> (sin especificar <code>oficina</code>) aprovecha mucho peor ese índice porque las fechas están repartidas dentro de cada grupo de oficina.</li>
+      <li><strong>Cálculo real de altura B+-Tree:</strong> con páginas de <code>8 KiB</code> y un factor de ramificación efectivo (<em>fanout</em>) de ~<code>350</code> claves por nodo (≈70 % de llenado con claves de 8 B y punteros de 8 B), 10 millones de filas caben en <code>⌈10 000 000 / 350⌉ = 28 572</code> hojas; el nivel interno superior agrupa <code>⌈28 572 / 350⌉ = 82</code> nodos; y todo cuelga de <code>1</code> nodo raíz. En apenas <strong>3 lecturas de índice</strong> (+1 lectura de página de datos si el índice no es agrupado) llegas a cualquier fila exacta entre diez millones.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>1. Almacenamiento físico (páginas y organización):</strong> el SGBD no lee filas sueltas del disco, sino <strong>páginas o bloques</strong> (típicamente 8 KiB en PostgreSQL, 16 KiB en InnoDB/MySQL). Las tablas se almacenan habitualmente como <strong>fichero <em>heap</em></strong> (montículo desordenado: inserción rápida donde quepa, requiere índices para búsquedas selectivas) o como <strong>organización agrupada / <em>clustered</em> / IOT</strong> (en MySQL InnoDB la clave primaria ordena físicamente las filas dentro del propio B+-Tree, evitando el salto extra al <em>heap</em>).</p>
+
+    <p><strong>2. Clasificación y comparativa de índices:</strong> además de distinguir índice <strong>primario</strong> (sobre clave de ordenación física, disperso si solo apunta al bloque), <strong>secundario</strong> (sobre columna no ordenadora, siempre denso), <strong>agrupado (<em>clustered</em>)</strong> (a lo sumo <em>uno</em> por tabla, determina el orden físico) y <strong>no agrupado (<em>non-clustered</em>)</strong> (punteros a la ubicación real; admite <em>covering index</em> con <code>INCLUDE</code> para evitar leer la tabla), los motores modernos ofrecen varias estructuras:</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:16%">Estructura</th>
+          <th style="width:36%">Cómo funciona y consultas óptimas</th>
+          <th style="width:48%">Limitaciones y coste de mantenimiento</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>B+-Tree</strong><br>(defecto SQL)</td>
+          <td>Árbol balanceado: nodos internos guardan solo claves de guía; <em>todas</em> las entradas a datos están en las <strong>hojas, enlazadas doblemente</strong>. Óptimo para <code>=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>BETWEEN</code>, <code>ORDER BY</code> y prefijos <code>LIKE 'abc%'</code>.</td>
+          <td>Mayor fanout que un B-Tree clásico (que guarda punteros a datos también en internos). No acelera <code>LIKE '%abc'</code> ni búsquedas sin prefijo izquierdo.</td>
+        </tr>
+        <tr>
+          <td><strong>Hash</strong></td>
+          <td>Tabla de dispersión con acceso medio <code>O(1)</code>. Solo óptimo para igualdad estricta <strong><code>=</code></strong> en claves de alta cardinalidad.</td>
+          <td><strong>Inútil para rangos</strong> (<code>&lt;, &gt;, BETWEEN</code>), ordenaciones y prefijos.</td>
+        </tr>
+        <tr>
+          <td><strong>Bitmap</strong></td>
+          <td>Un vector de bits por valor distinto. Excelente para <strong>baja cardinalidad</strong> (<code>sexo</code>, <code>estado</code>) en almacenes <strong>OLAP</strong>, resolviendo <code>AND/OR</code> con operaciones de bits en CPU.</td>
+          <td><strong>Muy costoso en OLTP</strong> con escrituras concurrentes (bloqueo a nivel de segmento del mapa de bits).</td>
+        </tr>
+        <tr>
+          <td><strong>GIN / GiST</strong><br>(PostgreSQL)</td>
+          <td><strong>GIN</strong> (invertido): arrays, <code>JSONB</code> y texto completo (<em>full-text</em>). <strong>GiST</strong> (árbol generalizado): datos geométricos/espaciales (PostGIS) e intervalos (<code>EXCLUDE</code>).</td>
+          <td>GIN es más rápido en lectura pero más caro al actualizar; GiST soporta consultas de cercanía y solapamiento de rangos.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p><strong>3. Selectividad, factor de llenado, particionado y vistas:</strong></p>
+    <ul>
+      <li><strong>Selectividad y cardinalidad:</strong> la <em>selectividad</em> mide qué fracción de filas devuelve un predicado (<code>valores_distintos / total_filas</code>; alta selectividad = pocas filas devueltas, p. ej. NIF). Si una consulta recupera una fracción alta de la tabla (orientativamente &gt; 10–20 %, según coste aleatorio vs secuencial), el optimizador prefiere un <strong>barrido secuencial (<em>Seq Scan</em>)</strong> porque evita miles de saltos aleatorios. El parámetro <code>fillfactor</code> deja espacio libre en páginas para amortiguar actualizaciones y evitar divisiones continuas (<em>page splits</em>).</li>
+      <li><strong>Particionado:</strong> el <em>particionado horizontal</em> divide filas en particiones más pequeñas usando <strong><code>RANGE</code></strong> (por fechas/años, permite <em>partition pruning</em> y purga instantánea con <code>DROP PARTITION</code>), <strong><code>LIST</code></strong> (por concejo/comunidad) o <strong><code>HASH</code></strong> (reparto uniforme). El <em>particionado vertical</em> separa columnas frecuentemente consultadas de campos grandes y fríos (BLOBs/adjuntos).</li>
+      <li><strong>Vistas frente a vistas materializadas:</strong> una vista ordinaria solo guarda la consulta SQL (no ocupa disco extra; se recalcula al leer). Una <strong>vista materializada</strong> almacena físicamente el resultado precalculado para acelerar informes pesados; a cambio exige una estrategia de refresco periódico (<code>REFRESH MATERIALIZED VIEW</code>) y admite tolerancia a ligero desfase.</li>
+    </ul>
+
+    <p><strong>4. Desnormalización controlada y optimización física (Métrica v3):</strong> <strong>desnormalizar</strong> consiste en introducir <em>redundancia controlada</em> en un esquema previamente normalizado (por ejemplo, duplicar un atributo muy consultado o almacenar un total precalculado) para evitar <em>joins</em> costosos y acelerar las lecturas (habitual en <em>data warehouses</em> o listados intensivos). El precio es mayor espacio en disco y actualizaciones más complejas (riesgo de inconsistencias si no se sincronizan las copias). Las recomendaciones literales de optimización física en <strong>Métrica v3 (<em>Técnicas y Prácticas</em>)</strong> son: (a) <strong>introducir elementos redundantes</strong>; (b) dividir entidades; (c) <strong>combinar entidades únicamente si los accesos son frecuentes dentro de la <em>misma</em> transacción</strong>; (d) redefinir o añadir relaciones; y (e) definir claves secundarias o índices.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Cuatro trampas seguras: (1) <strong>desnormalizar</strong> sirve para mejorar el rendimiento de <em>lectura</em> (evitando <em>joins</em>); sus efectos secundarios son <em>más</em> redundancia, <em>más</em> tamaño y actualizaciones <em>más</em> complejas (nunca al revés). (2) Métrica v3 recomienda combinar entidades si se acceden juntas en la <strong>misma transacción</strong> (no en transacciones distintas), y normalizar a FNBC no es optimización física sino diseño lógico. (3) Un <strong>índice Hash</strong> no sirve para <code>BETWEEN</code> ni <code>ORDER BY</code>; y un <strong>Bitmap</strong> no es idóneo para tablas OLTP con alta concurrencia de escritura. (4) En un índice compuesto <code>(a, b)</code> importa el orden de columnas (prefijo izquierdo).</p>
+  </div>
+
+  <!-- 5.2 -->
+  <h3 id="b5-2" class="sub-heading" data-anchors="tai-li-2025-p1-037 tai-li-2025-ext-p1-033 tai-li-2018-p1-038">
+    5.2 Modelado dimensional (Kimball), familias NoSQL, JSON y contraste CAP/BASE
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Las bases transaccionales (OLTP) —normalizadas en 3FN— son perfectas para tramitar miles de expedientes por segundo sin equivocarse. Pero cuando la dirección quiere preguntar «importe total de subvenciones por consejería, concejo y trimestre durante los últimos 10 años», cruzar doce tablas normalizadas ahoga al sistema operativo. Por eso el análisis masivo (<strong>OLAP / <em>data warehouse</em></strong>) reorganiza los datos en torno a un suceso numérico central (<strong>tabla de hechos</strong>) rodeado de etiquetas de análisis (<strong>dimensiones</strong>). Y cuando los datos ni siquiera encajan bien en tablas rígidas —cachés en memoria, documentos variables o redes sociales— aparecen las bases <strong>NoSQL</strong>.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Dimensiones, <em>outrigger</em> de Kimball y qué NO es un SGBD</p>
+    <ol>
+      <li><strong>Esquema en estrella frente a <em>outrigger</em>:</strong> en un almacén de ayudas públicas del Principado, la tabla de hechos <code>HechoSubvencion</code> almacena métricas numéricas (<code>importe_concedido</code>, <code>num_beneficiarios</code>) y claves ajenas hacia las dimensiones planas <code>DimTiempo</code>, <code>DimConcejo</code> y <code>DimBeneficiario</code>. Si <code>DimBeneficiario</code> referencia a su vez una pequeña dimensión <code>DimFecha</code> para guardar su «fecha de alta» (es decir, una <strong>dimensión enlazada desde otra dimensión</strong>, no desde el hecho), tenemos una <strong>dimensión <em>outrigger</em> de Kimball</strong>, un paso moderado hacia el copo de nieve.</li>
+      <li><strong>Distinguir formato de gestor documental:</strong> una aplicación guarda fichas heterogéneas en <strong>MongoDB</strong> usando documentos <strong>JSON</strong>. <code>MongoDB</code> es el SGBD NoSQL documental; <strong>JSON</strong> (RFC 8259 / ECMA-404) es únicamente un <em>formato de texto</em> para intercambiar datos, jamás un SGBD.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>1. Modelado dimensional (Ralph Kimball · OLAP):</strong> frente a la normalización OLTP, el diseño dimensional prioriza sencillez analítica y velocidad de agregación:</p>
+    <ul>
+      <li><strong>Tabla de hechos:</strong> define la <em>granularidad</em> (qué representa cada fila, p. ej. una resolución de ayuda) y contiene claves ajenas a las dimensiones más medidas numéricas: <em>aditivas</em> (sumables en todas las dimensiones, como <code>importe</code>), <em>semiaditivas</em> (no sumables en el tiempo, como <code>saldo</code>) o <em>no aditivas</em> (ratios o porcentajes).</li>
+      <li><strong>Esquema en estrella (<em>star</em>):</strong> dimensiones desnormalizadas conectadas directamente a la tabla de hechos. Menos <em>joins</em> y estándar recomendado por Kimball.</li>
+      <li><strong>Esquema en copo de nieve (<em>snowflake</em>):</strong> normaliza las dimensiones en subtablas jerárquicas (p. ej. <code>Concejo → Comarca → Provincia</code>). Ahorra algo de espacio, pero multiplica <em>joins</em>.</li>
+      <li><strong>Dimensión <em>outrigger</em> (Kimball):</strong> tabla de dimensión <strong>enlazada desde otra tabla de dimensión</strong> (p. ej. <code>DimCliente → DimFechaAlta</code>), no desde la tabla de hechos. Kimball recomienda usarla con moderación por acercarse al copo de nieve.</li>
+      <li><strong>Constelación de hechos (<em>fact constellation</em> o <em>galaxy</em>):</strong> varias tablas de hechos compartiendo dimensiones conformadas (<em>conformed dimensions</em>).</li>
+    </ul>
+
+    <p><strong>2. Contraste con las cuatro familias NoSQL y el teorema CAP/BASE:</strong></p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:20%">Familia NoSQL</th>
+          <th style="width:36%">Modelo de almacenamiento</th>
+          <th style="width:24%">Ejemplos habituales</th>
+          <th style="width:20%">Caso ideal</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Clave–valor</strong></td><td>Diccionario asociativo simple <code>clave → valor</code> opaco (no tablas relacionales).</td><td>Redis, Amazon DynamoDB.</td><td>Cachés, sesiones, carritos.</td></tr>
+        <tr><td><strong>Documental</strong></td><td>Documentos semiestructurados (JSON/BSON, XML) con esquema flexible.</td><td>MongoDB, Couchbase.</td><td>Catálogos, perfiles, formularios variables.</td></tr>
+        <tr><td><strong>Columnar</strong><br>(familia columnas)</td><td>Claves de fila + columnas agrupadas dinámicamente; almacenamiento optimizado para escritura/lectura masiva.</td><td>Apache Cassandra, HBase.</td><td>Series temporales, telemetría, logs.</td></tr>
+        <tr><td><strong>Grafos</strong></td><td>Nodos, aristas dirigidas y propiedades; recorridos profundos sin <em>joins</em> costosos.</td><td>Neo4j, Amazon Neptune.</td><td>Redes sociales, fraude, linaje.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Formatos vs SGBD:</strong> <strong>JSON</strong> (<em>JavaScript Object Notation</em>, <strong>RFC 8259</strong> y <strong>ECMA-404</strong>) es un formato textual de intercambio de datos (objetos clave-valor y listas), <em>no</em> un sistema gestor de bases de datos (como sí lo son PostgreSQL, MySQL o SAP MaxDB).</p>
+    <p><strong>ACID vs BASE y Teorema CAP (Brewer):</strong> las BDR priorizan garantías transaccionales <strong>ACID</strong> (Atomicidad, Consistencia, Aislamiento, Durabilidad). Muchos sistemas NoSQL distribuidos adoptan el enfoque <strong>BASE</strong> (<em>Basically Available, Soft state, Eventual consistency</em>). El <strong>teorema CAP</strong> establece que, ante una <strong>partición de red (P)</strong> en un sistema distribuido, solo puede garantizarse simultáneamente una de las otras dos propiedades: <strong>consistencia fuerte (C)</strong> (sistema <code>CP</code>: rechaza escrituras/lecturas potencialmente obsoletas) o <strong>disponibilidad (A)</strong> (sistema <code>AP</code>: sigue respondiendo aunque algún nodo tarde en converger). Su extensión práctica <strong>PACELC</strong> añade el comportamiento <em>sin</em> partición (<code>Else</code>): compensar latencia (<code>L</code>) frente a consistencia (<code>C</code>).</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Tres preguntas directas recientes de tribunales TAI: (1) las bases relacionales almacenan datos en <strong>tablas vinculadas por claves y SQL</strong>; el método simple <strong>clave-valor</strong> es propio de NoSQL (Redis, DynamoDB), <em>no</em> del modelo relacional. (2) <strong>JSON</strong> (RFC 8259 / ECMA-404) es un <strong>formato de intercambio</strong>, no un SGBD (frente a MaxDB, MySQL o PostgreSQL). (3) En Kimball, una <strong>dimensión <em>outrigger</em></strong> es una <strong>dimensión enlazada desde otra dimensión</strong> (no desde la tabla de hechos, ni un enlace hecho–hecho).</p>
+  </div>
+
+  <!-- SVG 4: Árbol B+-Tree + Estrella vs Outrigger -->
+  <figure class="diagram">
+    <svg viewBox="0 0 680 202" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Estructura interna de un árbol B+-Tree con hojas doblemente enlazadas y contraste visual entre esquema en estrella y dimensión outrigger de Kimball">
+      <defs>
+        <marker id="d4-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,1 L7,4 L0,7 z" fill="#1e3a5f"/>
+        </marker>
+        <marker id="d4-teal" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,1 L7,4 L0,7 z" fill="#2c7a7b"/>
+        </marker>
+      </defs>
+
+      <!-- Panel izquierdo: B+-Tree -->
+      <rect x="6" y="6" width="420" height="190" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+      <rect x="6" y="6" width="420" height="18" rx="4" fill="#0f2942"/>
+      <text x="216" y="18" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.2" font-weight="700" fill="#ffffff">Índice B+-Tree (estándar SQL) · Hojas enlazadas para búsquedas por rango</text>
+
+      <!-- Nivel 0: Raíz -->
+      <rect x="166" y="34" width="100" height="22" rx="2" fill="#eef4fb" stroke="#0f2942" stroke-width="1.2"/>
+      <line x1="216" y1="34" x2="216" y2="56" stroke="#0f2942" stroke-width="0.9"/>
+      <text x="191" y="48" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#0f2942">30</text>
+      <text x="241" y="48" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#0f2942">65</text>
+      <text x="304" y="48" font-family="IBM Plex Sans, sans-serif" font-size="5.6" fill="#64748b">Raíz (nivel 0)</text>
+
+      <!-- Flechas a internos -->
+      <line x1="176" y1="56" x2="86" y2="82" stroke="#1e3a5f" stroke-width="1" marker-end="url(#d4-arr)"/>
+      <line x1="216" y1="56" x2="216" y2="82" stroke="#1e3a5f" stroke-width="1" marker-end="url(#d4-arr)"/>
+      <line x1="256" y1="56" x2="346" y2="82" stroke="#1e3a5f" stroke-width="1" marker-end="url(#d4-arr)"/>
+
+      <!-- Nivel 1: Internos (solo claves guía) -->
+      <rect x="38" y="84" width="96" height="22" rx="2" fill="#ffffff" stroke="#1e3a5f" stroke-width="1"/>
+      <line x1="86" y1="84" x2="86" y2="106" stroke="#1e3a5f" stroke-width="0.8"/>
+      <text x="62" y="98" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.4" fill="#1e3a5f">12</text>
+      <text x="110" y="98" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.4" fill="#1e3a5f">20</text>
+
+      <rect x="168" y="84" width="96" height="22" rx="2" fill="#ffffff" stroke="#1e3a5f" stroke-width="1"/>
+      <line x1="216" y1="84" x2="216" y2="106" stroke="#1e3a5f" stroke-width="0.8"/>
+      <text x="192" y="98" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.4" fill="#1e3a5f">42</text>
+      <text x="240" y="98" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.4" fill="#1e3a5f">55</text>
+
+      <rect x="298" y="84" width="96" height="22" rx="2" fill="#ffffff" stroke="#1e3a5f" stroke-width="1"/>
+      <line x1="346" y1="84" x2="346" y2="106" stroke="#1e3a5f" stroke-width="0.8"/>
+      <text x="322" y="98" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.4" fill="#1e3a5f">65</text>
+      <text x="370" y="98" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.4" fill="#1e3a5f">90</text>
+
+      <!-- Flechas a hojas -->
+      <line x1="58" y1="106" x2="54" y2="132" stroke="#2c7a7b" stroke-width="0.9" marker-end="url(#d4-teal)"/>
+      <line x1="112" y1="106" x2="134" y2="132" stroke="#2c7a7b" stroke-width="0.9" marker-end="url(#d4-teal)"/>
+      <line x1="190" y1="106" x2="214" y2="132" stroke="#2c7a7b" stroke-width="0.9" marker-end="url(#d4-teal)"/>
+      <line x1="242" y1="106" x2="294" y2="132" stroke="#2c7a7b" stroke-width="0.9" marker-end="url(#d4-teal)"/>
+      <line x1="346" y1="106" x2="374" y2="132" stroke="#2c7a7b" stroke-width="0.9" marker-end="url(#d4-teal)"/>
+
+      <!-- Nivel 2: Hojas enlazadas doblemente -->
+      <rect x="18" y="134" width="68" height="24" rx="2" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1"/>
+      <text x="52" y="149" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.9" fill="#2c7a7b">5 | 10 | 12</text>
+
+      <rect x="100" y="134" width="68" height="24" rx="2" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1"/>
+      <text x="134" y="149" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.9" fill="#2c7a7b">14 | 18 | 20</text>
+
+      <rect x="182" y="134" width="68" height="24" rx="2" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1"/>
+      <text x="216" y="149" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.9" fill="#2c7a7b">30 | 35 | 42</text>
+
+      <rect x="264" y="134" width="68" height="24" rx="2" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1"/>
+      <text x="298" y="149" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.9" fill="#2c7a7b">44 | 51 | 55</text>
+
+      <rect x="346" y="134" width="68" height="24" rx="2" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1"/>
+      <text x="380" y="149" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.9" fill="#2c7a7b">65 | 78 | 90</text>
+
+      <!-- Enlaces dobles entre hojas -->
+      <line x1="86" y1="146" x2="99" y2="146" stroke="#b7791f" stroke-width="1" marker-end="url(#d4-arr)" marker-start="url(#d4-arr)"/>
+      <line x1="168" y1="146" x2="181" y2="146" stroke="#b7791f" stroke-width="1" marker-end="url(#d4-arr)" marker-start="url(#d4-arr)"/>
+      <line x1="250" y1="146" x2="263" y2="146" stroke="#b7791f" stroke-width="1" marker-end="url(#d4-arr)" marker-start="url(#d4-arr)"/>
+      <line x1="332" y1="146" x2="345" y2="146" stroke="#b7791f" stroke-width="1" marker-end="url(#d4-arr)" marker-start="url(#d4-arr)"/>
+
+      <text x="216" y="173" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.8" font-weight="600" fill="#8c5a11">Todos los punteros a filas/datos residen en hojas (barrido BETWEEN sin subir a la raíz)</text>
+      <text x="216" y="185" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.4" fill="#64748b">10 M filas · página 8 KiB · fanout ~350 → 3 niveles de índice (+1 acceso heap si no agrupado)</text>
+
+      <!-- Panel derecho: Kimball estrella + outrigger -->
+      <rect x="438" y="6" width="236" height="190" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+      <rect x="438" y="6" width="236" height="18" rx="4" fill="#2c7a7b"/>
+      <text x="556" y="18" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" font-weight="700" fill="#ffffff">OLAP Kimball · Estrella y outrigger</text>
+
+      <!-- Tabla de hechos central -->
+      <rect x="504" y="80" width="84" height="42" rx="3" fill="#fdfaf2" stroke="#8c5a11" stroke-width="1.2"/>
+      <text x="546" y="95" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" font-weight="700" fill="#8c5a11">HECHOS</text>
+      <text x="546" y="106" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.3" fill="#1a202c">Subvención</text>
+      <text x="546" y="116" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5" fill="#64748b">importe · plazas</text>
+
+      <!-- DimTiempo -->
+      <rect x="508" y="34" width="76" height="24" rx="2" fill="#eef4fb" stroke="#0f2942" stroke-width="0.9"/>
+      <text x="546" y="49" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6" font-weight="600" fill="#0f2942">DimTiempo</text>
+      <line x1="546" y1="58" x2="546" y2="80" stroke="#0f2942" stroke-width="0.9"/>
+
+      <!-- DimConcejo -->
+      <rect x="448" y="146" width="76" height="24" rx="2" fill="#eef4fb" stroke="#0f2942" stroke-width="0.9"/>
+      <text x="486" y="161" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6" font-weight="600" fill="#0f2942">DimConcejo</text>
+      <line x1="504" y1="146" x2="526" y2="122" stroke="#0f2942" stroke-width="0.9"/>
+
+      <!-- DimCliente -->
+      <rect x="546" y="146" width="66" height="24" rx="2" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1"/>
+      <text x="579" y="161" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.8" font-weight="700" fill="#2c7a7b">DimCliente</text>
+      <line x1="572" y1="146" x2="562" y2="122" stroke="#2c7a7b" stroke-width="0.9"/>
+
+      <!-- DimFechaAlta (outrigger!) -->
+      <rect x="614" y="96" width="52" height="32" rx="2" fill="#ffffff" stroke="#b7791f" stroke-width="1.1" stroke-dasharray="3,1.5"/>
+      <text x="640" y="110" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.2" font-weight="700" fill="#8c5a11">DimFecha</text>
+      <text x="640" y="119" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="4.8" fill="#8c5a11">(outrigger)</text>
+      <line x1="598" y1="146" x2="628" y2="128" stroke="#b7791f" stroke-width="1.1"/>
+
+      <text x="556" y="185" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.3" fill="#64748b">Outrigger: dimensión enlazada desde otra dimensión</text>
+    </svg>
+    <figcaption>Figura 4 · Estructura de un árbol B+-Tree (izquierda) y esquema dimensional en estrella con dimensión <em>outrigger</em> de Kimball (derecha).</figcaption>
+  </figure>
+
+  <!-- ==================== BLOQUE 6 · CHULETA FINAL ==================== -->
+  <h2 id="b6" class="section-heading page-break" data-toc="6. Hoja de referencia rápida (chuleta)" data-running="6. Hoja de referencia rápida">
+    <span class="sec-num">06</span>Hoja de referencia rápida (chuleta de examen)
+  </h2>
+
+  <div class="chuleta">
+    <div class="chuleta-box">
+      <h4>1. Transformación ER / EER → modelo relacional</h4>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:22%">Elemento ER / EER</th>
+            <th style="width:45%">Tabla(s) generada(s)</th>
+            <th style="width:33%">Claves y restricciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Entidad fuerte</strong></td><td>Tabla propia con sus atributos simples.</td><td>PK = identificador principal; AK = <code>UNIQUE NOT NULL</code>.</td></tr>
+          <tr><td><strong>Entidad débil (identif.)</strong></td><td>Tabla con atributos propios + PK propietaria.</td><td>PK = <code>(PK_prop, discriminante)</code>; FK <code>NOT NULL</code>.</td></tr>
+          <tr><td><strong>Atrib. compuesto</strong></td><td>Aplanado en columnas simples en la <em>misma</em> tabla.</td><td>El atributo padre desaparece; sin tabla extra.</td></tr>
+          <tr><td><strong>Atrib. multivalorado</strong></td><td>Tabla nueva (<code>PK_entidad, valor</code>).</td><td>PK compuesta; FK <code>NOT NULL</code>.</td></tr>
+          <tr><td><strong>Atrib. derivado</strong></td><td>No se persiste (se calcula al consultar).</td><td>Excepción: desnormalización física controlada.</td></tr>
+          <tr><td><strong>Binaria <code>1:1</code></strong></td><td>FK <code>UNIQUE</code> en lado opcional, fusión si <code>(1,1)-(1,1)</code>, o tabla.</td><td>Sin <code>UNIQUE</code> degenera en <code>1:N</code>.</td></tr>
+          <tr><td><strong>Binaria <code>1:N</code></strong></td><td>PK del lado <code>1</code> pasa como FK al lado <code>N</code>.</td><td>FK <code>NOT NULL</code> si lado N es <code>(1,1)</code>.</td></tr>
+          <tr><td><strong>Binaria <code>N:M</code></strong></td><td>Tabla puente con ambas PKs + atrib. de relación.</td><td>PK = <code>(PK_A, PK_B)</code> (+ fecha si histórico).</td></tr>
+          <tr><td><strong>Unaria / Reflexiva</strong></td><td><code>1:N</code>: FK autorref. · <code>N:M</code>: tabla puente doble FK.</td><td>FK no evita ciclos; requiere validación extra.</td></tr>
+          <tr><td><strong>Ternaria <code>A–B–C</code></strong></td><td>Tabla con 3 FKs + atributos propios.</td><td><code>N:M:P</code> → PK <code>(A,B,C)</code>; <code>1:N:M</code> → PK <code>(B,C)</code>.</td></tr>
+          <tr><td><strong>Jerarquía EER</strong></td><td>(1) Tabla única + discr. · (2) Supertipo + subtipos (PK=FK) · (3) Solo subtipos si <em>total y disjunta</em>.</td><td>Métrica v3: triángulo inv.: <code>d</code> disj. · <code>O</code> solap. · <code>U</code> unión · doble línea = total.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="chuleta-box">
+      <h4>2. Formas normales (1FN → 5FN + DKNF) y condiciones exactas</h4>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:10%">FN</th>
+            <th style="width:45%">Condición formal / definición exacta</th>
+            <th style="width:27%">Qué elimina / ejemplo mínimo</th>
+            <th style="width:18%">Propiedad clave</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1FN</strong></td><td>Dominios con valores atómicos; sin grupos repetitivos.</td><td><code>'911;912'</code> o <code>Tel1,Tel2</code>.</td><td>Base de todas.</td></tr>
+          <tr><td><strong>2FN</strong></td><td>1FN + ningún <em>no primo</em> depende parcialmente de ninguna CK.</td><td>CK <code>AB</code>, <code>A→C</code> (C no primo).</td><td>Auto si CK simple.</td></tr>
+          <tr><td><strong>3FN</strong></td><td>2FN + toda DF no trivial <code>X→A</code>: <code>X</code> superclave <strong>o</strong> <code>A</code> primo.</td><td>CK <code>AB</code>, <code>AB→C, C→D</code>.</td><td><strong>Sin pérd. + Pres. DF</strong>.</td></tr>
+          <tr><td><strong>FNBC</strong></td><td>Toda DF no trivial <code>X→A</code>: <strong><code>X</code> es superclave</strong>.</td><td><code>AB→C, C→B</code> (3FN sí, FNBC no).</td><td>Sin pérd.; <em>no</em> siempre DF.</td></tr>
+          <tr><td><strong>4FN</strong></td><td>FNBC + toda DMV no trivial <code>X↠Y</code>: <code>X</code> superclave.</td><td><code>Persona ↠ Idioma | Cert</code>.</td><td>2 proyecciones indep.</td></tr>
+          <tr><td><strong>5FN</strong></td><td>4FN + toda dep. de unión (JD) implicada por claves candidatas.</td><td><code>S–P–J</code> cíclico (3 binarias).</td><td>Proyección–unión.</td></tr>
+          <tr><td><strong>DKNF</strong></td><td>Toda restricción deducible solo de dominios y claves.</td><td>Ideal teórico (Fagin, 1981).</td><td>Sin alg. general.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="chuleta-grid">
+      <div class="chuleta-col">
+        <div class="chuleta-box">
+          <h4>3. Álgebra relacional</h4>
+          <table>
+            <thead>
+              <tr>
+                <th style="width:24%">Operador</th>
+                <th style="width:18%">Clase</th>
+                <th style="width:58%">Función / equivalencia</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>σ_P(R)</code></td><td>Prim.</td><td>Filtra <em>filas</em> (grado igual).</td></tr>
+              <tr><td><code>π_L(R)</code></td><td>Prim.</td><td>Elige <em>columnas</em>; quita duplicados.</td></tr>
+              <tr><td><code>∪</code> / <code>−</code></td><td>Prim.</td><td>Unión / dif. no conm. (compatibles).</td></tr>
+              <tr><td><code>R × S</code></td><td>Prim.</td><td>Card. <code>m×n</code>; grado <code>gR+gS</code>.</td></tr>
+              <tr><td><code>ρ_X(R)</code></td><td>Básica</td><td>Renombrar relación / atributos.</td></tr>
+              <tr><td><code>R ∩ S</code></td><td>Deriv.</td><td><code>R − (R − S)</code>.</td></tr>
+              <tr><td><code>R ⋈_θ S</code></td><td>Deriv.</td><td><code>σ_θ(R × S)</code> · natural une homón.</td></tr>
+              <tr><td><code>R ÷ S</code></td><td>Deriv.</td><td>«Todos»: <code>π_X(R)−π_X((π_X(R)×S)−R)</code>.</td></tr>
+              <tr><td><code>⟕ ⟖ ⟗ γ</code></td><td>Extend.</td><td>Ext. joins (<code>NULL</code>) · agrupación.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="chuleta-col">
+        <div class="chuleta-box">
+          <h4>4. Acciones FK, <code>MATCH</code> y Codd clave</h4>
+          <ul>
+            <li><strong><code>RESTRICT</code>:</strong> rechaza borrado/cambio si hay hijos (comprobación inmediata).</li>
+            <li><strong><code>NO ACTION</code>:</strong> igual efecto final, evaluado al fin de sentencia/transacción (defecto).</li>
+            <li><strong><code>CASCADE</code>:</strong> propaga borrado o cambio a las filas hijas.</li>
+            <li><strong><code>SET NULL</code> / <code>SET DEFAULT</code>:</strong> anula (exige columna nullable) o pone valor por defecto.</li>
+            <li><strong>FK compuesta:</strong> <code>MATCH SIMPLE</code> (defecto: si uno es <code>NULL</code>, acepta) · <code>MATCH FULL</code> (todos <code>NULL</code> o todos coinciden) · <code>MATCH PARTIAL</code>.</li>
+            <li><strong>Codd (1985):</strong> <strong>3</strong> nulos · <strong>4</strong> catálogo · <strong>5</strong> SQL completo · <strong>7</strong> DML conjuntos · <strong>8</strong> física · <strong>9</strong> lógica · <strong>10</strong> integridad · <strong>11</strong> distribución · <strong>12</strong> no subversión.</li>
+            <li><strong>3VL:</strong> <code>WHERE</code> exige <code>TRUE</code>; <code>CHECK</code> deja pasar <code>UNKNOWN</code>; usa <code>IS NULL</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="chuleta-box" style="margin-top:4pt;">
+      <h4>5. Índices físicos y 6 trampas rápidas de última hora</h4>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:18%">Concepto</th>
+            <th style="width:36%">Regla exacta de memoria</th>
+            <th style="width:46%">Trampa clásica de test que debes descartar</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>FNBC vs 3FN</strong></td><td>En FNBC todo determinante es <strong>superclave</strong> (no «candidata»).</td><td>3FN permite <code>X→A</code> no superclave si <code>A</code> es atributo primo (<code>AB→C, C→B</code>).</td></tr>
+          <tr><td><strong><code>(min,max)</code></strong></td><td>Métrica v3 = «mira aquí» · Pata de gallo = «mira enfrente».</td><td>En Métrica v3, <em>tipo de correspondencia</em> = solo máximos; <em>cardinalidad</em> = mín. y máx.</td></tr>
+          <tr><td><strong>Símbolos Chen</strong></td><td>Elipse discontinua = derivado · Doble elipse = multivaluado.</td><td>Atributo compuesto no crea tabla nueva; multivaluado sí. UML rombo ≠ Chen.</td></tr>
+          <tr><td><strong>B+ vs Hash vs Bitmap</strong></td><td><strong>B+</strong> rangos (hojas enlazadas) · <strong>Hash</strong> solo <code>=</code> · <strong>Bitmap</strong> OLAP baja card.</td><td>Índice compuesto <code>(a,b)</code> exige prefijo izquierdo; Bitmap penaliza OLTP concurrente.</td></tr>
+          <tr><td><strong>Sin pérdida / Chase</strong></td><td>Binaria: <code>(R₁∩R₂)</code> superclave de <code>R₁</code> o <code>R₂</code>. General: fila todo <code>a</code>.</td><td>Preservar todas las DFs <em>no</em> implica unión sin pérdida (<code>AB, BCE, ADE</code> falla!).</td></tr>
+          <tr><td><strong>Kimball / NoSQL</strong></td><td><em>Outrigger</em>: dimensión → otra dimensión. <strong>JSON</strong> (RFC 8259) = formato.</td><td>El modelo relacional no usa clave-valor (Redis/DynamoDB); JSON no es un SGBD.</td></tr>
+        </tbody>
+      </table>
+      <p class="note-small" style="margin:2pt 0 0 0;"><strong>Cautelas prácticas de contraste:</strong> los detalles concretos de nulidad en <code>UNIQUE</code>, diferibilidad de <code>RESTRICT/NO ACTION</code> y soporte de <code>MATCH PARTIAL</code> varían entre PostgreSQL, Oracle, MySQL/InnoDB y SQL Server; en examen prevalece el estándar ISO/IEC 9075 salvo que se cite un gestor específico.</p>
+    </div>
+  </div>
+
+</body>
+</html>

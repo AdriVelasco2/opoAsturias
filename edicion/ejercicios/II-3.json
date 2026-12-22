@@ -1,0 +1,138 @@
+{
+  "topic": "II-3",
+  "guideTitle": "Qué hay que saber hacer en papel en un examen de II-3",
+  "guide": [
+    "**Trazar expresiones y operadores sin adivinar:** resuelve de dentro afuera respetando precedencia (`**` > `* / // %` > `+ -` > `<< >>` > comparaciones > `& ^ |` > `not` > `and` > `or`), recuerda que **`^` es XOR bit a bit** (no potencia), distingue división truncada hacia cero (`-7 / 2 = -3` en C/Java) de piso hacia −∞ (`-7 // 2 = -4` en Python) y evalúa el **cortocircuito** de izquierda a derecha.",
+    "**Trazar bucles y evitar *off-by-one*:** arma siempre una tabla `vuelta | valor previo | condición | salida | valor final`. En `[a, b]` cerrado hay `b − a + 1` vueltas; en `[a, b)` semiabierto (`range(a, b)`) hay `b − a`. Comprueba el valor de la variable de control *después* de salir y recuerda que `do-while` y `REPEAT...UNTIL` entran al menos una vez.",
+    "**Separar mutación de reasignación en parámetros:** distingue *por valor* (copia aislada), *por referencia* (`&` en C++, `ref`/`out` en C#), *valor-resultado* y *call by sharing* (Python, objetos Java, `class` en C#): mutar el objeto compartido (`lista.append`, `*p = 7`) se ve fuera; reasignar la variable local (`b = []`, `p = NULL`) no altera la variable del llamador.",
+    "**Dibujar el árbol de llamadas recursivas:** marca cada invocación hasta el caso base, anota el número total de llamadas, la **profundidad máxima de la pila** (cada *stack frame* guarda argumentos, locales y dirección de retorno, nunca «contador de iteraciones») y recompón los retornos de abajo arriba.",
+    "**Seguir `try / except / else / finally` y depurar ficheros/regex:** `else` solo entra si `try` no lanzó excepción; `finally` se ejecuta **siempre** (pero una expresión de `return` ya se evaluó antes de `finally`). En ficheros, usa `resolve()` + `is_relative_to()` contra *path traversal*, `Decimal` para importes, `utf-8-sig` + `newline=\"\"` en CSV y escritura atómica (`.tmp` → `fsync` → `replace`). En regex, diferencia codicioso (`.*`) de perezoso (`.*?`) y `$` de `\\Z`.",
+    "**Depurar scripting y diseñar RPA resiliente:** en Bash verifica comillado `\"$var\"`, `set -euo pipefail`, orden `> out 2>&1`, `sort | uniq -c` y `0` = éxito. En PowerShell exige `-ErrorAction Stop` (o `$ErrorActionPreference = 'Stop'`) para que `catch` capture errores de cmdlets. En RPA separa **Business Rule Exception** (dato/regla → **NO reintentar**) de **System Exception** (red/UI/timeout → **SÍ reintentar** con límite, *backoff*, reinicio limpio y DLQ), siempre con **idempotencia** (*check-before-act*)."
+  ],
+  "items": [
+    {
+      "id": "II-3-ej-1",
+      "title": "Ejercicio 1 · Precedencia, operaciones bit a bit, división entera y cortocircuito",
+      "level": "Básico",
+      "prompt": "Dado el siguiente fragmento en **Python 3**:\n\n```python\na, b, c = 13, 6, 0\nexpr_bits = (a ^ b) & (~1)\ndespl = 1 << 3\ndiv_neg = -7 // 2\nok = (c != 0) and ((a // c) > 2)\ntotal = expr_bits + despl + div_neg\n```\n\n¿Qué par de valores `(total, ok)` se obtiene tras ejecutar el código sin error?",
+      "options": [
+        "a) `(14, False)`",
+        "b) `(15, False)`",
+        "c) `(14, ZeroDivisionError)`",
+        "d) `(16, False)`"
+      ],
+      "solution": "**Respuesta correcta: a) `(14, False)`.**\n- **`a ^ b` (XOR bit a bit, no potencia):** `13 = 1101₂` y `6 = 0110₂` → los bits distintos producen `1011₂ = 11`.\n- **`~1` (complemento a dos):** `~x = −(x + 1)` → `~1 = −2` (en binario acaba en `...11111110₂`, apaga únicamente el bit menos significativo).\n- **`expr_bits = 11 & (~1)`:** limpia el bit `0` de `1011₂` → `1010₂ = 10`.\n- **`despl = 1 << 3`:** desplaza `1` tres posiciones a la izquierda → `1000₂ = 8`.\n- **`div_neg = -7 // 2`:** en Python 3, `//` redondea hacia **−∞** (piso), por lo que `-7 // 2 = -4` (a diferencia de C/Java, donde `-7 / 2 = -3` al truncar hacia cero).\n- **`total`:** `10 + 8 + (-4) = 14`.\n- **`ok` (cortocircuito):** `c != 0` es `False`; por evaluación en cortocircuito de `and`, **no** se evalúa `(a // c) > 2`, evitando `ZeroDivisionError` y devolviendo `False`."
+    },
+    {
+      "id": "II-3-ej-2",
+      "title": "Ejercicio 2 · Traza de bucles: doble incremento y conteo off-by-one",
+      "level": "Básico",
+      "prompt": "Analiza estos dos fragmentos independientes:\n\n**Fragmento A (C/C++):**\n```c\nfor (int i = 1; i++ < 10; i++) {\n    printf(\"%d \", i);\n}\n```\n\n**Fragmento B (Java):**\n```java\nString s = \"\";\nfor (int i = 100; i >= 27; i--) {\n    for (int j = 2; j <= 4; j++) {\n        s += \"aa\";\n    }\n}\n```\n\n¿Qué imprime el Fragmento A y cuánto vale `s.length()` al terminar el Fragmento B?",
+      "options": [
+        "a) Fragmento A: `1 3 5 7 9 ` · Fragmento B: `438`",
+        "b) Fragmento A: `2 4 6 8 10 ` · Fragmento B: `444`",
+        "c) Fragmento A: `2 4 6 8 ` · Fragmento B: `444`",
+        "d) Fragmento A: `2 4 6 8 10 ` · Fragmento B: `222`"
+      ],
+      "solution": "**Respuesta correcta: b) `2 4 6 8 10 ` y `444`.**\n- **Traza del Fragmento A (ojo al doble incremento):** el postincremento `i++ < 10` compara *primero* el valor actual y *después* suma `1` antes de entrar en el cuerpo.\n  1. Inicio `i=1` → compara `1 < 10` (cierto), `i` pasa a `2` → imprime **`2`** → actualización del `for`: `i=3`.\n  2. Compara `3 < 10` (cierto), `i` pasa a `4` → imprime **`4`** → `i=5`.\n  3. Compara `5 < 10` (cierto), `i` pasa a `6` → imprime **`6`** → `i=7`.\n  4. Compara `7 < 10` (cierto), `i` pasa a `8` → imprime **`8`** → `i=9`.\n  5. Compara `9 < 10` (cierto), `i` pasa a `10` → imprime **`10`** → `i=11`.\n  6. Compara `11 < 10` (falso) → termina. Salida exacta: **`2 4 6 8 10 `**.\n- **Cálculo del Fragmento B (intervalos cerrados):**\n  - Bucle externo (`i` de `100` a `27`, ambos inclusive): `100 − 27 + 1 = 74` iteraciones (no `73`).\n  - Bucle interno (`j` de `2` a `4`, ambos inclusive): `4 − 2 + 1 = 3` iteraciones (`j ∈ {2, 3, 4}`).\n  - Cada iteración interna concatena `\"aa\"` (`2` caracteres).\n  - Longitud total: `74 × 3 × 2 = 444`."
+    },
+    {
+      "id": "II-3-ej-3",
+      "title": "Ejercicio 3 · Paso por valor, referencia y call by sharing (Python y C)",
+      "level": "Intermedio",
+      "prompt": "Observa los dos programas siguientes:\n\n**Python 3 (*call by sharing*):**\n```python\ndef operar(xs):\n    xs.append(3)\n    xs = [99]\n    xs.append(100)\n\ndatos = [1, 2]\noperar(datos)\nm = [[10, 20], [30, 40]]\ncopia = m.copy()\ncopia[0][0] = 77\n```\n\n**C (puntero pasado por valor):**\n```c\nvoid tocar(int *p) { *p = 7; p = NULL; }\nint main(void) { int z = 3; tocar(&z); /* ¿cuánto vale z? */ }\n```\n\n¿Qué valores quedan en `datos`, `m[0][0]` y `z`?",
+      "options": [
+        "a) `datos = [99, 100]`, `m[0][0] = 10`, `z = 3`",
+        "b) `datos = [1, 2, 3]`, `m[0][0] = 10`, `z = 7`",
+        "c) `datos = [1, 2, 3]`, `m[0][0] = 77`, `z = 7`",
+        "d) `datos = [1, 2]`, `m[0][0] = 77`, `z = NULL`"
+      ],
+      "solution": "**Respuesta correcta: c) `datos = [1, 2, 3]`, `m[0][0] = 77`, `z = 7`.**\n- **Python `operar(datos)`:** se pasa por valor la *referencia* a la lista `[1, 2]`.\n  1. `xs.append(3)` **muta** el objeto compartido → `datos` pasa a ser `[1, 2, 3]`.\n  2. `xs = [99]` **reasigna** únicamente el nombre local `xs` a una lista nueva; `datos` sigue apuntando a `[1, 2, 3]`.\n  3. `xs.append(100)` modifica solo esa lista nueva `[99, 100]`, que se descarta al volver.\n- **Python `copia = m.copy()` (copia superficial / *shallow copy*):** crea un contenedor exterior nuevo, pero las sublistas interiores siguen compartidas entre `m` y `copia`. Al escribir `copia[0][0] = 77`, **`m[0][0]` también cambia a `77`**. Para aislar niveles anidados hace falta `copy.deepcopy(m)`.\n- **C `tocar(&z)`:** el puntero `p` recibe una copia local de la dirección de `z`. La desreferencia `*p = 7` escribe `7` en la memoria real de `z`. La asignación `p = NULL` solo altera la copia local del puntero, por lo que al regresar **`z` vale `7`**."
+    },
+    {
+      "id": "II-3-ej-4",
+      "title": "Ejercicio 4 · Traza de recursividad: árbol de llamadas, pila y valor retornado",
+      "level": "Intermedio",
+      "prompt": "Dada la función recursiva en **Python 3**:\n\n```python\ndef t(n):\n    if n <= 1:\n        return n + 1\n    return t(n - 1) + t(n - 2)\n```\n\nSi invocamos `t(4)`, indica la terna **(valor retornado, número total de llamadas a `t`, profundidad máxima de marcos de `t` en la pila)**.",
+      "options": [
+        "a) `(5, 9, 4)`",
+        "b) `(8, 9, 4)`",
+        "c) `(8, 7, 3)`",
+        "d) `(8, 9, 5)`"
+      ],
+      "solution": "**Respuesta correcta: b) `(8, 9, 4)`.**\n- **Casos base:** `t(0) = 0 + 1 = 1` y `t(1) = 1 + 1 = 2`.\n- **Expansión del árbol de llamadas (orden izquierda → derecha):**\n  - `t(4)` *(prof. 1)* llama a `t(3)` y `t(2)`\n    - `t(3)` *(prof. 2)* llama a `t(2)` y `t(1)`\n      - `t(2)` *(prof. 3)* llama a `t(1)` *(prof. 4 → 2)* y `t(0)` *(prof. 4 → 1)* → retorna `2 + 1 = 3`\n      - `t(1)` *(prof. 3)* → retorna `2`\n      - `t(3)` retorna `3 + 2 = 5`\n    - `t(2)` *(prof. 2)* llama a `t(1)` *(prof. 3 → 2)* y `t(0)` *(prof. 3 → 1)* → retorna `2 + 1 = 3`\n  - `t(4)` retorna `5 + 3 =` **`8`**.\n- **Conteo total de invocaciones:** `[4, 3, 2, 1, 0, 1, 2, 1, 0]` → **`9` llamadas**.\n- **Profundidad máxima de la pila (*stack frames* activos a la vez):** la rama más larga es `t(4) → t(3) → t(2) → t(1)` (o `t(0)`), es decir, **`4` marcos**. Cada marco almacena sus argumentos, variables locales y dirección de retorno (nunca un «número de iteración»)."
+    },
+    {
+      "id": "II-3-ej-5",
+      "title": "Ejercicio 5 · Orden exacto de ejecución en try / except / else / finally",
+      "level": "Intermedio",
+      "prompt": "Examina la siguiente función en **Python 3**:\n\n```python\ndef probar(x):\n    traza = []\n    try:\n        traza.append(\"T\")\n        v = 10 // x\n        traza.append(f\"V{v}\")\n    except ZeroDivisionError:\n        traza.append(\"E\")\n        return (\"ERR\", \"\".join(traza))\n    else:\n        traza.append(\"O\")\n        return (\"OK\", \"\".join(traza))\n    finally:\n        traza.append(\"F\")\n        print(\"\".join(traza))\n```\n\n¿Qué se **imprime** por pantalla y qué se **devuelve** exactamente en las llamadas `probar(2)` y `probar(0)`?",
+      "options": [
+        "a) `probar(2)`: imprime `TV5OF`, devuelve `('OK', 'TV5O')` · `probar(0)`: imprime `TEF`, devuelve `('ERR', 'TE')`",
+        "b) `probar(2)`: imprime `TV5OF`, devuelve `('OK', 'TV5OF')` · `probar(0)`: imprime `TEF`, devuelve `('ERR', 'TEF')`",
+        "c) `probar(2)`: no ejecuta `finally` por el `return` · `probar(0)`: imprime `TEF`, devuelve `('ERR', 'TE')`",
+        "d) `probar(2)`: imprime `TV5F`, devuelve `('OK', 'TV5O')` · `probar(0)`: imprime `TEOF`, devuelve `('ERR', 'TE')`"
+      ],
+      "solution": "**Respuesta correcta: a).**\n- **Comprobado en Python 3.12:** el bloque `finally` se ejecuta **siempre** antes de abandonar la función, pero la expresión del `return` (`\"\".join(traza)`) se evalúa **antes** de entrar en `finally`.\n- **Llamada `probar(2)`:**\n  1. `try`: añade `\"T\"`, `10 // 2 = 5`, añade `\"V5\"` (sin excepción).\n  2. `except`: se omite.\n  3. `else`: se ejecuta porque `try` terminó sin fallo → añade `\"O\"` y **evalúa la tupla de retorno**: `('OK', 'TV5O')` (cadena inmutable ya construida).\n  4. `finally`: añade `\"F\"` a `traza` e imprime **`TV5OF`**.\n  5. Entrega el retorno ya evaluado: **`('OK', 'TV5O')`**.\n- **Llamada `probar(0)`:**\n  1. `try`: añade `\"T\"`, `10 // 0` lanza `ZeroDivisionError` (no llega a `V`).\n  2. `except`: añade `\"E\"` y evalúa la tupla de retorno `('ERR', 'TE')`.\n  3. `else`: se omite.\n  4. `finally`: añade `\"F\"` e imprime **`TEF`**.\n  5. Devuelve **`('ERR', 'TE')`**.\n- *Nota extra:* si `finally` incluyera su propio `return`, sobrescribiría el valor de retorno anterior (e incluso tragaría excepciones no capturadas)."
+    },
+    {
+      "id": "II-3-ej-6",
+      "title": "Ejercicio 6 · Ámbito léxico, argumento mutable por defecto y clausuras (late binding)",
+      "level": "Intermedio",
+      "prompt": "Ejecutamos el siguiente código en **Python 3**:\n\n```python\ndef acumular(v, bolsa=[]):\n    bolsa.append(v)\n    return list(bolsa)\n\nr1 = acumular(\"A\")\nr2 = acumular(\"B\")\nr3 = acumular(\"C\", [])\nr4 = acumular(\"D\")\n\nfuncs = [lambda k: k + i for i in range(3)]\nout_late = [f(10) for f in funcs]\nfuncs_fix = [lambda k, i=i: k + i for i in range(3)]\nout_fix = [f(10) for f in funcs_fix]\n```\n\n¿Cuál es el resultado exacto de `(r2, r3, r4, out_late, out_fix)`?",
+      "options": [
+        "a) `(['B'], ['C'], ['D'], [10, 11, 12], [10, 11, 12])`",
+        "b) `(['A', 'B'], ['C'], ['A', 'B', 'D'], [12, 12, 12], [10, 11, 12])`",
+        "c) `(['A', 'B'], ['A', 'B', 'C'], ['A', 'B', 'C', 'D'], [12, 12, 12], [10, 11, 12])`",
+        "d) `(['A', 'B'], ['C'], ['A', 'B', 'D'], [10, 11, 12], [12, 12, 12])`"
+      ],
+      "solution": "**Respuesta correcta: b).**\n- **Argumento mutable por defecto (`bolsa=[]`):** Python crea la lista `[]` **una sola vez al evaluar la sentencia `def`**, no en cada invocación.\n  - `r1 = acumular(\"A\")` → usa la lista por defecto → `['A']`.\n  - `r2 = acumular(\"B\")` → reutiliza la misma lista → **`['A', 'B']`**.\n  - `r3 = acumular(\"C\", [])` → recibe una lista *nueva* explícita (no toca la de por defecto) → **`['C']`**.\n  - `r4 = acumular(\"D\")` → vuelve a la lista por defecto compartida → **`['A', 'B', 'D']`**.\n  - *Buena práctica:* usar `bolsa=None` e inicializar `if bolsa is None: bolsa = []` dentro del cuerpo.\n- **Clausuras y enlace tardío (*late binding*):**\n  - En `funcs`, las tres lambdas capturan la *referencia* a la variable `i` del ámbito de la comprensión, no su valor instantáneo. Al invocarlas después del bucle, `i` ya terminó valiendo `2`, así que `out_late = [10+2, 10+2, 10+2] =` **`[12, 12, 12]`**.\n  - En `funcs_fix`, el parámetro por defecto `i=i` se evalúa en *cada vuelta* de la comprensión y fija el valor de esa iteración → `out_fix =` **`[10, 11, 12]`**."
+    },
+    {
+      "id": "II-3-ej-7",
+      "title": "Ejercicio 7 · Regex (greedy/lazy, $ vs \\Z), validación CSV y path traversal",
+      "level": "Intermedio",
+      "prompt": "Señala la afirmación **correcta** tras verificar estos fragmentos en **Python 3**:\n\n```python\ntexto = '<td>10</td><td>20</td><td>30</td>'\na = re.findall(r'<td>.*</td>', texto)\nb = re.findall(r'<td>.*?</td>', texto)\nc = bool(re.match(r'^\\d+$', '123\\n'))\nd = bool(re.match(r'^\\d+\\Z', '123\\n'))\n```",
+      "options": [
+        "a) `a` devuelve 3 elementos, `b` devuelve 1, `c` es `False` y `replace('../', '')` impide por sí solo cualquier *path traversal*.",
+        "b) `a` devuelve `['<td>10</td><td>20</td><td>30</td>']`, `b` devuelve `['<td>10</td>', '<td>20</td>', '<td>30</td>']`, `c` es `True` y `d` es `False`.",
+        "c) `c` y `d` son ambos `False`, y revisar únicamente la extensión `.csv` garantiza la validez estructural de un lote.",
+        "d) El patrón `^(a+)+$` es inmune a ataques ReDoS en el módulo estándar `re` de Python."
+      ],
+      "solution": "**Respuesta correcta: b).**\n- **Cuantificador codicioso (*greedy*) vs perezoso (*lazy*):**\n  - `r'<td>.*</td>'` avanza hasta el último `</td>` → **1 coincidencia:** `['<td>10</td><td>20</td><td>30</td>']`.\n  - `r'<td>.*?</td>'` se detiene en el primer `</td>` → **3 coincidencias:** `['<td>10</td>', '<td>20</td>', '<td>30</td>']`.\n- **`$` frente a `\\Z` en `re.match`:** en Python, `$` coincide también *justo antes de un salto de línea final `\\n`*, por eso `c` es **`True`** (mientras que `re.fullmatch(r'^\\d+$', '123\\n')` sería `False`). En cambio, `\\Z` solo coincide al final absoluto de la cadena, por eso `d` es **`False`**.\n- **Por qué fallan las demás:**\n  - `replace('../', '')` es vulnerable a secuencias como `....//` o barras codificadas; la defensa correcta es canonicalizar con `Path.resolve()` y comprobar `ruta.is_relative_to(BASE)`.\n  - La extensión `.csv` no garantiza columnas ni tipos: se valida estructura tras parsear con `csv.reader(..., strict=True)`, importes con `Decimal` y hash SHA-256.\n  - `^(a+)+$` presenta cuantificadores anidados ambiguos con *backtracking* exponencial (**ReDoS**) en el motor `re` estándar; se mitiga simplificando el patrón, limitando la longitud o usando motores lineales como RE2."
+    },
+    {
+      "id": "II-3-ej-8",
+      "title": "Ejercicio 8 · Depuración de un script Bash (comillas, 2>&1, pipefail y uniq)",
+      "level": "Trampa examen",
+      "prompt": "Un técnico ejecuta en Linux este script Bash para generar `resumen.txt` con los códigos HTTP 5xx de un fichero cuyo nombre incluye un espacio (`lote diario.log`):\n\n```bash\n#!/usr/bin/env bash\nset -euo pipefail\narchivo=\"lote diario.log\"\ngrep -E ';5[0-9]{2};' $archivo | cut -d';' -f3 | uniq -c 2>&1 > resumen.txt\n```\n\nIdentifica los **tres fallos** reales presentes en la última línea (y qué ocurre si `grep` no halla ninguna línea):",
+      "options": [
+        "a) Falta comillar `\"$archivo\"` (*word splitting*), falta `sort` antes de `uniq -c`, y `2>&1 > resumen.txt` está invertido (el *stderr* de `uniq` sigue saliendo por pantalla). Además, con `set -o pipefail`, 0 coincidencias en `grep` devuelven código `1` y abortan el script.",
+        "b) Hay que cambiar `\"$archivo\"` por `'$archivo'`, quitar `set -e` porque `uniq` devuelve siempre `1`, y usar `cut -f3` sin `-d';'`.",
+        "c) `2>&1 > resumen.txt` captura correctamente stdout y stderr de toda la tubería; el único fallo es usar `grep -E` en lugar de `grep -i`.",
+        "d) En Bash el código de salida `1` significa éxito y `0` error, por lo que `set -o pipefail` solo aborta cuando `grep` encuentra líneas."
+      ],
+      "solution": "**Respuesta correcta: a).**\n- **Fallo 1 (comillado):** sin comillas, `$archivo` sufre *word splitting* y `grep` intenta abrir dos ficheros inexistentes: `lote` y `diario.log`. Debe escribirse **`\"$archivo\"`** (las comillas simples `'$archivo'` imprimirían el texto literal `$archivo`).\n- **Fallo 2 (`uniq` sin `sort`):** `uniq -c` solo agrupa líneas **adyacentes**. Por ejemplo, ante `502 / 503 / 502`, sin ordenar imprime `1 502`, `1 503`, `1 502`; tras `sort | uniq -c` imprime **`2 502`**, **`1 503`**.\n- **Fallo 3 (orden de redirección):** en Bash las redirecciones se evalúan de izquierda a derecha. `2>&1 > resumen.txt` copia primero *stderr* hacia la consola original y luego mueve solo *stdout* al fichero (deja los errores en pantalla). La forma correcta es **`> resumen.txt 2>&1`** (y si se quiere capturar el *stderr* de toda la tubería, envolverla en `{ ...; } > resumen.txt 2>&1`).\n- **Matiz `pipefail` + `grep`:** si no hay ninguna línea 5xx, `grep` termina con código `1` (en POSIX, `0` = éxito y `≠ 0` = error/sin coincidencias), y `set -o pipefail` propaga ese `1` abortando el script; si 0 coincidencias es válido, se envuelve `{ grep -E ';5[0-9]{2};' \"$archivo\" || true; }`."
+    },
+    {
+      "id": "II-3-ej-9",
+      "title": "Ejercicio 9 · Pipeline de objetos y manejo de errores en PowerShell",
+      "level": "Trampa examen",
+      "prompt": "Revisa este script de **PowerShell**:\n\n```powershell\ntry {\n    Import-Csv '.\\remesas.csv' -Delimiter ';' |\n        Where-Object { $_.Importe -gt 100 -and $_.Estado -eq 'PENDIENTE' } |\n        Export-Csv '.\\grandes.csv' -Delimiter ';' -NoTypeInformation -Encoding UTF8\n} catch {\n    Write-Error \"Error: $($_.Exception.Message)\" -ErrorAction Continue\n    exit 1\n}\n```\n\nAsumiendo que `$ErrorActionPreference` conserva su valor por defecto (`'Continue'`) y que `remesas.csv` contiene una fila con `Importe = \"90\"` (texto con punto decimal cuando hay decimales) o que `remesas.csv` **no existe**, ¿qué ocurre?",
+      "options": [
+        "a) Si `remesas.csv` no existe entra automáticamente en `catch` y sale con código `1`; además `\"90\" -gt 100` es `False` porque `Import-Csv` tipa los números como `decimal`.",
+        "b) Si `remesas.csv` no existe, `Import-Csv` emite un error **no terminante** y **no entra en `catch`** (faltan `-ErrorAction Stop` o `$ErrorActionPreference = 'Stop'`). Además, `Import-Csv` lee todas las propiedades como **`string`**, por lo que `\"90\" -gt 100` funciona solo por coerción implícita del tipo izquierdo si el derecho es `int`, siendo buena práctica convertir explícitamente con `[decimal]$_.Importe -gt 100` (y evitar comparar dos cadenas `\"90\" -gt \"100\"`, que sería `True`).",
+        "c) PowerShell no admite `-gt` ni `-eq`; hay que sustituirlos por `>` y `==` dentro de `Where-Object`.",
+        "d) `-NoTypeInformation` borra la fila de cabeceras del CSV generado y `$_` representa siempre el nombre del fichero."
+      ],
+      "solution": "**Respuesta correcta: b).**\n- **Errores no terminantes en PowerShell:** por defecto `$ErrorActionPreference` vale `'Continue'`. Los errores de cmdlets como `Import-Csv` ante un fichero inexistente son **no terminantes**: muestran el error pero **no disparan el bloque `catch`**. Para que `try/catch` capture el fallo hay que añadir **`-ErrorAction Stop`** al cmdlet o fijar **`$ErrorActionPreference = 'Stop'`** antes del `try`.\n- **Nota sobre `Write-Error` dentro de `catch`:** si `$ErrorActionPreference = 'Stop'` está activo, llamar a `Write-Error` sin `-ErrorAction Continue` volvería a lanzar una excepción terminante impidiendo llegar a `exit 1`.\n- **Tipos en `Import-Csv` y `Where-Object`:** `Import-Csv` importa todos los campos como **cadenas (`string`)**. Si comparas dos cadenas (`\"90\" -gt \"100\"`), el resultado lexicográfico es `True` (`'9' > '1'`). Convertir explícitamente `[decimal]$_.Importe -gt 100` asegura comparación numérica exacta (con cultura invariante / punto decimal).\n- **Por qué fallan las demás:** en PowerShell `>` redirige salida (no compara) y los comparadores son `-gt`, `-eq`, `-and`; `-NoTypeInformation` suprime la línea `#TYPE ...` de metadatos (no la cabecera); y `$_` (`$PSItem`) es el objeto actual del pipeline."
+    },
+    {
+      "id": "II-3-ej-10",
+      "title": "Ejercicio 10 · Mini supuesto práctico: bot RPA desatendido, clasificación de excepciones e idempotencia",
+      "level": "Supuesto práctico",
+      "prompt": "Una consejería del Principado de Asturias despliega un **bot RPA desatendido** que lee de una cola (`Work Queue`) 400 solicitudes diarias de subvención previamente validadas en CSV y las registra en una aplicación heredada de escritorio sin API. Cada solicitud lleva la clave única `oficina-referencia`.\n\nDurante la ejecución nocturna se producen estos **cuatro fallos**:\n1. **Fallo 1:** la solicitud `OF02-00412` trae el DNI/NIF caducado o con dígito de control erróneo.\n2. **Fallo 2:** la aplicación heredada se bloquea y devuelve `Selector no encontrado` al buscar el botón «Confirmar».\n3. **Fallo 3:** la solicitud `OF07-00108` ya existe en el destino con el mismo código, pero con un importe distinto al del CSV de hoy (`450,00 €` frente a `380,00 €`).\n4. **Fallo 4:** tras pulsar «Enviar» en la solicitud `OF03-00291`, se corta momentáneamente la red y aparece un *timeout* (`HTTP 504`) sin saber si el servidor llegó a grabar el asiento.\n\n**Diseña la respuesta completa indicando:**\n- Clasificación de cada fallo (*Business Rule Exception* vs *System/Application Exception*) y acción exacta (¿se reintenta? ¿cuántas veces? ¿qué pasa con la app?).\n- Cómo garantizas **idempotencia** ante el Fallo 4 sin depender del «último número de línea».\n- Arquitectura mínima (Studio, Orchestrator, Bot Runner, DLQ) y **controles de seguridad/RGPD/ENS**.",
+      "solution": "**1. Clasificación y política ante los cuatro fallos**\n- **Fallo 1 (`OF02-00412`, NIF erróneo/caducado) → *Business Rule Exception* (BRE).** Es un defecto de dato funcional: repetir el envío producirá exactamente el mismo error. **NO se reintenta.** El bot limpia el formulario (sin reiniciar la app), marca el ítem como `Failed (Business)` con código de motivo (sin volcar el DNI en claro en el log), notifica a la unidad gestora para subsanación y continúa con el siguiente ítem.\n- **Fallo 2 (`Selector no encontrado`, app colgada) → *System / Application Exception* (SE).** Es un fallo técnico de la interfaz/entorno. **SÍ se reintenta** con un máximo acotado (p. ej., **3 intentos**) y *backoff* exponencial (p. ej., `10 s → 30 s → 90 s` con *jitter*). Antes de cada reintento se ejecuta un **reinicio limpio** de la aplicación (cerrar/matar proceso colgado, reabrir y autenticar hasta estado conocido). Si agota los 3 intentos, el ítem pasa a la **cola de revisión técnica / *Dead-Letter Queue* (DLQ)** con alerta a TI y captura de pantalla sanitizada.\n- **Fallo 3 (`OF07-00108`, misma clave con importe distinto `450,00 €` vs `380,00 €`) → *Business Rule Exception* (BRE, conflicto).** No es un duplicado idéntico ni un fallo de red: nunca debe sobrescribirse automáticamente ni sumarse como abono adicional. **NO se reintenta.** Se deriva a bandeja de **conflicto / conciliación funcional** y se pasa al siguiente ítem.\n- **Fallo 4 (`OF03-00291`, *timeout* `HTTP 504` tras pulsar «Enviar») → *System / Application Exception* (SE) con incertidumbre de estado.** **SÍ se reintenta**, pero **nunca a ciegas**: tras el reinicio limpio y *backoff*, se aplica primero el patrón ***check-before-act***.\n\n**2. Garantía de idempotencia ante el Fallo 4**\n- La reanudación se basa en la **clave de negocio estable** (`OF03-00291`) almacenada en la cola y en una restricción `UNIQUE` persistente en destino —**jamás** en «el último número de línea del CSV», pues el fichero del día siguiente puede traer las filas en distinto orden o reenviadas—.\n- **Secuencia *check-before-act*:** (1) consultar en la aplicación de destino si `OF03-00291` ya consta grabada; (2) si **ya existe** con el mismo importe, recuperar su justificante y marcar el ítem como `Successful (idempotente)`; (3) si existe con importe distinto, reclasificar como **BRE (conflicto)**; (4) si se acredita que **no existe**, reintentar el envío (máx. 3 veces); (5) si tras agotar reintentos persiste la incertidumbre, mover a **DLQ / revisión manual** para impedir duplicados.\n\n**3. Arquitectura mínima y controles de seguridad, RGPD y ENS**\n- **Plataforma:** **Studio** (diseño con **selectores DOM/UIA** y esperas dinámicas por estado —nunca coordenadas fijas ni `sleep` arbitrarios—, promocionado DEV → TEST/PRE con datos anonimizados → PROD), **Orchestrator / Control Room** (`Work Queue` con bloqueo atómico `New → In Progress → Successful / Failed / Retried / DLQ`, planificador, bóveda cifrada y monitorización SLA), y **Bot Runner desatendido** en VM dedicada 24×7.\n- **Seguridad y cumplimiento:** identidad técnica nominal dedicada con **mínimo privilegio**, credenciales almacenadas **solo en la bóveda cifrada** (nunca *hardcoded* ni en Git), logs estructurados con correlación (`trace_id`), marcas ISO 8601 UTC y **minimización RGPD** (enmascaramiento de NIF/datos personales en logs, alertas y capturas). Retención y trazabilidad conformes al **ENS (RD 311/2022)**; si el robot adoptase decisiones administrativas sin intervención humana, deberá encuadrarse como **actuación administrativa automatizada (AAA, art. 41 Ley 40/2015)**."
+    }
+  ]
+}

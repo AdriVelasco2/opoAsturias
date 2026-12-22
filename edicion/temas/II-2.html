@@ -1,0 +1,1913 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>II-2 · ANSI SQL, procedimientos y triggers</title>
+  <link rel="stylesheet" href="../editorial.css">
+</head>
+<body>
+
+  <!-- ==================== PORTADA / CABECERA LIMPIA ==================== -->
+  <header class="cover-header" data-code="II-2" data-block="Bloque II · Desarrollo de sistemas" data-title="II-2 · ANSI SQL, procedimientos y triggers">
+    <p class="eyebrow">OpoAsturias · Cuerpo Técnico de Informática (Grupo B) · Turno libre</p>
+    <div class="title-row">
+      <span class="topic-badge">II-2</span>
+      <h1 class="doc-title">ANSI SQL, procedimientos y triggers</h1>
+    </div>
+    <p class="meta-strip">
+      <span>Bloque II · Desarrollo de sistemas · Tema 2</span>
+      <span>Principado de Asturias · Convocatoria BOPA 11/12/2026 (2026-10112)</span>
+      <span>Estándar de referencia: ISO/IEC 9075 (SQL:2016 / SQL:2023) · Contrastes PostgreSQL, Oracle, SQL Server y MySQL</span>
+    </p>
+  </header>
+
+  <section class="epigrafe-box">
+    <p class="epigrafe-label">Epígrafe oficial (Anexo II · BOPA)</p>
+    <p class="epigrafe-text">Lenguajes de interrogación de bases de datos. Estándar ANSI SQL. Procedimientos almacenados. Eventos y disparadores.</p>
+  </section>
+
+  <!-- Mapa visual del tema -->
+  <section class="topic-map">
+    <p class="topic-map-title">Mapa visual del tema · De la definición del esquema a la automatización dentro del SGBD</p>
+    <svg viewBox="0 0 680 128" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa de bloques del tema II-2">
+      <defs>
+        <marker id="map-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M0,1 L7,4 L0,7 z" fill="#4a5568"/>
+        </marker>
+      </defs>
+      <!-- B1 -->
+      <rect x="4" y="8" width="122" height="76" rx="4" fill="#f5f8fc" stroke="#0f2942" stroke-width="1.1"/>
+      <rect x="4" y="8" width="122" height="19" rx="4" fill="#0f2942"/>
+      <text x="65" y="20.5" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" font-weight="700" fill="#ffffff">1. Estándar y DDL</text>
+      <text x="65" y="38" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">SQL-86 → SQL:2023</text>
+      <text x="65" y="50" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">DDL · DML · DQL · DCL · TCL</text>
+      <text x="65" y="62" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">Tipos · PK/FK/UNIQUE</text>
+      <text x="65" y="74" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">Vistas · Índices · Secuencias</text>
+
+      <line x1="126" y1="46" x2="140" y2="46" stroke="#4a5568" stroke-width="1.1" marker-end="url(#map-arr)"/>
+
+      <!-- B2 -->
+      <rect x="142" y="8" width="122" height="76" rx="4" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1.1"/>
+      <rect x="142" y="8" width="122" height="19" rx="4" fill="#2c7a7b"/>
+      <text x="203" y="20.5" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" font-weight="700" fill="#ffffff">2. DQL, NULL y Joins</text>
+      <text x="203" y="38" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">Orden lógico SQL</text>
+      <text x="203" y="50" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">3VL · COALESCE · CASE</text>
+      <text x="203" y="62" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">INNER/OUTER/CROSS/SELF</text>
+      <text x="203" y="74" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">UNION · GROUP BY/HAVING</text>
+
+      <line x1="264" y1="46" x2="278" y2="46" stroke="#4a5568" stroke-width="1.1" marker-end="url(#map-arr)"/>
+
+      <!-- B3 -->
+      <rect x="280" y="8" width="122" height="76" rx="4" fill="#fafbfd" stroke="#1e3a5f" stroke-width="1.1"/>
+      <rect x="280" y="8" width="122" height="19" rx="4" fill="#1e3a5f"/>
+      <text x="341" y="20.5" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" font-weight="700" fill="#ffffff">3. Subconsultas y CTE</text>
+      <text x="341" y="38" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">Escalares y correlacionadas</text>
+      <text x="341" y="50" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">ALL / ANY / EXISTS</text>
+      <text x="341" y="62" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">NOT IN vs NOT EXISTS</text>
+      <text x="341" y="74" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">WITH RECURSIVE · OVER()</text>
+
+      <line x1="402" y1="46" x2="416" y2="46" stroke="#4a5568" stroke-width="1.1" marker-end="url(#map-arr)"/>
+
+      <!-- B4 -->
+      <rect x="418" y="8" width="122" height="76" rx="4" fill="#fdfaf2" stroke="#b7791f" stroke-width="1.1"/>
+      <rect x="418" y="8" width="122" height="19" rx="4" fill="#8c5a11"/>
+      <text x="479" y="20.5" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" font-weight="700" fill="#ffffff">4. DML, DCL y ACID</text>
+      <text x="479" y="38" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">INSERT/UPDATE/DELETE</text>
+      <text x="479" y="50" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">MERGE · GRANT/REVOKE</text>
+      <text x="479" y="62" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">COMMIT · SAVEPOINT</text>
+      <text x="479" y="74" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">4 niveles ANSI · MVCC</text>
+
+      <line x1="540" y1="46" x2="554" y2="46" stroke="#4a5568" stroke-width="1.1" marker-end="url(#map-arr)"/>
+
+      <!-- B5 -->
+      <rect x="556" y="8" width="120" height="76" rx="4" fill="#f5f8fc" stroke="#2b6cb0" stroke-width="1.1"/>
+      <rect x="556" y="8" width="120" height="19" rx="4" fill="#2b6cb0"/>
+      <text x="616" y="20.5" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" font-weight="700" fill="#ffffff">5. SQL/PSM y Triggers</text>
+      <text x="616" y="38" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">PROCEDURE vs FUNCTION</text>
+      <text x="616" y="50" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">Cursores · Handlers</text>
+      <text x="616" y="62" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">BEFORE/AFTER · OLD/NEW</text>
+      <text x="616" y="74" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">CREATE EVENT · Scheduler</text>
+
+      <rect x="4" y="96" width="672" height="24" rx="3" fill="#edf2f7" stroke="#cbd5e1" stroke-width="0.8"/>
+      <text x="340" y="111" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.6" font-weight="600" fill="#0f2942">Esquema guía en todo el tema: oficina (id, nombre) · expediente (id, oficina, codigo, estado, importe, fecha) · actuacion (id, expediente_id, tipo, nota)</text>
+    </svg>
+  </section>
+
+  <!-- Índice estructurado -->
+  <nav class="toc" aria-label="Índice del tema">
+    <p class="toc-title">Índice estructurado</p>
+    <ul class="toc-list">
+      <li class="toc-main"><a href="#b1">1. Estándar ANSI SQL, sublenguajes y DDL</a></li>
+      <li class="toc-sub"><a href="#b1-1">1.1 Lenguajes relacionales y evolución ANSI/ISO SQL</a></li>
+      <li class="toc-sub"><a href="#b1-2">1.2 Sublenguajes: DDL, DML, DQL, DCL y TCL</a></li>
+      <li class="toc-sub"><a href="#b1-3">1.3 Tipos de datos ANSI SQL y diferencias por SGBD</a></li>
+      <li class="toc-sub"><a href="#b1-4">1.4 Tablas, restricciones e integridad referencial</a></li>
+      <li class="toc-sub"><a href="#b1-5">1.5 Vistas, índices, secuencias e IDENTITY</a></li>
+
+      <li class="toc-main"><a href="#b2">2. Consultas (DQL), NULL, Joins y agrupaciones</a></li>
+      <li class="toc-sub"><a href="#b2-1">2.1 Orden sintáctico vs orden lógico de ejecución</a></li>
+      <li class="toc-sub"><a href="#b2-2">2.2 Lógica trivaluada (NULL), LIKE, BETWEEN y CASE</a></li>
+      <li class="toc-sub"><a href="#b2-3">2.3 JOINs y la trampa de ON frente a WHERE</a></li>
+      <li class="toc-sub"><a href="#b2-4">2.4 Operaciones de conjuntos: UNION, INTERSECT, EXCEPT</a></li>
+      <li class="toc-sub"><a href="#b2-5">2.5 Funciones de agregado, GROUP BY y HAVING</a></li>
+
+      <li class="toc-main"><a href="#b3">3. Subconsultas, CTEs y funciones de ventana</a></li>
+      <li class="toc-sub"><a href="#b3-1">3.1 Subconsultas escalares, correlacionadas, ALL y ANY</a></li>
+      <li class="toc-sub"><a href="#b3-2">3.2 EXISTS, división relacional y trampa de NOT IN</a></li>
+      <li class="toc-sub"><a href="#b3-3">3.3 CTEs (WITH) y CTEs recursivas (WITH RECURSIVE)</a></li>
+      <li class="toc-sub"><a href="#b3-4">3.4 Funciones de ventana (OVER, ranking y marcos)</a></li>
+
+      <li class="toc-main"><a href="#b4">4. DML, DCL, TCL y concurrencia transaccional</a></li>
+      <li class="toc-sub"><a href="#b4-1">4.1 DML: INSERT, UPDATE, DELETE y MERGE</a></li>
+      <li class="toc-sub"><a href="#b4-2">4.2 DCL: GRANT, REVOKE, privilegios y DENY</a></li>
+      <li class="toc-sub"><a href="#b4-3">4.3 Propiedades ACID, COMMIT, ROLLBACK y SAVEPOINT</a></li>
+      <li class="toc-sub"><a href="#b4-4">4.4 Anomalías, 4 niveles ANSI SQL, bloqueos y MVCC</a></li>
+
+      <li class="toc-main"><a href="#b5">5. SQL/PSM: rutinas, cursores, triggers y eventos</a></li>
+      <li class="toc-sub"><a href="#b5-1">5.1 Procedimientos almacenados frente a funciones</a></li>
+      <li class="toc-sub"><a href="#b5-2">5.2 Cursores explícitos/implícitos y gestión de errores</a></li>
+      <li class="toc-sub"><a href="#b5-3">5.3 Disparadores (triggers): momentos y OLD/NEW</a></li>
+      <li class="toc-sub"><a href="#b5-4">5.4 Eventos programados y automatización temporal</a></li>
+
+      <li class="toc-main"><a href="#b6">6. Hoja de referencia rápida (chuleta)</a></li>
+    </ul>
+  </nav>
+
+  <!-- ==================== BLOQUE 1 ==================== -->
+  <h2 id="b1" class="section-heading page-break" data-toc="1. Estándar ANSI SQL, sublenguajes y DDL" data-running="1. Estándar ANSI SQL y DDL">
+    <span class="sec-num">01</span>Estándar ANSI SQL, sublenguajes y DDL
+  </h2>
+
+  <p>En una aplicación administrativa cualquiera —un registro de expedientes, un padrón o una nómina— el programa no abre ficheros sueltos ni recorre líneas a mano para buscar un dato. En su lugar dialoga con un Sistema Gestor de Bases de Datos Relacionales (SGBDR) mediante un lenguaje declarativo común: <strong>SQL</strong> (<em>Structured Query Language</em>). «Declarativo» significa que tú describes <em>qué</em> resultado necesitas y qué reglas deben cumplirse, y es el optimizador interno del gestor quien decide <em>cómo</em> recorrer los discos e índices para obtenerlo de la forma más rápida posible. Para estudiar con rigor todos los ejemplos de este tema, compartiremos tres tablas pequeñas inspiradas en el Principado de Asturias: <code>oficina</code> (con las sedes de Oviedo-Norte, Gijón-Sur y Avilés-Centro), <code>expediente</code> (con importes, estados y un valor nulo intencionado) y <code>actuacion</code> (las diligencias asociadas a cada expediente).</p>
+
+  <!-- 1.1 -->
+  <h3 id="b1-1" class="sub-heading" data-anchors="tai-li-2015-p1-b3-022 tai-pi-2015-p1-b3-014 tai-pi-2023-p1-019 tai-li-2019-p1-047 tai-li-2019-p2-s1-011">
+    1.1 Evolución de los lenguajes relacionales y del estándar ANSI/ISO SQL
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Imagina que cada fabricante de coches pusiera los pedales en un orden distinto: cambiar de vehículo exigiría volver a aprender a conducir. En los años setenta ocurrió algo parecido con las bases de datos: cada motor inventaba su propia forma de preguntar. El estándar <strong>ANSI/ISO SQL</strong> nació como el «volante y pedales comunes» de las bases de datos relacionales. Aunque Oracle, PostgreSQL, SQL Server y MySQL añaden extras propios (como el cambio automático o la climatización), el núcleo declarativo permite leer, modelar y mantener esquemas en cualquier motor profesional.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Una misma idea en CRUD, REST y SQL</p>
+    <p>Cuando un funcionario gestiona expedientes a través de una sede electrónica, las cuatro operaciones básicas sobre datos persistentes (<strong>CRUD</strong>) se traducen de forma directa entre la arquitectura web y el lenguaje SQL:</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%">Operación CRUD</th>
+          <th style="width:22%">Verbo HTTP (API REST)</th>
+          <th style="width:22%">Sentencia SQL</th>
+          <th style="width:38%">Ejemplo en el dominio de expedientes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>C</strong>reate (crear)</td><td><code>POST</code></td><td><code>INSERT</code></td><td>Dar de alta un nuevo expediente en la tabla.</td></tr>
+        <tr><td><strong>R</strong>ead (leer)</td><td><code>GET</code></td><td><code>SELECT</code></td><td>Consultar los expedientes abiertos de Oviedo-Norte.</td></tr>
+        <tr><td><strong>U</strong>pdate (actualizar)</td><td><code>PUT</code> / <code>PATCH</code></td><td><code>UPDATE</code></td><td>Cambiar el estado de un expediente a <code>'cerrado'</code>.</td></tr>
+        <tr><td><strong>D</strong>elete (borrar)</td><td><code>DELETE</code></td><td><code>DELETE</code></td><td>Eliminar un borrador no registrado mediante filtro.</td></tr>
+      </tbody>
+    </table>
+    <p>Además, si un técnico se conecta por línea de comandos para explorar rápidamente el esquema, verá pequeños dialectos de cliente: en PostgreSQL (<code>psql</code>) se usan metaórdenes sin punto y coma como <code>\l</code> (listar bases), <code>\c bd</code> (conectar), <code>\dt</code> (tablas), <code>\du</code> (roles) y <code>\q</code> (salir); en MySQL se ejecuta <code>SHOW DATABASES;</code>; y en Oracle resulta habitual consultar la tabla ficticia de una fila <code>DUAL</code> para evaluar expresiones como <code>SELECT SYSDATE FROM DUAL;</code>.</p>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>Los lenguajes de interrogación relacional se apoyan en el modelo propuesto por Edgar F. Codd en 1970 y en tres familias formales que conviene distinguir:</p>
+    <ul>
+      <li><strong>Álgebra relacional</strong> (procedimental): expresa consultas mediante operadores que se encadenan sobre relaciones (selección σ, proyección π, reunión ⋈, unión ∪, diferencia −, producto cartesiano ×).</li>
+      <li><strong>Cálculo relacional de tuplas</strong> (declarativo): especifica qué tuplas satisfacen un predicado lógico. En él se inspiró <strong>QUEL</strong> (lenguaje de <em>Ingres</em>).</li>
+      <li><strong>Cálculo relacional de dominios</strong> (declarativo): emplea variables sobre valores de columnas. En él se basa <strong>QBE</strong> (<em>Query By Example</em>, diseñado por Moshé Zloof en IBM en 1975), donde el usuario rellena plantillas tabulares con variables de ejemplo.</li>
+    </ul>
+    <p><strong>SQL</strong> nació en IBM Research durante los años setenta dentro del proyecto System R (Donald Chamberlin y Raymond Boyce), originalmente llamado <em>SEQUEL</em>. Combina nociones del álgebra relacional y del cálculo de tuplas (operando sobre multiconjuntos o <em>bags</em>, porque admite filas duplicadas salvo que se pida <code>DISTINCT</code>). Se adoptó como estándar ANSI en <strong>1986</strong> e ISO en <strong>1987</strong> bajo la familia <strong>ISO/IEC 9075</strong>:</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:16%">Edición</th>
+          <th style="width:20%">Nombre habitual</th>
+          <th style="width:64%">Aportaciones clave que han marcado los exámenes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>1986 / 1989</strong></td><td>SQL-86 / SQL-89</td><td>Primer estándar ANSI (1986) e ISO (1987). En 1989 se refuerza la integridad referencial (claves primarias y ajenas básicas).</td></tr>
+        <tr><td><strong>1992</strong></td><td>SQL-92 (SQL2)</td><td>Hito fundacional: niveles Entry/Intermediate/Full, sintaxis explícita de <code>JOIN</code> (<code>INNER/LEFT/RIGHT/FULL/CROSS</code>), <code>CASE</code>, <code>CAST</code>, <code>COALESCE</code>, <code>EXCEPT</code>/<code>INTERSECT</code>, dominios y los 4 niveles clásicos de aislamiento.</td></tr>
+        <tr><td><strong>1999</strong></td><td>SQL:1999 (SQL3)</td><td>Características objeto-relacionales, <code>BOOLEAN</code>, <strong>triggers</strong>, <strong>CTE</strong> y recursividad (<code>WITH RECURSIVE</code>), <strong>SQL/PSM</strong> (parte 4: procedimientos almacenados), privilegios por roles y <code>SAVEPOINT</code>.</td></tr>
+        <tr><td><strong>2003</strong></td><td>SQL:2003</td><td><strong>Funciones de ventana</strong> (<code>OVER</code>, <code>RANK</code>, <code>DENSE_RANK</code>, <code>ROW_NUMBER</code>), <code>MERGE</code>, columnas <code>IDENTITY</code>, secuencias, <code>SQL/XML</code>, <code>FILTER (WHERE ...)</code> y tipos <code>MULTISET</code>.</td></tr>
+        <tr><td><strong>2008 / 2011</strong></td><td>SQL:2008 / SQL:2011</td><td>Estandarización de <code>TRUNCATE TABLE</code>, cláusula <code>OFFSET ... FETCH</code> (2008) y tablas temporales bitemporales / de periodo de sistema y aplicación (2011).</td></tr>
+        <tr><td><strong>2016</strong></td><td>SQL:2016</td><td>Integración nativa de <strong>JSON</strong> (<code>JSON_TABLE</code>, <code>JSON_VALUE</code>, <code>JSON_QUERY</code>), reconocimiento de patrones en filas (<code>MATCH_RECOGNIZE</code>) y funciones polimórficas de tabla.</td></tr>
+        <tr><td><strong>2023</strong></td><td>SQL:2023 (ISO/IEC 9075:2023)</td><td>Última edición vigente (junio 2023): añade <strong>SQL/PGQ</strong> (Parte 16, consultas sobre grafos de propiedades), mejoras de tipo nativo <code>JSON</code>, <code>ANY_VALUE()</code>, <code>UNIQUE NULLS NOT DISTINCT</code>, <code>LPAD</code>/<code>RPAD</code> y separadores de miles con guion bajo en literales numéricos (<code>1_000_000</code>).</td></tr>
+      </tbody>
+    </table>
+    <p>Ningún motor implementa el 100 % literal de ISO/IEC 9075:2023 ni usa siempre la misma sintaxis en utilidades operativas. Por ejemplo, para cargar masivamente un fichero CSV en MySQL se emplea <code>LOAD DATA LOCAL INFILE 'datos.csv' INTO TABLE t FIELDS TERMINATED BY ';' LINES TERMINATED BY '\n' IGNORE 1 ROWS;</code> (sin <code>LOCAL</code>, el fichero debe residir en el servidor; desde MySQL 8 la carga local viene desactivada por defecto por seguridad y exige habilitar <code>local_infile</code> tanto en servidor como en cliente), mientras que PostgreSQL recurre a <code>COPY</code> / <code>\copy</code>.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>No mezcles los tres fundamentos clásicos: <strong>QBE</strong> se basa en el cálculo relacional de <em>dominios</em>, <strong>QUEL</strong> en el de <em>tuplas</em> y <strong>SQL</strong> combina álgebra y cálculo de tuplas. Además, recuerda que <code>\l</code>, <code>\dt</code> y <code>\du</code> son metaórdenes del cliente <code>psql</code> (PostgreSQL, sin punto y coma), nunca sentencias ANSI SQL; y que <code>SHOW DATABASES</code> pertenece a MySQL y <code>DUAL</code> a Oracle.</p>
+  </div>
+
+  <!-- 1.2 -->
+  <h3 id="b1-2" class="sub-heading" data-anchors="tai-li-2016-p1-b3-010 tai-li-2015-p1-b3-025 tai-li-2015-p1-b3-026 tai-li-2018-p1-045 tai-li-2019-p1-049 tai-li-2024-p1-037 tai-li-2006-0-46 tai-li-2008-1-15 tai-li-2023-p1-022">
+    1.2 Sublenguajes SQL: DDL, DML, DQL, DCL y TCL (y comportamiento transaccional)
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>En una biblioteca pública no usa las mismas herramientas el arquitecto que construye las estanterías, el bibliotecario que presta libros, el guardia que decide quién entra a la sala de manuscritos y el responsable que valida que un traslado de cajas se completó entero. SQL organiza sus órdenes en cinco «cajas de herramientas» según <em>sobre qué</em> actúan: la estructura (<strong>DDL</strong>), las filas (<strong>DML/DQL</strong>), los permisos (<strong>DCL</strong>) o las confirmaciones (<strong>TCL</strong>).</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Clasificar una secuencia real de trabajo</p>
+    <ol>
+      <li><code>CREATE TABLE oficina (id INTEGER PRIMARY KEY, nombre VARCHAR(30));</code> → construye el objeto en el diccionario de datos (<strong>DDL</strong>).</li>
+      <li><code>ALTER TABLE oficina ADD COLUMN provincia VARCHAR(20);</code> → cambia la estructura de un objeto existente, no sus filas (<strong>DDL</strong>).</li>
+      <li><code>INSERT INTO oficina VALUES (1, 'Oviedo-Norte', 'Asturias');</code> → añade una fila al interior de la tabla (<strong>DML</strong>).</li>
+      <li><code>SELECT id, nombre FROM oficina;</code> → consulta sin modificar ningún dato (<strong>DQL</strong>, o <strong>DML</strong> en la clasificación clásica).</li>
+      <li><code>GRANT SELECT ON oficina TO consulta_web;</code> → otorga un permiso de lectura (<strong>DCL</strong>).</li>
+      <li><code>COMMIT;</code> → consolida definitivamente el trabajo pendiente de la transacción actual (<strong>TCL</strong>).</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>La regla de oro para no dudar jamás en un examen consiste en distinguir <strong>estructura</strong> frente a <strong>contenido</strong>, <strong>permisos</strong> y <strong>transacciones</strong>:</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:12%">Sublenguaje</th>
+          <th style="width:24%">Nombre completo</th>
+          <th style="width:32%">Sentencias típicas</th>
+          <th style="width:32%">Qué modifica y matices por motor</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>DDL</strong></td>
+          <td>Data Definition Language</td>
+          <td><code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>, <code>TRUNCATE</code>, <code>RENAME</code></td>
+          <td>Definición y ciclo de vida de objetos (tablas, vistas, índices, esquemas, secuencias). En <strong>Oracle y MySQL</strong> provoca un <em>commit implícito</em>; en <strong>PostgreSQL y SQL Server</strong> es transaccional (admite <code>ROLLBACK</code>).</td>
+        </tr>
+        <tr>
+          <td><strong>DML</strong></td>
+          <td>Data Manipulation Language</td>
+          <td><code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>, <code>MERGE</code> (y <code>SELECT</code> clásico)</td>
+          <td>Actúa sobre las <strong>filas</strong> (datos). Participa siempre en transacciones y puede deshacerse con <code>ROLLBACK</code> antes del <code>COMMIT</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>DQL</strong></td>
+          <td>Data Query Language</td>
+          <td><code>SELECT</code></td>
+          <td>Interroga datos sin alterarlos. En bibliografía tradicional se incluye dentro de DML; muchos manuales actuales lo separan como DQL.</td>
+        </tr>
+        <tr>
+          <td><strong>DCL</strong></td>
+          <td>Data Control Language</td>
+          <td><code>GRANT</code>, <code>REVOKE</code> (y <code>DENY</code> en T-SQL)</td>
+          <td>Control de acceso: concede o retira privilegios a usuarios y roles sobre objetos o columnas.</td>
+        </tr>
+        <tr>
+          <td><strong>TCL</strong></td>
+          <td>Transaction Control Language</td>
+          <td><code>COMMIT</code>, <code>ROLLBACK</code>, <code>SAVEPOINT</code>, <code>SET TRANSACTION</code></td>
+          <td>Delimita y confirma o deshace unidades lógicas de trabajo (en SQL Server: <code>BEGIN TRAN</code>, <code>SAVE TRANSACTION</code>).</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>El comportamiento de <strong>autocommit implícito del DDL</strong> merece una nota aparte porque es un fallo muy frecuente en producción y en supuestos prácticos: si en Oracle o MySQL abres una transacción, haces un <code>UPDATE</code> y a continuación ejecutas un <code>ALTER TABLE</code> o un <code>CREATE TABLE</code>, el motor ejecuta un <code>COMMIT</code> automático <em>antes</em> (y en MySQL también después) del DDL. Ya no podrás deshacer ese <code>UPDATE</code> con <code>ROLLBACK</code>. En cambio, en PostgreSQL y SQL Server (salvo sentencias concretas como <code>CREATE INDEX CONCURRENTLY</code> en PostgreSQL o <code>CREATE DATABASE</code>), el DDL se engloba dentro de la transacción y si haces <code>ROLLBACK</code> desaparece la propia tabla recién creada o alterada.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Tres trampas clásicas: primera, atribuir <code>CREATE TABLE</code> o <code>DROP TABLE</code> al <strong>DCL</strong> (falso: pertenecen al <strong>DDL</strong>). Segunda, confundir <code>ALTER</code> (modifica la <em>definición</em> de la tabla, p. ej. añadir una columna) con <code>UPDATE</code> (cambia los <em>valores</em> de las filas). Tercera, tratar <code>DELETE</code> como DDL (es <strong>DML</strong>; borra filas y admite <code>WHERE</code>), mientras que <code>DROP</code> y <code>TRUNCATE</code> se clasifican como <strong>DDL</strong>. Además, <code>REMOVE</code> y <code>ERASE</code> no son sentencias SQL.</p>
+  </div>
+
+  <!-- 1.3 -->
+  <h3 id="b1-3" class="sub-heading" data-anchors="tai-li-2015-p2-s1-040 tai-li-2015-p2-s1-039 tai-li-2016-p2-s1-021 tai-li-2016-p2-s1-019">
+    1.3 Tipos de datos ANSI SQL y diferencias habituales entre gestores
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>No guardas igual un NIF de nueve caracteres que una subvención en euros o el instante exacto en que se presenta una solicitud. Si eliges un cajón demasiado estrecho perderás decimales o cortarás nombres; si usas un cajón de coma flotante aproximada para dinero, sumar diez céntimos tres veces podría darte <code>0,30000000000000004</code> y romper una conciliación contable. Los tipos de datos permiten al motor reservar espacio, validar valores y aplicar correctamente las comparaciones y la ordenación.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Elegir tipos correctos y convertir fechas</p>
+    <p>Para almacenar el importe exacto de un expediente hasta 9.999.999.999,99 € se usa <code>DECIMAL(12,2)</code> (o <code>NUMERIC(12,2)</code>): doce dígitos totales y dos decimales, sin errores de redondeo binario. Para fechas, el estándar recomienda el literal ISO <code>DATE '2026-01-15'</code> y funciones estándar como <code>CURRENT_DATE</code>:</p>
+<pre class="code-block">-- Estándar ANSI SQL (sin paréntesis en las funciones de instante actual)
+SELECT id, codigo, fecha
+FROM expediente
+WHERE fecha &lt;= CURRENT_DATE
+  AND EXTRACT(MONTH FROM fecha) = 1;
+
+-- Equivalentes habituales por gestor para texto -&gt; fecha y mes:
+-- PostgreSQL: TO_DATE('15/01/2026', 'DD/MM/YYYY')  o  '2026-01-15'::date
+-- Oracle:     TO_DATE('15/01/2026', 'DD/MM/YYYY')
+-- MySQL:      STR_TO_DATE('15/01/2026', '%d/%m/%Y')   y   MONTH(fecha) = 1
+--             (inversa en MySQL: DATE_FORMAT(fecha, '%d/%m/%Y') -&gt; texto)</pre>
+    <p>Aplicando la consulta superior sobre nuestro esquema (suponiendo <code>CURRENT_DATE = '2026-03-01'</code>), solo los expedientes <code>10</code> (<code>2026-01-10</code>) y <code>11</code> (<code>2026-01-15</code>) cumplen ambas condiciones y aparecen en la salida.</p>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:19%">Categoría</th>
+          <th style="width:27%">Tipos ANSI SQL</th>
+          <th style="width:54%">Comportamiento clave y diferencias entre motores</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Texto fijo vs variable</strong></td>
+          <td><code>CHAR(n)</code> vs <code>VARCHAR(n)</code>, <code>CHARACTER VARYING(n)</code>, <code>NCHAR</code>/<code>NVARCHAR</code></td>
+          <td><code>CHAR(n)</code> rellena con espacios a la derecha hasta longitud fija <em>n</em> (útil en códigos fijos como ISO-2). <code>VARCHAR(n)</code> almacena solo la longitud real. En <strong>Oracle</strong> se usa <code>VARCHAR2</code> y <strong>la cadena vacía <code>''</code> se trata como <code>NULL</code></strong> (en ANSI SQL, PostgreSQL, SQL Server y MySQL son distintos). El prefijo <code>N'...'</code> indica literal Unicode (esencial en SQL Server con <code>NVARCHAR</code>).</td>
+        </tr>
+        <tr>
+          <td><strong>Numéricos exactos vs aproximados</strong></td>
+          <td><code>SMALLINT</code>, <code>INTEGER</code>, <code>BIGINT</code>, <code>NUMERIC(p,s)</code> / <code>DECIMAL(p,s)</code> vs <code>REAL</code>, <code>FLOAT</code>, <code>DOUBLE PRECISION</code></td>
+          <td><code>DECIMAL(p,s)</code> guarda precisión <em>p</em> y escala <em>s</em> en base 10 exacta (obligatorio para importes monetarios). <code>FLOAT</code>/<code>DOUBLE</code> emplean coma flotante binaria IEEE 754 (rápidos para cálculo científico, <strong>inadecuados para dinero</strong>). En Oracle el tipo numérico general es <code>NUMBER(p,s)</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Fechas y horas</strong></td>
+          <td><code>DATE</code>, <code>TIME</code>, <code>TIMESTAMP [WITH/WITHOUT TIME ZONE]</code>, <code>INTERVAL</code></td>
+          <td>En ANSI SQL, <code>DATE</code> no incluye hora; ojo en <strong>Oracle</strong>, porque su tipo <code>DATE</code> <strong>sí guarda hora hasta segundos</strong>. <code>CURRENT_DATE</code>, <code>CURRENT_TIME</code> y <code>CURRENT_TIMESTAMP</code> son estándar y van <em>sin paréntesis</em>; <code>NOW()</code> es extensión frecuente (PostgreSQL, MySQL). En SQL Server se prefiere <code>DATETIME2</code> o <code>DATETIMEOFFSET</code> sobre el antiguo <code>DATETIME</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Lógicos</strong></td>
+          <td><code>BOOLEAN</code> (<code>TRUE</code>, <code>FALSE</code>, <code>UNKNOWN</code>/<code>NULL</code>)</td>
+          <td>Nativo en PostgreSQL y SQL estándar desde SQL:1999. En MySQL es alias de <code>TINYINT(1)</code>; en SQL Server se emplea <code>BIT</code>; en Oracle clásico se usaba <code>NUMBER(1)</code> o <code>CHAR(1)</code> (<strong>Oracle 23ai</strong> ya incorpora <code>BOOLEAN</code> nativo).</td>
+        </tr>
+        <tr>
+          <td><strong>Objetos grandes y semiestructurados</strong></td>
+          <td><code>BLOB</code>, <code>CLOB</code>, <code>NCLOB</code>, <code>JSON</code></td>
+          <td><code>BLOB</code> almacena binarios (PDF, imágenes) y <code>CLOB</code> texto extenso (<code>TEXT</code> en PostgreSQL/MySQL, <code>VARCHAR(MAX)</code>/<code>VARBINARY(MAX)</code> en SQL Server, <code>BYTEA</code> para binario en PostgreSQL). <code>JSON</code>/<code>JSONB</code> permiten almacenar y consultar documentos semiestructurados (<code>JSONB</code> indexable en PostgreSQL).</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Para convertir explícitamente entre tipos se utiliza la función estándar <code>CAST(expresión AS tipo)</code> (p. ej., <code>CAST('42' AS INTEGER)</code>). En PostgreSQL existe además el atajo <code>'2026-01-15'::date</code> (doble dos puntos). Recuerda también que el operador estándar de concatenación de cadenas es <code>||</code> (en SQL Server se usa <code>+</code> y en MySQL la función <code>CONCAT()</code>, salvo que se active <code>PIPES_AS_CONCAT</code>).</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>No confundas <strong><code>STR_TO_DATE(texto, formato)</code></strong> (MySQL: convierte cadena → fecha, inversa de <code>DATE_FORMAT</code>) con <strong><code>TO_DATE(texto, formato)</code></strong> (Oracle y PostgreSQL). Tampoco confundas <code>MONTH(fecha)</code> (MySQL, devuelve 1–12; <code>MONTHNAME()</code> devuelve el nombre según idioma) con el estándar <code>EXTRACT(MONTH FROM fecha)</code>. Y recuerda que <code>CURRENT_DATE</code> no lleva paréntesis en ANSI SQL y que <strong>nunca</strong> debe emplearse <code>FLOAT</code> para dinero.</p>
+  </div>
+
+  <!-- 1.4 -->
+  <h3 id="b1-4" class="sub-heading" data-anchors="tai-li-2024-p2-s1-013 tai-li-2023-p2-s1-004 tai-li-2015-p1-b3-021 tai-li-2024-p1-038 tai24a-38 tai-pi-2021-p2-s1-007 tai-li-2023-p1-043 tai-li-2016-p1-b3-011 tai-li-2019-p2-s1-009 tai-li-2015-p2-s1-005 tai-li-2015-p2-s1-001 tai-li-2025-p2-s1-001 repaso1-II-2-3-2 repaso1-II-2-3-3 repaso1-II-2-3-4">
+    1.4 Definición de tablas, restricciones, integridad referencial y DELETE vs TRUNCATE vs DROP
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Si dejas que una aplicación valide sola que «no haya importes negativos» o «no exista un expediente sin oficina», bastará una carga nocturna rápida o un segundo microservicio con un fallo para llenar la base de datos de basura inconsistente. Las <strong>restricciones (<em>constraints</em>)</strong> trasladan esas reglas inviolables al propio diccionario del SGBD: ningún programa —ni siquiera un administrador distraído— podrá saltárselas.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Crear nuestro esquema base y evolucionarlo</p>
+<pre class="code-block">CREATE SCHEMA tramites AUTHORIZATION gest_admin; -- PostgreSQL / estándar
+
+CREATE TABLE oficina (
+    id     INTEGER PRIMARY KEY,
+    nombre VARCHAR(30) NOT NULL UNIQUE
+);
+
+CREATE TABLE expediente (
+    id      INTEGER PRIMARY KEY,
+    oficina INTEGER NOT NULL REFERENCES oficina(id)
+            ON DELETE RESTRICT ON UPDATE CASCADE,
+    codigo  VARCHAR(20) NOT NULL UNIQUE,
+    estado  VARCHAR(12) NOT NULL DEFAULT 'abierto'
+            CHECK (estado IN ('abierto', 'cerrado')),
+    importe DECIMAL(10,2) CHECK (importe &gt;= 0),
+    fecha   DATE NOT NULL
+);
+
+-- Evolución posterior sin perder datos (ALTER TABLE):
+ALTER TABLE expediente ADD COLUMN observacion VARCHAR(200);</pre>
+    <p>Fíjate en dos detalles cruciales: <code>importe</code> admite <code>NULL</code> (un expediente recién incoado puede no tener cuantía todavía), y la restricción <code>CHECK (importe &gt;= 0)</code> <em>deja pasar ese nulo</em> porque en SQL un <code>CHECK</code> solo rechaza cuando la condición evalúa a <code>FALSE</code>, nunca cuando evalúa a <code>UNKNOWN</code>. Para prohibir también el nulo habría que añadir <code>NOT NULL</code>. Y si quisiéramos borrar una oficina con expedientes asociados, <code>ON DELETE RESTRICT</code> lo impediría inmediatamente.</p>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>Conviene dominar la creación y modificación de esquemas y tablas: en PostgreSQL, <code>CREATE SCHEMA nombre AUTHORIZATION usuario;</code> crea el esquema y asigna como propietario a ese usuario (las formas inventadas <code>ON ROLE</code>, <code>ON USER</code> o <code>TO USER</code> no existen); además, PostgreSQL pliega los identificadores sin comillas a <strong>minúsculas</strong> (<code>museoCdlC</code> se guarda como <code>museocdlc</code>), mientras que Oracle los pliega a mayúsculas. Para alterar tablas se emplea <code>ALTER TABLE</code> con <code>ADD [COLUMN]</code>, <code>DROP COLUMN</code>, <code>ADD/DROP CONSTRAINT</code> y modificación de tipo mediante <code>ALTER COLUMN</code> (estándar/SQL Server/PostgreSQL con <code>TYPE</code>) o <code>MODIFY</code> (Oracle y MySQL). Para eliminar objetos completos se usa <code>DROP</code>: <code>DROP TABLE</code>, <code>DROP VIEW</code>, <code>DROP INDEX</code> y, en MySQL, <code>DROP DATABASE [IF EXISTS] nombre</code> (sinónimo de <code>DROP SCHEMA</code>).</p>
+
+    <p>Las <strong>seis restricciones declarativas</strong> del estándar ANSI SQL son:</p>
+    <ul>
+      <li><strong><code>PRIMARY KEY</code>:</strong> identifica de forma unívoca cada fila; implica <code>UNIQUE</code> + <code>NOT NULL</code> y solo puede haber una por tabla (simple o compuesta).</li>
+      <li><strong><code>UNIQUE</code>:</strong> impide valores duplicados (el SGBD suele apoyarse en un índice único automático, como ocurre en Oracle con columnas como <code>dni</code>). <em>Matiz de nulos:</em> en ANSI SQL, PostgreSQL, Oracle y MySQL se admiten <strong>múltiples <code>NULL</code></strong> en una columna <code>UNIQUE</code> (salvo <code>UNIQUE NULLS NOT DISTINCT</code>, introducido en PostgreSQL 15 y SQL:2023); en <strong>SQL Server</strong>, en cambio, un índice/restricción <code>UNIQUE</code> solo admite <strong>un único <code>NULL</code></strong> por defecto (requiere índice filtrado <code>WHERE col IS NOT NULL</code> para imitar el estándar).</li>
+      <li><strong><code>NOT NULL</code>:</strong> impide almacenar valores desconocidos; es independiente de la clave ajena.</li>
+      <li><strong><code>FOREIGN KEY (...) REFERENCES tabla(...)</code>:</strong> garantiza integridad referencial. Permite <code>MATCH SIMPLE</code> (defecto: si alguna columna de la FK compuesta es <code>NULL</code>, no se comprueba), <code>MATCH FULL</code> (o todas nulas o todas informadas y existentes) o <code>MATCH PARTIAL</code>. Define además acciones referenciales <strong><code>ON DELETE</code> / <code>ON UPDATE</code></strong>: <code>NO ACTION</code> (defecto: error diferible al final de la sentencia/transacción si quedan huérfanas), <code>RESTRICT</code> (error inmediato, antes de comprobar diferidos), <code>CASCADE</code> (propaga el borrado o actualización), <code>SET NULL</code> y <code>SET DEFAULT</code>.</li>
+      <li><strong><code>CHECK (condición)</code>:</strong> regla de dominio o entre columnas de la misma fila; se cumple si evalúa a <code>TRUE</code> o <code>UNKNOWN</code>.</li>
+      <li><strong><code>DEFAULT valor</code>:</strong> asigna un valor si la sentencia <code>INSERT</code> omite la columna.</li>
+    </ul>
+
+    <p>Una de las comparativas más preguntadas en oposiciones es <strong><code>DELETE</code> vs <code>TRUNCATE</code> vs <code>DROP</code></strong>:</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:16%">Criterio</th>
+          <th style="width:28%"><code>DELETE FROM t [WHERE ...]</code></th>
+          <th style="width:28%"><code>TRUNCATE TABLE t</code></th>
+          <th style="width:28%"><code>DROP TABLE t [CASCADE]</code></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Sublenguaje</strong></td><td><strong>DML</strong></td><td><strong>DDL</strong> (ANSI SQL:2008)</td><td><strong>DDL</strong></td></tr>
+        <tr><td><strong>Alcance / <code>WHERE</code></strong></td><td>Borra filas seleccionadas (todas si falta <code>WHERE</code>).</td><td>Vacía <strong>todas</strong> las filas; <strong>no admite <code>WHERE</code></strong>.</td><td>Elimina filas, <strong>definición</strong>, índices, restricciones, triggers y permisos.</td></tr>
+        <tr><td><strong>Estructura tabla</strong></td><td>Se conserva intacta.</td><td>Se conserva intacta.</td><td>Desaparece del catálogo.</td></tr>
+        <tr><td><strong>Triggers por fila</strong></td><td>Sí, se disparan por cada fila borrada.</td><td>Por norma general <strong>no</strong> (solo <code>ON TRUNCATE</code> a nivel sentencia en PostgreSQL).</td><td>No se disparan triggers DML.</td></tr>
+        <tr><td><strong>Rollback / log</strong></td><td>Reversible con <code>ROLLBACK</code>; registra fila a fila (más lento).</td><td>Deshace páginas de golpe (muy rápido). Transaccional en PostgreSQL y SQL Server; <strong>commit implícito</strong> en Oracle y MySQL.</td><td>Transaccional en PostgreSQL/SQL Server; <strong>commit implícito</strong> en Oracle y MySQL.</td></tr>
+        <tr><td><strong>IDENTITY / FK</strong></td><td>No reinicia el contador de identidad; respeta FK.</td><td>Suele reiniciar <code>IDENTITY</code>/<code>AUTO_INCREMENT</code> (<code>RESTART IDENTITY</code> opcional en PostgreSQL); suele fallar si otra tabla tiene FK hacia ella.</td><td>Falla si otra tabla referencia con FK, salvo <code>CASCADE</code> donde se admita (p. ej., PostgreSQL / <code>CASCADE CONSTRAINTS</code> en Oracle).</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Un enunciado suele mezclar estas tres ideas: (1) para <strong>crear</strong> una tabla se escribe <code>CREATE TABLE</code> (nunca «<code>INSERT TABLE</code>», que no existe; para filas es <code>INSERT INTO</code>); (2) una clave ajena <strong>admite <code>NULL</code></strong> si no añades <code>NOT NULL</code> —son restricciones distintas para problemas distintos—; y (3) un índice normal acelera búsquedas pero <strong>no impide duplicados</strong>: para impedir duplicados sin tocar la PK se declara <code>UNIQUE</code>.</p>
+  </div>
+
+  <!-- 1.5 -->
+  <h3 id="b1-5" class="sub-heading" data-anchors="tai-pi-2015-p1-b3-013 tai-pi-2014-test-1-30 tai-li-2015-p2-s1-004 tai-li-2015-p2-s1-007 tai-pi-2025-p2-s1-003 tai-li-2024-p2-s2-r3 tai-li-2025-ext-p2-s1-011">
+    1.5 Vistas, vistas materializadas, índices, secuencias e IDENTITY
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Además de tablas, un esquema necesita atajos inteligentes: una <strong>vista</strong> es como una ventana a medida sobre tus tablas (no duplica los datos, solo guarda la consulta); una <strong>vista materializada</strong> es una fotografía impresa de un informe pesado para no recalcularlo cada vez; un <strong>índice</strong> es el índice alfabético al final de un libro grueso; y una <strong>secuencia</strong> o columna <strong>IDENTITY</strong> es el dispensador de turnos de una oficina, capaz de entregar números únicos simultáneamente a cien ventanillas sin bloquearse entre ellas.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Crear objetos de apoyo sobre el esquema</p>
+<pre class="code-block">-- 1) Vista ordinaria y eliminación
+CREATE VIEW v_expedientes_abiertos AS
+    SELECT id, oficina, codigo, importe FROM expediente WHERE estado = 'abierto';
+-- DROP VIEW v_expedientes_abiertos;
+
+-- 2) Índice B-Tree en PostgreSQL con tablespace explícito
+CREATE INDEX idx_exp_oficina ON expediente USING btree (oficina) TABLESPACE t_indices;
+
+-- 3) Secuencia en PostgreSQL (incremento por defecto = 1)
+CREATE SEQUENCE seq_clientes START 150;
+-- nextval('seq_clientes') devuelve 150, 151, 152...
+
+-- 4) Secuencia en Oracle y columna de identidad ANSI SQL:2003
+CREATE SEQUENCE seq_matricula START WITH 1000 INCREMENT BY 1 CACHE 20;
+-- En Oracle se consume con: seq_matricula.NEXTVAL
+
+CREATE TABLE tramite (
+    id     INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    asunto VARCHAR(100) NOT NULL
+);</pre>
+    <p>Si en la tabla <code>expediente</code> se inserta hoy una nueva fila abierta y luego consultamos <code>SELECT * FROM v_expedientes_abiertos;</code>, la nueva fila aparecerá de inmediato porque la vista ordinaria no guarda copia física: reevalúa su consulta cada vez que se lee.</p>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <ul>
+      <li><strong>Vistas ordinarias (<code>CREATE VIEW</code> / <code>DROP VIEW</code>):</strong> almacenan únicamente la definición de la consulta. Facilitan la abstracción, la reutilización y la seguridad (mostrar solo ciertas columnas o filas). Una vista es <em>actualizable</em> solo cuando existe correspondencia 1:1 directa con filas de una única tabla base (sin <code>DISTINCT</code>, <code>GROUP BY</code>, agregados, uniones complejas ni operaciones de conjuntos). La cláusula <code>WITH CHECK OPTION</code> impide insertar o actualizar a través de la vista filas que dejarían de cumplir su propio filtro <code>WHERE</code>.</li>
+      <li><strong>Vistas materializadas (<em>materialized views</em> / <em>indexed views</em> en SQL Server):</strong> almacenan físicamente el resultado calculado para acelerar cuadros de mando y analítica. Requieren una estrategia de refresco: <code>ON DEMAND</code> / <code>REFRESH MATERIALIZED VIEW</code> (PostgreSQL, admite <code>CONCURRENTLY</code> si hay índice único) o <code>ON COMMIT</code> / <em>fast refresh</em> incremental (Oracle).</li>
+      <li><strong>Índices (<code>CREATE INDEX</code>):</strong> la estructura por defecto es el <strong>árbol B+ (<code>btree</code>)</strong>, óptimo para igualdades y rangos (<code>&lt;</code>, <code>BETWEEN</code>, <code>ORDER BY</code>, prefijos <code>LIKE 'abc%'</code>). En PostgreSQL la sintaxis coloca el método tras <code>USING</code> (<code>btree</code>, <code>hash</code>, <code>gist</code>, <code>gin</code> para texto/JSONB, <code>brin</code> para tablas masivas ordenadas) y el espacio físico al final con <code>TABLESPACE</code>. Un <em>índice compuesto</em> <code>(a, b)</code> sirve para filtros por <code>a</code> o por <code>(a, b)</code> (regla del prefijo más izquierdo); un <em>índice cubriente</em> (<code>INCLUDE</code>) evita acceder al montón de la tabla (<em>index-only scan</em>).</li>
+      <li><strong>Secuencias (<code>CREATE SEQUENCE</code>):</strong> objetos independientes de cualquier tabla que generan enteros únicos sin bloquear transacciones concurrentes (lo que permite posibles <strong>huecos</strong> si una transacción hace <code>ROLLBACK</code> o si el servidor reinicia perdiendo valores reservados en <code>CACHE</code>). En Oracle se leen con <code>seq.NEXTVAL</code> y <code>seq.CURRVAL</code>; en PostgreSQL con <code>nextval('seq')</code>; en ANSI SQL/SQL Server con <code>NEXT VALUE FOR seq</code>.</li>
+      <li><strong>Columnas autoincrementales / <code>IDENTITY</code>:</strong> hay que distinguir el <em>generador de valores</em> de la <em>restricción de unicidad y nulidad</em> (<code>PRIMARY KEY</code>). El estándar SQL:2003 (soportado en PostgreSQL 10+, Oracle 12c+ y DB2) define <code>GENERATED {ALWAYS | BY DEFAULT} AS IDENTITY</code>. Equivalentes nativos: MySQL usa <code>AUTO_INCREMENT</code>; PostgreSQL histórico usaba <code>SERIAL</code>/<code>BIGSERIAL</code>; SQL Server usa <code>IDENTITY(inicio, incremento)</code> y ofrece <strong><code>DBCC CHECKIDENT</code></strong> para inspeccionar o corregir el contador actual: sin opciones lo reajusta al máximo existente en la tabla; con <code>RESEED, n</code> lo fija en <em>n</em> (p. ej., <code>DBCC CHECKIDENT('TablaPruebas', RESEED, 0)</code>); y con <code>NORESEED</code> únicamente informa sin modificarlo.</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Memoriza cuatro detalles de sintaxis que suelen caer literales: (1) en PostgreSQL no existe <code>CREATE BTREE INDEX</code> —el método va tras <code>USING btree</code>—; (2) en <code>CREATE SEQUENCE</code> no existen las palabras <code>INIT</code>, <code>INCREASE</code> ni <code>BEGIN</code> (es <code>START [WITH]</code> e <code>INCREMENT [BY]</code>); (3) en SQL Server no existe <code>DBCC RESETIDENT</code> —el comando real es <code>DBCC CHECKIDENT</code>—; y (4) las secuencias con <code>CACHE</code> mejoran rendimiento entre sesiones concurrentes, pero <strong>pueden dejar huecos</strong> (no garantizan numeración contigua sin saltos, algo clave si una normativa pide numeración legal correlativa estricta).</p>
+  </div>
+
+  <!-- ==================== BLOQUE 2 ==================== -->
+  <h2 id="b2" class="section-heading page-break" data-toc="2. Consultas (DQL), NULL, Joins y agrupaciones" data-running="2. Consultas (DQL), NULL y Joins">
+    <span class="sec-num">02</span>Consultas (DQL), NULL, Joins y agrupaciones
+  </h2>
+
+  <p>Una vez creadas las tablas y pobladas con datos, el corazón diario del trabajo con SQL consiste en interrogarlas con precisión. La inmensa mayoría de los fallos en exámenes y en producción —desde un informe de subvenciones descuadrado hasta una lista de pendientes vacía— no provienen de una sintaxis rara, sino de ignorar dos leyes internas de SQL: el <strong>orden lógico real</strong> en que se evalúan las cláusulas y la <strong>lógica trivaluada</strong> que desencadena el valor <code>NULL</code>.</p>
+
+  <!-- 2.1 -->
+  <h3 id="b2-1" class="sub-heading" data-anchors="II-2-0 tai-pi-2015-p1-b3-012 tai-li-2018-p1-049 tai-li-2016-p1-b3-014 tai-pi-2023-p1-022 tai-li-2025-ext-p2-s1-010 repaso1-II-2-0-0 repaso1-II-2-0-3 repaso1-II-2-0-4">
+    2.1 Orden sintáctico frente a orden lógico de ejecución de una consulta
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Cuando escribes una consulta en SQL, primero dices <em>qué columnas quieres ver</em> (<code>SELECT</code>) y luego <em>de qué tablas salen</em> (<code>FROM</code>). Sin embargo, ningún ser humano ni ningún motor puede elegir las columnas de una lista antes de abrir el archivador. Por eso SQL tiene dos órdenes distintos: el <strong>orden sintáctico</strong> (cómo se escribe la frase para cumplir la gramática) y el <strong>orden lógico de ejecución</strong> (en qué secuencia teórica se producen y filtran las filas).</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Por qué un alias del SELECT falla en WHERE y funciona en ORDER BY</p>
+<pre class="code-block">-- ❌ ERROR: el alias 'imp_iva' nace en el paso SELECT (después de WHERE)
+SELECT id, importe * 1.21 AS imp_iva
+FROM expediente
+WHERE imp_iva &gt; 50;
+
+-- ✅ CORRECTO: repetir la expresión en WHERE y ordenar por alias en ORDER BY
+SELECT id, importe * 1.21 AS imp_iva
+FROM expediente
+WHERE importe * 1.21 &gt; 50
+ORDER BY imp_iva DESC, id ASC;</pre>
+    <p>En nuestros datos, solo los expedientes <code>12</code> (<code>60 × 1,21 = 72,60</code>) y <code>14</code> (<code>100 × 1,21 = 121,00</code>) superan 50, devolviendo primero el <code>14</code> y luego el <code>12</code>. Observa también que si una ordenación admite empates (p. ej., <code>ORDER BY estado DESC, id ASC</code>), añadir una clave única de desempate como <code>id</code> garantiza un resultado determinista en cualquier gestor.</p>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>Mientras el <strong>orden sintáctico obligatorio</strong> de escritura es <code>SELECT → FROM → [JOIN/ON] → WHERE → GROUP BY → HAVING → ORDER BY → [OFFSET/FETCH]</code>, el <strong>orden lógico de evaluación</strong> que determina qué columnas y alias son visibles en cada paso es el mostrado en la Figura 1. Naturalmente, el optimizador físico puede reordenar lecturas (por ejemplo, empujar un predicado <code>WHERE</code> hacia el índice antes del <code>JOIN</code>) siempre que garantice exactamente el mismo resultado lógico.</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 680 122" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Orden lógico de ejecución de una consulta SQL">
+        <defs>
+          <marker id="d1-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M0,1 L7,4 L0,7 z" fill="#1e3a5f"/>
+          </marker>
+        </defs>
+        <text x="340" y="13" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.5" font-weight="700" fill="#0f2942">ORDEN LÓGICO DE EVALUACIÓN (de izquierda a derecha; arriba: visibilidad de alias del SELECT)</text>
+
+        <!-- Step 1 -->
+        <rect x="6" y="26" width="76" height="46" rx="3" fill="#f5f8fc" stroke="#0f2942" stroke-width="1"/>
+        <text x="44" y="42" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#0f2942">1. FROM</text>
+        <text x="44" y="53" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#4a5568">JOIN y ON</text>
+        <text x="44" y="64" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.6" fill="#64748b">(externas)</text>
+        <line x1="82" y1="49" x2="91" y2="49" stroke="#1e3a5f" stroke-width="1" marker-end="url(#d1-arr)"/>
+
+        <!-- Step 2 -->
+        <rect x="93" y="26" width="68" height="46" rx="3" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1"/>
+        <text x="127" y="42" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#2c7a7b">2. WHERE</text>
+        <text x="127" y="53" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#4a5568">Filtra filas</text>
+        <text x="127" y="64" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.6" fill="#64748b">(solo TRUE)</text>
+        <line x1="161" y1="49" x2="170" y2="49" stroke="#1e3a5f" stroke-width="1" marker-end="url(#d1-arr)"/>
+
+        <!-- Step 3 -->
+        <rect x="172" y="26" width="72" height="46" rx="3" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1"/>
+        <text x="208" y="42" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#2c7a7b">3. GROUP BY</text>
+        <text x="208" y="53" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#4a5568">Forma grupos</text>
+        <text x="208" y="64" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.6" fill="#64748b">(agrega NULL)</text>
+        <line x1="244" y1="49" x2="253" y2="49" stroke="#1e3a5f" stroke-width="1" marker-end="url(#d1-arr)"/>
+
+        <!-- Step 4 -->
+        <rect x="255" y="26" width="70" height="46" rx="3" fill="#fdfaf2" stroke="#b7791f" stroke-width="1"/>
+        <text x="290" y="42" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#8c5a11">4. HAVING</text>
+        <text x="290" y="53" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#4a5568">Filtra grupos</text>
+        <text x="290" y="64" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.6" fill="#64748b">(con agreg.)</text>
+        <line x1="325" y1="49" x2="334" y2="49" stroke="#1e3a5f" stroke-width="1" marker-end="url(#d1-arr)"/>
+
+        <!-- Step 5 -->
+        <rect x="336" y="26" width="84" height="46" rx="3" fill="#0f2942" stroke="#0f2942" stroke-width="1"/>
+        <text x="378" y="42" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#ffffff">5. SELECT</text>
+        <text x="378" y="53" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#e2e8f0">Ventanas OVER()</text>
+        <text x="378" y="64" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.6" fill="#cbd5e1">y crea alias</text>
+        <line x1="420" y1="49" x2="429" y2="49" stroke="#1e3a5f" stroke-width="1" marker-end="url(#d1-arr)"/>
+
+        <!-- Step 6 -->
+        <rect x="431" y="26" width="70" height="46" rx="3" fill="#f5f8fc" stroke="#1e3a5f" stroke-width="1"/>
+        <text x="466" y="42" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#1e3a5f">6. DISTINCT</text>
+        <text x="466" y="53" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#4a5568">Elimina filas</text>
+        <text x="466" y="64" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.6" fill="#64748b">duplicadas</text>
+        <line x1="501" y1="49" x2="510" y2="49" stroke="#1e3a5f" stroke-width="1" marker-end="url(#d1-arr)"/>
+
+        <!-- Step 7 -->
+        <rect x="512" y="26" width="76" height="46" rx="3" fill="#f5f8fc" stroke="#1e3a5f" stroke-width="1"/>
+        <text x="550" y="42" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#1e3a5f">7. ORDER BY</text>
+        <text x="550" y="53" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#4a5568">ASC / DESC</text>
+        <text x="550" y="64" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.6" fill="#64748b">NULLS FIRST/LAST</text>
+        <line x1="588" y1="49" x2="597" y2="49" stroke="#1e3a5f" stroke-width="1" marker-end="url(#d1-arr)"/>
+
+        <!-- Step 8 -->
+        <rect x="599" y="26" width="75" height="46" rx="3" fill="#edf2f7" stroke="#4a5568" stroke-width="1"/>
+        <text x="636.5" y="40" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#0f2942">8. OFFSET</text>
+        <text x="636.5" y="51" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#0f2942">/ FETCH</text>
+        <text x="636.5" y="63" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.6" fill="#4a5568">Paginación</text>
+
+        <!-- Brackets for alias visibility -->
+        <line x1="6" y1="88" x2="325" y2="88" stroke="#b7791f" stroke-width="1.2" stroke-dasharray="3,2"/>
+        <text x="165" y="100" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.5" font-weight="600" fill="#8c5a11">NO ven alias creados en SELECT (en estándar ANSI SQL)</text>
+
+        <line x1="336" y1="88" x2="674" y2="88" stroke="#2c7a7b" stroke-width="1.2"/>
+        <text x="505" y="100" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.5" font-weight="600" fill="#2c7a7b">SÍ ven alias creados en SELECT (ORDER BY; y funciones ventana actúan justo aquí)</text>
+
+        <text x="340" y="114" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.2" fill="#64748b">Nota: las operaciones de conjuntos (UNION / INTERSECT / EXCEPT) combinan salidas antes del ORDER BY y OFFSET/FETCH finales.</text>
+      </svg>
+      <figcaption>Figura 1 · Flujo lógico de ejecución de una sentencia SELECT conforme al estándar ANSI SQL.</figcaption>
+    </figure>
+
+    <p>Conviene retener además las reglas de <strong>ordenación y paginación</strong>:</p>
+    <ul>
+      <li><strong><code>SELECT</code> es solo lectura:</strong> jamás altera datos en la base de datos (a diferencia de <code>UPDATE</code>, <code>COMMIT</code> o <code>DROP DATABASE</code>).</li>
+      <li><strong><code>ORDER BY</code>:</strong> cada columna lleva su propio sentido y el defecto es <strong><code>ASC</code></strong> (ascendente). Así, <code>ORDER BY provincia DESC, municipio</code> ordena primero por provincia descendente y desempata por municipio <em>ascendente</em>. Sobre la posición de los nulos: PostgreSQL y Oracle los colocan al final en <code>ASC</code> (<code>NULLS LAST</code>), mientras que SQL Server y MySQL los colocan al principio en <code>ASC</code>; el estándar permite indicarlo explícitamente con <code>NULLS FIRST</code> o <code>NULLS LAST</code>.</li>
+      <li><strong><code>DISTINCT</code>:</strong> elimina filas repetidas completas del conjunto proyectado (considerando dos <code>NULL</code> como iguales a efectos de deduplicación).</li>
+      <li><strong>Paginación y límite de filas:</strong> el estándar ANSI SQL:2008 emplea <code>ORDER BY fecha DESC OFFSET 0 ROWS FETCH NEXT 10 ROWS ONLY</code> (Oracle 12c+, SQL Server 2012+, PostgreSQL, DB2). Atajos propios por motor: <code>LIMIT 10 OFFSET 0</code> (PostgreSQL, MySQL, SQLite) y <strong><code>TOP (10)</code></strong> justo tras <code>SELECT</code> en SQL Server (sin <code>ORDER BY</code>, el subconjunto devuelto es indeterminado). En Oracle clásico anterior a 12c se filtraba <code>ROWNUM</code> mediante subconsulta.</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>No confundas «orden de las cláusulas al escribir» (<code>SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY</code>) con «orden lógico de ejecución» (<code>FROM/JOIN → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → OFFSET/FETCH</code>). Recuerda también que en <code>ORDER BY col1 DESC, col2</code>, el <code>DESC</code> afecta <em>únicamente</em> a <code>col1</code>, y que <code>SELECT TOP 10 ...</code> sin <code>ORDER BY</code> no garantiza «las 10 últimas altas».</p>
+  </div>
+
+  <!-- 2.2 -->
+  <h3 id="b2-2" class="sub-heading" data-anchors="tai-li-2021-p2-s1-019 tai-li-2016-p1-b3-r1 tai-li-2015-p1-b3-027 tai-li-2021-p2-s1-016 tai-li-2025-ext-p1-040">
+    2.2 Lógica trivaluada (NULL), predicados de filtrado y expresiones condicionales
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>En una tabla administrativa, un valor <strong><code>NULL</code></strong> no significa «cero», ni «cadena vacía», ni «falso»: significa <strong>dato desconocido o no aplicable</strong>. Si te pregunto «¿es la edad de dos desconocidos la misma?», no puedes contestar ni sí ni no: la única respuesta honesta es <em>no lo sé</em> (<strong><code>UNKNOWN</code></strong>). Por esa razón SQL no utiliza la lógica booleana clásica de dos valores, sino una <strong>lógica trivaluada (3VL)</strong>.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Filtrar nulos, usar COALESCE/NULLIF, CASE y LIKE con ESCAPE</p>
+    <p>Partimos de los cinco expedientes de nuestra tabla (<code>10: 40 €</code>, <code>11: NULL</code>, <code>12: 60 €</code>, <code>13: 40 €</code>, <code>14: 100 €</code>) con códigos <code>EXP_2026_01..04</code> y <code>EXP2026A05</code>:</p>
+<pre class="code-block">-- 1) Comparar con &lt;&gt; 40 DESCARTA la fila 11 (NULL &lt;&gt; 40 es UNKNOWN):
+SELECT id, importe FROM expediente WHERE importe &lt;&gt; 40 ORDER BY id;
+-- Salida: (12, 60), (14, 100)  -- ¡Falta el expediente 11!
+
+-- 2) Para incluir desconocidos hay que añadir OR importe IS NULL:
+SELECT id, importe FROM expediente WHERE importe &lt;&gt; 40 OR importe IS NULL ORDER BY id;
+-- Salida: (11, NULL), (12, 60), (14, 100)
+
+-- 3) COALESCE (sustitución para presentación), CASE buscado y NULLIF (evita ÷0):
+SELECT id, importe, COALESCE(importe, 0) AS imp_coalesce,
+       CASE WHEN importe IS NULL THEN 'Sin cuantía'
+            WHEN importe &gt;= 60   THEN 'Alta'
+            ELSE 'Ordinaria' END AS tramo,
+       ROUND(100.0 / NULLIF(importe - 40, 0), 2) AS ratio
+FROM expediente ORDER BY id;
+
+-- 4) LIKE con ESCAPE para buscar un guion bajo literal ('_'):
+SELECT id, codigo FROM expediente WHERE codigo LIKE 'EXP!_%' ESCAPE '!' ORDER BY id;
+-- Con ESCAPE: 4 filas (10, 11, 12, 13; excluye 'EXP2026A05').
+-- Sin ESCAPE ('EXP_%'): devuelve LAS 5 filas porque '_' equivale a '2'.</pre>
+    <table>
+      <thead>
+        <tr>
+          <th class="num">id</th>
+          <th class="num">importe</th>
+          <th class="num">imp_coalesce</th>
+          <th>tramo (CASE)</th>
+          <th class="num">ratio (NULLIF)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">10</td><td class="num">40</td><td class="num">40</td><td>Ordinaria</td><td class="num">NULL</td></tr>
+        <tr><td class="num">11</td><td class="num">NULL</td><td class="num">0</td><td>Sin cuantía</td><td class="num">NULL</td></tr>
+        <tr><td class="num">12</td><td class="num">60</td><td class="num">60</td><td>Alta</td><td class="num">5,0</td></tr>
+        <tr><td class="num">13</td><td class="num">40</td><td class="num">40</td><td>Ordinaria</td><td class="num">NULL</td></tr>
+        <tr><td class="num">14</td><td class="num">100</td><td class="num">100</td><td>Alta</td><td class="num">1,67</td></tr>
+      </tbody>
+    </table>
+    <p>Observa cómo <code>NULLIF(importe - 40, 0)</code> devuelve <code>NULL</code> cuando el divisor sería <code>0</code> (en los expedientes <code>10</code> y <code>13</code>), evitando un error de división por cero en tiempo de ejecución.</p>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>Las tablas de verdad de la <strong>lógica trivaluada (3VL)</strong> explican por qué <code>WHERE</code> solo deja pasar filas cuya condición evalúe a <strong><code>TRUE</code></strong> (descarta tanto <code>FALSE</code> como <code>UNKNOWN</code>):</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%">A</th>
+          <th style="width:18%">B</th>
+          <th style="width:18%"><code>A AND B</code></th>
+          <th style="width:18%"><code>A OR B</code></th>
+          <th style="width:28%"><code>NOT A</code></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>TRUE</code></td><td><code>UNKNOWN</code></td><td><strong><code>UNKNOWN</code></strong></td><td><strong><code>TRUE</code></strong></td><td><code>NOT TRUE</code> = <code>FALSE</code></td></tr>
+        <tr><td><code>FALSE</code></td><td><code>UNKNOWN</code></td><td><strong><code>FALSE</code></strong></td><td><strong><code>UNKNOWN</code></strong></td><td><code>NOT FALSE</code> = <code>TRUE</code></td></tr>
+        <tr><td><code>UNKNOWN</code></td><td><code>UNKNOWN</code></td><td><code>UNKNOWN</code></td><td><code>UNKNOWN</code></td><td><code>NOT UNKNOWN</code> = <strong><code>UNKNOWN</code></strong></td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><strong>Comparación segura con nulos:</strong> usa siempre <code>IS NULL</code> o <code>IS NOT NULL</code>. Para comparar dos columnas tratando dos nulos como iguales existe el predicado estándar <strong><code>IS NOT DISTINCT FROM</code></strong> / <code>IS DISTINCT FROM</code> (PostgreSQL, SQLite, SQL:2003, SQL Server 2022+).</li>
+      <li><strong><code>COALESCE(a, b, c)</code> y <code>NULLIF(a, b)</code>:</strong> <code>COALESCE</code> es estándar y devuelve el primer argumento no nulo (más portable que <code>NVL</code> de Oracle, <code>IFNULL</code> de MySQL o <code>ISNULL</code> de SQL Server). <code>NULLIF(a, b)</code> devuelve <code>NULL</code> si <code>a = b</code> y <code>a</code> en caso contrario.</li>
+      <li><strong><code>CASE</code> estándar:</strong> admite dos formas portables entre Oracle, PostgreSQL, SQL Server y MySQL: <em>simple</em> (<code>CASE tipo WHEN 'L' THEN 'Libre' WHEN 'P' THEN 'Interna' ELSE 'Otro' END</code>) y <em>buscada</em> (<code>CASE WHEN condición THEN valor ... ELSE valor END</code>). Sin <code>ELSE</code>, devuelve <code>NULL</code> si ninguna rama coincide. <code>IIF</code> y <code>SWITCH</code> son extensiones no portables (SQL Server, Access).</li>
+      <li><strong><code>LIKE</code>, <code>BETWEEN</code> e <code>IN</code>:</strong> en ANSI SQL los comodines de <code>LIKE</code> son <strong><code>%</code></strong> (cero o más caracteres) y <strong><code>_</code></strong> (exactamente un carácter); para buscar literalmente cualquiera de ellos se usa <code>ESCAPE</code>. PostgreSQL ofrece <code>ILIKE</code> (insensible a mayúsculas). <code>BETWEEN a AND b</code> es <strong>inclusivo en ambos extremos</strong> (equivale a <code>col &gt;= a AND col &lt;= b</code>). <code>IN (v1, v2, ...)</code> equivale a encadenar igualdades con <code>OR</code>.</li>
+      <li><strong>Búsqueda de subcadenas (<code>INSTR</code> en Oracle):</strong> <code>INSTR(cadena, subcadena, posición, n)</code> devuelve la posición (base 1) de la <em>n</em>-ésima aparición buscando desde <code>posición</code> (0 si no existe; posición negativa busca desde el final). En <code>'Corporate Floor'</code>, <code>'or'</code> aparece en las posiciones <strong>2, 5 y 14</strong>; así, <code>INSTR('Corporate Floor', 'or', 3, 2)</code> busca desde el carácter 3 y devuelve la 2.ª aparición hallada desde ahí, que es la <strong>14</strong> (la 1.ª desde el 3 es la 5). En SQL estándar se usa <code>POSITION(sub IN cad)</code> o <code>SUBSTRING(...)</code>.</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Descarta al instante las preguntas que usen <strong><code>= NULL</code></strong> o <strong><code>&lt;&gt; NULL</code></strong> (ambas evalúan siempre a <code>UNKNOWN</code>), o las que pongan <strong><code>*</code></strong> y <strong><code>?</code></strong> como comodines de <code>LIKE</code> (esos son de Microsoft Access y del intérprete de comandos, nunca del estándar ANSI SQL, que usa <code>%</code> y <code>_</code>). Y recuerda que <code>AND</code> tiene mayor precedencia que <code>OR</code>: al mezclarlos, escribe siempre paréntesis.</p>
+  </div>
+
+  <!-- 2.3 -->
+  <h3 id="b2-3" class="sub-heading" data-anchors="tai-li-2015-p1-b3-020 tai-li-2016-p1-b3-016 tai-li-2025-p2-s1-002 tai-li-2019-p2-s1-008 tai-pi-2019-p2-s1-004 tai-pi-2009-test-1-29 repaso1-II-2-2-0 repaso1-II-2-2-1 repaso1-II-2-2-2 repaso1-II-2-2-3">
+    2.3 Combinaciones horizontales (JOINs) y la trampa de ON frente a WHERE
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>En una base de datos normalizada los datos están repartidos en varias tablas para no repetir información (la oficina en una tabla, sus expedientes en otra). Reunirlos con un <strong><code>JOIN</code></strong> consiste en juntar fichas <em>horizontalmente</em> poniendo lado a lado las columnas que casan según una clave. La decisión clave es qué hacer con las fichas «huérfanas»: ¿descartamos Avilés-Centro porque aún no tiene expedientes, o la conservamos rellenando con <code>NULL</code> las columnas del expediente?</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Cardinalidad m × n y la trampa clásica de ON vs WHERE</p>
+    <p>Primero observa cómo multiplica filas un <code>JOIN</code> con claves repetidas: sean <code>tab_a = [(1,'a1'),(1,'a2'),(2,'a3')]</code> y <code>tab_b = [(1,'b1'),(1,'b2'),(1,'b3'),(3,'b4')]</code>. Para la clave <code>k = 1</code> existen <strong>2 × 3 = 6</strong> combinaciones:</p>
+    <ul>
+      <li><code>INNER JOIN</code> → <strong>6 filas</strong> (solo coincidencias de <code>k = 1</code>).</li>
+      <li><code>LEFT JOIN</code> → <strong>7 filas</strong> (las 6 de <code>k = 1</code> + <code>(2, 'a3', NULL, NULL)</code>).</li>
+      <li><code>RIGHT JOIN</code> → <strong>7 filas</strong> (las 6 de <code>k = 1</code> + <code>(NULL, NULL, 3, 'b4')</code>).</li>
+      <li><code>FULL OUTER JOIN</code> → <strong>8 filas</strong> (las 6 + la izquierda sin pareja + la derecha sin pareja).</li>
+      <li><code>CROSS JOIN</code> → <strong>3 × 4 = 12 filas</strong> (producto cartesiano, sin condición <code>ON</code>).</li>
+    </ul>
+    <p>Ahora observa la <strong>trampa mortal de <code>ON</code> frente a <code>WHERE</code></strong> en un <code>LEFT JOIN</code> sobre <code>oficina</code> y <code>expediente</code>:</p>
+<pre class="code-block">-- A) Filtro en ON: se evalúa ANTES de rellenar con NULL las oficinas sin abiertos
+SELECT o.id, o.nombre, e.id AS exp_id, e.estado
+FROM oficina o
+LEFT JOIN expediente e ON e.oficina = o.id AND e.estado = 'abierto'
+ORDER BY o.id, e.id;
+-- Salida (4 filas): (1,Oviedo-Norte,10,abierto), (1,Oviedo-Norte,11,abierto),
+--                   (2,Gijón-Sur,14,abierto),    (3,Avilés-Centro,NULL,NULL)
+
+-- B) Filtro en WHERE: se evalúa DESPUÉS y descarta (NULL = 'abierto' -&gt; UNKNOWN)
+SELECT o.id, o.nombre, e.id AS exp_id, e.estado
+FROM oficina o
+LEFT JOIN expediente e ON e.oficina = o.id
+WHERE e.estado = 'abierto'
+ORDER BY o.id, e.id;
+-- Salida (3 filas): desaparece Avilés-Centro. ¡Degrada el LEFT JOIN a INNER JOIN!</pre>
+    <p>Y si quisiéramos encontrar precisamente las oficinas <em>sin ningún expediente</em> (patrón <strong>anti-join</strong>), escribimos <code>SELECT o.id, o.nombre FROM oficina o LEFT JOIN expediente e ON e.oficina = o.id WHERE e.id IS NULL;</code> → devuelve únicamente <strong><code>(3, 'Avilés-Centro')</code></strong>.</p>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 680 112" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagramas de Venn de los tipos de JOIN en SQL">
+        <!-- 1. INNER -->
+        <g transform="translate(8,8)">
+          <rect x="0" y="0" width="104" height="94" rx="3" fill="#fafbfd" stroke="#cbd5e1" stroke-width="0.7"/>
+          <circle cx="40" cy="44" r="24" fill="#ffffff" stroke="#0f2942" stroke-width="1"/>
+          <circle cx="64" cy="44" r="24" fill="#ffffff" stroke="#2c7a7b" stroke-width="1"/>
+          <path d="M52,23.2 A24,24 0 0,1 52,64.8 A24,24 0 0,1 52,23.2 Z" fill="#2b6cb0" fill-opacity="0.55" stroke="#0f2942" stroke-width="0.8"/>
+          <text x="27" y="47" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7" font-weight="700" fill="#0f2942">A</text>
+          <text x="77" y="47" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7" font-weight="700" fill="#2c7a7b">B</text>
+          <text x="52" y="80" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.4" font-weight="700" fill="#0f2942">INNER JOIN</text>
+          <text x="52" y="90" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.6" fill="#4a5568">Solo coincidencias</text>
+        </g>
+
+        <!-- 2. LEFT -->
+        <g transform="translate(120,8)">
+          <rect x="0" y="0" width="104" height="94" rx="3" fill="#fafbfd" stroke="#cbd5e1" stroke-width="0.7"/>
+          <circle cx="40" cy="44" r="24" fill="#2b6cb0" fill-opacity="0.45" stroke="#0f2942" stroke-width="1"/>
+          <circle cx="64" cy="44" r="24" fill="none" stroke="#2c7a7b" stroke-width="1"/>
+          <text x="27" y="47" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7" font-weight="700" fill="#0f2942">A</text>
+          <text x="77" y="47" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7" font-weight="700" fill="#2c7a7b">B</text>
+          <text x="52" y="80" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.4" font-weight="700" fill="#0f2942">LEFT [OUTER]</text>
+          <text x="52" y="90" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.6" fill="#4a5568">Toda A (+ NULL si falta B)</text>
+        </g>
+
+        <!-- 3. RIGHT -->
+        <g transform="translate(232,8)">
+          <rect x="0" y="0" width="104" height="94" rx="3" fill="#fafbfd" stroke="#cbd5e1" stroke-width="0.7"/>
+          <circle cx="40" cy="44" r="24" fill="none" stroke="#0f2942" stroke-width="1"/>
+          <circle cx="64" cy="44" r="24" fill="#2c7a7b" fill-opacity="0.45" stroke="#2c7a7b" stroke-width="1"/>
+          <text x="27" y="47" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7" font-weight="700" fill="#0f2942">A</text>
+          <text x="77" y="47" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7" font-weight="700" fill="#0f2942">B</text>
+          <text x="52" y="80" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.4" font-weight="700" fill="#0f2942">RIGHT [OUTER]</text>
+          <text x="52" y="90" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.6" fill="#4a5568">Toda B (+ NULL si falta A)</text>
+        </g>
+
+        <!-- 4. FULL OUTER -->
+        <g transform="translate(344,8)">
+          <rect x="0" y="0" width="104" height="94" rx="3" fill="#fafbfd" stroke="#cbd5e1" stroke-width="0.7"/>
+          <circle cx="40" cy="44" r="24" fill="#2b6cb0" fill-opacity="0.38" stroke="#0f2942" stroke-width="1"/>
+          <circle cx="64" cy="44" r="24" fill="#2c7a7b" fill-opacity="0.38" stroke="#2c7a7b" stroke-width="1"/>
+          <text x="27" y="47" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7" font-weight="700" fill="#0f2942">A</text>
+          <text x="77" y="47" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7" font-weight="700" fill="#0f2942">B</text>
+          <text x="52" y="80" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.2" font-weight="700" fill="#0f2942">FULL [OUTER]</text>
+          <text x="52" y="90" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.6" fill="#4a5568">Ambas tablas completas</text>
+        </g>
+
+        <!-- 5. ANTI-JOIN -->
+        <g transform="translate(456,8)">
+          <rect x="0" y="0" width="104" height="94" rx="3" fill="#fafbfd" stroke="#cbd5e1" stroke-width="0.7"/>
+          <circle cx="40" cy="44" r="24" fill="#b7791f" fill-opacity="0.45" stroke="#8c5a11" stroke-width="1"/>
+          <circle cx="64" cy="44" r="24" fill="#fafbfd" stroke="#2c7a7b" stroke-width="1"/>
+          <text x="27" y="47" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7" font-weight="700" fill="#0f2942">A</text>
+          <text x="77" y="47" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7" font-weight="700" fill="#2c7a7b">B</text>
+          <text x="52" y="80" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.2" font-weight="700" fill="#8c5a11">ANTI-JOIN</text>
+          <text x="52" y="90" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.6" fill="#4a5568">LEFT ... WHERE B.k IS NULL</text>
+        </g>
+
+        <!-- 6. CROSS JOIN -->
+        <g transform="translate(568,8)">
+          <rect x="0" y="0" width="104" height="94" rx="3" fill="#fafbfd" stroke="#cbd5e1" stroke-width="0.7"/>
+          <rect x="17" y="21" width="70" height="44" rx="2" fill="#edf2f7" stroke="#0f2942" stroke-width="0.8"/>
+          <line x1="17" y1="35" x2="87" y2="35" stroke="#94a3b8" stroke-width="0.6"/>
+          <line x1="17" y1="50" x2="87" y2="50" stroke="#94a3b8" stroke-width="0.6"/>
+          <line x1="40" y1="21" x2="40" y2="65" stroke="#94a3b8" stroke-width="0.6"/>
+          <line x1="63" y1="21" x2="63" y2="65" stroke="#94a3b8" stroke-width="0.6"/>
+          <text x="52" y="47" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" fill="#0f2942">A × B</text>
+          <text x="52" y="80" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.2" font-weight="700" fill="#0f2942">CROSS JOIN</text>
+          <text x="52" y="90" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.6" fill="#4a5568">Todas las parejas (m × n)</text>
+        </g>
+      </svg>
+      <figcaption>Figura 2 · Tipos de combinaciones horizontales (JOIN) del estándar ANSI SQL y patrón anti-join.</figcaption>
+    </figure>
+
+    <ul>
+      <li><strong>Palabras opcionales:</strong> en ANSI SQL, escribir <code>JOIN</code> a secas equivale a <strong><code>INNER JOIN</code></strong>; la palabra <code>OUTER</code> es opcional (<code>LEFT JOIN</code> = <code>LEFT OUTER JOIN</code>). Nota de soporte: MySQL no dispone de sintaxis directa <code>FULL OUTER JOIN</code> (se emula con <code>LEFT JOIN ... UNION ALL ... RIGHT JOIN ... WHERE a.id IS NULL</code>).</li>
+      <li><strong><code>SELF JOIN</code>:</strong> combina una tabla consigo misma usando dos alias distintos. Para hallar parejas de expedientes con el mismo importe sin repetir ni emparejar una fila consigo misma: <code>SELECT a.id, b.id FROM expediente a JOIN expediente b ON a.importe = b.importe AND a.id &lt; b.id;</code> → devuelve únicamente <code>(10, 13)</code> (ambos con importe 40; los nulos nunca emparejan por <code>=</code>). Para <em>n</em> filas empatadas genera <em>n(n−1)/2</em> parejas.</li>
+      <li><strong><code>NATURAL JOIN</code> y <code>USING(col)</code>:</strong> <code>NATURAL JOIN</code> iguala automáticamente <em>todas</em> las columnas que compartan exactamente el mismo nombre en ambas tablas. Es peligroso en producción porque añadir mañana una columna de auditoría llamada <code>fecha</code> o <code>estado</code> en una tabla cambia silenciosamente el resultado de la consulta; se prefiere <code>ON</code> explícito o, si las columnas homónimas son la clave exacta, <code>USING (id_oficina)</code>.</li>
+      <li><strong>Multiplicación de filas y recuentos con <code>RIGHT JOIN</code>:</strong> al unir <code>TramoCalle RIGHT JOIN Calle</code> y agrupar por calle, se conservan todas las calles (incluso sin tramos); por eso se cuenta con <code>COUNT(TramoCalle.idTramoCalle)</code> (da <code>0</code> en las huérfanas), <em>nunca</em> con <code>COUNT(*)</code> (que contaría <code>1</code> por la fila rellenada con nulos). Y si solo se desean los datos de los alumnos matriculados sin repetir al alumno por cada matrícula, conviene usar <code>WHERE EXISTS (...)</code> o <code>IN (...)</code> en vez de un <code>INNER JOIN</code> con <code>SELECT *</code>.</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>En ANSI SQL <strong>no existen</strong> <code>COMPLETE JOIN</code>, <code>BOTH JOIN</code>, <code>ACROSS JOIN</code>, <code>INSIDE JOIN</code> ni <code>OUTSIDE JOIN</code>. Recuerda además que filtrar una columna de la tabla derecha en el <code>WHERE</code> de un <code>LEFT JOIN</code> (excepto <code>IS NULL</code> para un anti-join) destruye silenciosamente las filas preservadas con <code>NULL</code>.</p>
+  </div>
+
+  <!-- 2.4 -->
+  <h3 id="b2-4" class="sub-heading" data-anchors="repaso1-II-2-2-4">
+    2.4 Operaciones de conjuntos: UNION, UNION ALL, INTERSECT y EXCEPT
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Mientras un <code>JOIN</code> pega tablas <em>de lado</em> añadiendo columnas, una operación de conjuntos apila resultados <em>en vertical</em>, una consulta encima de otra, igual que unir dos listados impresos de ciudadanos con las mismas columnas. La diferencia esencial está en si te importa conservar los nombres repetidos o prefieres una lista limpia sin duplicados.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Comparar los cuatro operadores sobre A y B</p>
+    <p>Sean dos consultas de una columna con los valores <strong><code>A = [1, 1, 2]</code></strong> y <strong><code>B = [1, 3]</code></strong>:</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:28%">Operación</th>
+          <th style="width:24%">Resultado exacto</th>
+          <th class="num" style="width:12%">Filas</th>
+          <th style="width:36%">Por qué produce exactamente eso</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>A UNION ALL B</code></td><td><code>1, 1, 1, 2, 3</code></td><td class="num">5</td><td>Concatena verticalmente sin deduplicar ni ordenar (más rápido).</td></tr>
+        <tr><td><code>A UNION B</code></td><td><code>1, 2, 3</code></td><td class="num">3</td><td>Elimina filas duplicadas (ordenación o tabla hash interna).</td></tr>
+        <tr><td><code>A INTERSECT B</code></td><td><code>1</code></td><td class="num">1</td><td>Conserva únicamente los valores distintos presentes en ambos.</td></tr>
+        <tr><td><code>A EXCEPT B</code></td><td><code>2</code></td><td class="num">1</td><td>Filas distintas de <code>A</code> que no aparecen en <code>B</code>.</td></tr>
+        <tr><td><code>A JOIN B ON A.v = B.v</code></td><td><code>(1,1), (1,1)</code></td><td class="num">2</td><td>No es conjunto sino combinación horizontal: 2 × 1 = 2 pares.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <ul>
+      <li><strong>Reglas de compatibilidad (<em>union-compatibility</em>):</strong> todas las ramas deben proyectar el <strong>mismo número de columnas</strong> y tipos de datos compatibles en cada posición. Los nombres de columna de la salida final se toman exclusivamente de la <strong>primera rama</strong>.</li>
+      <li><strong><code>ALL</code> y duplicados:</strong> el estándar SQL-92 contempla también <code>INTERSECT ALL</code> y <code>EXCEPT ALL</code> (multiplicidades de multiconjunto: para <code>A=[1,1,2]</code> y <code>B=[1,3]</code>, <code>EXCEPT ALL</code> dejaría <code>[1,2]</code>). En <code>UNION</code>, <code>INTERSECT</code> y <code>EXCEPT</code> dos valores <code>NULL</code> se consideran iguales a efectos de deduplicación.</li>
+      <li><strong><code>ORDER BY</code> único al final:</strong> solo puede aparecer al cierre de la última rama y ordena el resultado global combinado. Si una rama concreta necesita un orden previo para un <code>LIMIT</code>, debe encerrarse en paréntesis o en una subconsulta.</li>
+      <li><strong>Diferencias entre motores:</strong> <strong>Oracle</strong> utilizó históricamente <strong><code>MINUS</code></strong> en lugar de <code>EXCEPT</code> (desde Oracle 21c admite también <code>EXCEPT</code>); MySQL no soportó <code>INTERSECT</code> ni <code>EXCEPT</code> hasta <strong>MySQL 8.0.31</strong>. En PostgreSQL, SQL Server y SQLite existen los tres operadores estándar.</li>
+      <li><strong>Precedencia:</strong> en ANSI SQL, <code>INTERSECT</code> tiene <em>mayor precedencia</em> que <code>UNION</code> y <code>EXCEPT</code> (salvo que uses paréntesis).</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Si sabes con certeza que dos ramas no se solapan (o quieres conservar repeticiones), prefiere siempre <strong><code>UNION ALL</code></strong>: evita el coste de ordenar/deduplicar en memoria o disco. Y si una pregunta mezcla Oracle clásico con ANSI SQL, recuerda la equivalencia exacta: <strong><code>EXCEPT</code> (ANSI SQL / PostgreSQL / SQL Server / MySQL 8.0.31+) ≡ <code>MINUS</code> (Oracle clásico)</strong>.</p>
+  </div>
+
+  <!-- 2.5 -->
+  <h3 id="b2-5" class="sub-heading" data-anchors="tai-li-2018-p1-048 tai-li-2018-p1-047 tai-li-2015-p2-s1-038 tai-li-2025-p2-s1-003 tai-li-2008-1-13 tai-li-2008-1-16 tai-li-2008-1-17 tai-pi-2014-test-1-29 tai-li-2021-p2-s1-017 tai-li-2018-p1-046 tai-li-2019-p1-048 tai-li-2019-p2-s1-010 tai-pi-2018-p2-s1-009 tai-li-2015-p1-b3-023 tai-li-2016-p1-b3-013 tai-pi-2019-p1-026 repaso1-II-2-0-1 repaso1-II-2-0-2 repaso1-II-2-1-0 repaso1-II-2-1-1 repaso1-II-2-1-2 repaso1-II-2-1-3 repaso1-II-2-1-4">
+    2.5 Funciones de agregado, GROUP BY y HAVING frente a WHERE
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Un jefe de servicio rara vez quiere leer diez mil líneas sueltas de expedientes: prefiere un resumen por oficina que responda «¿cuántos expedientes hay?», «¿cuántos siguen abiertos?» y «¿cuál es el importe total y medio?». Las <strong>funciones de agregado</strong> colapsan un montón de filas en un único dato de resumen. El único secreto para no equivocarse es recordar qué filas entran al cubo antes de agrupar (<strong><code>WHERE</code></strong>) y qué cubos ya calculados pasan el corte final (<strong><code>HAVING</code></strong>).</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Agrupación condicional y la media con o sin NULL</p>
+<pre class="code-block">SELECT o.id, o.nombre,
+       COUNT(*)                              AS filas_join,
+       COUNT(e.id)                           AS num_exp,
+       COUNT(e.importe)                      AS con_importe,
+       COUNT(DISTINCT e.estado)              AS estados_dist,
+       SUM(CASE WHEN e.estado = 'abierto' THEN 1 ELSE 0 END) AS abiertos,
+       COALESCE(SUM(e.importe), 0)           AS total_importe
+FROM oficina o
+LEFT JOIN expediente e ON e.oficina = o.id
+GROUP BY o.id, o.nombre
+ORDER BY o.id;</pre>
+    <table>
+      <thead>
+        <tr>
+          <th class="num">id</th>
+          <th>nombre</th>
+          <th class="num">filas_join</th>
+          <th class="num">num_exp</th>
+          <th class="num">con_importe</th>
+          <th class="num">estados_dist</th>
+          <th class="num">abiertos</th>
+          <th class="num">total_importe</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td>Oviedo-Norte</td><td class="num">3</td><td class="num">3</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">100</td></tr>
+        <tr><td class="num">2</td><td>Gijón-Sur</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">1</td><td class="num">140</td></tr>
+        <tr><td class="num">3</td><td>Avilés-Centro</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+      </tbody>
+    </table>
+    <p>Fíjate en <strong>Avilés-Centro</strong>: al conservarla con <code>LEFT JOIN</code>, <code>COUNT(*)</code> devuelve <strong><code>1</code></strong> (la fila con nulos), pero <code>COUNT(e.id)</code> devuelve <strong><code>0</code></strong> (ignora nulos). En paralelo, observa el efecto sobre la media global de los 5 expedientes (<code>40, NULL, 60, 40, 100</code>): <code>SUM(importe) = 240</code>, <code>COUNT(*) = 5</code> y <code>COUNT(importe) = 4</code>; por tanto <code>AVG(importe) = 240 / 4 = <strong>60,0</strong></code>, mientras que <code>AVG(COALESCE(importe, 0)) = 240 / 5 = <strong>48,0</strong></code>. Sustituir <em>antes</em> el nulo por cero cambia el denominador y responde a una pregunta de negocio distinta (<em>«supón cero cuando falte el dato»</em> frente a <em>«promedia solo los importes conocidos»</em>). Y si quieres el 20 % sobre el subtotal de líneas de una factura (p. ej. 3 × 25 € + 2 × 12,50 € = 100 €), se escribe <code>SUM(cantidad * precio) * 0.20</code> (= <code>20,00</code>; comprueba antes que un <code>JOIN</code> no duplique líneas).</p>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <ul>
+      <li><strong>Las 5 funciones de agregado clásicas del estándar SQL:</strong> <code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>MAX</code> y <code>MIN</code>. <strong><code>DISTINCT</code> NO es una función de agregado</strong>, sino un cuantificador que elimina duplicados tanto en la lista <code>SELECT DISTINCT</code> como dentro de un agregado (<code>COUNT(DISTINCT nombre)</code> cuenta cuántos nombres distintos no nulos hay; no lo confundas con <code>SELECT DISTINCT nombre</code>, que los lista sin contarlos).</li>
+      <li><strong>Comportamiento con nulos y conjunto vacío:</strong> todas las funciones de agregado <strong>ignoran <code>NULL</code></strong> salvo <code>COUNT(*)</code> (y <code>COUNT(1)</code>), que cuentan filas completas. Sobre un conjunto vacío (0 filas): <code>COUNT</code> devuelve <strong><code>0</code></strong>; <code>SUM</code>, <code>AVG</code>, <code>MIN</code> y <code>MAX</code> devuelven <strong><code>NULL</code></strong>.</li>
+      <li><strong>Regla de oro de <code>GROUP BY</code>:</strong> en SQL portable, toda columna o expresión del <code>SELECT</code> que <em>no</em> esté dentro de una función de agregado debe figurar en el <code>GROUP BY</code> (p. ej., agrupar por marca <em>y</em> municipio simultáneamente, o por modelo y color). Los valores <code>NULL</code> en las columnas de agrupación forman todos un único grupo conjunto.</li>
+      <li><strong><code>WHERE</code> frente a <code>HAVING</code>:</strong> <code>WHERE</code> filtra filas individuales <em>antes</em> de formar grupos y <strong>no admite funciones de agregado</strong>. <code>HAVING</code> filtra grupos <em>después</em> de <code>GROUP BY</code> y sí admite agregados (por ejemplo, <code>HAVING COUNT(*) &gt; 1</code> para detectar claves duplicadas antes de imponer una <code>PRIMARY KEY</code>). Dato fino: <strong><code>HAVING</code> sin <code>GROUP BY</code> es sintácticamente válido</strong>; trata toda la tabla como un único grupo global.</li>
+      <li><strong>Agregación condicional moderna y subtotales OLAP:</strong> en lugar de <code>SUM(CASE WHEN cond THEN 1 ELSE 0 END)</code>, ANSI SQL:2003 (soportado por PostgreSQL y SQLite) ofrece <code>COUNT(*) FILTER (WHERE cond)</code>. Para subtotales multidimensionales existen las extensiones estándar <code>GROUP BY ROLLUP(a, b)</code> (jerárquicos), <code>CUBE(a, b)</code> (todas las combinaciones) y <code>GROUPING SETS</code>.</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Cuatro reflejos infalibles: (1) <code>WHERE COUNT(*) &gt; 5</code> es <strong>siempre un error de sintaxis</strong> —el filtro agregado va en <code>HAVING</code>—; (2) <code>DISTINCT</code> <strong>no</strong> es función de agregado; (3) con <code>LEFT JOIN</code> para mostrar entidades con <code>0</code> asociados (como edificios sin aulas), cuenta siempre la clave de la tabla derecha (<code>COUNT(Aula.idAula)</code>), jamás <code>COUNT(*)</code>; y (4) con importes <code>10, NULL, 20</code>, <code>AVG(x) = 15</code> mientras <code>AVG(COALESCE(x, 0)) = 10</code>.</p>
+  </div>
+
+  <!-- ==================== BLOQUE 3 ==================== -->
+  <h2 id="b3" class="section-heading page-break" data-toc="3. Subconsultas, CTEs y funciones de ventana" data-running="3. Subconsultas, CTEs y ventanas">
+    <span class="sec-num">03</span>Subconsultas, CTEs y funciones de ventana
+  </h2>
+
+  <p>Cuando una pregunta de negocio no puede resolverse en una sola pasada lineal —por ejemplo, «qué expedientes superan la media de su propia oficina», «qué empleados no tienen ninguna tarea asignada», «cómo se despliega el organigrama de una consejería» o «qué puesto ocupa cada candidato sin perder el detalle de la fila»—, SQL despliega tres herramientas de gran potencia expresiva: las <strong>subconsultas</strong>, las <strong>expresiones de tabla común (CTE)</strong> y las <strong>funciones de ventana</strong>.</p>
+
+  <!-- 3.1 -->
+  <h3 id="b3-1" class="sub-heading" data-anchors="tai-li-2016-p2-s1-016 tai-li-2016-p2-s1-017 tai-li-2024-p2-s1-r3">
+    3.1 Subconsultas escalares, de fila, de tabla, correlacionadas, ALL y ANY
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>A veces necesitas calcular primero un listón («¿cuál es la media de la oficina?» o «¿qué departamentos existen?») y en el mismo instante comparar cada fila contra ese listón. En lugar de hacer dos consultas separadas y copiar el número en un papel, metes una consulta <em>dentro</em> de otra: eso es una <strong>subconsulta</strong>. Si la consulta interior no depende de la fila que estás examinando fuera, se calcula una vez; si necesita mirar un dato de la fila exterior, decimos que está <strong>correlacionada</strong>.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Correlacionada, &gt; ALL y el enésimo mínimo</p>
+    <p>Sobre nuestros expedientes (oficina 1: <code>40, NULL, 60</code> → media <code>50</code>; oficina 2: <code>40, 100</code> → media <code>70</code>):</p>
+<pre class="code-block">-- 1) Subconsulta correlacionada: expedientes que superan la media de SU oficina
+SELECT e.id, e.oficina, e.importe
+FROM expediente e
+WHERE e.importe &gt; (
+    SELECT AVG(x.importe) FROM expediente x WHERE x.oficina = e.oficina
+)
+ORDER BY e.id;
+-- Salida: (12, 1, 60) [60 &gt; 50] y (14, 2, 100) [100 &gt; 70].
+-- Si una oficina tuviera todos sus importes NULL, la media sería NULL y no saldría ninguno.
+
+-- 2) Comparar con TODAS las medias por oficina (&gt; ALL equivale a &gt; MAX):
+SELECT id, importe
+FROM expediente
+WHERE importe &gt; ALL (
+    SELECT AVG(importe) FROM expediente GROUP BY oficina
+);
+-- Medias = {50, 70}; solo el expediente 14 (100) supera ambas.
+
+-- 3) Tercer importe mínimo distinto (sin funciones de ventana):
+SELECT e1.id, e1.importe
+FROM expediente e1
+WHERE e1.importe IS NOT NULL
+  AND 3 = (
+      SELECT COUNT(DISTINCT e2.importe)
+      FROM expediente e2
+      WHERE e2.importe IS NOT NULL AND e2.importe &lt;= e1.importe
+  );
+-- Valores distintos ordenados: 40 (1.º), 60 (2.º), 100 (3.º) -&gt; devuelve (14, 100).</pre>
+    <p>Esta última técnica es clásica para hallar el <em>k</em>-ésimo salario mínimo o máximo de un departamento concreto: basta unir la tabla de departamentos tanto en la consulta externa como en la subconsulta correlacionada para contar únicamente los salarios distintos de ese departamento.</p>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <ul>
+      <li><strong>Clasificación por forma del resultado:</strong>
+        <ul>
+          <li><em>Escalar</em> (1 columna y ≤ 1 fila): utilizable donde quepa una expresión (<code>SELECT</code>, <code>WHERE col = (...)</code>, <code>HAVING</code>). Si devuelve <strong>0 filas</strong>, evalúa a <code>NULL</code>; si devuelve <strong>más de 1 fila</strong>, produce error en tiempo de ejecución.</li>
+          <li><em>De fila / tupla</em> (varias columnas, ≤ 1 fila): p. ej., <code>WHERE (oficina, fecha) = (SELECT oficina, MAX(fecha) FROM ...)</code>.</li>
+          <li><em>De tabla</em> (múltiples filas y columnas): usada tras <code>FROM</code> (tabla derivada, con alias obligatorio en SQL estándar/PostgreSQL/MySQL), con <code>IN</code>, <code>EXISTS</code> o cuantificadores <code>ALL</code> / <code>ANY</code>.</li>
+        </ul>
+      </li>
+      <li><strong>No correlacionada frente a correlacionada:</strong> una subconsulta independiente se evalúa conceptualmente una sola vez; una correlacionada referencia columnas del ámbito exterior (<code>e.oficina</code>), de modo que el motor debe evaluarla lógicamente por cada fila candidata (aunque los optimizadores modernos intentan transformarla en <em>semi-join</em> o <em>hash join</em> cuando es posible).</li>
+      <li><strong>Cuantificadores <code>ALL</code> y <code>ANY</code> (sinónimo: <code>SOME</code>):</strong>
+        <ul>
+          <li><code>x &gt; ALL (S)</code> exige superar a <strong>todos</strong> los valores de <em>S</em> (equivale a <code>x &gt; MAX(S)</code> si no hay nulos). Ojo al caso vacío: si <em>S</em> está vacío, <code>x &gt; ALL (∅)</code> es <strong><code>TRUE</code></strong> (verdad vacua). Si <em>S</em> contiene algún <code>NULL</code> y <code>x</code> supera a los no nulos, la comparación resulta <strong><code>UNKNOWN</code></strong> y la fila se descarta.</li>
+          <li><code>x &gt; ANY (S)</code> exige superar al menos a <strong>uno</strong> (equivale a <code>x &gt; MIN(S)</code> si no hay nulos). Si <em>S</em> está vacío, devuelve <strong><code>FALSE</code></strong>.</li>
+        </ul>
+      </li>
+      <li><strong>Encadenamiento con <code>=</code> y <code>NOT LIKE</code>:</strong> cuando se encadenan varias subconsultas para llegar a un fichero no PDF (p. ej., localizar primero al interesado por NIF, después su solicitud del año 2024 y por último sus adjuntos con <code>denominacion NOT LIKE '%.pdf'</code>), usar <code>=</code> presupone que cada subconsulta intermedia devuelve como máximo una fila; si pudiera haber varias, debe sustituirse por <code>IN</code>.</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Si el enunciado pide «empleados con salario mayor que el salario medio de <strong>todos</strong> los departamentos», usar <code>&gt; (SELECT AVG(salario) FROM empleado)</code> está mal (compara con la media global, no la de cada departamento), y usar <code>&gt; (SELECT AVG(salario) FROM empleado GROUP BY dep_id)</code> sin <strong><code>ALL</code></strong> falla en ejecución porque la subconsulta devuelve varias filas. El operador correcto es <strong><code>&gt; ALL (...)</code></strong>.</p>
+  </div>
+
+  <!-- 3.2 -->
+  <h3 id="b3-2" class="sub-heading">
+    3.2 EXISTS, división relacional y la trampa mortal de NOT IN con NULL
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Hay dos formas de preguntar «qué empleados <em>no</em> tienen tareas». La intuitiva es «dame los empleados cuyo ID <em>no esté en</em> la lista de responsables» (<code>NOT IN</code>). Pero si en esa lista se cuela una sola tarea sin asignar (un responsable <code>NULL</code>), preguntarle a SQL «¿Luis es distinto de Ana <em>y distinto de desconocido</em>?» devuelve «no lo sé» —y SQL descarta a Luis y a todos los demás—. En cambio, <strong><code>NOT EXISTS</code></strong> pregunta «¿no hay ninguna tarea cuyo responsable sea Luis?», que siempre tiene respuesta clara sí o no.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Demostración exacta de NOT IN frente a NOT EXISTS</p>
+    <p>Sean <code>empleado = [(1,'Ana'), (2,'Luis'), (3,'Marta')]</code> y <code>tarea = [(10, 1), (11, NULL)]</code>:</p>
+<pre class="code-block">-- ❌ TRAMPA MORTAL: devuelve ¡0 FILAS!
+SELECT id, nombre FROM empleado
+WHERE id NOT IN (SELECT responsable_id FROM tarea);
+-- Luis (2):  2 &lt;&gt; 1 AND 2 &lt;&gt; NULL  =&gt;  TRUE AND UNKNOWN  =&gt;  UNKNOWN (¡descartado!)
+-- Marta (3): 3 &lt;&gt; 1 AND 3 &lt;&gt; NULL  =&gt;  TRUE AND UNKNOWN  =&gt;  UNKNOWN (¡descartado!)
+-- Ana (1):   1 &lt;&gt; 1 AND 1 &lt;&gt; NULL  =&gt;  FALSE AND UNKNOWN =&gt;  FALSE   (descartado)
+
+-- ✅ SOLUCIÓN A (preferida): NOT EXISTS es inmune a nulos
+SELECT e.id, e.nombre FROM empleado e
+WHERE NOT EXISTS (SELECT 1 FROM tarea t WHERE t.responsable_id = e.id)
+ORDER BY e.id;
+-- Salida: (2, 'Luis'), (3, 'Marta')
+
+-- ✅ SOLUCIÓN B: NOT IN filtrando explícitamente IS NOT NULL
+SELECT id, nombre FROM empleado
+WHERE id NOT IN (SELECT responsable_id FROM tarea WHERE responsable_id IS NOT NULL)
+ORDER BY id;
+-- Salida: (2, 'Luis'), (3, 'Marta')</pre>
+    <p>Observa también un ejemplo de <strong>división relacional</strong> («oficinas que prestan <em>todos</em> los servicios obligatorios»): sean <code>servicio_obl = [(1,'Registro'), (2,'Firma')]</code> y <code>oficina_serv = [(1,1), (1,2), (2,1)]</code>. Buscamos oficinas para las que <em>no exista</em> ningún servicio obligatorio que <em>no esté</em> prestado por esa oficina:</p>
+<pre class="code-block">SELECT o.id, o.nombre FROM oficina o
+WHERE NOT EXISTS (
+    SELECT 1 FROM servicio_obl s
+    WHERE NOT EXISTS (
+        SELECT 1 FROM oficina_serv os
+        WHERE os.oficina_id = o.id AND os.servicio_id = s.id
+    )
+);
+-- Salida: únicamente (1, 'Oviedo-Norte').</pre>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:20%">Patrón</th>
+          <th style="width:26%">Comportamiento ante <code>NULL</code></th>
+          <th style="width:28%">Semántica y optimización</th>
+          <th style="width:26%">Cuándo usarlo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>IN (subconsulta)</code></td><td>Seguro para positivos (<code>TRUE OR UNKNOWN = TRUE</code>).</td><td>No devuelve duplicados de la tabla externa.</td><td>Listas pequeñas o equivalencia legible de pertenencia.</td></tr>
+        <tr><td><code>NOT IN (subconsulta)</code></td><td><strong>Peligroso:</strong> un solo <code>NULL</code> devuelve 0 filas.</td><td>Expande como conjunción de desigualdades (<code>&lt;&gt;</code>).</td><td>Solo si la columna interna es <code>NOT NULL</code> o se filtra <code>IS NOT NULL</code>.</td></tr>
+        <tr><td><code>EXISTS</code> / <code>NOT EXISTS</code></td><td><strong>Totalmente seguro</strong> (evalúa presencia/ausencia).</td><td>Corta en la 1.ª fila hallada (<em>semi-join</em> / <em>anti-join</em>). La lista proyectada (<code>SELECT 1</code>) no importa.</td><td>Estándar recomendado en SQL profesional y oposiciones.</td></tr>
+        <tr><td><code>LEFT JOIN ... WHERE r.k IS NULL</code></td><td>Seguro (usa <code>IS NULL</code> sobre clave derecha <code>NOT NULL</code>).</td><td>Equivalente lógico al anti-join con <code>NOT EXISTS</code>.</td><td>Cuando se domina bien el flujo externo y no se duplican filas.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Caso límite de la división relacional:</strong> si la tabla <code>servicio_obl</code> estuviera completamente vacía, el primer <code>NOT EXISTS</code> sería cierto para <em>todas</em> las oficinas (no existe ningún contraejemplo que falte). En un sistema real conviene contrastar con el área funcional si «exigir todos los servicios» cuando no hay ninguno obligatorio debe devolver todas las oficinas o ninguna.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Si en un test ves <code>NOT IN (SELECT col FROM tabla)</code> y el enunciado deja entrever que <code>col</code> admite <code>NULL</code> (aunque solo sea una fila), la respuesta correcta sobre cuántas filas devuelve es <strong>cero filas</strong>. Y recuerda que dentro de <code>EXISTS (SELECT ...)</code> escribir <code>SELECT 1</code>, <code>SELECT *</code> o <code>SELECT 'x'</code> produce exactamente el mismo resultado lógico: solo importa si existe al menos una fila.</p>
+  </div>
+
+  <!-- 3.3 -->
+  <h3 id="b3-3" class="sub-heading">
+    3.3 Expresiones de tabla común (CTE): WITH y WITH RECURSIVE
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Cuando una consulta anida tres o cuatro subconsultas en el <code>FROM</code>, leerla se vuelve como descifrar una muñeca rusa al revés. Una <strong>CTE (<em>Common Table Expression</em>)</strong> definida con <code>WITH</code> te permite dar nombre a cada paso intermedio arriba del todo —como escribir notas ordenadas antes de redactar la conclusión—, e incluso hacer que un paso <strong>se llame a sí mismo</strong> para recorrer un árbol jerárquico de profundidad desconocida.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Preagregación segura (1:N) y árbol de consejerías</p>
+    <p><strong>Caso A — Evitar la multiplicación accidental:</strong> unir <code>expediente</code> con <code>actuacion</code> (el <code>10</code> tiene 2 actuaciones y vale 40; el <code>14</code> tiene 3 actuaciones y vale 100) da 5 filas y suma <strong>380 €</strong> erróneamente (en lugar de <code>140 €</code> para esos dos o <code>240 €</code> en total). Y peor aún: si dos expedientes de <code>100 €</code> tienen 2 y 3 actuaciones, la suma ingenua da <code>500 €</code> y <code>SUM(DISTINCT importe)</code> da <code>100 €</code> (¡borra uno legítimo!) cuando la suma real es <code>200 €</code>. Preagregando en una CTE se corrige:</p>
+<pre class="code-block">WITH act_por_exp AS (
+    SELECT expediente_id, COUNT(*) AS num_act
+    FROM actuacion GROUP BY expediente_id
+)
+SELECT SUM(e.importe) AS suma_correcta,
+       SUM(COALESCE(ap.num_act, 0)) AS total_act
+FROM expediente e
+LEFT JOIN act_por_exp ap ON ap.expediente_id = e.id;
+-- Salida exacta: suma_correcta = 240, total_act = 5.</pre>
+    <p><strong>Caso B — CTE recursiva (<code>WITH RECURSIVE</code>) sobre una jerarquía orgánica:</strong></p>
+<pre class="code-block">WITH RECURSIVE arbol AS (
+    -- Miembro ancla (raíz): consejería sin padre
+    SELECT id, nombre, padre_id, 0 AS nivel, nombre AS ruta
+    FROM unidad_org WHERE padre_id IS NULL
+    UNION ALL
+    -- Miembro recursivo: enlaza cada unidad con su padre ya visitado
+    SELECT u.id, u.nombre, u.padre_id, a.nivel + 1, a.ruta || ' &gt; ' || u.nombre
+    FROM unidad_org u
+    JOIN arbol a ON u.padre_id = a.id
+)
+SELECT id, nivel, ruta FROM arbol ORDER BY ruta;</pre>
+    <table>
+      <thead>
+        <tr><th class="num">id</th><th class="num">nivel</th><th>ruta</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="num">0</td><td>Consejería de Hacienda</td></tr>
+        <tr><td class="num">2</td><td class="num">1</td><td>Consejería de Hacienda &gt; DG Estrategia Digital</td></tr>
+        <tr><td class="num">4</td><td class="num">2</td><td>Consejería de Hacienda &gt; DG Estrategia Digital &gt; Servicio de Arquitectura TIC</td></tr>
+        <tr><td class="num">6</td><td class="num">3</td><td>Consejería de Hacienda &gt; DG Estrategia Digital &gt; Servicio de Arquitectura TIC &gt; Sección de Bases de Datos</td></tr>
+        <tr><td class="num">5</td><td class="num">2</td><td>Consejería de Hacienda &gt; DG Estrategia Digital &gt; Servicio de Ciberseguridad</td></tr>
+        <tr><td class="num">3</td><td class="num">1</td><td>Consejería de Hacienda &gt; DG Presupuestos</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <ul>
+      <li><strong>Ámbito y materialización:</strong> una CTE existe <strong>únicamente durante la sentencia</strong> en que se declara (a diferencia de una <em>vista</em>, que persiste en el catálogo, y de una <em>tabla temporal</em>). Permite encadenar varias CTE separadas por comas (<code>WITH a AS (...), b AS (SELECT ... FROM a) SELECT ... FROM b</code>). No presupongas que el motor la materialice en memoria: el optimizador suele integrarla (<em>inline</em>) salvo que indique lo contrario (PostgreSQL 12+ permite forzarlo con <code>AS MATERIALIZED</code> / <code>AS NOT MATERIALIZED</code>).</li>
+      <li><strong>Anatomía de la recursión (SQL:1999):</strong> exige un <em>miembro ancla</em> (no recursivo), el operador <strong><code>UNION ALL</code></strong> (o <code>UNION</code> para descartar tuplas idénticas), y un <em>miembro recursivo</em> que referencia la propia CTE. No se permiten agregados ni <code>LEFT JOIN</code> con la CTE en el lado derecho del miembro recursivo en la mayoría de motores.</li>
+      <li><strong>Prevención de ciclos infinitos:</strong> si los datos contienen un bucle accidental (A → B → A), la recursión no termina. Se evita rastreando nodos visitados en un array/ruta o usando la cláusula estándar <strong><code>CYCLE</code></strong> (Oracle y PostgreSQL 14+), además de límites de seguridad como <code>OPTION (MAXRECURSION 100)</code> en SQL Server.</li>
+      <li><strong>Diferencias de sintaxis entre gestores:</strong> PostgreSQL, MySQL 8+ y SQLite exigen la palabra clave <strong><code>RECURSIVE</code></strong> tras <code>WITH</code>; <strong>Oracle</strong> (11gR2+) y <strong>SQL Server</strong> la <strong>omiten</strong> (basta <code>WITH cte (cols) AS (...)</code>). Además, Oracle conserva su sintaxis histórica <code>START WITH ... CONNECT BY PRIOR</code>.</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Tres errores habituales: (1) intentar reutilizar una CTE en una segunda sentencia separada por <code>;</code> (no existe fuera de su propia sentencia); (2) «arreglar» una suma inflada por un <code>JOIN</code> 1:N usando <code>SUM(DISTINCT importe)</code> (si dos expedientes comparten importe, se pierde uno real; la solución correcta es preagregar en una CTE o subconsulta antes del <code>JOIN</code>); y (3) olvidar que una CTE recursiva en PostgreSQL/MySQL/SQLite lleva <code>WITH RECURSIVE</code>, mientras que en Oracle y SQL Server se escribe solo <code>WITH</code>.</p>
+  </div>
+
+  <!-- 3.4 -->
+  <h3 id="b3-4" class="sub-heading">
+    3.4 Funciones de ventana (OVER, ranking y marcos ROWS frente a RANGE)
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Un <code>GROUP BY</code> resume un aula en una sola línea («nota media: 7,2») y hace desaparecer los nombres de los alumnos. Pero muchas veces quieres conservar <strong>todas las filas individuales</strong> y añadir al lado de cada alumno el ranking de su oficina, la diferencia respecto al candidato anterior o el importe acumulado hasta la fecha. Una <strong>función de ventana</strong> actúa como un cristal transparente que desliza la vista sobre un subconjunto de filas vecinas sin fusionarlas ni eliminar ninguna.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Acumulados por oficina y ranking con empates</p>
+    <p><strong>1) Acumulados por oficina</strong> (A tiene importes <code>40</code> y <code>60</code>; B tiene <code>30</code>):</p>
+<pre class="code-block">SELECT oficina, id, importe,
+       SUM(importe) OVER (PARTITION BY oficina ORDER BY fecha, id
+           ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS acumulado,
+       SUM(importe) OVER (PARTITION BY oficina) AS total_oficina
+FROM exp_win ORDER BY oficina, fecha, id;
+-- Salida: ('A', 1, 40, 40, 100) · ('A', 2, 60, 100, 100) · ('B', 3, 30, 30, 30)</pre>
+    <p><strong>2) Ranking, desplazamiento y la diferencia real entre <code>ROWS</code> y <code>RANGE</code></strong> sobre los cuatro candidatos de Oviedo (<code>90, 80, 80, 70</code>):</p>
+<pre class="code-block">SELECT candidato, pts,
+       ROW_NUMBER() OVER (ORDER BY pts DESC, id) AS rn,
+       RANK()       OVER (ORDER BY pts DESC)     AS rnk,
+       DENSE_RANK() OVER (ORDER BY pts DESC)     AS drnk,
+       LAG(pts, 1, 0) OVER (ORDER BY pts DESC, id) AS prev_pts,
+       SUM(pts) OVER (ORDER BY pts DESC ROWS  BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS acum_rows,
+       SUM(pts) OVER (ORDER BY pts DESC RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS acum_range
+FROM puntuacion WHERE oficina = 'Oviedo' ORDER BY pts DESC, id;</pre>
+    <table>
+      <thead>
+        <tr>
+          <th>candidato</th><th class="num">pts</th><th class="num">rn</th><th class="num">rnk</th>
+          <th class="num">drnk</th><th class="num">prev_pts</th><th class="num">acum_rows</th><th class="num">acum_range</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Lucía</td><td class="num">90</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">90</td><td class="num">90</td></tr>
+        <tr><td>Carlos</td><td class="num">80</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">90</td><td class="num"><strong>170</strong></td><td class="num"><strong>250</strong></td></tr>
+        <tr><td>Elena</td><td class="num">80</td><td class="num">3</td><td class="num">2</td><td class="num">2</td><td class="num">80</td><td class="num">250</td><td class="num">250</td></tr>
+        <tr><td>Diego</td><td class="num">70</td><td class="num">4</td><td class="num">4</td><td class="num">3</td><td class="num">80</td><td class="num">320</td><td class="num">320</td></tr>
+      </tbody>
+    </table>
+    <p>Fíjate en Carlos: con <strong><code>ROWS</code></strong> (físico, fila a fila) acumula <code>90 + 80 = 170</code>; con <strong><code>RANGE</code></strong> (lógico, por valor empatado) incluye también a Elena y salta directamente a <code>90 + 80 + 80 = 250</code>. Y para sacar el <em>Top-1 de cada oficina</em> se envuelve <code>ROW_NUMBER() OVER (PARTITION BY oficina ORDER BY pts DESC, id) AS pos</code> en una CTE y se filtra <code>WHERE pos = 1</code> fuera.</p>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>Anatomía general (ANSI SQL:2003, ampliado en SQL:2011 con <code>GROUPS</code>): <code>función() OVER ([PARTITION BY ...] [ORDER BY ...] [{ROWS | RANGE | GROUPS} BETWEEN inicio AND fin])</code>.</p>
+    <ul>
+      <li><strong>Funciones de ranking:</strong> <code>ROW_NUMBER()</code> asigna enteros únicos consecutivos (1, 2, 3, 4); <code>RANK()</code> empata y <strong>deja huecos</strong> (1, 2, 2, 4; o con <code>80, 80, 40</code> → <code>1, 1, 3</code>); <code>DENSE_RANK()</code> empata <strong>sin huecos</strong> (1, 2, 2, 3; con <code>80, 80, 40</code> → <code>1, 1, 2</code>); <code>NTILE(n)</code> reparte en <em>n</em> cubos lo más equilibrados posible. También existen <code>PERCENT_RANK()</code> y <code>CUME_DIST()</code>.</li>
+      <li><strong>Funciones de desplazamiento y extremos:</strong> <code>LAG(col, offset, defecto)</code> mira <em>offset</em> filas atrás y <code>LEAD(...)</code> hacia delante (defecto <code>offset=1</code>, valor si no existe <code>NULL</code>); <code>FIRST_VALUE(col)</code> y <code>LAST_VALUE(col)</code> toman el primer o último valor <em>del marco actual</em>.</li>
+      <li><strong>Marco (<em>frame</em>) por defecto:</strong> si incluyes <code>ORDER BY</code> en <code>OVER(...)</code> y omites el marco, ANSI SQL aplica <strong><code>RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</code></strong>. Dos consecuencias directas: (1) los acumulados <code>SUM() OVER (ORDER BY ...)</code> se disparan al incluir todos los empates de la fila actual (si quieres suma fila a fila, especifica siempre <code>ROWS</code>); y (2) <strong><code>LAST_VALUE()</code> sin marco explícito</strong> devuelve el valor de la fila actual (o último empate), ¡no el último de la partición! Para el último real hay que añadir <code>ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING</code>.</li>
+      <li><strong>Ubicación permitida:</strong> las funciones de ventana se evalúan en el paso <strong><code>SELECT</code></strong> (y <code>ORDER BY</code>), <em>nunca</em> dentro de <code>WHERE</code>, <code>GROUP BY</code> ni <code>HAVING</code>. Para filtrar por el resultado de una ventana (como <code>pos = 1</code>) hay que envolverla en una subconsulta o CTE. (PostgreSQL y SQL estándar admiten además reutilizar la definición mediante la cláusula <code>WINDOW w AS (...)</code>).</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Pregunta fija de Grupo B: con valores <code>80, 80, 40</code> en orden descendente, <code>ROW_NUMBER()</code> produce <strong><code>1, 2, 3</code></strong>, <code>RANK()</code> produce <strong><code>1, 1, 3</code></strong> (con hueco) y <code>DENSE_RANK()</code> produce <strong><code>1, 1, 2</code></strong> (sin hueco). Y jamás escribas <code>WHERE ROW_NUMBER() OVER (...) = 1</code>: es ilegal porque <code>WHERE</code> se ejecuta antes que la ventana.</p>
+  </div>
+
+  <!-- ==================== BLOQUE 4 ==================== -->
+  <h2 id="b4" class="section-heading page-break" data-toc="4. DML, DCL, TCL y concurrencia transaccional" data-running="4. DML, DCL, TCL y transacciones">
+    <span class="sec-num">04</span>DML, DCL, TCL y concurrencia transaccional
+  </h2>
+
+  <p>Consultar datos es inofensivo; modificarlos cuando decenas de empleados públicos trabajan a la vez exige disciplina. En este bloque vemos cómo escribir y sincronizar filas con seguridad (<strong>DML</strong>), cómo restringir quién puede leer o cambiar qué columna (<strong>DCL</strong>) y cómo el motor garantiza que un fallo eléctrico o dos clics simultáneos jamás dejen la contabilidad a medias (<strong>TCL</strong>, propiedades <strong>ACID</strong>, niveles de aislamiento y <strong>MVCC</strong>).</p>
+
+  <!-- 4.1 -->
+  <h3 id="b4-1" class="sub-heading" data-anchors="tai-li-2024-p2-s1-003 tai-li-2021-p2-s1-018 tai-pi-2021-p1-023 tai-pi-2009-test-1-28 repaso1-II-2-3-0 repaso1-II-2-3-1">
+    4.1 Modificación de datos (DML): INSERT, UPDATE, DELETE y MERGE
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Añadir, corregir o borrar filas es como editar un libro de registro oficial: un error sin filtro puede cambiar miles de asientos en un milisegundo. Por eso toda operación DML profesional se plantea en tres tiempos: <em>primero</em> comprueba con un <code>SELECT</code> equivalente qué filas va a tocar, <em>después</em> ejecuta el cambio con un <code>WHERE</code> preciso (o un <code>MERGE</code> atómico si mezcla altas y actualizaciones), y <em>por último</em> verifica cuántas filas quedaron realmente afectadas.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Alta, actualización idempotente, borrado y MERGE</p>
+<pre class="code-block">-- 1) INSERT (se omite la columna PK si es IDENTITY / AUTO_INCREMENT; texto con comilla simple)
+INSERT INTO oficina (nombre) VALUES ('Mieres-Caudal');
+-- También múltiple o desde consulta: INSERT INTO hist SELECT * FROM expediente WHERE estado='cerrado';
+
+-- 2) UPDATE condicionado e idempotente sobre el expediente 10
+UPDATE expediente SET estado = 'cerrado'
+WHERE id = 10 AND oficina = 1 AND estado = 'abierto';
+-- 1.ª ejecución: 1 fila afectada. 2.ª ejecución: 0 filas afectadas (idempotente).
+
+-- 3) UPDATE aritmético (subida del 10 % solo en expedientes abiertos)
+UPDATE expediente SET importe = importe * 1.10 WHERE estado = 'abierto';
+
+-- 4) DELETE (sin WHERE borra TODAS las filas y dispara triggers por fila)
+DELETE FROM actuacion WHERE expediente_id = 10 AND tipo = 'Registro';
+
+-- 5) MERGE estándar ANSI SQL:2003 (UPSERT: actualiza si existe, inserta si falta)
+MERGE INTO expediente AS dst
+USING carga_externa AS src ON (dst.codigo = src.codigo)
+WHEN MATCHED THEN
+    UPDATE SET dst.importe = src.importe, dst.estado = src.estado
+WHEN NOT MATCHED THEN
+    INSERT (id, oficina, codigo, estado, importe, fecha)
+    VALUES (src.id, src.oficina, src.codigo, src.estado, src.importe, src.fecha);</pre>
+    <p>Observa el caso del <code>UPDATE</code> idempotente: obtener <code>0</code> filas modificadas no significa necesariamente un error de sintaxis; exige distinguir en la lógica de la aplicación si el expediente no existía, pertenecía a otra oficina o ya fue cerrado por otro usuario concurrente.</p>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <ul>
+      <li><strong><code>INSERT</code>:</strong> admite lista explícita de columnas (muy recomendable frente a omitirla, para no romperse si se añade una columna con <code>ALTER TABLE</code>), literales de texto siempre entre <strong>comillas simples</strong> (<code>'PARIS'</code>; las comillas dobles en ANSI SQL delimitan identificadores). Permite recuperación inmediata de claves autogeneradas con <code>RETURNING id</code> (PostgreSQL, Oracle <code>RETURNING ... INTO</code>, SQLite) u <code>OUTPUT INSERTED.id</code> (SQL Server).</li>
+      <li><strong><code>UPDATE</code>:</strong> permite modificar varias columnas separadas por comas (<code>SET ciudad = 'PARIS', pais = 'Francia'</code>). <strong>Si se omite la cláusula <code>WHERE</code>, se modifican todas las filas visibles de la tabla.</strong> En ANSI SQL, todas las expresiones del lado derecho del <code>SET</code> se evalúan conceptualmente con los valores <em>anteriores</em> de la fila (por lo que <code>SET a = b, b = a</code> intercambia ambos valores de forma atómica).</li>
+      <li><strong><code>DELETE</code>:</strong> borra las filas que satisfacen <code>WHERE</code> —o <strong>todas las filas</strong> si no lleva <code>WHERE</code>—, pero conserva la estructura, dispara triggers por cada eliminación efectiva y comprueba restricciones de clave ajena. En PostgreSQL, SQL Server y MySQL existen extensiones para borrar con <code>JOIN</code> (<code>USING</code> o alias), mientras que en ANSI SQL puro se usa subconsulta con <code>EXISTS</code> o <code>IN</code>.</li>
+      <li><strong><code>MERGE</code> y variantes <em>UPSERT</em>:</strong> <code>MERGE</code> (estándar desde SQL:2003; disponible en Oracle, SQL Server, DB2 y PostgreSQL 15+, además admite <code>WHEN NOT MATCHED BY SOURCE</code> en SQL Server y PostgreSQL 17) unifica inserción, actualización y borrado en una sola sentencia atómica. Equivalentes nativos más concisos: <code>INSERT ... ON CONFLICT (...) DO UPDATE</code> en PostgreSQL/SQLite y <code>INSERT ... ON DUPLICATE KEY UPDATE</code> en MySQL.</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Un despiste típico en preguntas rápidas: <code>UPDATE</code> y <code>DELETE</code> <strong>sin <code>WHERE</code> son sintácticamente válidos</strong> y afectan a <strong>toda la tabla</strong> (en <code>DELETE</code> sin <code>WHERE</code> se dispara además el trigger por fila para cada registro efectivamente borrado). También vigila que en Oracle SQL Developer / clientes sin autocommit los cambios DML quedan pendientes hasta <code>COMMIT</code>, y recuerda que en SQL Server la cláusula <code>MERGE</code> exige terminar obligatoriamente con punto y coma (<code>;</code>).</p>
+  </div>
+
+  <!-- 4.2 -->
+  <h3 id="b4-2" class="sub-heading" data-anchors="tai-li-2007-0-49 tai-li-2007-0-59 tai-pi-2009-test-1-24 tai-li-2025-p1-042 tai-pi-2025-p1-022 tai-pi-2021-p1-024 tai-li-2016-p1-b3-015 tai-pi-2018-p1-038 tai-li-2015-p2-s1-002 tai-pi-2019-p1-027 tai-li-2025-p2-s1-r5 tai25-42">
+    4.2 Control de acceso y privilegios (DCL): GRANT, REVOKE y DENY
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>En una Administración pública no todos deben poder borrar un padrón ni leer el salario de toda la plantilla. El <strong>DCL (<em>Data Control Language</em>)</strong> funciona como el juego de llaves electrónicas de un edificio: unas puertas se abren solo para mirar (<code>SELECT</code>), otras para añadir (<code>INSERT</code>), otras únicamente sobre un cajón concreto (<code>UPDATE(salario)</code>) y algunas tarjetas maestras permiten además hacer copias para otros compañeros (<code>WITH GRANT OPTION</code>).</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Concesiones, columnas, doble vía y Oracle</p>
+<pre class="code-block">-- 1) Crear usuario en Oracle y permitirle iniciar sesión:
+CREATE USER educa_user IDENTIFIED BY 'ClaveCompleja#2026!';
+GRANT CREATE SESSION TO educa_user;   -- más cuota en tablespace si creará objetos
+
+-- 2) Privilegio solo de lectura sobre una tabla (la palabra TABLE es opcional):
+GRANT SELECT ON entidades_externas TO museo_consulta;
+
+-- 3) Privilegios finos a nivel de columna (sin permiso para INSERT ni DELETE):
+GRANT SELECT, UPDATE(salario) ON empleados TO usuario1;
+
+-- 4) Delegación en cadena y revocación:
+GRANT SELECT, INSERT ON pedidos TO ana WITH GRANT OPTION;
+REVOKE INSERT ON pedidos FROM ana CASCADE;  -- retira también los que ana delegó
+
+-- 5) Doble vía: rol + concesión directa
+GRANT rol_lectura TO luis;
+GRANT SELECT ON expediente TO luis;
+REVOKE SELECT ON expediente FROM luis;
+-- ¡Luis CONSERVA el permiso de lectura porque sigue perteneciendo a rol_lectura!</pre>
+    <p>Para recordar la preposición sin fallar jamás: <strong><code>GRANT … ON … TO …</code></strong> y <strong><code>REVOKE … ON … FROM …</code></strong>.</p>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <ul>
+      <li><strong>Privilegios del estándar ANSI SQL sobre objetos:</strong> <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code> (admite lista de columnas), <code>DELETE</code>, <strong><code>REFERENCES</code></strong> (crear claves ajenas que apunten a esa tabla), <code>USAGE</code> (esquemas, dominios, secuencias), <code>TRIGGER</code>, <code>UNDER</code> (subtipos) y <code>EXECUTE</code> (ejecutar procedimientos y funciones). Nota: aplicar el <strong>principio de mínimo privilegio</strong> usando roles y concediendo acceso a <em>vistas</em> filtradas (p. ej., solo filas de la propia consejería) en lugar de tablas completas.</li>
+      <li><strong><code>WITH GRANT OPTION</code> y <code>CASCADE</code> vs <code>RESTRICT</code>:</strong> si A concede a B con <code>WITH GRANT OPTION</code> y B concede a C, al revocar en A con <strong><code>CASCADE</code></strong> cae también el permiso en C; con <strong><code>RESTRICT</code></strong> la revocación falla si existen permisos dependientes. En <code>REVOKE GRANT OPTION FOR ...</code> solo se retira la capacidad de delegar, manteniendo el permiso propio.</li>
+      <li><strong>Independencia de vías de concesión:</strong> los privilegios se suman por unión. Si un usuario posee <code>SELECT</code> tanto de forma directa como a través de un rol, retirar una de las dos vías mantiene el acceso efectivo mientras siga activa la otra.</li>
+      <li><strong><code>DENY</code> en Transact-SQL (SQL Server):</strong> además de <code>GRANT</code> y <code>REVOKE</code>, SQL Server añade <strong><code>DENY</code></strong> al DCL. Un <code>DENY</code> prohíbe explícitamente un permiso y <strong>prevalece siempre</strong> sobre cualquier <code>GRANT</code> concedido al usuario o a cualquier rol al que pertenezca (salvo miembros de <code>sysadmin</code> / propietario de la base).</li>
+      <li><strong>Roles predefinidos de Oracle (cuidado con el nombre):</strong> Oracle incluye roles históricos como <code>CONNECT</code>, <strong><code>RESOURCE</code></strong> y <code>DBA</code> (además de exigir política de complejidad de contraseñas mediante perfiles y función de verificación en lugar de claves triviales como <code>password123</code>). En el estándar ANSI SQL no existe el privilegio «<code>RESOURCES</code>».</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Tres clásicos: (1) <strong><code>GRANT … TO</code></strong> frente a <strong><code>REVOKE … FROM</code></strong> (invertir <code>TO</code> y <code>FROM</code> es error de sintaxis); (2) <code>RESOURCES</code> <strong>no</strong> es un privilegio del estándar SQL (es el rol <code>RESOURCE</code> de Oracle); y (3) en SQL Server, <strong><code>DENY</code></strong> pertenece al DCL y gana frente a un <code>GRANT</code> heredado de un rol, mientras que un simple <code>REVOKE</code> solo quita una concesión concreta sin bloquear otras vías.</p>
+  </div>
+
+  <!-- 4.3 -->
+  <h3 id="b4-3" class="sub-heading" data-anchors="II-2-1 tai25-43 tai-li-2021-p1-043 tai-2019-libre-43 tai-li-2025-p1-043 tai-li-2019-p2-s1-012 tai-pi-2015-p1-b3-015 tai-pi-2025-p1-035 tai-li-2023-p1-033 tai-li-2008-3-04 tai-li-2016-p1-b3-012 tai-li-2015-p1-b3-007 tai-li-2015-p1-b3-024 repaso1-II-2-4-3 repaso1-II-2-4-4">
+    4.3 Transacciones, propiedades ACID, COMMIT, ROLLBACK y SAVEPOINT
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Piensa en una transferencia bancaria —o en trasladar 200 € desde la partida <code>TIC-2026</code> a <code>RED-2026</code>—: restar dinero en el origen y sumarlo en el destino son dos órdenes SQL distintas, pero <em>no puede ocurrir una sin la otra</em>. Si la luz se va entre ambas, habría desaparecido dinero. Una <strong>transacción</strong> empaqueta varias sentencias en un único «todo o nada» irrompible. Y un <strong><code>SAVEPOINT</code></strong> es como guardar la partida antes de un jefe final: si fallas ese tramo, vuelves al punto guardado sin perder el avance anterior.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Traslado presupuestario con SAVEPOINT</p>
+    <p>Partimos de <code>saldo_partida = [('TIC-2026', 1000), ('RED-2026', 500)]</code>:</p>
+<pre class="code-block">BEGIN;                                                         -- (o START TRANSACTION)
+UPDATE saldo_partida SET importe = importe - 200 WHERE partida = 'TIC-2026'; -- TIC = 800
+SAVEPOINT sp_traslado;
+UPDATE saldo_partida SET importe = importe + 200 WHERE partida = 'RED-2026'; -- RED = 700
+UPDATE saldo_partida SET importe = importe - 100 WHERE partida = 'TIC-2026'; -- TIC = 700 (error)
+ROLLBACK TO SAVEPOINT sp_traslado;      -- deshace solo lo posterior: TIC vuelve a 800, RED a 500
+UPDATE saldo_partida SET importe = importe + 200 WHERE partida = 'RED-2026'; -- RED = 700
+COMMIT;                                 -- consolida TIC = 800, RED = 700 (suma total = 1500)
+ROLLBACK;                               -- sin efecto: la transacción ya está confirmada</pre>
+    <p>Además, ante un traslado de expediente que actualiza la oficina y escribe un apunte en el historial, si falla la inserción del historial debe revertirse también la actualización de la oficina; y tras un <code>UPDATE</code> cuya condición no halle filas afectadas (0 filas), el código debe detectar la anomalía y ejecutar <code>ROLLBACK</code> en lugar de asumir éxito silencioso.</p>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 680 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ciclo de vida de una transacción SQL con SAVEPOINT, ROLLBACK y COMMIT">
+        <defs>
+          <marker id="d3-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M0,1 L7,4 L0,7 z" fill="#0f2942"/>
+          </marker>
+          <marker id="d3-warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M0,1 L7,4 L0,7 z" fill="#8c5a11"/>
+          </marker>
+          <marker id="d3-teal" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M0,1 L7,4 L0,7 z" fill="#2c7a7b"/>
+          </marker>
+        </defs>
+        <!-- Main flow -->
+        <rect x="8" y="34" width="76" height="36" rx="4" fill="#0f2942"/>
+        <text x="46" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#ffffff">BEGIN</text>
+        <text x="46" y="61" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.5" fill="#cbd5e1">Activa</text>
+        <line x1="84" y1="52" x2="102" y2="52" stroke="#0f2942" stroke-width="1.1" marker-end="url(#d3-arr)"/>
+
+        <rect x="104" y="34" width="96" height="36" rx="3" fill="#f5f8fc" stroke="#1e3a5f" stroke-width="1"/>
+        <text x="152" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.5" font-weight="700" fill="#0f2942">INSERT / UPDATE</text>
+        <text x="152" y="61" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.7" fill="#4a5568">Cambios pendientes</text>
+        <line x1="200" y1="52" x2="218" y2="52" stroke="#0f2942" stroke-width="1.1" marker-end="url(#d3-arr)"/>
+
+        <rect x="220" y="34" width="96" height="36" rx="3" fill="#fdfaf2" stroke="#b7791f" stroke-width="1.1"/>
+        <text x="268" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.5" font-weight="700" fill="#8c5a11">SAVEPOINT sp1</text>
+        <text x="268" y="61" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.7" fill="#4a5568">Marca intermedia</text>
+        <line x1="316" y1="52" x2="334" y2="52" stroke="#0f2942" stroke-width="1.1" marker-end="url(#d3-arr)"/>
+
+        <rect x="336" y="34" width="96" height="36" rx="3" fill="#f5f8fc" stroke="#1e3a5f" stroke-width="1"/>
+        <text x="384" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.5" font-weight="700" fill="#0f2942">UPDATE / DELETE</text>
+        <text x="384" y="61" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.7" fill="#4a5568">Tramo secundario</text>
+
+        <!-- Partial rollback arc -->
+        <path d="M384,34 L384,15 L268,15 L268,32" fill="none" stroke="#8c5a11" stroke-width="1.1" stroke-dasharray="3,2" marker-end="url(#d3-warn)"/>
+        <text x="326" y="11" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6" font-weight="600" fill="#8c5a11">ROLLBACK TO sp1 (sigue abierta)</text>
+
+        <!-- Decision branches -->
+        <path d="M432,46 L466,46 L486,28 L528,28" fill="none" stroke="#2c7a7b" stroke-width="1.2" marker-end="url(#d3-teal)"/>
+        <path d="M432,58 L466,58 L486,78 L528,78" fill="none" stroke="#8c5a11" stroke-width="1.2" marker-end="url(#d3-warn)"/>
+
+        <rect x="530" y="12" width="142" height="32" rx="4" fill="#2c7a7b"/>
+        <text x="601" y="26" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#ffffff">COMMIT</text>
+        <text x="601" y="37" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.6" fill="#e6fffa">Confirmada · durable (WAL)</text>
+
+        <rect x="530" y="62" width="142" height="32" rx="4" fill="#8c5a11"/>
+        <text x="601" y="76" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#ffffff">ROLLBACK</text>
+        <text x="601" y="87" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.6" fill="#fefcbf">Deshace TODO · cerrada</text>
+
+        <text x="340" y="109" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.2" fill="#4a5568">Tras COMMIT o ROLLBACK la transacción finaliza y sus SAVEPOINT desaparecen: un ROLLBACK posterior ya no revierte lo confirmado.</text>
+      </svg>
+      <figcaption>Figura 3 · Ciclo de vida de una transacción SQL: reversión parcial con SAVEPOINT frente a cierre definitivo con COMMIT o ROLLBACK.</figcaption>
+    </figure>
+
+    <p>Las cuatro <strong>propiedades ACID</strong> que todo SGBD transaccional debe garantizar son:</p>
+    <ul>
+      <li><strong>A — Atomicidad (<em>Atomicity</em>):</strong> se ejecutan todas las operaciones de la transacción o ninguna (implementada con registro <em>undo log</em>).</li>
+      <li><strong>C — Consistencia (<em>Consistency</em>):</strong> la transacción lleva la base de datos de un estado válido a otro estado válido, preservando restricciones (<code>PK</code>, <code>FK</code>, <code>UNIQUE</code>, <code>CHECK</code>, <code>NOT NULL</code>) y reglas de negocio.</li>
+      <li><strong>I — Aislamiento (<em>Isolation</em>):</strong> las transacciones concurrentes no observan estados intermedios no autorizados de las demás; su efecto se gradúa con los niveles de aislamiento SQL.</li>
+      <li><strong>D — Durabilidad / Persistencia (<em>Durability</em>):</strong> una vez ejecutado <code>COMMIT</code>, los cambios sobreviven a caídas o cortes eléctricos (mediante registro <em>redo / Write-Ahead Logging</em>, WAL, volcado a disco antes de confirmar).</li>
+    </ul>
+    <p>En cuanto a las sentencias TCL: <code>COMMIT</code> consolida definitivamente; <code>ROLLBACK</code> deshace todo desde el inicio de la transacción y la cierra; <strong><code>SAVEPOINT nombre</code></strong> marca un punto intermedio al que regresar mediante <strong><code>ROLLBACK TO [SAVEPOINT] nombre</code></strong> (estándar ANSI SQL:1999; en Oracle, PostgreSQL, MySQL InnoDB y SQLite funciona tal cual; en SQL Server se escribe <code>SAVE TRANSACTION nombre</code> y <code>ROLLBACK TRANSACTION nombre</code>). Opcionalmente <code>RELEASE SAVEPOINT nombre</code> libera la marca sin deshacer. Por defecto muchos clientes JDBC/Python/MySQL arrancan en modo <em>autocommit</em> (cada sentencia individual hace <code>COMMIT</code> inmediato), que debe desactivarse (o abrirse con <code>BEGIN</code>/<code>START TRANSACTION</code>) para agrupar varias sentencias.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Cuatro trampas muy repetidas: (1) <strong>ACID</strong> no incluye «disponibilidad» (<em>Availability</em> pertenece al teorema <strong>CAP</strong> y al modelo <strong>BASE</strong> de NoSQL), ni herencia, cohesión, polimorfismo, encapsulación o abstracción (conceptos de orientación a objetos); (2) un <strong><code>SAVEPOINT</code></strong> no debe confundirse con un <strong><code>CHECKPOINT</code></strong> de instancia (mecanismo interno del SGBD para volcar páginas sucias y acelerar la recuperación tras caída); (3) <code>ROLLBACK TO SAVEPOINT</code> <em>mantiene abierta</em> la transacción; y (4) tras un <code>COMMIT</code>, un <code>ROLLBACK</code> posterior es incapaz de deshacerla.</p>
+  </div>
+
+  <!-- 4.4 -->
+  <h3 id="b4-4" class="sub-heading" data-anchors="tai-pi-2016-test-1-38 tai-li-2025-ext-p1-039 tai-li-2024-p2-s1-014 tai-li-2023-p1-042 tai-pi-2014-test-1-53">
+    4.4 Anomalías de concurrencia, 4 niveles de aislamiento ANSI SQL, bloqueos y MVCC
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Si el gestor ejecutase las transacciones de una en una en fila india, el aislamiento sería perfecto pero el sistema iría a paso de tortuga. Al permitir concurrencia real, dos sesiones pueden leer y escribir sobre las mismas filas a la vez y pisarse los pies. Los <strong>niveles de aislamiento</strong> son el regulador que te permite elegir en cada operación entre máxima velocidad o máxima protección frente a lecturas engañosas.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Las cuatro anomalías en acción</p>
+    <ol>
+      <li><strong>Lectura sucia (<em>dirty read</em>, P1):</strong> <code>T1</code> sube un importe de 40 a 100 <em>sin hacer <code>COMMIT</code></em>. <code>T2</code> lee 100. Acto seguido <code>T1</code> falla y hace <code>ROLLBACK</code>: <code>T2</code> tomó decisiones con un dato que jamás existió.</li>
+      <li><strong>Lectura no repetible (<em>non-repeatable / fuzzy read</em>, P2):</strong> <code>T1</code> lee el expediente 10 y ve importe 40. Mientras sigue abierta, <code>T2</code> lo actualiza a 60 y hace <code>COMMIT</code>. Cuando <code>T1</code> vuelve a leer el mismo expediente 10, ahora ve 60.</li>
+      <li><strong>Lectura fantasma (<em>phantom read</em>, P3):</strong> <code>T1</code> consulta cuántos expedientes hay abiertos (sale 3). Mientras tanto, <code>T2</code> <strong>inserta</strong> un nuevo expediente abierto y hace <code>COMMIT</code>. Al repetir la misma consulta por predicado, <code>T1</code> obtiene 4 filas (ha aparecido un «fantasma»).</li>
+      <li><strong>Actualización perdida (<em>lost update</em>, P4):</strong> <code>T1</code> y <code>T2</code> leen ambas saldo 1000. <code>T1</code> resta 200 y guarda 800; <code>T2</code> resta 100 sobre su lectura vieja y guarda 900. El descuento de <code>T1</code> se ha evaporado.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>La tabla oficial del estándar <strong>ANSI SQL-92</strong> clasifica los <strong>4 niveles de aislamiento</strong> (de menor a mayor rigor) según qué anomalías mínimas permiten o impiden. Es exactamente la tabla que debe aplicarse en un test general de oposición:</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:24%">Nivel ANSI SQL-92</th>
+          <th style="width:19%">Lectura sucia<br>(P1 · <em>dirty read</em>)</th>
+          <th style="width:22%">Lectura no repetible<br>(P2 · <em>non-repeatable</em>)</th>
+          <th style="width:20%">Lectura fantasma<br>(P3 · <em>phantom read</em>)</th>
+          <th style="width:15%">Coste / uso</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong><code>READ UNCOMMITTED</code></strong></td><td><strong>Permitida</strong></td><td>Permitida</td><td>Permitida</td><td>Mínimo (informes aprox.)</td></tr>
+        <tr><td><strong><code>READ COMMITTED</code></strong></td><td>Evitada</td><td><strong>Permitida</strong></td><td>Permitida</td><td>Bajo (defecto común)</td></tr>
+        <tr><td><strong><code>REPEATABLE READ</code></strong></td><td>Evitada</td><td>Evitada</td><td><strong>Permitida</strong></td><td>Medio</td></tr>
+        <tr><td><strong><code>SERIALIZABLE</code></strong></td><td>Evitada</td><td>Evitada</td><td>Evitada</td><td>Máximo (reintentos)</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Realidad en los motores actuales (detalle de nivel Grupo B):</strong> la tabla ANSI fija el <em>mínimo</em> garantizado; algunos motores protegen más gracias a <strong>MVCC</strong> (<em>Multi-Version Concurrency Control</em>, donde los lectores no bloquean a los escritores ni los escritores a los lectores porque leen una instantánea consistente de versiones anteriores de las filas):</p>
+    <ul>
+      <li><strong>PostgreSQL:</strong> defecto <code>READ COMMITTED</code>. Su <code>READ UNCOMMITTED</code> se comporta como <code>READ COMMITTED</code> (nunca lee sucio). Su <code>REPEATABLE READ</code> (<em>Snapshot Isolation</em>) <strong>evita también fantasmas</strong> (pero admite anomalía de escritura sesgada / <em>write skew</em>), y su <code>SERIALIZABLE</code> implementa <strong>SSI</strong> (<em>Serializable Snapshot Isolation</em>) para detectar ciclos y abortar con error de serialización (la aplicación debe reintentar la transacción entera).</li>
+      <li><strong>Oracle:</strong> defecto <code>READ COMMITTED</code> (MVCC). No implementa <code>READ UNCOMMITTED</code> ni <code>REPEATABLE READ</code>. Su <code>SERIALIZABLE</code> es en realidad <em>Snapshot Isolation</em> (no bloquea, pero lanza ORA-08177 ante conflictos de escritura y no evita completamente <em>write skew</em>).</li>
+      <li><strong>MySQL (InnoDB):</strong> defecto <strong><code>REPEATABLE READ</code></strong>. Evita fantasmas en lecturas normales mediante MVCC y en lecturas con bloqueo mediante <strong><em>gap locks</em> / <em>next-key locks</em></strong> (bloqueo del rango entre índices).</li>
+      <li><strong>SQL Server:</strong> defecto <code>READ COMMITTED</code> con bloqueos compartidos clásicos (puede activar <code>READ_COMMITTED_SNAPSHOT</code>, RCSI, para usar MVCC en <code>tempdb</code>). Es uno de los pocos que reproduce al pie de la letra la tabla ANSI SQL-92 cuando usa bloqueos.</li>
+    </ul>
+    <p><strong>Bloqueo pesimista, optimista y <em>deadlocks</em>:</strong> en el <em>bloqueo pesimista</em> la aplicación bloquea explícitamente las filas que va a modificar mediante <strong><code>SELECT ... FROM expediente WHERE id = 10 FOR UPDATE;</code></strong> (bloqueo exclusivo) o <code>FOR SHARE</code> (compartido); evita actualizaciones perdidas a costa de menor concurrencia. Si <code>T1</code> bloquea la fila A y pide la B mientras <code>T2</code> bloquea la B y pide la A, surge un <strong>interbloqueo (<em>deadlock</em>)</strong>: el SGBD lo detecta mediante el grafo de espera-por (<em>wait-for graph</em>) o <em>timeout</em> y aborta a una transacción «víctima» para que pueda reintentarse completa. En el <em>bloqueo optimista</em> (ideal para formularios web largos), no se retienen bloqueos de BD durante la lectura: se añade una columna <code>version INTEGER</code> y se ejecuta <code>UPDATE expediente SET importe = 80, version = version + 1 WHERE id = 10 AND version = 3;</code> —si devuelve 0 filas, otro usuario modificó el registro entretanto.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Si el enunciado describe «evita lecturas sucias y no repetibles, pero permite fantasmas» conforme al estándar ANSI SQL, la respuesta exacta es <strong><code>REPEATABLE READ</code></strong> (solo <code>SERIALIZABLE</code> impide las tres en el estándar). Y si menciona una inserción confirmada que cambia el conjunto de filas devuelto por un predicado, eso es una <strong>lectura fantasma</strong> (no lectura sucia, porque ya estaba confirmada). Por último, descarta inventos como «lecturas hundidas» —no existen—.</p>
+  </div>
+
+  <!-- ==================== BLOQUE 5 ==================== -->
+  <h2 id="b5" class="section-heading page-break" data-toc="5. SQL/PSM: rutinas, cursores, triggers y eventos" data-running="5. Procedimientos, triggers y eventos">
+    <span class="sec-num">05</span>SQL/PSM: procedimientos almacenados, cursores, triggers y eventos
+  </h2>
+
+  <p>SQL nació declarativo, sin bucles ni variables. Pero en los sistemas reales a menudo necesitamos ejecutar lógica compleja directamente junto a los datos —para reducir viajes por red, centralizar reglas de auditoría o automatizar cierres nocturnos—. La parte 4 del estándar (<strong>SQL/PSM</strong>, <em>Persistent Stored Modules</em>, ISO/IEC 9075-4) y sus equivalentes comerciales (<strong>PL/SQL</strong> en Oracle, <strong>Transact-SQL</strong> en SQL Server, <strong>PL/pgSQL</strong> en PostgreSQL y rutinas de MySQL) aportan exactamente esa capa procedimental, con tres formas distintas de arrancar: <strong>invocación explícita</strong> (procedimiento/función), <strong>reacción a un cambio de datos</strong> (disparador o <em>trigger</em>) y <strong>activación por calendario</strong> (evento programado).</p>
+
+  <!-- 5.1 -->
+  <h3 id="b5-1" class="sub-heading" data-anchors="tai-li-2023-p2-s1-005 tai-li-2025-ext-p1-r4 tai-li-2019-p1-050 tai-pi-2019-p2-s1-005 repaso1-II-2-4-0">
+    5.1 Procedimientos almacenados frente a funciones: parámetros y dialectos
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Una <strong>función</strong> es como una calculadora de bolsillo: le das unos números y te devuelve <em>un valor</em> que puedes meter dentro de una fórmula (<code>SELECT id, calcular_iva(importe) FROM expediente;</code>), sin tocar los archivadores. Un <strong>procedimiento almacenado</strong> es como encargarle a un administrativo un trámite completo («cierra el expediente, registra la diligencia y dime el número de asiento»): lo llamas expresamente con <code>CALL</code> o <code>EXEC</code>, puede modificar varias tablas e incluso devolver varios resultados por parámetros de salida.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Sintaxis ANSI SQL/PSM frente a Transact-SQL (SQL Server)</p>
+<pre class="code-block">-- A) Procedimiento en estándar SQL/PSM (similar en MySQL / DB2)
+CREATE PROCEDURE cerrar_expediente (
+    IN    p_id      INTEGER,
+    IN    p_motivo  VARCHAR(100),
+    OUT   p_ok      BOOLEAN
+)
+BEGIN
+    DECLARE v_actual VARCHAR(12);
+    SELECT estado INTO v_actual FROM expediente WHERE id = p_id;
+    IF v_actual = 'abierto' THEN
+        UPDATE expediente SET estado = 'cerrado' WHERE id = p_id;
+        INSERT INTO actuacion (expediente_id, tipo, nota) VALUES (p_id, 'Cierre', p_motivo);
+        SET p_ok = TRUE;
+    ELSE
+        SET p_ok = FALSE;
+    END IF;
+END;
+-- Invocación: CALL cerrar_expediente(10, 'Resolución firme', @resultado);
+
+-- B) Procedimiento en Transact-SQL (SQL Server)
+CREATE PROCEDURE calcularTarifa
+    @idZona  INT,
+    @Minutos INT = 0,          -- valor por defecto
+    @Total   DECIMAL(10,2) OUTPUT
+AS
+BEGIN
+    SET @Total = @Minutos * 0.50;
+END;
+-- Llamada válida (al empezar a nombrar parámetros, ¡todos los posteriores deben ir nombrados!):
+-- EXEC calcularTarifa 1, @Minutos = 30, @Total = @res OUTPUT;
+-- Prefijo Unicode en SQL Server: N'Pilar'</pre>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:21%">Criterio</th>
+          <th style="width:39%">Procedimiento almacenado (<code>PROCEDURE</code>)</th>
+          <th style="width:40%">Función almacenada (<code>FUNCTION</code>)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Invocación</strong></td><td>Explícita: <code>CALL proc(...)</code> (ANSI, MySQL, PostgreSQL 11+) o <code>EXEC</code> (SQL Server).</td><td>Integrable en expresiones SQL: <code>SELECT</code>, <code>WHERE</code>, <code>ORDER BY</code>, <code>SET</code>.</td></tr>
+        <tr><td><strong>Valor de retorno</strong></td><td>No obliga a devolver un valor escalar (retorna mediante <code>OUT</code>/<code>INOUT</code> o <em>result sets</em>).</td><td><strong>Obligatorio</strong> devolver un valor (<code>RETURNS tipo</code>) o tabla (funciones de tabla).</td></tr>
+        <tr><td><strong>Parámetros</strong></td><td><code>IN</code> (defecto), <code>OUT</code>, <code>INOUT</code> (<code>OUTPUT</code> en T-SQL).</td><td>Solo <code>IN</code> en ANSI SQL/MySQL/SQL Server (PL/SQL permite <code>OUT</code>, pero impide usarla en SQL).</td></tr>
+        <tr><td><strong>Efectos secundarios</strong></td><td>Permitidos: <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>, llamadas a otras rutinas.</td><td>Restringidos: no suele admitirse modificar tablas dentro de funciones invocadas desde SQL (evita efectos no deterministas).</td></tr>
+        <tr><td><strong>Transacciones internas</strong></td><td>Permitido <code>COMMIT</code> / <code>ROLLBACK</code> (Oracle, SQL Server, MySQL, PostgreSQL 11+ en <code>PROCEDURE</code>).</td><td><strong>Prohibido</strong> confirmar o revertir transacciones dentro de la función.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Estructuras de control SQL/PSM:</strong> bloques <code>BEGIN ... END</code>, variables locales con <code>DECLARE</code> (<code>SET</code> o <code>SELECT ... INTO</code>), condicionales <code>IF ... THEN ... ELSEIF ... ELSE ... END IF</code> y <code>CASE ... WHEN ... END CASE</code>, y bucles <code>LOOP ... END LOOP</code> (salida con <code>LEAVE</code>, salto con <code>ITERATE</code>), <code>WHILE ... DO ... END WHILE</code> y <code>REPEAT ... UNTIL ... END REPEAT</code> (evalúa la condición al final, al menos una iteración).</p>
+    <p><strong>Dialectos habituales y clasificación en SQL Server:</strong></p>
+    <ul>
+      <li><strong>Oracle:</strong> <strong>PL/SQL</strong> (procedimientos, funciones, <em>paquetes</em> <code>PACKAGE</code> con especificación + cuerpo, y triggers; se almacenan compilados en la BD y admiten SQL embebido).</li>
+      <li><strong>PostgreSQL:</strong> <strong>PL/pgSQL</strong> (también PL/Python, etc.; desde PG 11 distingue claramente <code>CREATE PROCEDURE</code> con transacciones de <code>CREATE FUNCTION</code>).</li>
+      <li><strong>SQL Server:</strong> <strong>Transact-SQL</strong> (<code>CREATE PROCEDURE</code> o abreviatura <code>CREATE PROC</code>; paréntesis opcionales en la lista de parámetros <code>@nombre tipo</code>). Clasifica sus procedimientos en cuatro tipos oficiales: (1) <strong>definidos por el usuario</strong> (en T-SQL o en CLR de .NET); (2) <strong>temporales</strong> (locales <code>#proc</code> o globales <code>##proc</code>, almacenados en <code>tempdb</code>); (3) <strong>del sistema</strong> (prefijo <code>sp_</code>, alojados en la base de datos <em>Resource</em>); y (4) <strong>extendidos</strong> (prefijo <code>xp_</code>, DLL externas en C/C++, en desuso).</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Tres preguntas de examen exactas: (1) <strong>PL/SQL</strong> es de Oracle y <strong>Transact-SQL</strong> de SQL Server/Sybase (no confundir con FORTRAN/COBOL); (2) en una llamada <code>EXEC</code> de SQL Server puedes mezclar parámetros posicionales al principio y nombrados después, pero <strong>una vez nombras un parámetro (<code>@p = val</code>), estás obligado a nombrar todos los siguientes</strong>; y (3) en SQL Server «locales» (<code>#</code>) y «globales» (<code>##</code>) son variantes de los procedimientos <em>temporales</em>, no categorías adicionales aparte.</p>
+  </div>
+
+  <!-- 5.2 -->
+  <h3 id="b5-2" class="sub-heading" data-anchors="tai-pi-2008-1-11">
+    5.2 Cursores explícitos e implícitos y gestión de errores
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>SQL piensa en conjuntos enteros (cambia 10.000 filas de golpe). Sin embargo, un lenguaje procedimental solo sabe guardar <em>una fila cada vez</em> en variables. Un <strong>cursor</strong> es un marcapáginas que apunta a una fila concreta dentro de un conjunto de resultados y te permite ir avanzando una a una (<code>FETCH</code>) desde el principio hasta el final. Como es mucho más lento que una sola sentencia SQL de conjuntos, solo se usa cuando de verdad no existe una alternativa declarativa.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Ciclo completo de un cursor explícito con manejador</p>
+<pre class="code-block">-- Sintaxis SQL/PSM (compatible con MySQL / MariaDB)
+BEGIN
+    DECLARE v_fin BOOLEAN DEFAULT FALSE;
+    DECLARE v_id  INTEGER;
+    DECLARE v_imp DECIMAL(10,2);
+
+    DECLARE cur_abiertos CURSOR FOR
+        SELECT id, importe FROM expediente WHERE estado = 'abierto' ORDER BY id;
+    DECLARE CONTINUE HANDLER FOR NOT FOUND SET v_fin = TRUE;
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+        ROLLBACK;
+        RESIGNAL;
+    END;
+
+    OPEN cur_abiertos;
+    bucle: LOOP
+        FETCH cur_abiertos INTO v_id, v_imp;
+        IF v_fin THEN LEAVE bucle; END IF;
+        -- Aquí iría la lógica fila a fila para (v_id, v_imp)
+    END LOOP bucle;
+    CLOSE cur_abiertos;
+END;</pre>
+    <p>El ciclo de vida consta de cuatro pasos obligatorios: <strong><code>DECLARE</code></strong> (define la consulta) → <strong><code>OPEN</code></strong> (prepara el conjunto y sitúa el puntero antes de la 1.ª fila) → <strong><code>FETCH</code></strong> (recupera la fila actual en variables y avanza el puntero) → <strong><code>CLOSE</code></strong> (libera recursos; SQL Server añade además <code>DEALLOCATE</code>).</p>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <ul>
+      <li><strong>Cursores explícitos frente a implícitos:</strong> los <em>explícitos</em> los declara, abre, lee y cierra el programador. Los <em>implícitos</em> los crea automáticamente el SGBD para cualquier <code>SELECT ... INTO</code>, <code>INSERT</code>, <code>UPDATE</code> o <code>DELETE</code> (en Oracle PL/SQL permiten inspeccionar atributos como <code>SQL%ROWCOUNT</code>, <code>SQL%FOUND</code> y <code>SQL%NOTFOUND</code>).</li>
+      <li><strong>Propiedades estándar de un cursor:</strong> <code>INSENSITIVE</code> (fotografía aislada que no refleja cambios posteriores hechos por otras sentencias), <code>SCROLL</code> (admite navegación <code>NEXT</code>, <code>PRIOR</code>, <code>FIRST</code>, <code>LAST</code>, <code>ABSOLUTE n</code>, <code>RELATIVE n</code>; sin <code>SCROLL</code> solo avanza hacia delante), <code>FOR READ ONLY</code> o <code>FOR UPDATE [OF cols]</code> (permite actualizar/borrar la fila actual mediante <code>WHERE CURRENT OF nombre_cursor</code>).</li>
+      <li><strong>Gestión de errores y condiciones en cada dialecto:</strong>
+        <ul>
+          <li><em>SQL/PSM y MySQL:</em> <code>DECLARE {CONTINUE | EXIT} HANDLER FOR {NOT FOUND | SQLEXCEPTION | SQLWARNING | SQLSTATE 'xxxxx'}</code>. Para lanzar errores personalizados se usa <code>SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '...';</code> (y <code>RESIGNAL</code> para relanzar).</li>
+          <li><em>Oracle PL/SQL y PostgreSQL PL/pgSQL:</em> bloque <code>EXCEPTION WHEN NO_DATA_FOUND THEN ... WHEN TOO_MANY_ROWS THEN ... WHEN OTHERS THEN ...</code> (y <code>RAISE_APPLICATION_ERROR(-20001, '...')</code> en Oracle / <code>RAISE EXCEPTION</code> en PostgreSQL).</li>
+          <li><em>SQL Server T-SQL:</em> bloque <code>BEGIN TRY ... END TRY BEGIN CATCH ... END CATCH</code> (con <code>ERROR_NUMBER()</code>, <code>ERROR_MESSAGE()</code> y <code>THROW;</code>).</li>
+        </ul>
+      </li>
+      <li><strong><code>SQLSTATE</code>:</strong> código estándar de 5 caracteres alfanuméricos donde los 2 primeros indican la clase (<code>'00'</code> éxito, <code>'01'</code> advertencia, <code>'02'</code> sin datos / <em>not found</em>, <code>'23'</code> violación de integridad, <code>'40'</code> fallo de serialización/deadlock).</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Un cursor <strong>sí cambia su posición</strong> con cada lectura (<code>FETCH</code>) y no es una estructura de acceso aleatorio por defecto salvo que se declare <code>SCROLL</code>. Tampoco confundas <code>CONTINUE HANDLER</code> (maneja la condición y sigue en la línea siguiente) con <code>EXIT HANDLER</code> (aborta el bloque <code>BEGIN...END</code> tras ejecutar el manejador). En producción, recuerda la regla: <em>piensa en conjuntos antes de abrir un cursor</em>.</p>
+  </div>
+
+  <!-- 5.3 -->
+  <h3 id="b5-3" class="sub-heading" data-anchors="tai-li-2025-p1-044 tai-li-2024-p1-039 tai-pi-2018-p2-s1-011 tai-li-2021-p1-042 tai25-44 tai-2025-libre-extraordinario-38 tai-li-2025-ext-p1-038 repaso1-II-2-4-1 repaso1-II-2-4-2">
+    5.3 Disparadores (triggers): momentos, granularidad, OLD/NEW y diferencias por SGBD
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Una restricción <code>CHECK</code> puede impedir que un importe sea negativo, y una <code>FOREIGN KEY</code> impide oficinas inexistentes; pero ninguna de ellas ejecuta código propio ni apunta quién cambió el estado de un expediente. Un <strong>disparador (<em>trigger</em>)</strong> es un centinela silencioso adherido a una tabla o vista: en cuanto alguien ejecuta <code>INSERT</code>, <code>UPDATE</code> o <code>DELETE</code>, el gestor lo despierta automáticamente —sin que el programa cliente pueda olvidarse de llamarlo— para validar antes (<strong><code>BEFORE</code></strong>) o auditar después (<strong><code>AFTER</code></strong>).</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Trigger BEFORE de validación y AFTER de auditoría</p>
+    <p><strong>1) En SQLite (ejecutado y verificado):</strong></p>
+<pre class="code-block">CREATE TRIGGER trg_validar_importe
+BEFORE INSERT ON expediente
+FOR EACH ROW
+WHEN NEW.importe IS NOT NULL AND NEW.importe &lt; 0
+BEGIN
+    SELECT RAISE(ABORT, 'El importe no puede ser negativo');
+END;
+
+CREATE TRIGGER trg_auditar_estado
+AFTER UPDATE OF estado ON expediente
+FOR EACH ROW
+WHEN OLD.estado IS NOT NEW.estado
+BEGIN
+    INSERT INTO auditoria_estado (expediente_id, estado_ant, estado_nuevo)
+    VALUES (NEW.id, OLD.estado, NEW.estado);
+END;</pre>
+    <p>Comprobación paso a paso: insertar un expediente con <code>importe = -50</code> aborta con error antes de tocar la tabla; actualizar <em>solo</em> <code>importe</code> a <code>55</code> <strong>no</strong> dispara <code>trg_auditar_estado</code> (por <code>OF estado</code>); actualizar <code>estado = 'abierto'</code> en una fila ya abierta tampoco (por la cláusula <code>WHEN</code>); y cambiar el expediente <code>10</code> de <code>'abierto'</code> a <code>'cerrado'</code> inserta automáticamente la fila <code>(10, 'abierto', 'cerrado')</code> en <code>auditoria_estado</code>.</p>
+    <p><strong>2) Equivalente en PostgreSQL (PL/pgSQL):</strong> separa la función disparadora del enlace <code>CREATE TRIGGER</code> y emplea <code>IS DISTINCT FROM</code> para comparar nulos con seguridad:</p>
+<pre class="code-block">CREATE FUNCTION anotar() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+    INSERT INTO cambio VALUES (NEW.id, OLD.estado, NEW.estado);
+    RETURN NEW;
+END; $$;
+
+CREATE TRIGGER cambio_estado AFTER UPDATE OF estado ON expediente
+FOR EACH ROW WHEN (OLD.estado IS DISTINCT FROM NEW.estado)
+EXECUTE FUNCTION anotar();</pre>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 680 118" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anatomía temporal de un disparador BEFORE y AFTER dentro de una transacción">
+        <defs>
+          <marker id="d4-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M0,1 L7,4 L0,7 z" fill="#0f2942"/>
+          </marker>
+        </defs>
+        <!-- Enclosing transaction box -->
+        <rect x="6" y="6" width="554" height="90" rx="4" fill="#fafbfd" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,2"/>
+        <text x="283" y="19" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" font-weight="700" fill="#4a5568">MISMA TRANSACCIÓN (un ROLLBACK final deshace tanto el DML como las escrituras del trigger)</text>
+
+        <rect x="16" y="31" width="90" height="46" rx="3" fill="#0f2942"/>
+        <text x="61" y="51" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#ffffff">DML entrante</text>
+        <text x="61" y="63" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.6" fill="#cbd5e1">INSERT/UPD/DEL</text>
+        <line x1="106" y1="54" x2="122" y2="54" stroke="#0f2942" stroke-width="1.1" marker-end="url(#d4-arr)"/>
+
+        <rect x="124" y="31" width="128" height="46" rx="3" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1.1"/>
+        <text x="188" y="45" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#2c7a7b">1. Trigger BEFORE</text>
+        <text x="188" y="57" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.8" fill="#1a202c">Valida / ajusta NEW</text>
+        <text x="188" y="69" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.5" fill="#4a5568">(OLD y NEW según evento)</text>
+        <line x1="252" y1="54" x2="268" y2="54" stroke="#0f2942" stroke-width="1.1" marker-end="url(#d4-arr)"/>
+
+        <rect x="270" y="31" width="124" height="46" rx="3" fill="#edf2f7" stroke="#0f2942" stroke-width="1"/>
+        <text x="332" y="45" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.6" font-weight="700" fill="#0f2942">2. Cambio en tabla</text>
+        <text x="332" y="57" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.8" fill="#1a202c">+ restricciones PK/FK/</text>
+        <text x="332" y="69" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.5" fill="#4a5568">UNIQUE/CHECK/NOT NULL</text>
+        <line x1="394" y1="54" x2="410" y2="54" stroke="#0f2942" stroke-width="1.1" marker-end="url(#d4-arr)"/>
+
+        <rect x="412" y="31" width="136" height="46" rx="3" fill="#fdfaf2" stroke="#b7791f" stroke-width="1.1"/>
+        <text x="480" y="45" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#8c5a11">3. Trigger AFTER</text>
+        <text x="480" y="57" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.8" fill="#1a202c">Audita / propaga cambios</text>
+        <text x="480" y="69" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.5" fill="#8c5a11">¡NO es después del COMMIT!</text>
+
+        <line x1="548" y1="54" x2="574" y2="54" stroke="#0f2942" stroke-width="1.2" marker-end="url(#d4-arr)"/>
+
+        <rect x="576" y="26" width="98" height="26" rx="3" fill="#2c7a7b"/>
+        <text x="625" y="42" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#ffffff">COMMIT (persiste)</text>
+        <rect x="576" y="58" width="98" height="26" rx="3" fill="#8c5a11"/>
+        <text x="625" y="74" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#ffffff">ROLLBACK (revierte)</text>
+
+        <text x="340" y="110" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#4a5568">INSTEAD OF sustituye por completo la operación DML (típico para hacer actualizables vistas complejas). Las vistas, funciones y FK no disparan lógica arbitraria por sí solas.</text>
+      </svg>
+      <figcaption>Figura 4 · Secuencia de ejecución de triggers BEFORE y AFTER respecto al cambio físico y al cierre transaccional.</figcaption>
+    </figure>
+
+    <p><strong>Sintaxis estándar ANSI SQL:1999:</strong> <code>CREATE TRIGGER nombre {BEFORE | AFTER | INSTEAD OF} {INSERT | DELETE | UPDATE [OF col1, col2]} ON tabla [REFERENCING {OLD|NEW} [ROW|TABLE] AS alias] [FOR EACH {ROW | STATEMENT}] [WHEN (condición)] cuerpo</code>. Observa que <strong><code>OF</code> va seguido de una lista de columnas</strong> (p. ej. <code>UPDATE OF salario</code>), nunca del nombre de la tabla (que va tras <code>ON</code>).</p>
+
+    <p><strong>Disponibilidad de referencias <code>OLD</code> y <code>NEW</code> en triggers por fila:</strong></p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%">Evento DML</th>
+          <th style="width:16%"><code>OLD</code> (antes)</th>
+          <th style="width:16%"><code>NEW</code> (después)</th>
+          <th style="width:50%">Cómo se nombran en cada SGBD</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong><code>INSERT</code></strong></td><td>No existe (<code>NULL</code>)</td><td><strong>Sí</strong> (fila nueva)</td><td>ANSI / PostgreSQL / MySQL / SQLite: <code>OLD</code> y <code>NEW</code>.</td></tr>
+        <tr><td><strong><code>UPDATE</code></strong></td><td><strong>Sí</strong> (fila previa)</td><td><strong>Sí</strong> (fila nueva)</td><td>Oracle PL/SQL: <strong><code>:OLD</code> y <code>:NEW</code></strong> (con dos puntos).</td></tr>
+        <tr><td><strong><code>DELETE</code></strong></td><td><strong>Sí</strong> (fila borrada)</td><td>No existe (<code>NULL</code>)</td><td>SQL Server (T-SQL): tablas virtuales <strong><code>deleted</code> e <code>inserted</code></strong> (conjuntos multifila).</td></tr>
+      </tbody>
+    </table>
+
+    <ul>
+      <li><strong><code>FOR EACH ROW</code> frente a <code>FOR EACH STATEMENT</code>:</strong> el disparador por fila se ejecuta una vez por cada registro afectado (p. ej., 20 veces si un <code>UPDATE</code> toca 20 filas); el de sentencia se ejecuta <em>una sola vez por orden</em>, incluso si afecta a 0 o a 1.000 filas. <em>Atención por motor:</em> MySQL y SQLite solo admiten <code>FOR EACH ROW</code>; <strong>SQL Server</strong> solo admite triggers DML a nivel de <strong>sentencia</strong> (no existe <code>BEFORE</code> en SQL Server: solo <code>AFTER</code> e <code>INSTEAD OF</code>!), por lo que suponer que <code>inserted</code> contiene una única fila en un trigger de SQL Server produce auditorías incompletas cuando se actualizan veinte expedientes a la vez.</li>
+      <li><strong>Clases de triggers en SQL Server:</strong> distingue tres categorías oficiales: <strong>DML</strong> (ante <code>INSERT</code>, <code>UPDATE</code> o <code>DELETE</code> en tablas/vistas; sus momentos son <code>AFTER</code> o <code>INSTEAD OF</code>), <strong>DDL</strong> (ante <code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>) y <strong>LOGON</strong> (al iniciar sesión en la instancia).</li>
+      <li><strong>Riesgos clásicos:</strong> (1) <strong>Mutating table</strong> (Oracle <code>ORA-04091</code>): un trigger <code>FOR EACH ROW</code> no puede consultar (<code>SELECT</code>) ni modificar la misma tabla sobre la que se disparó (salvo con <em>compound triggers</em> o tablas temporales); (2) <strong>Recursividad / cascada infinita</strong> entre triggers que actualizan tablas en ciclo (limitada por profundidad o desactivable con <code>recursive_triggers</code>); (3) <strong>Efectos externos no transaccionales</strong>: enviar un correo electrónico desde un trigger <code>AFTER</code> es arriesgado porque si la transacción hace <code>ROLLBACK</code> el correo ya salió; es mejor insertar un registro pendiente en una tabla «bandeja de salida» (<em>outbox pattern</em>) y enviarlo tras el <code>COMMIT</code>.</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Cuatro trampas de manual: (1) en SQL Server, los tres <strong>tipos de triggers</strong> son <strong>DML, DDL y LOGON</strong> —<code>AFTER</code> e <code>INSTEAD OF</code> son <em>momentos</em> de disparo de un trigger DML, no tipos—; (2) no traslades <code>BEFORE UPDATE</code> (PostgreSQL/Oracle/MySQL) a SQL Server, porque SQL Server no soporta <code>BEFORE</code>; (3) en <code>CREATE TRIGGER</code>, la cláusula <code>OF</code> lleva <em>columnas</em>, no la tabla; y (4) <strong><code>AFTER</code> no significa después del <code>COMMIT</code></strong>: se ejecuta dentro de la misma transacción.</p>
+  </div>
+
+  <!-- 5.4 -->
+  <h3 id="b5-4" class="sub-heading" data-anchors="tai-pi-2024-p1-028">
+    5.4 Eventos programados y automatización por calendario
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Si a las tres de la madrugada nadie pulsa un botón ni ejecuta un <code>INSERT</code>, ni un procedimiento ni un trigger se pondrán en marcha solos. Para tareas recurrentes —como marcar expedientes vencidos, purgar sesiones caducadas o precalcular resúmenes diarios— necesitas un despertador interno que ejecute SQL según un calendario fijo: un <strong>evento programado</strong>.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Evento nocturno en MySQL / MariaDB</p>
+<pre class="code-block">-- Verificar/activar el planificador de eventos en MySQL:
+SET GLOBAL event_scheduler = ON;
+
+-- Tarea diaria a las 03:00 que se conserva aunque tenga fecha de fin (ENDS):
+CREATE EVENT ev_cierre_vencidos
+ON SCHEDULE EVERY 1 DAY
+    STARTS '2026-12-23 03:00:00'
+    ENDS   '2027-12-31 23:59:59'
+ON COMPLETION PRESERVE
+ENABLE
+COMMENT 'Recalcula expedientes vencidos cada madrugada'
+DO
+BEGIN
+    CALL recalcular_vencidos(CURRENT_DATE);
+END;
+
+-- Otras acciones de ciclo de vida:
+-- ALTER EVENT ev_cierre_vencidos DISABLE;
+-- DROP EVENT IF EXISTS ev_cierre_vencidos;</pre>
+    <p>También existen eventos de <strong>una sola ejecución</strong> mediante <code>ON SCHEDULE AT CURRENT_TIMESTAMP + INTERVAL 1 HOUR</code>. Si se omite <code>ON COMPLETION PRESERVE</code>, se aplica el comportamiento por defecto (<strong><code>ON COMPLETION NOT PRESERVE</code></strong>): una vez expirado el evento, el servidor lo borra automáticamente del catálogo.</p>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>La sintaxis <code>CREATE EVENT</code> <strong>no pertenece al estándar ANSI SQL</strong>: es propia de MySQL y MariaDB. Cada gran SGBD resuelve la programación temporal con su propio subsistema:</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:20%">SGBD</th>
+          <th style="width:26%">Herramienta nativa</th>
+          <th style="width:54%">Características operativas clave</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>MySQL / MariaDB</strong></td><td><code>CREATE EVENT</code> (<code>event_scheduler</code>)</td><td><code>ON SCHEDULE AT ... | EVERY ... [STARTS/ENDS]</code>, <code>ON COMPLETION [NOT] PRESERVE</code> (defecto: <code>NOT PRESERVE</code>), <code>ENABLE | DISABLE</code>. Integrado en el motor SQL.</td></tr>
+        <tr><td><strong>Oracle</strong></td><td><code>DBMS_SCHEDULER</code></td><td>Paquete PL/SQL avanzado (sucesor del antiguo <code>DBMS_JOB</code>); soporta cadenas de trabajos, ventanas de mantenimiento, calendarios iCal, reintentos y credenciales externas.</td></tr>
+        <tr><td><strong>SQL Server</strong></td><td>SQL Server Agent</td><td>Servicio separado (no incluido en la edición Express); define <em>jobs</em> multipaso (T-SQL, PowerShell, SSIS), horarios, alertas e historial de ejecución.</td></tr>
+        <tr><td><strong>PostgreSQL</strong></td><td><code>pg_cron</code> / <code>cron</code> externo</td><td>El núcleo PostgreSQL no incluye planificador de eventos; se usa la extensión <strong><code>pg_cron</code></strong> (sintaxis cron dentro de la BD), <code>pgAgent</code> o temporizadores del SO (<code>systemd</code>/<code>cron</code>).</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Buenas prácticas de diseño en tareas programadas (clave en supuestos prácticos):</strong> fijar explícitamente la <strong>zona horaria</strong> (cambios de horario de verano/invierno), emplear una cuenta de servicio con privilegios mínimos, diseñar el código para que sea <strong>idempotente</strong>, controlar posibles <strong>solapamientos</strong> si la ejecución anterior aún no acabó, y guardar la marca del último intervalo procesado (<em>watermark</em>): si el servidor estuvo caído el martes, procesar solo <code>CURRENT_DATE</code> el miércoles dejaría sin cerrar los expedientes del martes.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Pregunta literal frecuente sobre MySQL: el valor por defecto al expirar un evento es <strong><code>ON COMPLETION NOT PRESERVE</code></strong>, por lo que el evento <strong>desaparece automáticamente</strong> salvo que indiques explícitamente <code>ON COMPLETION PRESERVE</code>. Y no mezcles las tres vías de activación: <strong>procedimiento</strong> (invocación explícita), <strong>trigger</strong> (reacción a DML/DDL) y <strong>evento</strong> (activación por calendario).</p>
+  </div>
+
+  <!-- ==================== BLOQUE 6 · CHULETA FINAL ==================== -->
+  <h2 id="b6" class="section-heading page-break" data-toc="6. Hoja de referencia rápida (chuleta)" data-running="6. Hoja de referencia rápida">
+    <span class="sec-num">06</span>Hoja de referencia rápida (chuleta de examen)
+  </h2>
+
+  <div class="chuleta">
+    <div class="chuleta-box">
+      <h4>Orden sintáctico vs orden lógico de ejecución SQL · Sublenguajes</h4>
+      <p style="margin:0 0 3pt 0;"><strong>Sintáctico (cómo escribes):</strong> <code>SELECT → FROM → [JOIN/ON] → WHERE → GROUP BY → HAVING → ORDER BY → [OFFSET/FETCH]</code></p>
+      <p style="margin:0 0 3pt 0;"><strong>Lógico (cómo evalúa):</strong> <code>1. FROM/JOIN/ON → 2. WHERE → 3. GROUP BY → 4. HAVING → 5. SELECT (ventanas OVER y alias) → 6. DISTINCT → 7. ORDER BY → 8. OFFSET/FETCH</code>. <em>Los alias de SELECT no se ven en WHERE/GROUP BY/HAVING, sí en ORDER BY.</em></p>
+      <p style="margin:0;"><strong>Sublenguajes:</strong> <strong>DDL</strong> (estructura: <code>CREATE, ALTER, DROP, TRUNCATE, RENAME</code> · commit implícito en Oracle/MySQL, transaccional en PG/SQL Server) · <strong>DML</strong> (filas: <code>INSERT, UPDATE, DELETE, MERGE</code>) · <strong>DQL</strong> (<code>SELECT</code>, clásico dentro de DML) · <strong>DCL</strong> (permisos: <code>GRANT ... TO</code>, <code>REVOKE ... FROM</code>, <code>DENY</code> en T-SQL) · <strong>TCL</strong> (<code>COMMIT, ROLLBACK, SAVEPOINT, SET TRANSACTION</code>).</p>
+    </div>
+
+    <div class="chuleta-grid">
+      <div class="chuleta-col">
+        <div class="chuleta-box">
+          <h4>DELETE vs TRUNCATE vs DROP</h4>
+          <table>
+            <thead>
+              <tr><th>Criterio</th><th><code>DELETE</code></th><th><code>TRUNCATE</code></th><th><code>DROP</code></th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Sublenguaje</td><td>DML</td><td>DDL (SQL:2008)</td><td>DDL</td></tr>
+              <tr><td><code>WHERE</code></td><td>Sí</td><td>No</td><td>No</td></tr>
+              <tr><td>Estructura</td><td>Conserva</td><td>Conserva</td><td>Elimina</td></tr>
+              <tr><td>Triggers fila</td><td>Sí</td><td>No (salvo PG stmt)</td><td>No</td></tr>
+              <tr><td>Rollback</td><td>Sí</td><td>PG/MSSQL: sí · Ora/My: no</td><td>PG/MSSQL: sí · Ora/My: no</td></tr>
+              <tr><td>Identidad</td><td>No reinicia</td><td>Suele reiniciar</td><td>Borra objeto</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="chuleta-box">
+          <h4>Ranking de ventana (valores <code>80, 80, 40</code> DESC)</h4>
+          <table>
+            <thead>
+              <tr><th>Función</th><th>Salida</th><th>Empate / hueco</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>ROW_NUMBER()</code></td><td><code>1, 2, 3</code></td><td>Sin empates</td></tr>
+              <tr><td><code>RANK()</code></td><td><code>1, 1, 3</code></td><td>Con hueco</td></tr>
+              <tr><td><code>DENSE_RANK()</code></td><td><code>1, 1, 2</code></td><td>Sin hueco</td></tr>
+            </tbody>
+          </table>
+          <p style="margin:2pt 0 0 0;"><strong><code>ROWS</code> vs <code>RANGE</code>:</strong> <code>ROWS</code> cuenta filas físicas; <code>RANGE</code> (defecto si hay <code>ORDER BY</code>) agrupa empates lógicos y puede disparar acumulados y romper <code>LAST_VALUE()</code>. Desplazamiento: <code>LAG</code>/<code>LEAD</code>. Nunca en <code>WHERE</code>.</p>
+        </div>
+      </div>
+
+      <div class="chuleta-col">
+        <div class="chuleta-box">
+          <h4>4 niveles de aislamiento ANSI SQL-92</h4>
+          <table>
+            <thead>
+              <tr><th>Nivel</th><th>Sucia (P1)</th><th>No rep. (P2)</th><th>Fantasma (P3)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>READ UNCOMMITTED</code></td><td>Permite</td><td>Permite</td><td>Permite</td></tr>
+              <tr><td><code>READ COMMITTED</code></td><td>Evita</td><td>Permite</td><td>Permite</td></tr>
+              <tr><td><code>REPEATABLE READ</code></td><td>Evita</td><td>Evita</td><td>Permite</td></tr>
+              <tr><td><code>SERIALIZABLE</code></td><td>Evita</td><td>Evita</td><td>Evita</td></tr>
+            </tbody>
+          </table>
+          <p style="margin:2pt 0 0 0;"><strong>Matices reales (MVCC):</strong> PG defecto <code>READ COMMITTED</code> (no lee sucio en <code>RU</code>; <code>RR</code> evita fantasmas; <code>SER</code>=SSI). Oracle sin <code>RU</code>/<code>RR</code> (<code>SER</code>=SI). MySQL InnoDB defecto <code>REPEATABLE READ</code> (gap/next-key locks). <strong>ACID:</strong> Atomicidad, Consistencia, Aislamiento, Durabilidad.</p>
+        </div>
+
+        <div class="chuleta-box">
+          <h4>NULL, COUNT, JOINs y conjuntos</h4>
+          <ul style="margin:0; padding-left:12pt;">
+            <li><strong>3VL:</strong> <code>col = NULL</code> / <code>&lt;&gt; NULL</code> → <code>UNKNOWN</code>. Usa <code>IS [NOT] NULL</code>, <code>COALESCE</code>, <code>NULLIF</code>.</li>
+            <li><strong>Agregados:</strong> <code>COUNT(*)</code> cuenta filas; <code>COUNT(col)</code>, <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code> ignoran <code>NULL</code>. <code>DISTINCT</code> no es agregado.</li>
+            <li><strong>JOINs:</strong> <code>INNER</code>, <code>LEFT</code>, <code>RIGHT</code>, <code>FULL OUTER</code>, <code>CROSS</code>, <code>SELF</code>, <code>NATURAL</code>. Filtro tabla der. en <code>WHERE</code> rompe el <code>LEFT JOIN</code>.</li>
+            <li><strong>Conjuntos:</strong> <code>UNION</code> (dedup), <code>UNION ALL</code>, <code>INTERSECT</code>, <code>EXCEPT</code> (Oracle clásico: <code>MINUS</code>).</li>
+            <li><strong>Anti-join seguro:</strong> <code>NOT EXISTS</code> (o <code>LEFT JOIN ... WHERE r.k IS NULL</code>). <strong><code>NOT IN</code> con un solo <code>NULL</code> devuelve 0 filas.</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="chuleta-box">
+      <h4>PROCEDURE vs FUNCTION vs TRIGGER vs EVENT</h4>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:15%">Objeto</th>
+            <th style="width:20%">Cómo arranca</th>
+            <th style="width:22%">Retorno / parámetros</th>
+            <th style="width:19%">En <code>SELECT</code> / TX</th>
+            <th style="width:24%">Diferencia por motor</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong><code>PROCEDURE</code></strong></td><td>Explícita (<code>CALL</code>/<code>EXEC</code>)</td><td>Sin retorno oblig.; <code>IN/OUT/INOUT</code></td><td>No en <code>SELECT</code> · sí TX</td><td>PL/SQL · PL/pgSQL · T-SQL (<code>#</code>/<code>##</code>, <code>sp_</code>, <code>xp_</code>)</td></tr>
+          <tr><td><strong><code>FUNCTION</code></strong></td><td>Dentro de expresión</td><td>Retorno <strong>obligatorio</strong>; solo <code>IN</code></td><td>Sí en <code>SELECT</code> · <strong>no TX</strong></td><td>Sin efectos secundarios en SQL</td></tr>
+          <tr><td><strong><code>TRIGGER</code></strong></td><td>Evento DML/DDL/LOGON</td><td>Sin parámetros · <code>OLD/NEW</code></td><td>Misma TX (<code>AFTER</code> ≠ post-<code>COMMIT</code>)</td><td>Ora <code>:OLD/:NEW</code> · MSSQL <code>inserted/deleted</code> (solo <code>AFTER</code>/<code>INSTEAD OF</code>)</td></tr>
+          <tr><td><strong><code>EVENT</code></strong></td><td>Calendario (<code>AT</code>/<code>EVERY</code>)</td><td>Sin parámetros</td><td>Ejecución autónoma</td><td>MySQL <code>CREATE EVENT</code> (def. <code>NOT PRESERVE</code>) · Ora <code>DBMS_SCHEDULER</code> · MSSQL Agent · PG <code>pg_cron</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="chuleta-box" style="margin-bottom:0;">
+      <h4>8 trampas rápidas de última hora · Estándar y dialectos</h4>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:30%">Tema / Pregunta típica</th>
+            <th style="width:70%">Respuesta exacta para no fallar</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Teoría y ediciones SQL</strong></td><td>QBE = cálculo dominios · QUEL = cálculo tuplas · SQL = álgebra + tuplas (ISO/IEC 9075: 86→92→99→03→16→2023, con <code>SQL/PGQ</code>).</td></tr>
+          <tr><td><strong><code>WHERE</code> vs <code>HAVING</code> y <code>LIKE</code></strong></td><td><code>WHERE</code> nunca admite agregados (van en <code>HAVING</code>). Comodines ANSI de <code>LIKE</code>: <strong><code>%</code></strong> y <strong><code>_</code></strong> (+ <code>ESCAPE</code>), nunca <code>*</code> ni <code>?</code>.</td></tr>
+          <tr><td><strong><code>GRANT</code>, <code>REVOKE</code>, <code>DENY</code></strong></td><td><code>GRANT ... ON ... TO</code> · <code>REVOKE ... ON ... FROM</code>. <code>RESOURCES</code> no existe (es rol <code>RESOURCE</code> en Oracle). <code>DENY</code> (T-SQL) gana a roles.</td></tr>
+          <tr><td><strong><code>SAVEPOINT</code> vs <code>CHECKPOINT</code></strong></td><td><code>SAVEPOINT</code> (TCL) permite <code>ROLLBACK TO</code> parcial dejando la TX abierta. <code>CHECKPOINT</code> es mecanismo interno de recuperación.</td></tr>
+          <tr><td><strong><code>CREATE TRIGGER ... OF</code></strong></td><td><code>OF</code> lleva <strong>columnas</strong> (<code>UPDATE OF salario</code>), no la tabla (va tras <code>ON</code>). Vistas/FK no disparan lógica arbitraria.</td></tr>
+          <tr><td><strong><code>WITH RECURSIVE</code></strong></td><td>PG, MySQL 8+ y SQLite llevan la palabra <code>RECURSIVE</code>; Oracle y SQL Server la omiten (<code>WITH cte AS ...</code>). Usa <code>CYCLE</code> ante bucles.</td></tr>
+          <tr><td><strong>Fechas, secuencias y <code>psql</code></strong></td><td><code>STR_TO_DATE</code> (MySQL) vs <code>TO_DATE</code> (Oracle/PG). <code>CURRENT_DATE</code> sin paréntesis. PG: <code>USING btree</code>, <code>\l \dt \du</code>. MSSQL: <code>DBCC CHECKIDENT</code>, <code>TOP (n)</code>.</td></tr>
+          <tr><td><strong><code>UNIQUE</code> y <code>VARCHAR2</code></strong></td><td>ANSI/PG/Ora/MySQL admiten varios <code>NULL</code> en <code>UNIQUE</code> (SQL Server: solo 1). En Oracle, <code>''</code> (cadena vacía) equivale a <code>NULL</code> y <code>DATE</code> guarda hora.</td></tr>
+        </tbody>
+      </table>
+      <p class="note-small" style="margin:2pt 0 0 0;"><strong>Referencia técnica:</strong> estándar ISO/IEC 9075 (ediciones SQL-92, SQL:1999, SQL:2003, SQL:2008, SQL:2011, SQL:2016 y SQL:2023 vigente). Las diferencias de sintaxis y comportamiento reflejan las versiones actuales de PostgreSQL, Oracle Database, Microsoft SQL Server y MySQL / MariaDB.</p>
+    </div>
+  </div>
+
+</body>
+</html>

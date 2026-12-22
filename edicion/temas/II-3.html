@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>II-3 · Programación, scripting y RPA</title>
+  <link rel="stylesheet" href="../editorial.css">
+  <style>
+    table.wrap-code { table-layout: fixed; }
+    table.wrap-code code { white-space: normal; overflow-wrap: break-word; }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== PORTADA / CABECERA LIMPIA ==================== -->
+  <header class="cover-header" data-code="II-3" data-block="Bloque II · Desarrollo de sistemas" data-title="II-3 · Programación, scripting y RPA">
+    <p class="eyebrow">OpoAsturias · Cuerpo Técnico de Informática (Grupo B) · Turno libre</p>
+    <div class="title-row">
+      <span class="topic-badge">II-3</span>
+      <h1 class="doc-title">Programación, scripting y automatización (RPA)</h1>
+    </div>
+    <p class="meta-strip">
+      <span>Bloque II · Desarrollo de sistemas · Tema 3</span>
+      <span>Principado de Asturias · Convocatoria BOPA 11/12/2026 (2026-10112)</span>
+      <span>Referencia técnica: Python 3.12 · Bash 5.x · PowerShell 7 · Java 21 LTS · C# 12 / .NET 8 · C/C++</span>
+    </p>
+  </header>
+
+  <section class="epigrafe-box">
+    <p class="epigrafe-label">Epígrafe oficial (Anexo II · BOPA)</p>
+    <p class="epigrafe-text">Lenguajes de programación, scripting y automatización. Variables, tipos, operadores y estructuras de control. Procedimientos, funciones, parámetros, recursividad y manejo de errores. Lectura, escritura y validación de ficheros. Nociones de automatización robótica de procesos y tratamiento de excepciones.</p>
+  </section>
+
+  <!-- Mapa visual del tema -->
+  <section class="topic-map">
+    <p class="topic-map-title">Mapa visual del tema · Del código fuente a la automatización robótica con control de excepciones</p>
+    <svg viewBox="0 0 680 128" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa de bloques del tema II-3">
+      <defs>
+        <marker id="map-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,1 L7,4 L0,7 z" fill="#4a5568"/>
+        </marker>
+      </defs>
+      <rect x="4" y="8" width="124" height="78" rx="4" fill="#f5f8fc" stroke="#0f2942" stroke-width="1.2"/>
+      <rect x="4" y="8" width="124" height="20" rx="4" fill="#0f2942"/>
+      <text x="66" y="21" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.4" font-weight="700" fill="#ffffff">1. Lenguajes y flujo</text>
+      <text x="66" y="39" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#1a202c">Paradigmas · Traducción</text>
+      <text x="66" y="51" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#1a202c">Tipos · Ámbito · Casting</text>
+      <text x="66" y="63" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#1a202c">Bits · Cortocircuito</text>
+      <text x="66" y="75" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#1a202c">Bucles y off-by-one</text>
+
+      <line x1="128" y1="47" x2="140" y2="47" stroke="#4a5568" stroke-width="1.1" marker-end="url(#map-arr)"/>
+
+      <rect x="141" y="8" width="124" height="78" rx="4" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1.2"/>
+      <rect x="141" y="8" width="124" height="20" rx="4" fill="#2c7a7b"/>
+      <text x="203" y="21" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.4" font-weight="700" fill="#ffffff">2. Funciones y errores</text>
+      <text x="203" y="39" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#1a202c">Firma · Sobrecarga</text>
+      <text x="203" y="51" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#1a202c">Valor / Ref / Sharing</text>
+      <text x="203" y="63" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#1a202c">Recursividad · Pila · TCO</text>
+      <text x="203" y="75" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#1a202c">try / except / finally</text>
+
+      <line x1="265" y1="47" x2="277" y2="47" stroke="#4a5568" stroke-width="1.1" marker-end="url(#map-arr)"/>
+
+      <rect x="278" y="8" width="124" height="78" rx="4" fill="#fafbfd" stroke="#1e3a5f" stroke-width="1.2"/>
+      <rect x="278" y="8" width="124" height="20" rx="4" fill="#1e3a5f"/>
+      <text x="340" y="21" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.4" font-weight="700" fill="#ffffff">3. Ficheros y regex</text>
+      <text x="340" y="39" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#1a202c">Modos r/w/a/x/b · UTF-8</text>
+      <text x="340" y="51" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#1a202c">Path traversal · Streaming</text>
+      <text x="340" y="63" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#1a202c">CSV/JSON/XML · SHA-256</text>
+      <text x="340" y="75" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#1a202c">Escritura atómica · ReDoS</text>
+
+      <line x1="402" y1="47" x2="414" y2="47" stroke="#4a5568" stroke-width="1.1" marker-end="url(#map-arr)"/>
+
+      <rect x="415" y="8" width="124" height="78" rx="4" fill="#f5f8fc" stroke="#2b6cb0" stroke-width="1.2"/>
+      <rect x="415" y="8" width="124" height="20" rx="4" fill="#2b6cb0"/>
+      <text x="477" y="21" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.4" font-weight="700" fill="#ffffff">4. Scripting operativo</text>
+      <text x="477" y="39" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#1a202c">Bash · pipefail · 2&gt;&amp;1</text>
+      <text x="477" y="51" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#1a202c">PowerShell · Objetos</text>
+      <text x="477" y="63" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#1a202c">Python 3 · pathlib · venv</text>
+      <text x="477" y="75" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#1a202c">Matriz comparativa</text>
+
+      <line x1="539" y1="47" x2="551" y2="47" stroke="#4a5568" stroke-width="1.1" marker-end="url(#map-arr)"/>
+
+      <rect x="552" y="8" width="124" height="78" rx="4" fill="#fdfaf2" stroke="#b7791f" stroke-width="1.2"/>
+      <rect x="552" y="8" width="124" height="20" rx="4" fill="#b7791f"/>
+      <text x="614" y="21" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.4" font-weight="700" fill="#ffffff">5. RPA y excepciones</text>
+      <text x="614" y="39" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#1a202c">RPA vs API / BPM / IDP</text>
+      <text x="614" y="51" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#1a202c">Atendido vs desatendido</text>
+      <text x="614" y="63" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#1a202c">Negocio vs Sistema</text>
+      <text x="614" y="75" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#1a202c">DLQ · Idempotencia · ENS</text>
+
+      <rect x="4" y="96" width="672" height="24" rx="3" fill="#edf2f7" stroke="#cbd5e1" stroke-width="0.8"/>
+      <text x="340" y="111" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.7" font-weight="600" fill="#0f2942">Hilo conductor: entender cómo ejecuta una instrucción la CPU permite depurar trazas, validar ficheros, encadenar scripts y diseñar robots resilientes</text>
+    </svg>
+  </section>
+
+  <!-- Índice estructurado -->
+  <nav class="toc" aria-label="Índice del tema">
+    <p class="toc-title">Índice estructurado</p>
+    <ul class="toc-list">
+      <li class="toc-main"><a href="#b1">1. Paradigmas, traducción, tipos y control de flujo</a></li>
+      <li class="toc-sub"><a href="#b1-1">1.1 Paradigmas, traducción y estructura del programa</a></li>
+      <li class="toc-sub"><a href="#b1-2">1.2 Variables, tipos, colecciones, ámbito y casting</a></li>
+      <li class="toc-sub"><a href="#b1-3">1.3 Operadores, bits, cortocircuito y precedencia</a></li>
+      <li class="toc-sub"><a href="#b1-4">1.4 Estructuras de control, bucles y off-by-one</a></li>
+
+      <li class="toc-main"><a href="#b2">2. Funciones, parámetros, recursividad y excepciones</a></li>
+      <li class="toc-sub"><a href="#b2-1">2.1 Procedimientos, funciones, firma y clausuras</a></li>
+      <li class="toc-sub"><a href="#b2-2">2.2 Paso de parámetros y gestión de referencias</a></li>
+      <li class="toc-sub"><a href="#b2-3">2.3 Recursividad, pila de llamadas y memoización</a></li>
+      <li class="toc-sub"><a href="#b2-4">2.4 Manejo de errores y excepciones</a></li>
+
+      <li class="toc-main"><a href="#b3">3. Lectura, escritura y validación de ficheros</a></li>
+      <li class="toc-sub"><a href="#b3-1">3.1 Flujos, modos, codificación y rutas seguras</a></li>
+      <li class="toc-sub"><a href="#b3-2">3.2 Formatos, validación y escritura atómica</a></li>
+      <li class="toc-sub"><a href="#b3-3">3.3 Expresiones regulares básicas y ReDoS</a></li>
+
+      <li class="toc-main"><a href="#b4">4. Scripting y automatización: Bash, PowerShell y Python</a></li>
+      <li class="toc-sub"><a href="#b4-1">4.1 Bash en Linux: comillas, redirecciones y filtros</a></li>
+      <li class="toc-sub"><a href="#b4-2">4.2 PowerShell: pipeline de objetos y errores</a></li>
+      <li class="toc-sub"><a href="#b4-3">4.3 Python 3 para scripting operativo</a></li>
+      <li class="toc-sub"><a href="#b4-4">4.4 Matriz operativa Bash vs PowerShell vs Python</a></li>
+
+      <li class="toc-main"><a href="#b5">5. Automatización robótica de procesos (RPA)</a></li>
+      <li class="toc-sub"><a href="#b5-1">5.1 Concepto, comparativa y procesos candidatos</a></li>
+      <li class="toc-sub"><a href="#b5-2">5.2 Arquitectura, tipos de bots e interacción</a></li>
+      <li class="toc-sub"><a href="#b5-3">5.3 Excepciones RPA, idempotencia y seguridad</a></li>
+
+      <li class="toc-main"><a href="#b6">6. Hoja de referencia rápida (chuleta)</a></li>
+    </ul>
+  </nav>
+
+  <!-- ==================== BLOQUE 1 ==================== -->
+  <h2 id="b1" class="section-heading page-break" data-toc="1. Paradigmas, traducción, tipos y control de flujo" data-running="1. Paradigmas y control de flujo">
+    <span class="sec-num">01</span>Paradigmas, traducción, tipos y control de flujo
+  </h2>
+
+  <p>Antes de escribir una sola línea útil o de seguir la traza de un ejercicio en papel, conviene comprender cómo se traduce un programa escrito por personas en operaciones que ejecuta el procesador y cómo el lenguaje organiza los datos en memoria. En el día a día de una Administración pública conviven lenguajes muy distintos: un script en Bash o Python para validar remesas nocturnas, servicios empresariales en Java o C#/.NET, código heredado en C o C++ y consultas declarativas en SQL. Conocer lo que comparten —y las pequeñas diferencias que cambian el resultado de una misma expresión— evita errores costosos en producción y desarma la mayoría de las trampas de examen.</p>
+
+  <!-- 1.1 -->
+  <h3 id="b1-1" class="sub-heading" data-anchors="tai-li-2008-1-09 tai-li-2023-p1-038 tai-pi-2015-p1-b3-019 tai-li-2018-p1-044 tai-pi-2025-p1-019 tai-li-2015-p1-b3-036 tai-li-2015-p1-b3-037 tai-pi-2015-p1-b3-009 tai-pi-2015-p1-b3-011 tai-li-2016-p1-b3-029 tai-pi-2023-p1-026 tai-li-2021-p1-051 tai-li-2025-p2-s1-014 tai-li-2021-p2-s1-010 tai-li-2016-p2-s1-001 tai-li-2019-p2-s1-024 tai-li-2015-p2-s1-029 tai-li-2025-p2-s1-008 tai-li-2025-p2-s1-009">
+    1.1 Paradigmas de programación, traducción y estructura de un programa
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Un ordenador solo entiende pulsos eléctricos codificados como instrucciones binarias muy simples. Para no programar directamente en ristras de ceros y unos usamos lenguajes de alto nivel, igual que un arquitecto dibuja planos en lugar de colocar cada ladrillo. Pero esa comodidad crea dos preguntas: <strong>¿cómo le damos instrucciones?</strong> (<em>paradigma</em>: decirle cada paso como una receta, o describir solo el resultado deseado como un pedido) y <strong>¿cómo lo entiende la máquina?</strong> (<em>traducción</em>: traducir todo el libro una sola vez antes de leerlo, leerlo y traducirlo línea a línea con un intérprete, o usar una traducción intermedia universal). La elección determina la velocidad, la portabilidad y cómo se detectan los fallos.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Dos formas de obtener los nombres de las oficinas activas</p>
+    <p>Supongamos que queremos listar los nombres de las oficinas con más de 10 expedientes pendientes:</p>
+    <ol>
+      <li><strong>Enfoque imperativo (Python / C / Java):</strong> especificas <em>cómo</em> se hace paso a paso: creas una lista vacía <code>activas = []</code>, recorres con un bucle cada oficina, compruebas con <code>if o.pendientes &gt; 10</code> y añades <code>o.nombre</code> a la lista. Si el orden cambia o quieres paralelizar, tú reprogramas el mecanismo.</li>
+      <li><strong>Enfoque declarativo (SQL):</strong> escribes <code>SELECT nombre FROM oficinas WHERE pendientes &gt; 10;</code>. Indicas <em>qué</em> datos deseas y el motor de base de datos decide internamente cómo obtenerlos (escaneo completo, índice, ordenación).</li>
+      <li><strong>Ciclo de vida al ejecutar un programa ya compilado en C:</strong> la primera vez se preprocesa (<code>#include</code>, <code>#define</code>), se compila a código objeto (<code>.o</code>) y se enlaza con sus bibliotecas para producir un binario nativo (por ejemplo, <code>validador</code>). Al ejecutar <code>./validador</code> por segunda vez en una plataforma compatible, el sistema operativo carga el proceso en memoria y le asigna tiempo de CPU, pero <strong>se omite por completo volver a compilar el código fuente</strong>.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>Tradicionalmente los lenguajes se clasifican por <strong>generaciones</strong> (1.ª: código máquina; 2.ª: ensamblador; 3.ª: alto nivel de propósito general como C, C++, Java, C#, Python o Ada; 4.ª: declarativos o de consulta muy cercanos al dominio como SQL; y lenguajes educativos visuales por bloques como <strong>Scratch</strong>, creado en el MIT Media Lab para aprender encajando piezas sin escribir sintaxis). Conviene precisar los principales <strong>paradigmas</strong>:</p>
+    <ul>
+      <li><strong>Imperativo y estructurado:</strong> describe el <em>cómo</em> mediante secuencias, selecciones e iteraciones que mutan estado (C, Pascal, Ada). La programación estructurada (teorema de Böhm-Jacopini) prescinde del salto incondicional <code>goto</code>.</li>
+      <li><strong>Declarativo:</strong> expresa el <em>qué</em> debe cumplirse sin fijar el algoritmo exacto de ejecución; abarca subparadigmas como el lógico (Prolog) y lenguajes de consulta como <strong>SQL</strong>.</li>
+      <li><strong>Funcional:</strong> trata la computación como evaluación de funciones matemáticas puras, evitando estado mutable y efectos colaterales, apoyándose en funciones de orden superior (<code>map</code>, <code>filter</code>, <code>reduce</code>) e inmutabilidad (Haskell, Erlang, Elixir; ampliamente adoptado también de forma multiparadigma en Python, Java Streams o C# LINQ).</li>
+      <li><strong>Orientado a objetos (POO):</strong> organiza el sistema en objetos que encapsulan estado y comportamiento con herencia y polimorfismo (Java, C#, C++, Python). Su diseño detallado con UML se desarrolla en el tema II-4.</li>
+    </ul>
+
+    <p>En cuanto a los <strong>traductores y modelos de ejecución</strong>, resulta crucial distinguir cuatro mecanismos que suelen confundirse:</p>
+    <table class="wrap-code">
+      <thead>
+        <tr>
+          <th style="width:19%">Modelo / Traductor</th>
+          <th style="width:31%">Qué hace exactamente</th>
+          <th style="width:27%">Ventajas e inconvenientes</th>
+          <th style="width:23%">Ejemplos reales</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Compilado</strong> (AOT)</td>
+          <td>Traduce todo el código fuente a lenguaje de más bajo nivel (código máquina nativo) antes de ejecutarlo y lo enlaza en un ejecutable.</td>
+          <td>Máximo rendimiento; errores de sintaxis/tipos detectados al compilar; dependiente de arquitectura/SO.</td>
+          <td>C, C++, Rust, Go (<code>gcc</code>, <code>clang</code>, <code>rustc</code>).</td>
+        </tr>
+        <tr>
+          <td><strong>Interpretado</strong></td>
+          <td>Ejecuta directamente las instrucciones del programa (o un árbol sintáctico) sin producir un ejecutable nativo independiente previo.</td>
+          <td>Iteración rápida y gran portabilidad; menor velocidad pura; muchos errores aparecen solo en ejecución.</td>
+          <td>Bash, JavaScript clásico, PHP clásico, Ruby.</td>
+        </tr>
+        <tr>
+          <td><strong>Híbrido (Bytecode + VM + JIT)</strong></td>
+          <td>Compila primero a <strong>bytecode</strong> (código intermedio independiente de la CPU, <em>no</em> código máquina nativo) y una máquina virtual lo interpreta y compila en caliente (<strong>JIT</strong>, <em>Just-In-Time</em>) las rutas frecuentes.</td>
+          <td>Portabilidad («escribe una vez, ejecuta en cualquier sitio»); arranque algo más lento pero alto rendimiento sostenido.</td>
+          <td>Java (JVM, <code>javac</code>), C#/.NET (CIL + CLR), Python 3 (bytecode <code>.pyc</code> en CPython; sin JIT estándar salvo modos experimentales).</td>
+        </tr>
+        <tr>
+          <td><strong>Transpilador</strong></td>
+          <td>Compilador <strong>fuente a fuente</strong> que traduce código de un lenguaje a otro de <strong>nivel de abstracción similar</strong> (no actúa como intérprete y compilador a la vez).</td>
+          <td>Aprovecha ecosistemas existentes (navegadores) o versiones modernas de un lenguaje.</td>
+          <td>TypeScript → JavaScript, Babel (ESNext → ES5), Sass → CSS.</td>
+        </tr>
+        <tr>
+          <td><strong>Compilador cruzado</strong></td>
+          <td><em>Cross-compiler</em> que se ejecuta en una plataforma anfitriona (p. ej., Linux x86-64) y genera binarios para otra distinta (p. ej., ARM embebido o Windows).</td>
+          <td>Indispensable en IoT, móviles y compilación de kernels o distribuciones multiarquitectura.</td>
+          <td><code>aarch64-linux-gnu-gcc</code>, <code>GOOS=windows go build</code>.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p><strong>Estructura clásica de un programa:</strong> todo programa modular distingue habitualmente tres zonas lógicas: la <strong>cabecera</strong> (identificación del módulo o función y sus parámetros), las <strong>declaraciones</strong> (constantes, tipos de datos y variables) y el <strong>cuerpo de instrucciones</strong>, donde se mezclan asignaciones, operaciones de entrada/salida y las <strong>instrucciones de control</strong> (condicionales como <code>if</code>/<code>switch</code> e iterativas como <code>while</code>/<code>for</code>/<code>do-while</code>).</p>
+
+    <p><strong>Particularidades sintácticas y de ecosistema frecuentes en pruebas técnicas (C, Java, C# y Python):</strong></p>
+    <ul>
+      <li><strong>Preprocesador y cabeceras en C:</strong> antes de la compilación propiamente dicha actúa el preprocesador sobre directivas que comienzan por <code>#</code>: <code>#include</code> inserta ficheros de cabecera (p. ej., <code>&lt;stdio.h&gt;</code>), <code>#define</code> crea macros y constantes textuales, y <code>#if</code>, <code>#ifdef</code>, <code>#ifndef</code>, <code>#else</code> y <code>#endif</code> gobiernan la compilación condicional. Como curiosidad histórica presente en preguntas clásicas, funciones de consola MS-DOS como <code>gotoxy(x, y)</code>, <code>clrscr()</code> o <code>getch()</code> pertenecían a la cabecera no estándar <code>conio.h</code> (Turbo C / Borland C); en Linux el equivalente estándar de terminal es la biblioteca <code>ncurses</code> (función <code>move()</code>).</li>
+      <li><strong>Identificadores, comentarios y palabras reservadas en Java:</strong> un identificador válido puede contener letras Unicode, dígitos, guion bajo (<code>_</code>) y signo dólar (<code>$</code>), pero <strong>nunca empezar por un dígito</strong> ni coincidir con una palabra reservada (como <code>static</code>, <code>boolean</code>, <code>return</code>, <code>public</code>, <code>this</code>, <code>assert</code> —incorporada en Java 1.4—, <code>enum</code> —desde Java 5— o las reservadas sin uso <code>goto</code> y <code>const</code>; por el contrario, <code>explicit</code> es de C++, <code>include</code> es directiva de C y <code>out</code> es modificador de C#). Los comentarios de línea usan <code>//</code>, los multilínea <code>/* ... */</code> y los de documentación Javadoc <code>/** ... */</code>. Nota histórica: «Java 2» fue el nombre comercial empleado por Sun desde Java 1.2 hasta 1.5.</li>
+      <li><strong>Bloques, módulos y bibliotecas en Python:</strong> Python delimita los bloques mediante <strong>sangría</strong> tras dos puntos (<code>:</code>), por convención 4 espacios según <strong>PEP 8</strong>; una indentación incoherente lanza <code>IndentationError</code>. Las llaves <code>{}</code> representan diccionarios o conjuntos, los corchetes <code>[]</code> listas y los paréntesis <code>()</code> tuplas o llamadas. Los módulos se cargan con <code>import</code> (p. ej., <code>import tensorflow as tf</code> crea el alias convencional <code>tf</code>, y <code>from tensorflow import keras</code> importa un submódulo; no existen <code>include</code>, <code>load</code> ni <code>using</code> en Python). En el ámbito de aprendizaje automático y redes neuronales en Python destacan <strong>Keras</strong> (API de alto nivel integrada como <code>tf.keras</code> en TensorFlow 2 y compatible también con JAX y PyTorch en Keras 3), TensorFlow, PyTorch y scikit-learn.</li>
+      <li><strong>Espacios de nombres, modificadores, trazas y asincronía en C# / .NET:</strong> los tipos se agrupan lógicamente en <code>namespace</code> (evitando colisiones de nombres, no controlando seguridad) y se importan con la directiva <strong><code>using</code></strong> (<code>using System;</code>; equivalente a <code>import</code> en Java/Python, <code>#include</code> en C/C++ o <code>Imports</code> en VB.NET). La encapsulación y visibilidad se fijan con <strong>modificadores de acceso</strong>: <code>public</code> (cualquier código), <code>private</code> (solo la propia clase; valor por defecto en miembros), <code>protected</code> (la propia clase y sus subclases derivadas), <code>internal</code> (cualquier tipo del mismo ensamblado), <code>protected internal</code> (mismo ensamblado o derivadas) y <code>private protected</code> (solo derivadas del mismo ensamblado). Para trazas, <code>ILogger</code> (<code>Microsoft.Extensions.Logging</code>) expone los métodos de extensión <code>LogTrace</code>, <code>LogDebug</code>, <code>LogInformation</code> (para finalizar un método correctamente), <code>LogWarning</code> (no <code>LogWarn</code>), <code>LogError</code> y <code>LogCritical</code>. En programación asíncrona, un método lleva el modificador <code>async</code> y devuelve <code>Task</code> (sin resultado), <code>Task&lt;T&gt;</code> (con resultado de tipo <code>T</code>), <code>ValueTask</code>/<code>ValueTask&lt;T&gt;</code> o <code>void</code> (solo manejadores de eventos), utilizando <code>await</code> en su interior para suspender sin bloquear el hilo.</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Cuatro confusiones recurrentes: <strong>1)</strong> El <em>bytecode</em> de Java no es código máquina nativo, sino código intermedio para la JVM. <strong>2)</strong> Un <em>transpilador</em> traduce entre lenguajes de nivel similar (TypeScript → JS); no es «un compilador e intérprete a la vez». <strong>3)</strong> C++ es un lenguaje de <strong>tercera generación</strong> (alto nivel), nunca de segunda (ensamblador). <strong>4)</strong> En C#, un espacio de nombres (<code>namespace</code>) organiza tipos y evita colisiones, pero <strong>no aporta protección de acceso</strong> (eso corresponde a <code>private</code>, <code>protected</code>, <code>internal</code>…), y los nombres de nivel de <code>ILogger</code> se escriben completos (<code>LogWarning</code>, <code>LogInformation</code>).</p>
+  </div>
+
+  <!-- 1.2 -->
+  <h3 id="b1-2" class="sub-heading" data-anchors="tai-li-2019-p1-046 tai-li-2025-p2-s1-006 tai-li-2016-p2-s1-008 tai-li-2016-p1-b3-007 tai-li-2016-p1-b3-025 tai-li-2016-p1-b3-024 tai-li-2015-p1-b3-016 tai-li-2019-p2-s1-025 tai-li-2023-p1-040 tai-pi-2025-p1-020 tai-li-2021-p2-s1-014 tai-li-2015-p2-s1-030 tai-li-2015-p2-s1-031 tai-li-2016-p2-s1-004 tai-li-2015-p2-s1-032 tai-li-2015-p2-s1-033 tai-li-2016-p1-b3-028 tai-li-2015-p2-s1-011 tai-li-2015-p2-s1-012 tai-li-2015-p2-s1-013 tai-li-2015-p2-s1-019 tai-li-2021-p2-s1-009">
+    1.2 Variables, constantes, tipos, colecciones, ámbito y casting
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Una <strong>variable</strong> es una etiqueta que identifica una caja de memoria donde guardamos información; su <strong>tipo</strong> indica qué cabe en esa caja y qué operaciones tienen sentido (puedes dividir dos importes, pero no dividir «Oviedo» entre «Gijón»). Además, para no liarnos con nombres repetidos en un programa grande, cada variable vive solo dentro de una habitación concreta del edificio (su <strong>ámbito</strong> o <em>scope</em>): dos despachos pueden tener cada uno una carpeta llamada <code>total</code> sin pisarse. El <strong>tiempo de vida</strong> determina cuánto rato existe esa carpeta físicamente antes de reciclarse.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Estrechamiento de tipos, shadowing y acceso a colecciones</p>
+    <ol>
+      <li><strong>Conversión explícita (casting) en Java:</strong> si tenemos <code>double y = 272.895;</code> e intentamos escribir <code>int x = y - 0.9;</code>, <code>javac</code> produce un <strong>error de compilación</strong> (pérdida de precisión en conversión de estrechamiento). Al añadir el cast explícito <code>int x = (int)(y - 0.9);</code>, primero se evalúa <code>272.895 − 0.9 = 271.995</code> y después <code>(int)</code> <strong>trunca hacia cero</strong> (NO redondea al entero más cercano), por lo que <code>x</code> vale <strong><code>271</code></strong>. Para redondear se usaría <code>Math.round()</code> (que devolvería <code>272</code>).</li>
+      <li><strong>Ocultación de variables (shadowing) en C++:</strong> si declaramos <code>int a = 2;</code> a nivel global y dentro de <code>main()</code> declaramos <code>int a = 10;</code>, escribir <code>a</code> dentro de <code>main()</code> accede al valor local <code>10</code> (la variable local oculta a la global). Para recuperar la global se usa el operador unario de resolución de ámbito <strong><code>::a</code></strong>, que imprime <code>2</code>.</li>
+      <li><strong>Acceso anidado y slice en Python:</strong> sea <code>registro = {'resultados': [24, 31, 16]}</code>. La expresión <code>registro['resultados'][1]</code> resuelve primero la clave del diccionario (obteniendo la lista <code>[24, 31, 16]</code>) y luego el índice <code>1</code> (base cero), devolviendo <strong><code>31</code></strong>. A su vez, el <em>slice</em> <code>registro['resultados'][0:2]</code> extrae una nueva lista con los índices <code>0</code> y <code>1</code> (extremo superior excluido): <code>[24, 31]</code>.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>Sistemas de tipado y constantes:</strong> un lenguaje es de <strong>tipado estático</strong> si el tipo de las variables se comprueba en compilación (Java, C, C++, C#, Go, Rust) y de <strong>tipado dinámico</strong> si el tipo acompaña al valor en ejecución y no requiere declararse previamente (Python, JavaScript, PHP). Es de <strong>tipado fuerte</strong> cuando impide mezclas silenciosas arbitrarias entre tipos incompatibles (Python: <code>"12" + 3</code> lanza <code>TypeError</code>; Java) y de <strong>tipado débil</strong> cuando realiza coerciones automáticas agresivas (JavaScript: <code>"12" + 3</code> produce <code>"123"</code> y <code>"12" - 3</code> produce <code>9</code>; PHP). Los datos que no deben reasignarse se declaran como constantes: <code>const</code> en C/C++/C#, <code>final</code> en Java (un atributo <code>static final int CAPACIDAD = 32;</code> pertenece a la clase, se comparte entre instancias y su referencia no puede reasignarse; ojo: si apunta a un objeto mutable, el contenido interno del objeto sí puede cambiar). En <strong>PHP</strong>, toda variable comienza por <code>$</code> (sensible a mayúsculas, no puede empezar por dígito), es de tipado dinámico y dentro de una función no se ven las variables globales salvo que se declaren con <code>global $x;</code> o se acceda mediante <code>$GLOBALS['x']</code>.</p>
+
+    <p><strong>Los 8 tipos primitivos de Java (y el error con <code>equals()</code>):</strong> Java define exactamente ocho tipos primitivos —<strong>no son objetos y no tienen métodos</strong>—: enteros con signo <code>byte</code> (8 bits, −128 a 127), <code>short</code> (16 bits), <code>int</code> (32 bits) y <code>long</code> (64 bits); coma flotante IEEE 754 <code>float</code> (32 bits) y <code>double</code> (64 bits); <code>char</code> (16 bits, unidad de código UTF-16/Unicode sin signo) y <code>boolean</code>. Cualquier otro tipo (<code>String</code>, arrays, clases como <code>Integer</code>) es un tipo referencia. No existe ningún tipo llamado <code>simple</code>. Intentar invocar <code>idAlumno.equals(id)</code> siendo <code>idAlumno</code> de tipo primitivo <code>int</code> provoca un <strong>error de compilación</strong> (<code>int cannot be dereferenced</code>): los primitivos se comparan con <code>==</code>.</p>
+
+    <p><strong>Ámbito (<em>scope</em>), vida útil y secuencias de escape:</strong> en el <strong>ámbito léxico o estático</strong> (el estándar en C, Java, Python, JavaScript, C#), el lugar donde una variable es visible se decide por la estructura del código fuente donde se declara (bloque, función, clase o módulo). En el <strong>ámbito dinámico</strong> (poco frecuente hoy; p. ej., Emacs Lisp clásico o variables locales de Bash), la búsqueda remonta la pila de llamadas en ejecución. El <strong>tiempo de vida</strong> (<em>lifetime</em>) distingue variables estáticas (duran todo el programa), automáticas en pila (nacen al entrar en el bloque/función y mueren al salir) y dinámicas en montículo (<em>heap</em>, gestionadas manualmente con <code>malloc/free</code> o mediante recolector de basura). Para caracteres de control en literales de cadena de C/Java/C#, conviene dominar las <strong>secuencias de escape</strong>:</p>
+    <table class="wrap-code">
+      <thead>
+        <tr>
+          <th style="width:14%">Escape</th>
+          <th style="width:36%">Significado</th>
+          <th style="width:14%">Escape</th>
+          <th style="width:36%">Significado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>\a</code></td><td>Alerta / campana sonora (BEL, 0x07)</td><td><code>\t</code></td><td>Tabulación horizontal (HT, 0x09)</td></tr>
+        <tr><td><code>\b</code></td><td>Retroceso (<em>backspace</em>, BS, 0x08)</td><td><code>\v</code></td><td>Tabulación vertical (VT, 0x0B)</td></tr>
+        <tr><td><code>\f</code></td><td>Avance de página (<em>form feed</em>, FF, 0x0C)</td><td><code>\\</code></td><td>Barra invertida literal</td></tr>
+        <tr><td><code>\n</code></td><td>Nueva línea (LF, 0x0A)</td><td><code>\'</code>, <code>\"</code>, <code>\?</code></td><td>Comilla simple, doble e interrogación literal</td></tr>
+        <tr><td><code>\r</code></td><td>Retorno de carro (CR, 0x0D)</td><td><code>\0</code></td><td>Carácter nulo terminador de cadena en C (0x00)</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>Conversión de fechas y números en C#:</strong> la familia <code>Parse</code> / <code>ParseExact</code> / <code>TryParse</code> aparece en <code>DateTime</code>, <code>int</code> y <code>decimal</code>. <code>DateTime.Parse(s)</code> interpreta la cadena según la cultura actual y lanza excepción si falla; <code>DateTime.ParseExact(s, "dd/MM/yyyy", ...)</code> exige un formato estricto; <code>DateTime.TryParse(s, out var fecha)</code> <strong>no lanza excepción</strong> y devuelve un <code>bool</code> indicando éxito o fallo (patrón preferido para validar entradas externas). En conversión numérica, el <em>widening</em> (<code>int</code> → <code>double</code>) suele ser implícito; el <em>narrowing</em> (<code>double</code> → <code>int</code>) requiere cast explícito y trunca hacia cero.</p>
+
+    <p><strong>Arrays, slices y colecciones entre lenguajes:</strong> un <strong>array (vector)</strong> es una estructura homogénea de tamaño fijo almacenada de forma <strong>contigua en memoria</strong>, accesible en <em>O(1)</em> por índice (en C/Java/C#/Python los índices empiezan en <code>0</code> y terminan en <code>n − 1</code>). Un <strong>slice</strong> («rebanada») es una subestructura contigua delimitada por índice inicial y final: en Python, <code>a[1:4]</code> devuelve una <em>copia</em> de los elementos en posiciones 1, 2 y 3 (extremo derecho excluido); en Go y NumPy, un <em>slice</em> es una <em>vista</em> que comparte memoria con el array subyacente (modificarlo altera el original).</p>
+    <ul>
+      <li><strong>C++:</strong> <code>int vector2[] = {1,2,3,4,10,9,80,70,19};</code> es válida porque el compilador deduce el tamaño (9) del inicializador.</li>
+      <li><strong>C# arrays y colecciones:</strong> los corchetes van junto al tipo (<code>int[] a</code>), nunca tras el nombre. Formas válidas de inicialización: <code>new int[] {1, 2, 3}</code>, <code>new[] {1, 2, 3}</code>, <code>{1, 2, 3}</code> (en declaración) y <code>[1, 2, 3]</code> (C# 12). Si se indican a la vez tamaño entre corchetes e inicializador (<code>new int[n] {1, 2, 3}</code>), <code>n</code> debe ser una <strong>constante en compilación</strong> que coincida exactamente (una variable provoca el error CS0150). Los arrays exponen la propiedad <code>Length</code> (sin paréntesis) y métodos estáticos como <code>Array.Sort(arr)</code> (ascendente) y <code>Array.Reverse(arr)</code> (invertir: ambos juntos equivalen a ordenación descendente). La propiedad <code>string.Length</code> tampoco lleva paréntesis; indexar en <code>cadena.Length</code> lanza <code>IndexOutOfRangeException</code>. En colecciones, la antigua <code>ArrayList</code> (no genérica, guarda <code>object</code>) reside en <code>System.Collections</code> y mide su tamaño con la propiedad <strong><code>Count</code></strong> (nunca <code>Length()</code>); hoy se prefiere la genérica <code>List&lt;T&gt;</code> de <code>System.Collections.Generic</code> por seguridad de tipos.</li>
+      <li><strong>Java arrays, <code>ArrayList</code> e <code>Iterator</code>:</strong> un <code>new float[12]</code> tiene índices <code>0..11</code> (acceder a <code>12</code> lanza <code>ArrayIndexOutOfBoundsException</code>; debe usarse <code>i &lt; SaldoMensual.length</code> o un bucle <em>for-each</em>). <code>ArrayList</code> pertenece al paquete <strong><code>java.util</code></strong> y sus métodos clave son <code>size()</code> (no <code>length()</code>), <code>add(e)</code>, <code>get(i)</code>, <code>set(i, e)</code> (sustituye; no <code>setElement()</code>), <code>remove(i o obj)</code> (no <code>delete()</code>) e <code>indexOf(Object)</code> (que acepta un <code>int</code> mediante <em>autoboxing</em> a <code>Integer</code>). Para recorrer y borrar de forma segura se utiliza <code>Iterator&lt;E&gt;</code> con tres métodos: <code>hasNext()</code>, <code>next()</code> y el opcional <code>remove()</code> (elimina el último devuelto; sin un <code>next()</code> previo lanza <code>IllegalStateException</code>, y si no está soportado lanza <code>UnsupportedOperationException</code>). Borrar directamente con <code>lista.remove()</code> dentro de un <em>for-each</em> lanza <code>ConcurrentModificationException</code>. La antigua interfaz <code>Enumeration</code> usaba <code>hasMoreElements()</code> y <code>nextElement()</code>.</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Memoriza cuatro pares letales de test: <strong>1)</strong> En Java, <code>array.length</code> (campo), <code>String.length()</code> (método) y <code>ArrayList.size()</code> (método). <strong>2)</strong> En C#, <code>array.Length</code> y <code>string.Length</code> (propiedades sin paréntesis), frente a <code>ArrayList.Count</code> y <code>List&lt;T&gt;.Count</code>. <strong>3)</strong> En Java, <code>(int) 271.995</code> devuelve <strong><code>271</code></strong> (trunca hacia cero, no redondea) y un primitivo <code>int</code> nunca tiene método <code>.equals()</code>. <strong>4)</strong> En un <em>registro de identificación</em> como <code>"0012"</code> (código de oficina o DNI), presérvalo siempre como <strong>cadena</strong>, no como entero, para no perder los ceros significativos ni confundirlo con una magnitud aritmética.</p>
+  </div>
+
+  <!-- 1.3 -->
+  <h3 id="b1-3" class="sub-heading" data-anchors="tai-li-2008-1-30 tai-li-2016-p1-b3-026 tai-li-2018-p1-055 tai-pi-2018-p1-027 tai-li-2019-p1-r1 tai-2019-libre-46 tai-li-2021-p1-046 tai-li-2006-0-59 tai-li-2025-p1-040 tai-li-2015-p1-b3-018 tai-pi-2015-p1-b3-010 tai-li-2024-p1-034 repaso1-II-3-2-0 repaso1-II-3-2-1 repaso1-II-3-2-2 repaso1-II-3-2-3 repaso1-II-3-2-4">
+    1.3 Operadores, operaciones bit a bit, cortocircuito y precedencia
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Los operadores son los verbos matemáticos y lógicos del código: suman, comparan, encienden o apagan bits individuales y deciden condiciones compuestas. El problema real surge cuando una expresión combina varios operadores sin paréntesis o utiliza un símbolo que significa cosas distintas según el lenguaje. Igual que en aritmética <code>2 + 3 × 4</code> vale 14 y no 20 porque la multiplicación «agarra más fuerte», en programación la <strong>precedencia</strong>, la <strong>asociatividad</strong> y el <strong>cortocircuito</strong> deciden exactamente qué se evalúa primero y si algo llega siquiera a ejecutarse.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Cuatro trazas clásicas de operadores</p>
+    <ol>
+      <li><strong>Preincremento vs postincremento (C / Java / C#):</strong> sea <code>int x = 5, y = 3; y = ++x;</code>. El prefijo <code>++x</code> incrementa primero <code>x</code> (pasa a <code>6</code>) y luego devuelve el nuevo valor (<code>6</code>), que se guarda en <code>y</code>; el <code>3</code> anterior no interviene. Resultado: <strong><code>x = 6, y = 6</code></strong>. En cambio, con <code>int a = 10, b; b = a++;</code> se entrega primero el valor antiguo (<code>10</code>) a <code>b</code> y después se incrementa <code>a</code>: <strong><code>a = 11, b = 10</code></strong>. Lo mismo aplica a <code>b = a--</code>: con <code>a = 11</code>, resulta <strong><code>b = 11, a = 10</code></strong>. Y la asignación compuesta <code>i += 1</code> con <code>i = 9</code> deja <code>i = 10</code>.</li>
+      <li><strong>XOR bit a bit (<code>^</code>) en Java, C y Python:</strong> para calcular <code>0x55 ^ 0x47</code> en C pasamos ambos operandos a decimal y binario de 8 bits: <code>0x55 = 85 = 01010101</code> y <code>0x47 = 71 = 01000111</code>. El XOR pone a <code>1</code> únicamente los bits que difieren: <code>00010010 = 16 + 2 = 18</code>. Del mismo modo, <code>10 ^ 6</code> en Java es <code>1010 ^ 0110 = 1100 = 12</code>, y <code>6 ^ 3</code> es <code>110 ^ 011 = 101 = 5</code> (para potencias se usa <code>Math.pow(6, 3)</code> en Java o <code>6 ** 3</code> en Python).</li>
+      <li><strong>Operador ternario en JavaScript:</strong> siendo <code>a = 10, b = 4, c = 4</code>, evaluamos <code>(a + b) % 2 == 0 ? c + 4 : c - 2</code>. Primero <code>a + b = 14</code>; resto <code>14 % 2 = 0</code>; la condición <code>0 == 0</code> es verdadera, así que solo se evalúa la primera rama: <code>c + 4 = 8</code> (si fuera falsa sería <code>c − 2 = 2</code>).</li>
+      <li><strong>Evaluación lógica y precedencia:</strong> con <code>a = 1, b = 2, c = 3, d = 1</code>, en <code>Not (a == c) and (c &gt; b)</code>: <code>a == c</code> es <code>false</code>, su negación es <code>true</code>, <code>c &gt; b</code> es <code>true</code>, y <code>true and true = true</code>. Igualmente, en Java con <code>a = 4, b = 6</code>, la expresión <code>!(a == b) &amp;&amp; ((b &lt; c) || (a &gt; b))</code> simplifica a <code>true &amp;&amp; ((6 &lt; c) || false)</code>, que solo es cierta si <code>c &gt; 6</code>. En cambio, <code>p &amp;&amp; !p</code> es siempre una contradicción (<code>false</code>).</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>Operadores aritméticos y divergencias entre lenguajes:</strong> en Python 3, <code>==</code> compara igualdad de valores, <code>!=</code> desigualdad, <code>%</code> extrae el resto, <code>**</code> eleva a potencia, <code>/</code> devuelve siempre coma flotante (<code>7 / 2 == 3.5</code>) y <code>//</code> realiza <strong>división entera redondeada hacia −∞</strong> (<em>floor division</em>). Esta diferencia con C/Java/C# es decisiva con negativos:</p>
+    <table class="wrap-code">
+      <thead>
+        <tr>
+          <th style="width:22%">Operación</th>
+          <th style="width:26%">C / Java / C# (enteros)</th>
+          <th style="width:26%">Python 3</th>
+          <th style="width:26%">Por qué difieren</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>7 / 2</code> (ó <code>7 // 2</code>)</td><td><code>3</code> (trunca hacia 0)</td><td><code>7 / 2 → 3.5</code> · <code>7 // 2 → 3</code></td><td>Python separa división real y piso.</td></tr>
+        <tr><td><code>-7 / 2</code> (ó <code>-7 // 2</code>)</td><td><strong><code>-3</code></strong> (trunca hacia 0)</td><td><strong><code>-7 // 2 → -4</code></strong> (piso hacia −∞)</td><td>Resto: <code>-7 % 2</code> es <code>-1</code> en C/Java y <code>+1</code> en Python (mismo signo del divisor).</td></tr>
+        <tr><td><code>10 ^ 6</code></td><td><strong><code>12</code></strong> (XOR bit a bit)</td><td><strong><code>12</code></strong> (XOR bit a bit)</td><td>La potencia es <code>**</code> en Python y <code>Math.pow()</code> en Java.</td></tr>
+        <tr><td><code>a == b</code> (cadenas)</td><td>Java: compara <strong>referencias</strong> (usar <code>.equals()</code>). C#: sobrecargado por valor.</td><td><code>==</code> compara valor; <strong><code>is</code></strong> compara identidad (<code>x is None</code>).</td><td>No confundir nunca asignación <code>=</code> con igualdad <code>==</code>.</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>Operadores bit a bit (<em>bitwise</em>):</strong> trabajan posición por posición sobre la representación binaria de enteros: <code>&amp;</code> (AND: 1 solo si ambos son 1; útil para enmascarar bits), <code>|</code> (OR: 1 si al menos uno es 1; útil para activar banderas), <code>^</code> (XOR: 1 si difieren; útil para conmutar o detectar diferencias), <code>~</code> (NOT: invierte todos los bits; en complemento a dos, <code>~x = −(x + 1)</code>), <code>&lt;&lt; k</code> (desplazamiento izquierda, equivale a multiplicar por 2<sup>k</sup> si no hay desbordamiento), <code>&gt;&gt; k</code> (desplazamiento derecha <em>aritmético</em>, conserva el bit de signo en números negativos) y en Java/JS <code>&gt;&gt;&gt; k</code> (desplazamiento derecha <em>lógico</em>, rellena siempre con ceros a la izquierda). Sobre operandos <code>boolean</code> en Java, <code>&amp;</code>, <code>|</code> y <code>^</code> actúan como operadores lógicos <strong>sin cortocircuito</strong>.</p>
+
+    <p><strong>Evaluación en cortocircuito (<em>short-circuit</em>):</strong> los operadores lógicos <code>&amp;&amp;</code>/<code>||</code> (C, Java, C#, JS) y <code>and</code>/<code>or</code> (Python) dejan de evaluar en cuanto el resultado ya está decidido: en una conjunción, si el operando izquierdo es falso el derecho se omite; en una disyunción, si el izquierdo es verdadero el derecho se omite. Esto permite el patrón defensivo <code>n != 0 and total / n &gt; 3</code> (evita <code>ZeroDivisionError</code>) o <code>p != null &amp;&amp; p.nombre.equals("A")</code> (evita <code>NullPointerException</code>). Como contrapartida, nunca debe colocarse en el operando derecho una llamada con efectos secundarios imprescindibles. Matiz en Python/JS: <code>and</code> y <code>or</code> devuelven el <em>último operando evaluado</em> (no necesariamente un <code>bool</code>), lo que permite idiomas como <code>nombre = entrada or "Anónimo"</code>.</p>
+
+    <p><strong>Tabla resumida de precedencia (de mayor a menor) y asociatividad:</strong></p>
+    <table class="wrap-code">
+      <thead>
+        <tr>
+          <th style="width:8%">Nivel</th>
+          <th style="width:36%">Operadores (C / Java / Python)</th>
+          <th style="width:20%">Asociatividad</th>
+          <th style="width:36%">Notas clave</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td><code>()</code>, <code>[]</code>, <code>.</code>, llamadas <code>f()</code></td><td>Izq. → Der.</td><td>Paréntesis fuerzan siempre la evaluación deseada.</td></tr>
+        <tr><td>2</td><td><code>++</code>, <code>--</code> (postfijo)</td><td>Izq. → Der.</td><td>Devuelven valor previo antes de modificar.</td></tr>
+        <tr><td>3</td><td>Unarios <code>+ - ! ~ not ++ -- (cast)</code>, <code>**</code> (Python)</td><td>Der. → Izq.</td><td>En Python <code>-2 ** 2 == -4</code> porque <code>**</code> liga más que <code>-</code> unario; <code>2 ** 3 ** 2 == 512</code>.</td></tr>
+        <tr><td>4</td><td><code>* / // %</code></td><td>Izq. → Der.</td><td>Multiplicativos antes que aditivos.</td></tr>
+        <tr><td>5</td><td><code>+ -</code></td><td>Izq. → Der.</td><td>Concatenación en cadenas según lenguaje.</td></tr>
+        <tr><td>6</td><td><code>&lt;&lt; &gt;&gt; &gt;&gt;&gt;</code></td><td>Izq. → Der.</td><td>Desplazamientos de bits.</td></tr>
+        <tr><td>7</td><td><code>&lt; &lt;= &gt; &gt;=</code>, <code>in</code>, <code>is</code></td><td>Izq. → Der.</td><td>Python admite encadenamiento: <code>0 &lt; x &lt; 10</code>.</td></tr>
+        <tr><td>8</td><td><code>== !=</code></td><td>Izq. → Der.</td><td>Menor prioridad que <code>&lt;</code>, <code>&gt;</code>.</td></tr>
+        <tr><td>9–11</td><td><code>&amp;</code> &gt; <code>^</code> &gt; <code>|</code> (bit a bit)</td><td>Izq. → Der.</td><td>En C/Java, ¡ligan menos que <code>==</code>! Usar paréntesis: <code>(x &amp; 1) == 0</code>.</td></tr>
+        <tr><td>12–13</td><td><code>&amp;&amp;</code>/<code>and</code> &gt; <code>||</code>/<code>or</code></td><td>Izq. → Der.</td><td>Regla de oro: <strong>NOT &gt; AND &gt; OR</strong>.</td></tr>
+        <tr><td>14–15</td><td>Ternario <code>?:</code> · Asignación <code>= += -=</code></td><td>Der. → Izq.</td><td>Permite <code>a = b = 0;</code> (primero <code>b = 0</code>).</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Cuidado con tres trampas de tribunal de máxima frecuencia: <strong>1)</strong> Ver <code>^</code> y calcular una potencia: en C, C++, Java, C#, JavaScript y Python, <code>^</code> entre enteros es siempre <strong>XOR bit a bit</strong>. <strong>2)</strong> Invertir el orden en un cortocircuito: <code>total / n &gt; 3 and n != 0</code> falla con división por cero si <code>n == 0</code>. <strong>3)</strong> En C/Java, <code>x &amp; 1 == 0</code> se analiza como <code>x &amp; (1 == 0)</code> por precedencia; pon siempre paréntesis <code>(x &amp; 1) == 0</code>. Y recuerda que <code>==</code> en Java con dos <code>String</code> creados con <code>new String("hola")</code> devuelve <code>false</code> porque compara direcciones de memoria.</p>
+  </div>
+
+  <!-- 1.4 -->
+  <h3 id="b1-4" class="sub-heading" data-anchors="serie1-II-3-1 tai-2019-libre-38 tai-li-2008-1-08 tai-li-2008-1-11 tai-li-2015-p1-b3-012 tai-li-2015-p1-b3-014 tai-li-2021-p1-038 tai-li-2024-p1-036 tai-li-2018-p1-043 tai-li-2016-p1-b3-030 tai-pi-2015-p1-b3-007 tai-pi-2016-test-1-43 tai-pi-2019-p1-025 tai-li-2008-1-07 repaso1-II-3-0-0 repaso1-II-3-0-1 repaso1-II-3-0-2 repaso1-II-3-0-3 repaso1-II-3-0-4">
+    1.4 Estructuras de control, bucles anidados y errores off-by-one
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Un programa que solo ejecuta instrucciones de arriba abajo es una calculadora rígida. Las <strong>estructuras de control</strong> aportan inteligencia al flujo: las <em>alternativas</em> eligen un camino según los datos (como una ventanilla que deriva expedientes según su importe) y los <em>bucles</em> repiten una tarea hasta terminar la cola de trabajo. El mayor peligro en un bucle es equivocarse por una sola vuelta (<strong>error <em>off-by-one</em></strong>, «por uno»), dejarlo girando para siempre (bucle infinito) o comprobar la salida demasiado pronto o demasiado tarde.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Cinco trazas de bucles que caen en examen</p>
+    <ol>
+      <li><strong><code>while</code> que no entra vs <code>do-while</code> que entra una vez:</strong> en PHP, <code>$i = 0; do { echo $i; } while ($i &gt; 0);</code> imprime <strong><code>0</code></strong> porque la condición <code>0 &gt; 0</code> se evalúa al final. Si la condición hubiera sido la de un <code>while</code> o un <code>for</code>, se habrían ejecutado <strong>cero iteraciones</strong>.</li>
+      <li><strong>Bucle infinito encubierto:</strong> <code>x = 0; while x &lt; 100 do (x = x + 1; print x; x = x - 1;)</code>. Entra con <code>x=0</code>, sube a <code>1</code>, imprime <code>1</code>, baja a <code>0</code> y vuelve a evaluar <code>0 &lt; 100</code>. El cuerpo nunca acerca la variable de control a la condición de salida: imprime <code>1</code> infinitamente.</li>
+      <li><strong>Doble incremento en C++:</strong> <code>for (int i = 1; i++ &lt; 10; i++) { cout &lt;&lt; i &lt;&lt; " "; }</code>. Al inicio <code>i=1</code>; en la condición se compara <code>1 &lt; 10</code> (cierto) y acto seguido <code>i</code> pasa a <code>2</code> → imprime <code>2</code>; la actualización del <code>for</code> sube a <code>3</code>; compara <code>3 &lt; 10</code> y pasa a <code>4</code> → imprime <code>4</code>; luego <code>6</code>, <code>8</code> y <code>10</code>; con <code>i=11</code>, <code>11 &lt; 10</code> es falso y termina. Salida exacta: <strong><code>2 4 6 8 10</code></strong> (nunca toma valores impares dentro del cuerpo).</li>
+      <li><strong>Actualización en cuerpo y cabecera (Java):</strong> sea <code>int j = 1; for (int i = 10; i &gt; 0; i = i - j) { System.out.print(i); j++; }</code>. Traza: (1) <code>i=10, j=1</code> → imprime <code>10</code>, <code>j=2</code>, <code>i=8</code>; (2) imprime <code>8</code>, <code>j=3</code>, <code>i=5</code>; (3) imprime <code>5</code>, <code>j=4</code>, <code>i=1</code>; (4) imprime <code>1</code>, <code>j=5</code>, <code>i=−4</code>; <code>−4 &gt; 0</code> es falso y termina. Como <code>print</code> no añade saltos, la salida es <strong><code>10851</code></strong>.</li>
+      <li><strong>Doble índice y bucle anidado (Java):</strong> en <code>int s = 0; for (int i=0, j=5; i&lt;j; ++i, --j) s += j - i;</code> las parejas son <code>(0,5)</code> (+5), <code>(1,4)</code> (+3) y <code>(2,3)</code> (+1); tras el paso siguiente <code>i=3, j=2</code> y se detiene con <strong><code>s = 9</code></strong>. Y en un bucle anidado donde <code>i</code> recorre de <code>100</code> a <code>27</code> inclusive (<code>100 − 27 + 1 = 74</code> vueltas), <code>j</code> recorre de <code>2</code> a <code>4</code> inclusive (<code>3</code> vueltas) y se concatena <code>"aa"</code> (2 caracteres) cada vez, la longitud final es <strong><code>74 × 3 × 2 = 444</code></strong>.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>Alternativas (selección):</strong> la estructura <strong><code>if / elif / else</code></strong> evalúa condiciones booleanas de arriba abajo ejecutando solo la primera rama verdadera. La selección múltiple <strong><code>switch</code></strong> (C, Java, C#, JS) compara una expresión contra valores constantes; en C/Java clásicos existe <em>fall-through</em> (si omites <code>break</code>, la ejecución continúa en el siguiente <code>case</code>). Las versiones modernas introducen concordancia de patrones estructural (<strong><code>match / case</code></strong> en Python 3.10+, expresiones <code>switch</code> con flecha <code>-&gt;</code> en Java 14+ y C# 8+ que evitan el <em>fall-through</em> accidental).</p>
+
+    <p><strong>Comparativa de estructuras iterativas (bucles):</strong></p>
+    <table class="wrap-code">
+      <thead>
+        <tr>
+          <th style="width:20%">Estructura</th>
+          <th style="width:22%">Momento de evaluación</th>
+          <th style="width:24%">Ejecuciones mínimas</th>
+          <th style="width:34%">Semántica y matiz clave</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong><code>while (cond)</code></strong></td>
+          <td>Previa (antes del cuerpo)</td>
+          <td><strong>0</strong></td>
+          <td>Repite <em>mientras</em> <code>cond</code> sea verdadera. Si es falsa al inicio, no entra nunca.</td>
+        </tr>
+        <tr>
+          <td><strong><code>for</code></strong></td>
+          <td>Previa (antes del cuerpo)</td>
+          <td><strong>0</strong></td>
+          <td>En C/Java/C#: <code>for (init; cond; act)</code>. En Python: itera directamente sobre una colección o <code>range(a, b, p)</code> con <code>b</code> <strong>excluido</strong> (p. ej., <code>range(2, 9, 3) → 2, 5, 8</code>).</td>
+        </tr>
+        <tr>
+          <td><strong><code>do { } while (cond);</code></strong></td>
+          <td>Posterior (tras el cuerpo)</td>
+          <td><strong>1</strong></td>
+          <td>Repite <em>mientras</em> <code>cond</code> sea verdadera (C, C++, Java, C#, PHP, JS). No existe en Python (se emula con <code>while True: ... if not cond: break</code>).</td>
+        </tr>
+        <tr>
+          <td><strong><code>REPEAT ... UNTIL cond</code></strong></td>
+          <td>Posterior (tras el cuerpo)</td>
+          <td><strong>1</strong></td>
+          <td>Pascal / pseudocódigo: se detiene <strong>cuando <code>cond</code> se vuelve verdadera</strong> (inversa lógica de <code>do-while</code>).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p><strong>Control interno del bucle:</strong> <strong><code>break</code></strong> abandona inmediatamente el bucle <strong>más interno</strong> que lo contiene (si hay dos bucles anidados, el exterior continúa; usar <code>break</code> para saltar una sola fila inválida de un fichero dejaría el resto del lote sin leer). <strong><code>continue</code></strong> omite el resto del cuerpo de la iteración actual y salta a la siguiente comprobación/actualización; <em>peligro</em>: en un <code>while</code>, un <code>continue</code> situado antes del incremento del contador provoca un bucle infinito. En Python, <code>pass</code> es una instrucción nula sintáctica (no hace nada; útil en bloques vacíos). Además, Python admite una cláusula poco conocida: <code>for/while ... else:</code>, cuyo bloque <code>else</code> solo se ejecuta si el bucle terminó normalmente <strong>sin</strong> disparar un <code>break</code>.</p>
+
+    <p><strong>Valor de la variable de control al salir y errores <em>off-by-one</em>:</strong> en <code>for (i = 1; i &lt;= 120; ++i)</code> se realizan exactamente <code>120</code> iteraciones (que sea <code>++i</code> o <code>i++</code> en la cláusula de actualización no altera nada). En un bucle factorial para <code>n = 5</code> con <code>for (i = 1; i &lt;= n; i++) s *= i;</code>, tras multiplicar por <code>5</code> (<code>s = 120</code>), todavía se ejecuta <code>i++</code> dejando <strong><code>i = 6</code></strong> y entonces <code>6 &lt;= 5</code> falla. La fórmula de conteo entero en un intervalo cerrado <code>[a, b]</code> (ambos extremos incluidos) es <strong><code>b − a + 1</code></strong>; en un intervalo semiabierto <code>[a, b)</code> es <strong><code>b − a</code></strong>. Para razonar sobre la corrección de un bucle se define un <strong>invariante de bucle</strong>: por ejemplo, al buscar el máximo de una lista no vacía, se inicializa <code>candidato = lista[0]</code> (nunca <code>0</code>, pues si la lista fuese <code>[-5, -2, -8]</code> devolvería <code>0</code>, inexistente).</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>En trazas de bucles, escribe una tabla con las columnas <code>iteración | valor previo | condición | salida | valor tras actualizar</code> y vigila cuatro clásicos: <strong>1)</strong> Contar los extremos en un bucle cerrado (<code>100</code> a <code>27</code> inclusive son <strong>74</strong>, no 73). <strong>2)</strong> Leer el valor de <code>i</code> <em>después</em> del bucle (en el factorial de 5 acaba en <strong><code>i = 6</code></strong>, no en 5). <strong>3)</strong> Distinguir <code>do-while</code> (repite mientras cierto) de <code>REPEAT...UNTIL</code> (sale cuando cierto); ambos ejecutan al menos una vez. <strong>4)</strong> <code>switch</code> no es un bucle, sino una selección múltiple; y <code>range(1, 4)</code> en Python produce <code>1, 2, 3</code> (el 4 queda fuera).</p>
+  </div>
+
+  <!-- ==================== BLOQUE 2 ==================== -->
+  <h2 id="b2" class="section-heading page-break" data-toc="2. Funciones, parámetros, recursividad y excepciones" data-running="2. Funciones, recursividad y errores">
+    <span class="sec-num">02</span>Procedimientos, funciones, recursividad y manejo de errores
+  </h2>
+
+  <p>Cuando un programa crece más allá de unas decenas de líneas, repetir la misma lógica en cinco sitios distintos convierte cualquier cambio en una fuente de incoherencias. La solución es descomponer el problema en subprogramas reutilizables con un contrato explícito: qué reciben, qué devuelven, qué estado pueden alterar y cómo avisan cuando algo sale mal. En este bloque analizamos cuatro pilares que el tribunal pregunta sin cesar: el diseño de funciones y clausuras, el mecanismo exacto de paso de parámetros en memoria, la recursividad sobre la pila de llamadas y la gestión estructurada de excepciones.</p>
+
+  <!-- 2.1 -->
+  <h3 id="b2-1" class="sub-heading" data-anchors="tai-li-2006-0-58 tai-li-2023-p1-039 repaso1-II-3-1-0 repaso1-II-3-1-1 repaso1-II-3-1-2">
+    2.1 Procedimientos, funciones, firma, sobrecarga y clausuras
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Imagina la cocina de un restaurante. Si pides al ayudante «corta una cebolla y tráemela en un bol», esperas un resultado que usarás en tu siguiente paso (eso es una <strong>función</strong>: devuelve un valor aprovechable en una expresión). Si le dices «limpia la encimera», no te entrega ningún ingrediente nuevo, pero cambia el estado de la cocina (eso es un <strong>procedimiento</strong>: ejecuta un efecto). Para pedirle cosas sin equívocos acordáis la etiqueta de la comanda y qué ingredientes requiere (la <strong>firma</strong>); y si el mismo ayudante lleva siempre una libreta invisible con las notas del turno en que fue contratado, tenemos una <strong>clausura</strong> (<em>closure</em>).</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Firma, argumento mutable por defecto y clausura en Python</p>
+    <ol>
+      <li><strong>Parámetro formal vs argumento real y uso en expresiones:</strong> en <code>def calcular_iva(base, tipo=0.21): return base * tipo</code>, <code>base</code> y <code>tipo</code> son los <em>parámetros formales</em> declarados en la definición (con valor por defecto <code>0.21</code>). Al invocar <code>total = 10 + calcular_iva(100)</code>, <code>100</code> es el <em>argumento real</em> y el valor devuelto por <code>return</code> (<code>21.0</code>) participa directamente como operando de la suma (<code>total = 31.0</code>). Un procedimiento sin retorno numérico (p. ej., <code>void imprimir()</code> en Java) no puede colocarse como operando aritmético.</li>
+      <li><strong>La trampa del parámetro mutable por defecto en Python:</strong> si alguien escribe <code>def añadir(x, lista=[]): lista.append(x); return lista</code>, Python evalúa la lista vacía <code>[]</code> <strong>una sola vez</strong> al definir la función, no en cada llamada. La primera llamada <code>añadir(1)</code> devuelve <code>[1]</code>; la segunda <code>añadir(2)</code> devuelve <strong><code>[1, 2]</code></strong>. La solución correcta es usar el centinela inmutable <code>lista=None</code> y crear <code>if lista is None: lista = []</code> dentro del cuerpo.</li>
+      <li><strong>Clausura (<em>closure</em>):</strong> una función fábrica <code>def crear_multiplicador(factor): return lambda n: n * factor</code> devuelve una función interna que <em>recuerda</em> el valor de <code>factor</code> de su ámbito léxico exterior aunque <code>crear_multiplicador</code> ya haya terminado. Así, <code>doble = crear_multiplicador(2)</code> y <code>triple = crear_multiplicador(3)</code> producen <code>doble(5) == 10</code> y <code>triple(5) == 15</code>.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>Procedimiento frente a función y tipos de retorno:</strong> clásicamente (Pascal, Ada, pseudocódigo), una <strong>función</strong> devuelve un valor (<code>return</code>) utilizable en expresiones, mientras que un <strong>procedimiento</strong> no devuelve valor significativo y se invoca como instrucción independiente por sus efectos (escribir en disco, imprimir, modificar estado). En lenguajes de la familia C (C, C++, Java, C#) todo son funciones o métodos, y el papel de procedimiento lo cumple el tipo de retorno <strong><code>void</code></strong> (no requiere sentencia <code>return</code>, aunque admite un <code>return;</code> vacío para salir antes). En Python, una función sin <code>return</code> devuelve implícitamente <code>None</code>.</p>
+
+    <p><strong>Firma (<em>signature</em>) y sobrecarga (<em>overloading</em>):</strong> la firma de un subprograma identifica de forma única cómo se invoca en compilación mediante su <strong>nombre y la lista de parámetros</strong> (número, tipo y orden). En C++, Java y C#, la <strong>sobrecarga de funciones</strong> permite declarar en el mismo ámbito varias funciones con el mismo nombre y <em>distinta</em> lista de parámetros (p. ej., <code>suma(int, int)</code> y <code>suma(double, double)</code>), eligiendo el compilador cuál llamar según los argumentos. <strong>El tipo de retorno, por sí solo, no basta para sobrecargar</strong> (dos funciones idénticas que solo difieran en el tipo devuelto provocan error de compilación). Python no soporta sobrecarga clásica por firma: la última definición sobrescribe a la anterior (aunque ofrece <code>functools.singledispatch</code>).</p>
+
+    <p><strong>Modalidades de parámetros:</strong> además de los posicionales obligatorios, los lenguajes modernos admiten parámetros <strong>por defecto</strong> (opcionales, deben ir tras los obligatorios en Python/C++), <strong>nombrados</strong> o <em>keyword arguments</em> (<code>calcular_iva(tipo=0.10, base=50)</code>, independientes del orden) y <strong>variádicos</strong> (número variable de argumentos: <code>*args</code> como tupla y <code>**kwargs</code> como diccionario en Python; <code>Tipo... vals</code> en Java; <code>params Tipo[] vals</code> en C#; <code>...rest</code> en JavaScript).</p>
+
+    <p><strong>Efectos colaterales, pureza e idempotencia:</strong> una <strong>función pura</strong> cumple dos propiedades: (1) ante las mismas entradas devuelve siempre la misma salida (<em>transparencia referencial</em>) y (2) carece de <strong>efectos colaterales</strong> (<em>side effects</em>: no modifica variables globales, argumentos mutables, ficheros, red ni reloj). Separar el cálculo puro de la E/S facilita las pruebas unitarias, el paralelismo y el cacheo. La <strong>idempotencia</strong> significa que aplicar la operación varias veces produce el mismo efecto observable que aplicarla una sola vez (f(f(x)) = f(x) o repetir una alta con misma clave sin duplicarla), propiedad esencial en APIs REST (<code>PUT</code>, <code>DELETE</code>), scripts de despliegue y robots RPA.</p>
+
+    <p><strong>Clausuras y trampa de enlace tardío (<em>late binding</em>):</strong> una clausura agrupa una función con el entorno léxico donde nació. En bucles, si varias funciones anidadas capturan la misma variable de iteración (p. ej., <code>fs = [lambda: i for i in range(3)]</code> en Python o <code>var i</code> en JS antiguo), al invocar cualquiera después del bucle todas leen el valor final (<code>2</code> en Python). Para fijar el valor de cada vuelta se usa un argumento por defecto (<code>lambda i=i: i</code>) o <code>let i</code> de ámbito de bloque en JavaScript.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Fija tres reglas rápidas: <strong>1)</strong> En la <em>sobrecarga</em> de C++/Java/C# solo cuenta el nombre y la lista de parámetros (número/tipos); cambiar únicamente el tipo de retorno <strong>no</strong> sobrecarga. <strong>2)</strong> Una llamada a un procedimiento (<code>void</code>) <strong>no</strong> puede ser operando de una expresión, ni un procedimiento exige <code>return</code>. <strong>3)</strong> No confundas <em>sobrecarga</em> (<em>overloading</em>: mismo ámbito, distintos parámetros, resuelta en compilación) con <em>sobrescritura</em> (<em>overriding</em>: subclase que redefine un método heredado con la misma firma, resuelta en ejecución; tema II-4).</p>
+  </div>
+
+  <!-- 2.2 -->
+  <h3 id="b2-2" class="sub-heading" data-anchors="tai24a-35 tai-li-2024-p1-035 tai-li-2016-p2-s1-002 tai-pi-2010-test-1-26">
+    2.2 Mecanismos de paso de parámetros y gestión de referencias
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Cuando entregas un expediente a un compañero para que lo revise, hay tres posibilidades muy distintas: darle una <strong>fotocopia</strong> (puede tachar cuanto quiera, tu original sigue intacto → <em>paso por valor</em>), llevarle al <strong>archivador donde está el original</strong> (cualquier cambio suyo modifica directamente tu expediente → <em>paso por referencia</em>), o entregarle un <strong>mando a distancia de tu carpeta compartida</strong> (si pulsa «escribir» dentro de la carpeta ambos veis el cambio, pero si tira el mando y compra una carpeta nueva para sí mismo, tu carpeta original no se entera → <em>paso por compartición de objeto</em>). Esta última distinción es la que más fallos causa en Python, Java y C.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Tres casos reales en C, C# y Python</p>
+    <ol>
+      <li><strong>Puntero pasado por valor en C:</strong> una función declara <code>void f(int *p) { *p = 7; p = NULL; }</code> y desde <code>main</code> se llama con <code>int x = 3; f(&amp;x);</code>. El puntero <code>p</code> es una copia local de la dirección de <code>x</code>. Al ejecutar <code>*p = 7</code> (desreferencia), se escribe un <code>7</code> en la memoria real de <code>x</code>. Acto seguido, <code>p = NULL</code> cambia <em>únicamente la copia local</em> de <code>p</code>. Al regresar a <code>main</code>, <strong><code>x</code> vale <code>7</code></strong> (no <code>NULL</code> ni <code>3</code>).</li>
+      <li><strong><code>struct</code> frente a <code>class</code> en C#:</strong> si <code>ns</code> es una instancia de un <code>struct</code> (tipo por valor) con <code>ns.n = 5</code> y llamamos a <code>evaluaEstructura(ns)</code> que hace <code>s.n = 8</code>, el método recibe una copia completa: al volver, <strong><code>ns.n</code> sigue valiendo <code>5</code></strong> (habría que declararla con <code>ref</code> para modificar el original). En cambio, si <code>nc</code> es una instancia de una <code>class</code> (tipo por referencia) con <code>nc.n = 5</code>, se pasa por valor la <em>referencia</em> al mismo objeto en el <em>heap</em>: <code>cl.n = 8</code> altera el objeto real y <strong><code>nc.n</code> pasa a valer <code>8</code></strong>.</li>
+      <li><strong>Mutación frente a reasignación en Python (<em>call by sharing</em>):</strong> con <code>a = [1, 2]</code> y <code>b = a</code>, ambos nombres apuntan a la misma lista. Ejecutar <code>b.append(3)</code> modifica el objeto compartido (<code>a</code> pasa a ser <code>[1, 2, 3]</code>). Ejecutar después <code>b = []</code> solo desvincula el nombre <code>b</code> hacia una lista nueva; <strong><code>a</code> sigue siendo <code>[1, 2, 3]</code></strong>. Lo mismo ocurre al pasar <code>a</code> como argumento a una función.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>La siguiente tabla sintetiza los cinco mecanismos clásicos de paso de parámetros definidos en teoría de lenguajes de programación:</p>
+    <table class="wrap-code">
+      <thead>
+        <tr>
+          <th style="width:19%">Mecanismo</th>
+          <th style="width:27%">Qué se transmite en la llamada</th>
+          <th style="width:28%">¿Cambia la variable del llamador?</th>
+          <th style="width:26%">Lenguajes / palabras clave</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Por valor</strong> (<em>call by value</em>)</td>
+          <td>Copia del valor del argumento real en una variable local del subprograma.</td>
+          <td><strong>No.</strong> Solo entrada; aísla al llamador.</td>
+          <td>C, C++ (por defecto), primitivas en Java/C#, <code>struct</code> en C#.</td>
+        </tr>
+        <tr>
+          <td><strong>Por referencia</strong> (<em>call by reference</em>)</td>
+          <td>Alias o dirección de memoria de la variable real del llamador.</td>
+          <td><strong>Sí.</strong> Sirve como parámetro de entrada/salida (incluye reasignación).</td>
+          <td>C++ (<code>int &amp;x</code>), C# (<code>ref</code>, y <code>out</code> solo salida obligatoria), Pascal (<code>var</code>).</td>
+        </tr>
+        <tr>
+          <td><strong>Valor-resultado</strong> (<em>copy-in / copy-out</em>)</td>
+          <td>Se copia el valor al entrar y se copia de vuelta al salir normalmente.</td>
+          <td><strong>Sí, al terminar.</strong> Difiere de la referencia si hay <em>aliasing</em> o excepción antes de salir.</td>
+          <td>Ada (<code>in out</code> en escalares), RPC / CORBA / llamadas remotas.</td>
+        </tr>
+        <tr>
+          <td><strong>Compartición de objeto</strong> (<em>call by sharing</em>)</td>
+          <td>Se copia <em>por valor la referencia</em> al objeto en el montículo (<em>heap</em>).</td>
+          <td><strong>Mutar</strong> el objeto: sí se ve fuera. <strong>Reasignar</strong> el parámetro local: no.</td>
+          <td>Python, Java (objetos), JavaScript, Go (slices/maps), C# (<code>class</code> sin <code>ref</code>).</td>
+        </tr>
+        <tr>
+          <td><strong>Por nombre</strong> (<em>call by name</em>)</td>
+          <td>La expresión textual sin evaluar (<em>thunk</em>), reevaluada cada vez que se usa.</td>
+          <td>Depende de la expresión (mención histórica, puede producir efectos inesperados).</td>
+          <td>Algol 60 (similar en espíritu a evaluación perezosa / macros).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p><strong>Copia superficial (<em>shallow copy</em>) frente a copia profunda (<em>deep copy</em>):</strong> cuando un objeto contiene a su vez objetos mutables anidados (por ejemplo, una lista de listas <code>m = [[1, 2], [3, 4]]</code>), una copia superficial (<code>m.copy()</code> o <code>m[:]</code> en Python) crea un contenedor exterior nuevo, pero sus celdas siguen referenciando las <em>mismas</em> sublistas internas: modificar <code>copia[0][0] = 99</code> cambia también <code>m[0][0]</code>. Para aislar completamente todos los niveles se requiere una copia profunda (<code>copy.deepcopy(m)</code>), asumiendo mayor coste de tiempo y memoria.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Dos preguntas clásicas que cazan incluso a programadores experimentados: <strong>1)</strong> «¿Java pasa los objetos por referencia?» Técnicamente, la especificación de Java establece que <strong>todo se pasa por valor</strong> (en los objetos, el valor copiado es la referencia; por eso un método <code>swap(Obj a, Obj b)</code> que solo intercambia referencias locales <em>no</em> intercambia las variables del llamador). <strong>2)</strong> En el paso por referencia genuino sí se altera directamente la variable real del llamador (por eso sirve como parámetro de <strong>entrada/salida</strong>), mientras que en el paso por valor se envía una copia independiente.</p>
+  </div>
+
+  <!-- 2.3 -->
+  <h3 id="b2-3" class="sub-heading" data-anchors="II-3-0 tai-li-2015-p1-b3-017 tai-pi-2015-p1-b3-006 tai-li-2019-p2-s1-021 repaso1-II-3-1-3 repaso1-II-3-1-4">
+    2.3 Recursividad, pila de llamadas, recursión de cola y memoización
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Imagina abrir una serie de muñecas rusas (<em>matrioskas</em>) buscando la más pequeña que tiene un caramelo dentro. Para resolver la muñeca grande necesitas primero abrir la mediana, y para abrir la mediana necesitas abrir la pequeña. Cuando encuentras la última (no se abre más: es el <strong>caso base</strong>), empiezas a cerrarlas en orden inverso hasta recomponer la grande. En informática, una función que se llama a sí misma hace exactamente eso: apila notas de «tengo pendiente terminar esto» en una bandeja (la <strong>pila de llamadas</strong>). Si olvidas la muñeca más pequeña o siempre abres una igual o más grande, la bandeja se desborda (<strong><em>stack overflow</em></strong>).</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Suma S(n), Fibonacci y algoritmo de Euclides</p>
+    <ol>
+      <li><strong>Suma recursiva <code>S(n)</code>:</strong> con caso base <code>S(0) = 0</code> y caso recursivo <code>S(n) = n + S(n − 1)</code> para <code>n ≥ 1</code>: la llamada <code>S(3)</code> suspende su suma esperando a <code>S(2)</code>, que espera a <code>S(1)</code>, que espera a <code>S(0) = 0</code>. Al volver se reconstruye en orden inverso: <code>S(0)=0 → S(1)=1+0=1 → S(2)=2+1=3 → S(3)=3+3=6</code>.</li>
+      <li><strong>Sucesión de Fibonacci recursiva:</strong> definida con casos base <code>f(1) = 1</code>, <code>f(2) = 1</code> y regla <code>f(n) = f(n − 1) + f(n − 2)</code>. Los términos son: <code>f(1)=1, f(2)=1, f(3)=2, f(4)=3, f(5)=5, f(6)=8, f(7)=13, f(8)=21</code>. Para obtener <code>8</code> hay que pasar <strong><code>n = 6</code></strong>. Sin optimización, su doble llamada forma un árbol redundante (recalcula <code>f(3)</code> o <code>f(2)</code> decenas de veces) con coste temporal exponencial <strong>O(2<sup>n</sup>)</strong> (más exactamente O(φ<sup>n</sup>)); con <strong>memoización</strong> (guardar resultados previos en un diccionario o <code>@functools.lru_cache</code>) o con un bucle iterativo baja a tiempo lineal <strong>O(n)</strong>.</li>
+      <li><strong>Algoritmo de Euclides (MCD):</strong> se basa en que <code>mcd(a, b) = mcd(b, a % b)</code> hasta que <code>b == 0</code> (caso base que devuelve <code>a</code>). El segundo argumento decrece estrictamente en cada paso. Para <code>(84, 30)</code>: <code>84 % 30 = 24 → mcd(30, 24) → mcd(24, 6) → mcd(6, 0) → 6</code>. La versión iterativa con asignación simultánea en Python evita crecer la pila:</li>
+    </ol>
+<pre class="code-block">def mcd(a, b):
+    while b != 0:
+        a, b = b, a % b   # evalúa ambos lados derechos antes de asignar
+    return a              # escribir a=b; b=a%b perdería el valor previo de a</pre>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>Requisitos formales de terminación:</strong> una función puede ser recursiva <strong>directa</strong> (se llama a sí misma) o <strong>indirecta / mutua</strong> (<code>A</code> llama a <code>B</code> y <code>B</code> llama a <code>A</code>). Para terminar sobre todas las entradas previstas exige dos condiciones indispensables: (1) al menos un <strong>caso base</strong> que devuelva resultado sin realizar nuevas llamadas recursivas, y (2) un <strong>avance o variante decreciente</strong> en todas las ramas recursivas que acerque los argumentos al caso base en un número finito de pasos (no basta «tener una variable global», ni «dos llamadas», ni devolver texto).</p>
+
+    <p><strong>Pila de llamadas y registro de activación (<em>stack frame</em>):</strong> cada invocación activa apila un bloque de memoria contiguo en la pila del hilo (LIFO: último en entrar, primero en salir) que almacena: los <strong>parámetros/argumentos</strong> de esa llamada, sus <strong>variables locales</strong>, la <strong>dirección de retorno</strong> (a qué instrucción del llamador volver), los registros salvados y el enlace al marco previo (<em>frame pointer</em>), además del espacio o registro para el valor devuelto. <em>No</em> guarda ningún «número de iteración»: cada llamada se distingue por su propio marco. Si la profundidad supera el límite del hilo o del intérprete (en CPython, <code>sys.getrecursionlimit()</code> suele ser <code>1000</code>), se lanza un desbordamiento de pila (<code>RecursionError</code> en Python, <code>StackOverflowError</code> en Java).</p>
+
+    <p><strong>Recursión de cola (<em>tail recursion</em>) y optimización TCO:</strong> una función es recursiva de cola cuando la llamada recursiva es la <em>última operación absoluta</em> que ejecuta antes de devolver (nada queda pendiente de sumar o multiplicar al volver; p. ej., <code>fact_cola(n, acum=1): return acum if n==0 else fact_cola(n-1, n*acum)</code>). Los lenguajes que implementan <strong>TCO</strong> (<em>Tail Call Optimization</em>, como Scheme, Haskell, Erlang o Scala con <code>@tailrec</code>) reutilizan el mismo <em>stack frame</em> convirtiendo la recursión en un salto con coste espacial O(1). <strong>Importante:</strong> ni <strong>CPython</strong> ni la <strong>JVM</strong> estándar realizan TCO automático (en parte para preservar las trazas de pila completas en depuración).</p>
+
+    <p><strong>Recursividad frente a iteración:</strong> todo algoritmo recursivo puede reescribirse de forma iterativa (usando una pila explícita en el <em>heap</em> si es necesario). La recursividad brilla en estructuras intrínsecamente recursivas (árboles, grafos, análisis sintáctico, divide y vencerás como <em>quicksort</em>/<em>mergesort</em>), mientras que la iteración evita sobrecarga de marcos y riesgo de <em>stack overflow</em> con espacio auxiliar O(1) en problemas lineales como factorial, suma o Euclides.</p>
+  </div>
+
+  <!-- SVG 2 (Figura 1): Pila de llamadas recursiva -->
+  <figure class="diagram">
+    <svg viewBox="0 0 680 186" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pila de llamadas recursiva de factorial(4)">
+      <defs>
+        <marker id="arr-b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,1 L7,4 L0,7 z" fill="#1e3a5f"/>
+        </marker>
+        <marker id="arr-t" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,1 L7,4 L0,7 z" fill="#2c7a7b"/>
+        </marker>
+      </defs>
+      <!-- Fondo columnas -->
+      <text x="155" y="15" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="8.2" font-weight="700" fill="#0f2942">FASE 1 · Descenso (push de marcos)</text>
+      <text x="515" y="15" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="8.2" font-weight="700" fill="#2c7a7b">FASE 2 · Desapilado (pop y retorno)</text>
+
+      <!-- Pila central visual (stack frames apilados de abajo arriba) -->
+      <rect x="65" y="136" width="215" height="32" rx="3" fill="#f5f8fc" stroke="#0f2942" stroke-width="1.1"/>
+      <text x="172" y="150" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.6" font-weight="700" fill="#0f2942">fact(4) · espera 4 × fact(3)</text>
+      <text x="172" y="162" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#4a5568">parám: n=4 · dir. retorno: main()</text>
+
+      <rect x="65" y="99" width="215" height="32" rx="3" fill="#f5f8fc" stroke="#1e3a5f" stroke-width="1.1"/>
+      <text x="172" y="113" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.6" font-weight="700" fill="#1e3a5f">fact(3) · espera 3 × fact(2)</text>
+      <text x="172" y="125" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#4a5568">parám: n=3 · dir. retorno: fact(4)</text>
+
+      <rect x="65" y="62" width="215" height="32" rx="3" fill="#f5f8fc" stroke="#2b6cb0" stroke-width="1.1"/>
+      <text x="172" y="76" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.6" font-weight="700" fill="#2b6cb0">fact(2) · espera 2 × fact(1)</text>
+      <text x="172" y="88" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#4a5568">parám: n=2 · dir. retorno: fact(3)</text>
+
+      <rect x="65" y="25" width="215" height="32" rx="3" fill="#fdfaf2" stroke="#b7791f" stroke-width="1.4"/>
+      <text x="172" y="39" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.6" font-weight="700" fill="#8c5a11">fact(1) · CASO BASE → devuelve 1</text>
+      <text x="172" y="51" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#4a5568">parám: n=1 · cima de pila (SP)</text>
+
+      <!-- Flecha lateral push (subiendo hacia arriba: pila crece) -->
+      <line x1="42" y1="164" x2="42" y2="30" stroke="#1e3a5f" stroke-width="1.4" marker-end="url(#arr-b)"/>
+      <text x="27" y="98" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7" font-weight="600" fill="#1e3a5f" transform="rotate(-90 27 98)">Apilar (LIFO · O(n))</text>
+
+      <!-- Flechas de retorno a la derecha -->
+      <line x1="280" y1="41" x2="365" y2="41" stroke="#2c7a7b" stroke-width="1.2" marker-end="url(#arr-t)"/>
+      <rect x="370" y="27" width="275" height="28" rx="3" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1"/>
+      <text x="507" y="44" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#1a202c">Pop fact(1) → retorna <tspan font-weight="700" fill="#2c7a7b">1</tspan> (no vuelve a llamar)</text>
+
+      <line x1="280" y1="78" x2="365" y2="78" stroke="#2c7a7b" stroke-width="1.2" marker-end="url(#arr-t)"/>
+      <rect x="370" y="64" width="275" height="28" rx="3" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1"/>
+      <text x="507" y="81" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#1a202c">Pop fact(2) → 2 × 1 = <tspan font-weight="700" fill="#2c7a7b">2</tspan></text>
+
+      <line x1="280" y1="115" x2="365" y2="115" stroke="#2c7a7b" stroke-width="1.2" marker-end="url(#arr-t)"/>
+      <rect x="370" y="101" width="275" height="28" rx="3" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1"/>
+      <text x="507" y="118" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#1a202c">Pop fact(3) → 3 × 2 = <tspan font-weight="700" fill="#2c7a7b">6</tspan></text>
+
+      <line x1="280" y1="152" x2="365" y2="152" stroke="#2c7a7b" stroke-width="1.2" marker-end="url(#arr-t)"/>
+      <rect x="370" y="138" width="275" height="28" rx="3" fill="#edf2f7" stroke="#0f2942" stroke-width="1.2"/>
+      <text x="507" y="155" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" fill="#0f2942">Pop fact(4) → 4 × 6 = 24 (a main)</text>
+
+      <!-- Conector vertical derecho -->
+      <line x1="660" y1="41" x2="660" y2="152" stroke="#2c7a7b" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#arr-t)"/>
+      <text x="671" y="98" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#2c7a7b" transform="rotate(90 671 98)">Orden de retorno</text>
+
+      <text x="340" y="181" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.9" fill="#64748b">Cada marco guarda: argumentos, variables locales, dirección de retorno y registros salvados (NO un «contador de iteraciones»).</text>
+    </svg>
+    <figcaption>Figura 1 · Pila de llamadas (<em>call stack</em>) durante la ejecución de <code>factorial(4)</code>: cuatro marcos activos simultáneos antes de iniciar el desapilado LIFO.</figcaption>
+  </figure>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>No falles estas tres preguntas clásicas: <strong>1)</strong> Contenido del <em>stack frame</em>: guarda parámetros, variables locales y dirección de retorno (<strong>nunca</strong> «el número de iteración»). <strong>2)</strong> Ojo a los índices de Fibonacci: algunos enunciados empiezan en <code>f(0)=0, f(1)=1</code> y otros en <code>f(1)=1, f(2)=1</code>; lee siempre los dos casos base del código antes de responder. <strong>3)</strong> La recursión ingenua de Fibonacci tiene coste exponencial O(2<sup>n</sup>); pasar a iteración o memoización lo reduce a O(n).</p>
+  </div>
+
+  <!-- 2.4 -->
+  <h3 id="b2-4" class="sub-heading" data-anchors="serie1-II-3-2 tai-li-2019-p2-s1-020 tai-li-2021-p2-s1-013 repaso1-II-3-4-2">
+    2.4 Manejo de errores y excepciones
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Imagina un mensajero que intenta entregar un paquete y descubre que la puerta está cerrada. En los programas antiguos (con <strong>códigos de retorno</strong>), el mensajero tenía que entregar un papelito de «error −3» y confiar en que todos los encargados de la cadena lo miraran; si alguien lo olvidaba, el fallo desaparecía en silencio. Con las <strong>excepciones</strong>, el mensajero activa una alarma que sube automáticamente por la cadena de mando (<em>stack unwinding</em>) hasta el primer responsable capaz de gestionarla, garantizando además que las llaves del edificio se devuelvan siempre al salir (<code>finally</code>).</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Orden exacto de <code>try / except / else / finally</code> en Python</p>
+<pre class="code-block">def dividir(a, b):
+    try:
+        res = a / b               # 1. operación protegida
+    except ZeroDivisionError:
+        return "division_cero"    # 2a. solo si hay ZeroDivisionError
+    else:
+        return f"ok:{res}"        # 2b. solo si try terminó SIN excepción
+    finally:
+        print("cierre")           # 3. SE EJECUTA SIEMPRE (antes de devolver)</pre>
+    <ul>
+      <li><strong>Llamada <code>dividir(10, 2)</code>:</strong> ejecuta <code>try</code> (<code>res = 5.0</code>) → no hay fallo → salta <code>except</code> → entra en <code>else</code> (prepara el retorno <code>"ok:5.0"</code>) → <strong>ejecuta <code>finally</code></strong> (imprime <code>cierre</code>) → devuelve <code>"ok:5.0"</code>.</li>
+      <li><strong>Llamada <code>dividir(10, 0)</code>:</strong> <code>try</code> lanza <code>ZeroDivisionError</code> → entra en <code>except</code> (prepara <code>"division_cero"</code>) → omite <code>else</code> → <strong>ejecuta <code>finally</code></strong> (imprime <code>cierre</code>) → devuelve <code>"division_cero"</code>. (<em>Atención:</em> si <code>finally</code> tuviera su propio <code>return</code>, ¡pisaría el valor de retorno o tragaría la excepción!)</li>
+      <li><strong>Llamada <code>dividir(10, "x")</code>:</strong> lanza <code>TypeError</code>, no capturado → omite <code>except</code> y <code>else</code> → <strong>ejecuta <code>finally</code></strong> (imprime <code>cierre</code>) → propaga <code>TypeError</code> al llamador.</li>
+    </ul>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>Tres categorías de errores:</strong> un <strong>error de sintaxis</strong> (detectado por el compilador o el <em>parser</em>) impide siquiera iniciar el programa; un <strong>error en tiempo de ejecución</strong> (división por cero, fichero ausente, falta de memoria) interrumpe el flujo normal y puede capturarse como excepción; y un <strong>error lógico</strong> produce un resultado incorrecto sin que el entorno se queje (se combate con pruebas unitarias sobre casos límite: vacío, cero, negativos, duplicados, fechas bisiestas y caracteres no ASCII).</p>
+
+    <p><strong>Códigos de retorno frente a excepciones:</strong> el retorno de códigos de error (C, Go) es explícito, ligero y sin sobrecarga de desenrollado de pila, pero puede mezclarse con resultados válidos o ignorarse si no se comprueba. Las excepciones separan el camino feliz del camino de error, se propagan automáticamente por la pila (<strong><em>stack unwinding</em></strong>) destruyendo los marcos intermedios hasta hallar un <code>catch</code>/<code>except</code> compatible, y permiten adjuntar tipo, mensaje y <em>stack trace</em> completo.</p>
+
+    <p><strong>Jerarquía de excepciones en Java y <em>checked</em> vs <em>unchecked</em>:</strong> en Java, <strong><code>java.lang.Throwable</code></strong> es la superclase raíz: solo sus subclases pueden lanzarse con <code>throw</code> y capturarse con <code>catch</code>. De ella cuelgan dos ramas: <strong><code>Error</code></strong> (fallos graves de la JVM como <code>OutOfMemoryError</code> o <code>StackOverflowError</code>, que normalmente no deben capturarse) y <strong><code>Exception</code></strong>. Dentro de <code>Exception</code>, las subclases directas son <strong>excepciones verificadas (<em>checked</em>)</strong> —como <code>IOException</code> o <code>SQLException</code>— y el compilador exige capturarlas con <code>try/catch</code> o declararlas en la firma con <code>throws</code>. En cambio, <strong><code>RuntimeException</code> y sus hijas</strong> (<code>NullPointerException</code>, <code>ArithmeticException</code>, <code>ArrayIndexOutOfBoundsException</code>, <code>IllegalStateException</code>) son <strong>no verificadas (<em>unchecked</em>)</strong> y suelen revelar defectos de programación. (Python y C# solo tienen excepciones no verificadas.)</p>
+
+    <p><strong>Reglas de ingeniería y anti-patrones:</strong></p>
+    <ul>
+      <li><strong>De lo específico a lo general:</strong> los bloques <code>catch</code>/<code>except</code> se evalúan de arriba abajo; colocar <code>except Exception:</code> antes de <code>except ValueError:</code> oculta al segundo (en Java ni siquiera compila).</li>
+      <li><strong><em>Fail-fast</em>:</strong> validar precondiciones al principio de la función y fallar pronto con un mensaje claro (<code>raise ValueError(...)</code>) antes de corromper estado persistente.</li>
+      <li><strong>Anti-patrón <em>swallowing exceptions</em> (tragar excepciones):</strong> escribir <code>except: pass</code> o <code>catch (Exception e) {}</code> silencia errores graves (incluso errores de sintaxis en tiempo dinámico o <code>KeyboardInterrupt</code> en Python si es un <code>except:</code> desnudo). Si se relanza una excepción, usar <code>raise</code> solo en Python o <code>throw;</code> (sin variable) en C# para <strong>conservar el <em>stack trace</em> original</strong>.</li>
+      <li><strong>Cierre determinista de recursos:</strong> liberar ficheros, sockets o conexiones incluso ante excepción se garantiza mediante bloques automáticos: <strong><code>with</code></strong> en Python (gestores de contexto), <strong><code>try-with-resources</code></strong> en Java (<code>AutoCloseable</code>) y la instrucción <strong><code>using (var conn = new SqlConnection(cs)) { ... }</code></strong> —o la declaración <code>using var conn = ...;</code> desde C# 8— sobre tipos que implementan <strong><code>IDisposable</code></strong> en C#, que equivale internamente a un <code>try/finally</code> invocando <code>Dispose()</code>.</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Tres claves para no caer: <strong>1)</strong> En Java, la raíz común es <code>Throwable</code> (no <code>Exception</code>), y <code>RuntimeException</code> es <strong>no verificada (<em>unchecked</em>)</strong>. <strong>2)</strong> En Python, <code>finally</code> se ejecuta <strong>siempre</strong> (haya o no excepción, e incluso ante un <code>return</code> dentro de <code>try</code>/<code>except</code>), mientras que <code>else</code> solo se ejecuta si <code>try</code> acabó <strong>sin</strong> lanzar excepción. <strong>3)</strong> En C#, <code>using (recurso)</code> garantiza invocar <code>Dispose()</code> (interfaz <code>IDisposable</code>) al salir del bloque aunque salte una excepción —¡no confundirlo con la directiva <code>using System;</code> de importación de espacios de nombres!</p>
+  </div>
+
+  <!-- ==================== BLOQUE 3 ==================== -->
+  <h2 id="b3" class="section-heading page-break" data-toc="3. Lectura, escritura y validación de ficheros" data-running="3. Ficheros, validación y regex">
+    <span class="sec-num">03</span>Lectura, escritura y validación de ficheros
+  </h2>
+
+  <p>La inmensa mayoría de los intercambios entre sistemas públicos siguen apoyándose en ficheros: remesas diarias CSV, respuestas JSON de servicios REST, facturas XML, registros de auditoría o documentos adjuntos binarios. Tratar un fichero de forma ingenua (suponer que cabe entero en RAM, no fijar codificación, confiar en el nombre recibido o sobrescribir el destino directamente) provoca datos corruptos, caídas nocturnas o vulnerabilidades críticas de seguridad. En este bloque recorremos el ciclo completo desde la apertura segura hasta la publicación atómica y las expresiones regulares.</p>
+
+  <!-- 3.1 -->
+  <h3 id="b3-1" class="sub-heading" data-anchors="tai-li-2016-p2-s1-011 tai-li-2016-p2-s1-003 repaso1-II-3-3-0 repaso1-II-3-3-1 repaso1-II-3-3-2 repaso1-II-3-3-3 repaso1-II-3-3-4">
+    3.1 Flujos, modos de apertura, codificación, buffering y rutas seguras
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Abrir un fichero es como abrir un grifo conectado a un depósito: necesitas decidir si solo vas a mirar el agua que sale (<code>r</code>), vaciar el depósito para llenarlo de nuevo (<code>w</code>), añadir al final sin tirar lo anterior (<code>a</code>) o exigir que el depósito no exista aún (<code>x</code>). Además, si intentas meter una piscina olímpica entera en un cubo de golpe (<code>read()</code>), te quedas sin memoria; en cambio, si lees línea a línea (<em>streaming</em>), procesas ficheros de gigabytes con un vaso de agua. Y si un usuario te dice «ábreme <code>../../etc/passwd</code>», te está intentando engañar para salir de tu carpeta permitida (<strong><em>path traversal</em></strong>).</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Apertura segura, streaming y bloqueo de path traversal en Python</p>
+<pre class="code-block">from pathlib import Path
+
+BASE = Path("/var/datos/remesas").resolve()
+
+def abrir_seguro(nombre_usuario: str) -> int:
+    # 1. Resolver ruta real (resuelve "..", "." y enlaces simbólicos)
+    ruta = (BASE / nombre_usuario).resolve()
+    # 2. Comprobar que NO escapa del directorio base permitido
+    if not ruta.is_relative_to(BASE):
+        raise ValueError("Ruta no permitida (path traversal)")
+    # 3. Lectura en streaming UTF-8 (tolera BOM) con cierre automático
+    lineas = 0
+    with ruta.open("r", encoding="utf-8-sig") as f:
+        for _ in f:           # memoria constante O(1), no carga todo
+            lineas += 1
+    return lineas</pre>
+    <p>Si <code>nombre_usuario</code> vale <code>"lote_01.csv"</code>, <code>ruta</code> queda en <code>/var/datos/remesas/lote_01.csv</code> y <code>is_relative_to(BASE)</code> devuelve <code>True</code>. Si un atacante pasa <code>"../../etc/passwd"</code>, <code>resolve()</code> produce <code>/etc/passwd</code>, <code>is_relative_to(BASE)</code> devuelve <code>False</code> y se bloquea antes de abrir nada.</p>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>Modos de apertura de ficheros (<code>open()</code> en Python / <code>fopen()</code> en C):</strong></p>
+    <table class="wrap-code">
+      <thead>
+        <tr>
+          <th style="width:12%">Modo</th>
+          <th style="width:28%">Comportamiento si existe</th>
+          <th style="width:26%">Si NO existe</th>
+          <th style="width:34%">Observaciones prácticas</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>r</code></td><td>Solo lectura desde el inicio (defecto).</td><td>Lanza <code>FileNotFoundError</code>.</td><td>Modo textual predeterminado (decodifica bytes a cadena).</td></tr>
+        <tr><td><code>w</code></td><td><strong>Trunca a 0 bytes</strong> (borra todo) y escribe.</td><td>Lo crea nuevo.</td><td>Peligroso si se abre por error sobre un fichero a conservar.</td></tr>
+        <tr><td><code>a</code></td><td>Escribe siempre <strong>al final</strong> (<em>append</em>).</td><td>Lo crea nuevo.</td><td>Ideal para logs; conserva el contenido anterior.</td></tr>
+        <tr><td><code>x</code></td><td><strong>Falla</strong> (<code>FileExistsError</code>).</td><td>Lo crea exclusivamente.</td><td>Atómico a nivel POSIX (<code>O_CREAT | O_EXCL</code>); evita sobrescritura.</td></tr>
+        <tr><td><code>r+</code></td><td>Lectura y escritura sin truncar.</td><td>Lanza <code>FileNotFoundError</code>.</td><td>Atención al puntero de posición (<code>seek</code>/<code>tell</code>).</td></tr>
+        <tr><td><code>b</code> / <code>t</code></td><td>Modificador <strong>binario</strong> / texto.</td><td>Se combina (<code>rb</code>, <code>wb</code>, <code>ab</code>).</td><td><code>b</code> lee/escribe bytes crudos sin decodificación ni conversión de saltos de línea.</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong><em>Buffering</em>, cierre determinista y consola en otros lenguajes:</strong> por eficiencia, el sistema operativo y las bibliotecas no escriben cada carácter directamente en disco, sino que acumulan datos en un <em>búfer</em> de memoria. Si un programa cae sin vaciar el búfer (<code>flush()</code>) o sin cerrar el descriptor, los últimos registros se pierden y se agotan los descriptores de archivo del proceso (<code>ulimit -n</code>). El bloque <code>with</code> en Python garantiza el cierre al salir incluso si ocurre una excepción. En <strong>Java</strong>, para comprobar la existencia de un directorio o archivo pasado como primer argumento de línea de órdenes (<code>args[0]</code>), se instancia <code>File dir = new File(args[0]);</code> y se invoca <code>dir.exists()</code> (y <code>dir.isDirectory()</code> para asegurar que sea directorio; hoy se prefiere además <code>java.nio.file.Files.isDirectory(Path.of(args[0]))</code>). En <strong>C#</strong>, conviene distinguir dos métodos de consola clásicos: <code>Console.ReadLine()</code> lee una línea completa y devuelve un <strong><code>string</code></strong> (o <code>null</code> al final del flujo), mientras que <code>Console.Read()</code> lee un solo carácter y devuelve un <strong><code>int</code></strong> con su código (o <code>−1</code> al llegar a EOF).</p>
+
+    <p><strong>Codificación de caracteres, BOM y finales de línea:</strong> nunca confíes en la codificación por defecto del sistema operativo (en Windows suele diferir de Linux). Fija explícitamente <strong><code>UTF-8</code></strong>. Si un fichero generado por Excel u otras herramientas Windows incluye marca inicial de orden de bytes (<strong>BOM</strong>, bytes <code>EF BB BF</code> en UTF-8), usar <code>encoding="utf-8-sig"</code> en Python la descarta automáticamente al leer (evitando que el primer nombre de columna quede como <code>"\ufeffoficina"</code>). Recuerda que <strong>ASCII</strong> (7 bits, 128 códigos) carece de <code>ñ</code> y tildes; <strong>ISO 8859-1</strong> (Latin-1) incluye <code>ñ</code> (<code>0xF1</code>) pero no el símbolo euro (€), incorporado en <strong>ISO 8859-15</strong>. En cuanto a los saltos de línea, Unix/Linux usa <strong><code>LF</code></strong> (<code>\n</code>) y Windows usa <strong><code>CRLF</code></strong> (<code>\r\n</code>); al procesar CSV en Python se abre siempre con <code>newline=""</code> para que el módulo <code>csv</code> gestione correctamente saltos de línea dentro de campos entrecomillados.</p>
+
+    <p><strong>Rutas y prevención de <em>path traversal</em>:</strong> una <strong>ruta absoluta</strong> parte de la raíz (<code>/var/datos/a.csv</code> o <code>C:\datos\a.csv</code>); una <strong>ruta relativa</strong> depende del directorio de trabajo actual (<em>cwd</em>), que en tareas programadas (<em>cron</em>) suele ser distinto al de la sesión interactiva. Para mitigar <em>path traversal</em> (CWE-22), no basta con hacer <code>replace("../", "")</code> (fácil de eludir con <code>....//</code> o codificación URL): siempre debe <strong>canonicalizarse</strong> la ruta (<code>resolve()</code> / <code>Path.toRealPath()</code>) y verificar que permanezca estrictamente bajo el directorio base permitido, además de restringir extensiones y usar nombres generados internamente cuando sea posible.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Cuatro detalles que resuelven preguntas de inmediato: <strong>1)</strong> El modo <code>w</code> <strong>borra</strong> el contenido existente nada más abrir; para impedir sobrescritura se usa <strong><code>x</code></strong>, y para conservar y añadir al final se usa <strong><code>a</code></strong>. <strong>2)</strong> El modificador <code>b</code> lee <strong>bytes sin decodificar</strong> (imprescindible para imágenes, PDF, ZIP o hashes SHA-256). <strong>3)</strong> En C#, <code>Console.ReadLine()</code> devuelve <code>string</code> (o <code>null</code>) y <code>Console.Read()</code> devuelve <code>int</code> (o <code>−1</code>). <strong>4)</strong> Nunca uses <code>replace("../", "")</code> para frenar <em>path traversal</em>: canoniza con <code>resolve()</code> y comprueba contención real.</p>
+  </div>
+
+  <!-- 3.2 -->
+  <h3 id="b3-2" class="sub-heading" data-anchors="serie1-II-3-3 repaso1-II-3-4-1">
+    3.2 Formatos TXT, CSV, JSON y XML, validación y escritura atómica
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Recibir un fichero CSV de otro organismo y volcarlo directamente a la base de datos es como meter paquetes en un almacén sin mirar si vienen rotos, vacíos o cambiados. Necesitas un <strong>filtro en tres puertas</strong>: comprobar primero que el paquete tiene la forma esperada (<em>sintaxis</em>), luego que su contenido tiene sentido (<em>semántica</em>) y por último que cuadra con tu catálogo oficial (<em>referencial</em>). Y al publicar tu fichero de salida, si escribes directamente sobre el archivo definitivo y se va la luz a mitad, dejas un fichero truncado e inservible; la <strong>escritura atómica</strong> construye el resultado aparte y hace el cambio en un solo instante indivisible.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Validación de remesa CSV y escritura con precisión decimal</p>
+    <p>Supongamos un CSV diario en UTF-8 con separador <code>;</code> y columnas <code>oficina;referencia;importe</code>. En lugar de hacer <code>linea.split(";")</code> (que se rompe si un campo lleva comillas con punto y coma dentro) ni usar <code>float</code> (donde <code>0.1 + 0.2 == 0.30000000000000004</code>), empleamos <code>csv.reader(..., strict=True)</code> y <code>Decimal</code> en céntimos enteros:</p>
+<pre class="code-block">from decimal import Decimal, InvalidOperation
+import csv, hashlib, os
+
+def centimos(texto: str) -> int:
+    val = Decimal(texto)
+    if not val.is_finite() or val &lt; 0:
+        raise ValueError("Importe fuera de rango")
+    if val != val.quantize(Decimal("0.01")):
+        raise ValueError("Fracción de céntimo")
+    return int(val * 100)
+
+# Escritura atómica: temporal en el MISMO sistema de archivos -&gt; fsync -&gt; replace
+with open("resumen.json.tmp", "w", encoding="utf-8") as tmp:
+    tmp.write('{"altas": 2, "total_centimos": 250}\n')
+    tmp.flush()
+    os.fsync(tmp.fileno())
+os.replace("resumen.json.tmp", "resumen.json")   # sustitución atómica POSIX</pre>
+    <p>Traza con cinco filas tras la cabecera: <code>A;007;0</code> → <strong>alta</strong> de <code>("A","007")</code> con <code>0</code> céntimos; <code>A;007;0.00</code> → misma clave y mismo importe (<code>0</code>) → <strong>repetida</strong>; <code>B;007;2.50</code> → otra clave → <strong>alta</strong> (+250); <code>A;007;4</code> → misma clave pero <code>400 ≠ 0</code> → <strong>conflicto</strong>; <code>A;009;texto</code> → falla <code>Decimal</code> → error de <strong>importe</strong>. Ojo: si se comprobara <code>if datos.get(clave):</code> en vez de <code>if clave in datos:</code>, el importe legítimo <code>0</code> se evaluaría como falso.</p>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>Comparativa operativa de formatos de intercambio:</strong></p>
+    <table class="wrap-code">
+      <thead>
+        <tr>
+          <th style="width:13%">Formato</th>
+          <th style="width:27%">Uso y biblioteca típica</th>
+          <th style="width:30%">Riesgos y peculiaridades</th>
+          <th style="width:30%">Regla de validación / seguridad</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>TXT plano</strong></td>
+          <td>Logs, anchos fijos (normas bancarias), configuración simple.</td>
+          <td>Sin esquema estándar; depende de separadores posicionales y saltos <code>LF</code>/<code>CRLF</code>.</td>
+          <td>Validar codificación UTF-8, longitud exacta de línea y tamaño máximo antes de parsear.</td>
+        </tr>
+        <tr>
+          <td><strong>CSV</strong> (RFC 4180)</td>
+          <td>Tablas e informes (<code>csv</code> en Python, <code>Import-Csv</code> en PS).</td>
+          <td>Comas/puntos y coma entrecomillados, comillas dobles escapadas (<code>""</code>), Excel añade BOM.</td>
+          <td>Comprobar cabecera y número exacto de columnas tras parsear. Evitar <strong><em>CSV injection</em></strong> (neutralizar celdas que empiecen por <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>).</td>
+        </tr>
+        <tr>
+          <td><strong>JSON</strong> (RFC 8259)</td>
+          <td>APIs REST, configuración, intercambio web (<code>json.load</code>/<code>dump</code>).</td>
+          <td>Sin comentarios ni comas finales; obligatorio UTF-8 y <strong>sin BOM</strong> en red; no distingue <code>Decimal</code>.</td>
+          <td>Validar con <strong>JSON Schema</strong> (tipos, campos <code>required</code>, rangos, <code>additionalProperties: false</code>).</td>
+        </tr>
+        <tr>
+          <td><strong>XML</strong></td>
+          <td>Facturae, SOAP/SCSPv3, XSD, e-Administración.</td>
+          <td>Verbosidad mayor; <strong>DOM</strong> carga todo el árbol en RAM; <strong>SAX / <code>iterparse</code></strong> procesa en <em>streaming</em>.</td>
+          <td>Validar con <strong>XSD</strong> y deshabilitar entidades externas/DTD para evitar ataques <strong>XXE</strong> (<em>defusedxml</em> en Python).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p><strong>Capas de validación e integridad criptográfica:</strong> el orden importa. Primero se aplican los controles previos de transporte (tamaño máximo en bytes para evitar agotamiento de memoria, tipo real/<em>magic bytes</em> —no solo la extensión <code>.csv</code> o <code>.pdf</code>— y verificación de integridad mediante <strong>hash SHA-256</strong> comparado frente al manifiesto recibido). Después, la <strong>validación sintáctica/estructural</strong> (codificación válida, cabecera esperada, número de columnas de cada fila tras analizar el CSV y formatos). A continuación, la <strong>validación semántica</strong> (tipos numéricos o de fecha reales —p. ej., rechazar <code>2026-02-30</code>—, rangos y coherencia entre campos, como <code>fecha_fin &gt;= fecha_inicio</code>). Por último, la <strong>validación referencial y de negocio</strong> (catálogo de oficinas, NIF existente, clave única). Ante una fila defectuosa se aísla y registra el motivo (nunca <code>break</code>); ante una cabecera incompatible se aborta el lote entero.</p>
+
+    <p><strong>Escritura atómica y sus límites:</strong> el patrón consiste en escribir en un archivo temporal ubicado en el <strong>mismo sistema de archivos / directorio</strong> que el destino (si estuviesen en particiones distintas, el sistema operativo no podría hacer un simple <code>rename</code> atómico sino una copia completa), vaciar los búferes de aplicación (<code>flush()</code>) y del kernel a disco (<code>os.fsync()</code>), y ejecutar finalmente <code>os.replace(tmp, destino)</code>. De este modo, cualquier lector concurrente ve siempre la versión antigua completa o la nueva completa, nunca un fichero a medio escribir.</p>
+  </div>
+
+  <!-- SVG 3 (Figura 2): Flujo de lectura, validación en capas y escritura atómica -->
+  <figure class="diagram">
+    <svg viewBox="0 0 680 148" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flujo de lectura, validación en capas y escritura atómica">
+      <defs>
+        <marker id="arr-f" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,1 L7,4 L0,7 z" fill="#1e3a5f"/>
+        </marker>
+        <marker id="arr-r" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,1 L7,4 L0,7 z" fill="#b7791f"/>
+        </marker>
+      </defs>
+      <!-- Cadena principal -->
+      <rect x="6" y="18" width="96" height="54" rx="4" fill="#f5f8fc" stroke="#0f2942" stroke-width="1.2"/>
+      <text x="54" y="34" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.4" font-weight="700" fill="#0f2942">1. Entrada segura</text>
+      <text x="54" y="46" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">resolve() + base</text>
+      <text x="54" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">Tamaño · SHA-256</text>
+      <text x="54" y="66" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">UTF-8 / with</text>
+
+      <line x1="102" y1="45" x2="117" y2="45" stroke="#1e3a5f" stroke-width="1.2" marker-end="url(#arr-f)"/>
+
+      <rect x="119" y="18" width="96" height="54" rx="4" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1.2"/>
+      <text x="167" y="34" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.4" font-weight="700" fill="#2c7a7b">2. Sintáctica</text>
+      <text x="167" y="46" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">Streaming línea a línea</text>
+      <text x="167" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">Cabecera exacta</text>
+      <text x="167" y="66" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">N.º columnas CSV</text>
+
+      <line x1="215" y1="45" x2="230" y2="45" stroke="#1e3a5f" stroke-width="1.2" marker-end="url(#arr-f)"/>
+
+      <rect x="232" y="18" width="96" height="54" rx="4" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1.2"/>
+      <text x="280" y="34" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.4" font-weight="700" fill="#2c7a7b">3. Semántica</text>
+      <text x="280" y="46" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">Decimal · Fechas reales</text>
+      <text x="280" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">Rangos · Regex segura</text>
+      <text x="280" y="66" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">Coherencia campos</text>
+
+      <line x1="328" y1="45" x2="343" y2="45" stroke="#1e3a5f" stroke-width="1.2" marker-end="url(#arr-f)"/>
+
+      <rect x="345" y="18" width="96" height="54" rx="4" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1.2"/>
+      <text x="393" y="34" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.4" font-weight="700" fill="#2c7a7b">4. Referencial</text>
+      <text x="393" y="46" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">Catálogos oficiales</text>
+      <text x="393" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">Clave única idempot.</text>
+      <text x="393" y="66" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">Alta / Rep. / Conflicto</text>
+
+      <line x1="441" y1="45" x2="456" y2="45" stroke="#1e3a5f" stroke-width="1.2" marker-end="url(#arr-f)"/>
+
+      <!-- Escritura atómica -->
+      <rect x="458" y="12" width="216" height="66" rx="4" fill="#edf2f7" stroke="#0f2942" stroke-width="1.2" stroke-dasharray="4,2"/>
+      <text x="566" y="25" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.2" font-weight="700" fill="#0f2942">5. Escritura atómica (mismo FS)</text>
+      <rect x="466" y="32" width="60" height="36" rx="3" fill="#ffffff" stroke="#1e3a5f" stroke-width="1"/>
+      <text x="496" y="48" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.4" font-weight="700" fill="#1e3a5f">out.tmp</text>
+      <text x="496" y="59" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.8" fill="#4a5568">flush + fsync</text>
+      <line x1="526" y1="50" x2="540" y2="50" stroke="#1e3a5f" stroke-width="1.1" marker-end="url(#arr-f)"/>
+      <rect x="542" y="32" width="58" height="36" rx="3" fill="#ffffff" stroke="#2b6cb0" stroke-width="1"/>
+      <text x="571" y="48" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.2" font-weight="700" fill="#2b6cb0">replace()</text>
+      <text x="571" y="59" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.8" fill="#4a5568">rename atóm.</text>
+      <line x1="600" y1="50" x2="614" y2="50" stroke="#1e3a5f" stroke-width="1.1" marker-end="url(#arr-f)"/>
+      <rect x="616" y="32" width="50" height="36" rx="3" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1.2"/>
+      <text x="641" y="48" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.4" font-weight="700" fill="#2c7a7b">out.csv</text>
+      <text x="641" y="59" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.8" fill="#4a5568">consistente</text>
+
+      <!-- Rama de rechazos / cuarentena -->
+      <line x1="167" y1="72" x2="167" y2="96" stroke="#b7791f" stroke-width="1" marker-end="url(#arr-r)"/>
+      <line x1="280" y1="72" x2="280" y2="96" stroke="#b7791f" stroke-width="1" marker-end="url(#arr-r)"/>
+      <line x1="393" y1="72" x2="393" y2="96" stroke="#b7791f" stroke-width="1" marker-end="url(#arr-r)"/>
+      <line x1="54" y1="72" x2="54" y2="115" stroke="#b7791f" stroke-width="1"/>
+      <line x1="54" y1="115" x2="118" y2="115" stroke="#b7791f" stroke-width="1" marker-end="url(#arr-r)"/>
+
+      <rect x="120" y="98" width="320" height="32" rx="3" fill="#fdfaf2" stroke="#b7791f" stroke-width="1.1"/>
+      <text x="280" y="112" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.3" font-weight="700" fill="#8c5a11">Cuarentena / Log de rechazos (sin datos personales innecesarios)</text>
+      <text x="280" y="124" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#4a5568">Error estructural/cabecera → abortar lote · Error de fila independiente → aislar, registrar motivo y continuar</text>
+
+      <rect x="458" y="98" width="216" height="32" rx="3" fill="#fafbfd" stroke="#cbd5e1" stroke-width="0.9"/>
+      <text x="566" y="112" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.2" font-weight="700" fill="#1e3a5f">Resumen de conciliación</text>
+      <text x="566" y="124" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" fill="#4a5568">leídas = altas + repetidas + conflictos + inválidas</text>
+
+      <text x="340" y="143" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.6" fill="#64748b">Un lector concurrente jamás ve un fichero a medio escribir; los totales de control detectan omisiones y sumas duplicadas.</text>
+    </svg>
+    <figcaption>Figura 2 · Arquitectura segura de procesamiento de ficheros: lectura en <em>streaming</em>, validación por capas y publicación atómica.</figcaption>
+  </figure>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Tres errores típicos de test: <strong>1)</strong> Revisar solo la extensión del fichero (<code>.csv</code>) o la fecha de modificación <strong>no</strong> valida su estructura ni su integridad; hay que comprobar el número de campos <em>tras analizar el CSV</em> (o validar con XSD/JSON Schema y SHA-256). <strong>2)</strong> Nunca uses <code>float</code> binario para importes monetarios (0,1 no tiene representación binaria exacta en IEEE 754); usa <code>Decimal</code> o céntimos enteros. <strong>3)</strong> Un <code>os.replace()</code> entre dos discos o sistemas de ficheros distintos <strong>no</strong> es atómico (falla o requiere copia + borrado).</p>
+  </div>
+
+  <!-- 3.3 -->
+  <h3 id="b3-3" class="sub-heading">
+    3.3 Expresiones regulares básicas y prevención de ReDoS
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Comprobar si una cadena tiene la forma «ocho dígitos seguidos de una letra mayúscula» usando solo <code>if</code>, bucles y cortes es tedioso y propenso a errores. Una <strong>expresión regular (<em>regex</em>)</strong> es una plantilla compacta de búsqueda y validación: describes el patrón una sola vez y un motor especializado verifica si el texto encaja o extrae las partes que te interesan. El peligro es escribir un patrón ambiguo que obligue al motor a probar millones de combinaciones cuando recibe una entrada maliciosa (ataque <strong>ReDoS</strong>).</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Validar un importe y comparar greedy vs lazy</p>
+    <ol>
+      <li><strong>Validación exacta de importe con hasta dos decimales:</strong> patrón <code>^\d+(?:\.\d{1,2})?$</code>. Ancla <code>^</code> al principio, uno o más dígitos <code>\d+</code>, grupo <em>no capturante</em> opcional <code>(?:...)?</code> con punto literal escapado <code>\.</code> seguido de 1 o 2 dígitos, y ancla <code>$</code> al final. Con <code>re.fullmatch</code>: <code>"12.50"</code> y <code>"7"</code> encajan; <code>"12.345"</code>, <code>"12,50"</code> y <code>"12.50\n"</code> (cuidado con <code>$</code> en Python frente a <code>\Z</code>) se rechazan.</li>
+      <li><strong>Codicioso (<em>greedy</em>) vs perezoso (<em>lazy</em>):</strong> sobre el texto <code>"&lt;b&gt;uno&lt;/b&gt; y &lt;b&gt;dos&lt;/b&gt;"</code>, el patrón codicioso <code>&lt;b&gt;.*&lt;/b&gt;</code> consume lo máximo posible y devuelve una sola coincidencia: <strong><code>"&lt;b&gt;uno&lt;/b&gt; y &lt;b&gt;dos&lt;/b&gt;"</code></strong>. Al añadir <code>?</code> para volverlo perezoso (<code>&lt;b&gt;.*?&lt;/b&gt;</code>), se detiene en el primer cierre y devuelve dos coincidencias: <strong><code>"&lt;b&gt;uno&lt;/b&gt;"</code></strong> y <strong><code>"&lt;b&gt;dos&lt;/b&gt;"</code></strong>.</li>
+      <li><strong><code>re.match</code> vs <code>re.search</code> vs <code>re.fullmatch</code>:</strong> con el patrón <code>\d{3}</code> sobre <code>"ID-402-ok"</code>, <code>re.match()</code> falla (solo busca al <em>inicio</em>), <code>re.search()</code> encuentra <code>"402"</code> en cualquier posición y <code>re.fullmatch()</code> falla (exige que coincida la cadena entera).</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>Tabla de sintaxis esencial (ERE / PCRE / Python <code>re</code>):</strong></p>
+    <table class="wrap-code">
+      <thead>
+        <tr>
+          <th style="width:20%">Símbolo</th>
+          <th style="width:30%">Significado</th>
+          <th style="width:20%">Símbolo</th>
+          <th style="width:30%">Significado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>^</code> / <code>$</code> / <code>\b</code></td><td>Inicio / fin de cadena (o línea con <code>m</code>) / frontera de palabra.</td><td><code>*</code> / <code>+</code> / <code>?</code></td><td>0 o más / 1 o más / 0 o 1 repetición (codiciosos).</td></tr>
+        <tr><td><code>.</code></td><td>Cualquier carácter salvo salto de línea (salvo modo <code>DOTALL</code>).</td><td><code>{n}</code> / <code>{n,m}</code></td><td>Exactamente <em>n</em> / entre <em>n</em> y <em>m</em> repeticiones.</td></tr>
+        <tr><td><code>[abc]</code> / <code>[^0-9]</code></td><td>Clase de caracteres / clase negada (no dígito).</td><td><code>*?</code> / <code>+?</code> / <code>??</code></td><td>Cuantificadores perezosos (mínima longitud posible).</td></tr>
+        <tr><td><code>\d</code> / <code>\D</code></td><td>Dígito / no dígito (en Python ASCII: <code>[0-9]</code> con <code>re.ASCII</code>).</td><td><code>|</code></td><td>Alternancia («o»): <code>rojo|verde</code>.</td></tr>
+        <tr><td><code>\w</code> / <code>\W</code></td><td>Alfanumérico o <code>_</code> / lo contrario.</td><td><code>(...)</code> / <code>(?:...)</code></td><td>Grupo capturante (retrollamada <code>\1</code>) / no capturante.</td></tr>
+        <tr><td><code>\s</code> / <code>\S</code></td><td>Espacio en blanco (espacio, tab, salto) / no espacio.</td><td><code>\</code></td><td>Escapa metacaracteres (<code>\.</code>, <code>\$</code>, <code>\+</code>, <code>\\</code>).</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>Patrones habituales en la Administración pública (solo validación sintáctica):</strong> NIF/NIE: <code>^(?:[0-9]{8}|[XYZ][0-9]{7})[A-Z]$</code> (¡siempre seguido de la comprobación semántica del dígito de control módulo 23!); código DIR3 típico: <code>^[AEUL][0-9]{8}$</code>; fecha ISO: <code>^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$</code> (no basta por sí sola: permite <code>2026-02-31</code>, por lo que hay que validar después con <code>datetime.date.fromisoformat()</code>).</p>
+
+    <p><strong>Prevención de ReDoS (<em>Regular Expression Denial of Service</em>):</strong> los motores clásicos con <em>backtracking</em> (Python <code>re</code>, Java, JS, PCRE, .NET por defecto) pueden entrar en tiempo exponencial O(2<sup>n</sup>) ante patrones con <strong>cuantificadores anidados ambiguos</strong> como <code>^(a+)+$</code> o <code>([a-zA-Z]+)*$</code> sobre una entrada que falla al final (p. ej., <code>"aaaaaaaaaaaaaaaaaaaaaa!"</code>). Se mitiga: (1) evitando cuantificadores anidados y alternativas solapadas, (2) acotando siempre la longitud máxima de entrada antes de aplicar la regex, (3) fijando <em>timeouts</em> (.NET <code>Regex.MatchTimeout</code>), o (4) usando motores de tiempo lineal basados en autómatas NFA/DFA sin <em>backtracking</em> (<strong>Google RE2</strong>, Rust <code>regex</code>, <code>re2</code> en Python).</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Recuerda tres detalles finos: <strong>1)</strong> Una regex valida <em>formato</em>, nunca validez calendario ni lógica (el día <code>31/02/2026</code> pasa una regex simple y un NIF con letra equivocada también). <strong>2)</strong> En Python, <code>$</code> coincide tanto al final de la cadena como justo <em>antes</em> de un salto de línea final <code>\n</code>; para prohibirlo usa <strong><code>\Z</code></strong> (o comprueba que no haya saltos). <strong>3)</strong> Usa cadenas crudas (<em>raw strings</em>) <code>r"^\d+$"</code> en Python para no tener que doblar las barras invertidas.</p>
+  </div>
+
+  <!-- ==================== BLOQUE 4 ==================== -->
+  <h2 id="b4" class="section-heading page-break" data-toc="4. Scripting y automatización: Bash, PowerShell y Python" data-running="4. Bash, PowerShell y Python">
+    <span class="sec-num">04</span>Scripting y automatización: Bash, PowerShell y Python
+  </h2>
+
+  <p>Si los lenguajes compilados construyen grandes aplicaciones de negocio, los <strong>lenguajes de <em>scripting</em></strong> son el pegamento que une el sistema operativo, las copias de seguridad, los servicios en la nube y las tareas nocturnas. En una Administración moderna —como la del Principado de Asturias, donde conviven servidores Linux, estaciones y directorios activos Windows y microservicios API— un técnico de Grupo B debe saber leer, depurar y elegir con criterio entre <strong>Bash</strong> (texto y utilidades POSIX/GNU), <strong>PowerShell</strong> (objetos .NET) y <strong>Python 3</strong> (automatización estructurada multiplataforma).</p>
+
+  <!-- 4.1 -->
+  <h3 id="b4-1" class="sub-heading">
+    4.1 Bash en Linux: ejecución segura, comillas, redirecciones y filtros
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Bash es como una cinta transportadora en una fábrica: cada herramienta pequeña hace una sola cosa muy bien (buscar líneas, cortar columnas, ordenar, contar) y pasa su resultado en forma de <strong>flujo de texto</strong> a la siguiente herramienta mediante una tubería (<code>|</code>). El problema real es que Bash fue pensado para teclados rápidos y perdona demasiado: si una variable está vacía, contiene espacios o un paso intermedio falla, el script sigue adelante silenciosamente y puede borrar la carpeta equivocada. Por eso existen las cabeceras defensivas, el comillado estricto y las pruebas con <code>[[ ... ]]</code>.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Depurar un script Bash de conteo de errores y comillado</p>
+<pre class="code-block">#!/usr/bin/env bash
+set -euo pipefail
+
+archivo="${1:?Uso: $0 &lt;ruta_log&gt;}"
+if [[ ! -f "$archivo" ]]; then
+    echo "No existe: $archivo" &gt;&amp;2
+    exit 1
+fi
+
+# Cuenta los 3 códigos HTTP 5xx más frecuentes en un CSV separado por ';'
+grep -E ';5[0-9]{2};' "$archivo" \
+  | cut -d';' -f3 \
+  | sort \
+  | uniq -c \
+  | sort -nr \
+  | head -n 3 &gt; informe.txt 2&gt;&amp;1</pre>
+    <p>Observa por qué cada pieza importa: si <code>archivo</code> vale <code>"lote diario.log"</code> (con un espacio), las comillas dobles <code>"$archivo"</code> evitan que Bash lo parta en dos argumentos (<code>lote</code> y <code>diario.log</code>); con comillas simples <code>'$archivo'</code> imprimiría literalmente los caracteres <code>$archivo</code> sin expandir. Además, si <code>grep</code> no encuentra ninguna coincidencia devuelve código de salida <code>1</code>, y con <code>set -o pipefail</code> la tubería entera refleja ese fallo (si no queremos abortar cuando haya 0 errores, envolvemos <code>{ grep ... || true; }</code>). Finalmente, <code>&gt; informe.txt 2&gt;&amp;1</code> redirige primero <em>stdout</em> al fichero y después hace que <em>stderr</em> (descriptor 2) apunte al mismo destino (aplicado aquí al último comando; para capturar los errores de toda la tubería se agrupa entre llaves <code>{ ...; } &gt; informe.txt 2&gt;&amp;1</code>).</p>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>Cabecera segura y códigos de salida:</strong> todo script Bash empieza por un <em>shebang</em> portable (<code>#!/usr/bin/env bash</code>) y requiere permiso de ejecución (<code>chmod +x script.sh</code>). La línea defensiva <strong><code>set -euo pipefail</code></strong> activa tres protecciones: <strong><code>-e</code></strong> (<em>errexit</em>: aborta si un comando falla fuera de un <code>if</code>/<code>||</code>/<code>&amp;&amp;</code>), <strong><code>-u</code></strong> (<em>nounset</em>: error si se lee una variable no definida) y <strong><code>-o pipefail</code></strong> (el código de retorno de una tubería es el del último comando que falló, no siempre el del último de la derecha). Para limpieza garantizada de ficheros temporales al salir o recibir <code>SIGINT</code>/<code>SIGTERM</code> se registra <code>trap 'rm -f "$tmp"' EXIT</code>. Los <strong>códigos de salida</strong> (<code>$?</code>) siguen la convención POSIX: <strong><code>0</code> es éxito</strong>; valores <code>1–255</code> indican error (<code>1</code> error general, <code>2</code> uso incorrecto, <code>126</code> sin permiso de ejecución, <code>127</code> comando no encontrado, <code>128+N</code> terminado por señal <em>N</em>, p. ej. <code>130</code> = <code>Ctrl+C</code> / <code>SIGINT</code>=2).</p>
+
+    <p><strong>Parámetros especiales, comillas y sustitución:</strong> <code>$0</code> es el nombre del script; <code>$1</code>, <code>$2</code>… los argumentos posicionales (a partir de 10 usar <code>${10}</code>); <code>$#</code> el número de argumentos; <strong><code>"$@"</code></strong> expande cada argumento respetando sus espacios internos (preferible frente a <code>$*</code>); <code>$?</code> el código de salida del último comando; <code>$$</code> el PID del shell actual y <code>$!</code> el PID del último proceso en segundo plano. Las <strong>comillas dobles</strong> (<code>"$var"</code>) expanden variables y sustitución de comandos <code>$(...)</code> evitando <em>word splitting</em> y expansión de comodines (<em>globbing</em>); las <strong>comillas simples</strong> (<code>'$var'</code>) desactivan toda expansión literal; omitir comillas (<code>$var</code>) es una fuente clásica de bugs y vulnerabilidades de inyección. La sustitución moderna <code>$(comando)</code> se prefiere a las comillas invertidas <code>`comando`</code> porque permite anidarse limpiamente.</p>
+
+    <p><strong>Descriptores estándar, redirecciones y pruebas:</strong> todo proceso nace con tres descriptores: <code>0</code> (<strong>stdin</strong>), <code>1</code> (<strong>stdout</strong>) y <code>2</code> (<strong>stderr</strong>). Operadores esenciales: <code>&gt; f</code> (sobrescribe stdout), <code>&gt;&gt; f</code> (anexa stdout), <code>&lt; f</code> (redirige stdin), <code>2&gt; err</code> (stderr a fichero), <code>2&gt; /dev/null</code> (descarta errores), <code>&gt; out 2&gt;&amp;1</code> (ambos a <code>out</code>; Bash ofrece la forma abreviada <code>&amp;&gt; out</code>) y <code>|</code> (conecta stdout del izquierdo al stdin del derecho). En condicionales, <strong><code>[ ... ]</code></strong> invoca el comando POSIX <code>test</code> (requiere espacios internos, exige <code>"$var"</code> y usa <code>=</code> para cadenas y <code>-eq/-ne/-lt/-le/-gt/-ge</code> para enteros); <strong><code>[[ ... ]]</code></strong> es una construcción propia de Bash más segura (no hace <em>word splitting</em>, admite patrones comodín en <code>==</code>, regex con <code>=~</code> y operadores lógicos <code>&amp;&amp;</code>/<code>||</code>). Para leer líneas de un fichero preservando espacios y barras invertidas: <code>while IFS= read -r linea; do ...; done &lt; fichero.txt</code>.</p>
+
+    <p><strong>Utilidades clásicas del filtro Unix:</strong> <code>grep</code> (<code>-E</code> regex extendida, <code>-i</code> insensible a mayúsculas, <code>-v</code> invierte coincidencia, <code>-r</code> recursivo, <code>-c</code> cuenta líneas, <code>-l</code> solo nombres de fichero), <code>sed -E 's/pat/reempl/g'</code> (edición de flujo; <code>-i</code> modifica <em>in situ</em>), <code>awk -F';' '$3 &gt; 100 {sum += $3} END {print sum}'</code> (procesamiento por campos y registros), <code>cut -d';' -f1,3</code> (extrae columnas fijas), <code>sort</code> (<code>-n</code> numérico, <code>-r</code> inverso, <code>-k2</code> por columna 2, <code>-u</code> únicos), <code>uniq -c</code> (agrupa y cuenta líneas <strong>adyacentes</strong> —¡exige <code>sort</code> previo!), y <code>find . -type f -name '*.log' -print0 | xargs -0 rm -f</code> (maneja con seguridad nombres con espacios o saltos mediante terminador nulo).</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Cuatro trampas de test muy repetidas en Bash: <strong>1)</strong> El <strong>orden de redirección importa</strong>: <code>cmd &gt; out 2&gt;&amp;1</code> envía stdout y stderr a <code>out</code>; en cambio, <code>cmd 2&gt;&amp;1 &gt; out</code> copia primero stderr hacia la consola original y luego mueve solo stdout a <code>out</code> (¡los errores siguen saliendo por pantalla!). <strong>2)</strong> En Bash, código de salida <strong><code>0</code> es verdadero/éxito</strong> (al revés que los booleanos en C/Python). <strong>3)</strong> <code>uniq</code> solo elimina duplicados <em>consecutivos</em>: sin un <code>sort</code> previo no agrupa duplicados separados. <strong>4)</strong> En <code>[ $x = 1 ]</code> sin comillas, si <code>x</code> está vacía, la línea se convierte en <code>[ = 1 ]</code> y da error de sintaxis.</p>
+  </div>
+
+  <!-- 4.2 -->
+  <h3 id="b4-2" class="sub-heading" data-anchors="tai-li-2019-p2-s1-023">
+    4.2 PowerShell: pipeline de objetos, cmdlets y manejo de errores
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Mientras Bash transporta hojas de papel impresas (texto plano) por la cinta y obliga al siguiente obrero a contar letras o buscar puntos y coma para entenderlas, <strong>PowerShell</strong> (multiplataforma desde PowerShell Core / PowerShell 7 sobre .NET) transporta <strong>objetos estructurados con propiedades y tipos reales</strong>. Si pides la lista de ficheros, el siguiente eslabón recibe directamente objetos con <code>.Name</code>, <code>.Length</code> (en bytes numéricos) y <code>.LastWriteTime</code> (una fecha real), sin tener que recortar texto con <code>awk</code> ni <code>cut</code> y sin que un espacio en el nombre rompa nada.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Filtrar un CSV y capturar fallos en PowerShell</p>
+<pre class="code-block">Set-StrictMode -Version Latest
+$ErrorActionPreference = 'Stop'
+
+try {
+    Import-Csv -Path '.\remesas.csv' -Delimiter ';' -Encoding UTF8 |
+        Where-Object { [decimal]$_.Importe -gt 100 -and $_.Estado -eq 'PENDIENTE' } |
+        ForEach-Object {
+            [PSCustomObject]@{
+                Oficina = $_.Oficina
+                Importe = [decimal]$_.Importe
+            }
+        } |
+        Sort-Object -Property Importe -Descending |
+        Export-Csv -Path '.\grandes.csv' -Delimiter ';' -NoTypeInformation -Encoding UTF8
+} catch {
+    Write-Error "Fallo al procesar remesas: $($_.Exception.Message)" -ErrorAction Continue
+    exit 1
+}</pre>
+    <p>Paso a paso: <code>Import-Csv</code> convierte cada fila del fichero en un objeto cuyas propiedades toman el nombre de las cabeceras. El símbolo <strong><code>$_</code></strong> (alias <code>$PSItem</code>) representa el objeto actual que atraviesa la tubería. <code>Where-Object</code> filtra usando operadores de texto con guion (<code>-gt</code>, <code>-eq</code>, <code>-and</code>) y conversión explícita <code>[decimal]</code> (sin ella, <code>"90" -gt "100"</code> compararía alfabéticamente y sería verdadero). Finalmente, <code>Export-Csv -NoTypeInformation</code> evita la cabecera extra de metadatos de tipo #TYPE que añadía PowerShell 5.1.</p>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>Convención Verbo-Sustantivo y cmdlets esenciales:</strong> los comandos nativos (<em>cmdlets</em>) siguen nombres consistentes y autodescriptivos (aprobados por <code>Get-Verb</code>): <code>Get-Item</code> / <code>Get-ChildItem</code> (inspeccionar archivos/directorios), <code>Get-Content</code> / <code>Set-Content</code> / <code>Add-Content</code> (leer/escribir texto), <code>Test-Path</code> (comprobar existencia), <code>Import-Csv</code> / <code>Export-Csv</code>, <code>ConvertFrom-Json</code> / <code>ConvertTo-Json</code>, <code>Select-Object</code> (proyectar columnas o <code>-First N</code>), <code>Where-Object</code> (filtrar), <code>ForEach-Object</code> (transformar cada elemento), <code>Sort-Object</code>, <code>Group-Object</code> y <code>Measure-Object</code> (contar, sumar, promediar). Para inspeccionar propiedades y métodos de cualquier objeto en el pipeline existe <code>Get-Member</code>. Nota de salida: <strong><code>Write-Output</code></strong> envía datos al pipeline para que otro cmdlet los reciba, mientras que <strong><code>Write-Host</code></strong> pinta directamente en la consola (no se puede capturar en la tubería).</p>
+
+    <p><strong>Operadores distintos de C/Python:</strong> PowerShell reserva <code>&gt;</code> y <code>&lt;</code> para redirección de flujos, por lo que sus comparadores llevan guion y son <em>insensibles a mayúsculas</em> por defecto (añadiendo <code>c</code> —p. ej., <code>-ceq</code>— se vuelven sensibles): <code>-eq</code> (igual), <code>-ne</code> (distinto), <code>-gt</code> (mayor), <code>-ge</code> (mayor o igual), <code>-lt</code> (menor), <code>-le</code> (menor o igual), <code>-like</code> (comodines <code>*</code>, <code>?</code>), <code>-match</code> (expresión regular, rellena <code>$Matches</code>), <code>-in</code>/<code>-contains</code> y lógicos <code>-and</code>, <code>-or</code>, <code>-not</code> (o <code>!</code>).</p>
+
+    <p><strong>Errores terminantes vs no terminantes (la gran trampa de PowerShell):</strong> PowerShell distingue dos clases de errores: los <strong>no terminantes</strong> (<em>non-terminating</em>, la mayoría de fallos en cmdlets como <code>Get-Item</code> sobre un fichero inexistente), que escriben en el flujo de error pero <em>continúan</em> y <strong>no entran en el bloque <code>catch</code></strong>; y los <strong>terminantes</strong> (<em>terminating</em>), que sí detienen la ejecución y activan <code>try/catch/finally</code>. Para que un bloque <code>try/catch</code> capture el fallo de un cmdlet hay que convertirlo en terminante añadiendo <strong><code>-ErrorAction Stop</code></strong> en la llamada o fijando <strong><code>$ErrorActionPreference = 'Stop'</code></strong> al principio del script. El éxito booleano del último comando se consulta en <code>$?</code> y el código entero de un ejecutable nativo externo en <code>$LASTEXITCODE</code>.</p>
+
+    <p><strong>Acceso a bases de datos desde el ecosistema .NET (ADO.NET):</strong> dado que PowerShell y C# comparten el entorno .NET, ambos pueden interactuar con bases de datos relacionales mediante <strong>ADO.NET</strong> (p. ej., <code>MySqlCommand</code> con Connector/NET para MySQL o <code>SqlCommand</code> para SQL Server). El comando se construye con la consulta SQL y la conexión abierta (<code>new MySqlCommand(query, conn)</code>, siempre usando parámetros frente a inyección SQL) y ofrece tres métodos según el resultado esperado: <strong><code>ExecuteReader()</code></strong> (devuelve filas iterables mediante un <code>DataReader</code>, para <code>SELECT</code>), <strong><code>ExecuteNonQuery()</code></strong> (devuelve el número de filas afectadas, para <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code> o DDL) y <strong><code>ExecuteScalar()</code></strong> (devuelve el único valor de la primera columna de la primera fila, p. ej., un <code>COUNT(*)</code>).</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Tres errores de examen sobre PowerShell y .NET: <strong>1)</strong> Escribir <code>try { Get-Item noexiste.txt } catch { ... }</code> <strong>NO entra en el <code>catch</code></strong> porque el error es no terminante; hace falta <code>-ErrorAction Stop</code> o <code>$ErrorActionPreference = 'Stop'</code>. <strong>2)</strong> No uses <code>&gt;</code> ni <code>==</code> para comparar números en PowerShell: <code>&gt;</code> redirige salida a archivo; los comparadores son <code>-gt</code> y <code>-eq</code>. <strong>3)</strong> En ADO.NET, recuerda la terna: <code>ExecuteReader()</code> (varias filas), <code>ExecuteNonQuery()</code> (escritura / filas afectadas) y <code>ExecuteScalar()</code> (un único valor).</p>
+  </div>
+
+  <!-- 4.3 -->
+  <h3 id="b4-3" class="sub-heading" data-anchors="tai-pi-2021-p2-s1-006">
+    4.3 Python 3 para scripting y automatización operativa
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Cuando un script crece más allá de un encadenamiento breve de filtros y necesita validar reglas complejas, llamar a APIs REST con reintentos, leer JSON anidados, generar informes y funcionar exactamente igual en Linux y Windows, Bash se vuelve frágil y difícil de leer. <strong>Python 3</strong> actúa como navaja suiza de alto nivel: combina una sintaxis muy clara con una biblioteca estándar («baterías incluidas») para rutas, ficheros, fechas, hashes, logging y subprocesos, permitiendo aislar cada proyecto con sus propias versiones de paquetes.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Comprensiones, <code>pathlib</code>, <code>subprocess</code> seguro y CLI</p>
+<pre class="code-block">#!/usr/bin/env python3
+from pathlib import Path
+import argparse, logging, subprocess, sys
+
+def cuadrados_mayores_que_uno(nums: list[int]) -&gt; list[int]:
+    # Lista por comprensión: [expr for elem in iterable if cond]
+    return [a * a for a in nums if a &gt; 1]  # [3, 2, 1] -&gt; [9, 4]
+
+def main() -&gt; int:
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
+    parser = argparse.ArgumentParser(description="Verifica logs de salida")
+    parser.add_argument("directorio", type=Path)
+    args = parser.parse_args()
+
+    # subprocess SIN shell=True: evita inyección de comandos
+    res = subprocess.run(["ls", "-1", str(args.directorio)],
+                         capture_output=True, text=True, check=False)
+    if res.returncode != 0:
+        logging.error("Fallo al listar %s: %s", args.directorio, res.stderr.strip())
+        return 1
+    logging.info("Ficheros encontrados: %d", len(res.stdout.splitlines()))
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main())</pre>
+    <p>En <code>cuadrados_mayores_que_uno([3, 2, 1])</code>, el filtro <code>if a &gt; 1</code> descarta el <code>1</code> y conserva <code>3</code> y <code>2</code>; después evalúa <code>a * a</code> produciendo exactamente <strong><code>[9, 4]</code></strong>. El bloque <code>if __name__ == "__main__":</code> garantiza que <code>main()</code> solo se ejecute al lanzar el script directamente y no al importarlo desde otro módulo o prueba unitaria.</p>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>Comprensiones y <em>slices</em> idiomáticos:</strong> las comprensiones permiten construir colecciones de forma declarativa y legible: listas <code>[x*x for x in datos if x &gt; 1]</code>, diccionarios <code>{k: v for k, v in pares}</code>, conjuntos <code>{x.lower() for x in codigos}</code> y expresiones generadoras <code>(x*x for x in datos)</code> (evaluación perezosa con memoria O(1), ideales para sumar o recorrer grandes ficheros). En <em>slices</em> <code>seq[inicio:fin:paso]</code>, el índice <code>fin</code> queda excluido, los negativos cuentan desde el final y <code>seq[::-1]</code> invierte la secuencia.</p>
+
+    <p><strong>Entornos virtuales (<code>venv</code>) y reproducibilidad:</strong> instalar dependencias con <code>pip</code> directamente en el Python del sistema operativo arriesga romper herramientas administrativas y provocar conflictos de versiones entre dos scripts. La práctica obligatoria es aislar cada automatización creando un entorno virtual: <code>python3 -m venv .venv</code>, activarlo (<code>source .venv/bin/activate</code> en Linux o <code>.venv\Scripts\Activate.ps1</code> en Windows), instalar dependencias y fijar versiones exactas con <code>pip freeze &gt; requirements.txt</code> (instalable luego con <code>pip install -r requirements.txt</code>; también destacan gestores modernos con archivo de bloqueo como <code>uv</code> o <code>poetry</code>).</p>
+
+    <p><strong>Biblioteca estándar y programación operativa:</strong> <strong><code>pathlib.Path</code></strong> reemplaza la concatenación de cadenas por el operador <code>/</code> (portable entre POSIX y Windows), con utilidades como <code>exists()</code>, <code>is_file()</code>, <code>read_text(encoding="utf-8")</code>, <code>resolve()</code> e <code>is_relative_to()</code>. <strong><code>argparse</code></strong> construye interfaces de línea de comandos con validación de tipos y <code>--help</code> automático (frente a manipular manualmente <code>sys.argv</code>). <strong><code>subprocess.run(lista, check=True, shell=False)</code></strong> ejecuta binarios externos pasando argumentos como lista: usar <code>shell=False</code> (valor por defecto) impide que un nombre malicioso como <code>a.csv; rm -rf /</code> se interprete como comando del shell. <strong><code>logging</code></strong> sustituye a <code>print</code> permitiendo niveles (<code>DEBUG</code>, <code>INFO</code>, <code>WARNING</code>, <code>ERROR</code>, <code>CRITICAL</code>), marca temporal y rotación de ficheros (<code>RotatingFileHandler</code>). Finalmente, las anotaciones de tipo (<em>type hints</em>, PEP 484) y <code>@dataclass</code> mejoran la mantenibilidad (verificables con herramientas estáticas como <code>mypy</code>, aunque Python no las impone en ejecución), y la programación periódica se delega en <strong><code>cron</code></strong>, <strong><code>systemd timers</code></strong> (Linux) o el <strong>Programador de tareas</strong> (Windows), usando siempre rutas absolutas y devolviendo <code>sys.exit(0)</code> o distinto de cero.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Vigila tres trampas habituales en Python: <strong>1)</strong> Una lista por comprensión con filtro <code>[a*a for a in [3,2,1] if a &gt; 1]</code> primero <strong>filtra</strong> (conserva 3 y 2) y después <strong>transforma</strong> (calcula 9 y 4 → <code>[9, 4]</code>); si lleva una rama <code>else</code> (<code>x if cond else y for x in lista</code>), la expresión ternaria va <em>antes</em> del <code>for</code>. <strong>2)</strong> Pasar <code>shell=True</code> a <code>subprocess.run</code> con entrada externa abre una vulnerabilidad crítica de <strong>inyección de comandos</strong>. <strong>3)</strong> En <code>sys.argv</code>, el índice <code>0</code> es siempre el nombre del script; el primer argumento del usuario es <code>sys.argv[1]</code> (igual que <code>$1</code> en Bash, pero distinto de <code>args[0]</code> en Java/C#).</p>
+  </div>
+
+  <!-- 4.4 -->
+  <h3 id="b4-4" class="sub-heading">
+    4.4 Matriz operativa de equivalencias: Bash vs PowerShell vs Python
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>No existe «el mejor lenguaje de scripting» en abstracto, igual que no usas un destornillador para clavar puntas. Si necesitas encadenar tres utilidades Unix en dos líneas en un servidor Linux, Bash es imbatible; si administras usuarios de Active Directory, permisos NTFS o Microsoft 365, PowerShell habla su idioma nativo; y si tienes que validar una remesa de 500 000 filas, cruzarla contra una API REST con token y emitir un resumen atómico legible por otro técnico dentro de dos años, Python gana por goleada. Tener sus equivalencias lado a lado evita confundir sintaxis en el examen.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Elegir herramienta ante tres encargos reales</p>
+    <ol>
+      <li><strong>Rotar y comprimir logs antiguos en 40 servidores Debian:</strong> una orden de dos líneas con <code>find /var/log/app -type f -mtime +30 -print0 | xargs -0 gzip</code> en <strong>Bash</strong> (o gestionada con <code>logrotate</code>) no requiere instalar dependencias extra.</li>
+      <li><strong>Auditar qué cuentas de Active Directory llevan 90 días sin iniciar sesión y exportar CSV:</strong> <strong>PowerShell</strong> con <code>Get-ADUser</code> → <code>Where-Object</code> → <code>Export-Csv</code> maneja objetos nativos y atributos tipados directamente.</li>
+      <li><strong>Conciliar ficheros CSV/JSON de una API REST, verificar SHA-256 y enviar alerta si hay conflictos:</strong> <strong>Python 3</strong> ofrece <code>csv</code>, <code>decimal</code>, <code>hashlib</code>, <code>pathlib</code>, pruebas unitarias con <code>pytest</code> y portabilidad Linux/Windows.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B · Tabla comparativa de operaciones frecuentes</p>
+    <table class="wrap-code">
+      <thead>
+        <tr>
+          <th style="width:18%">Tarea operativa</th>
+          <th style="width:27%">Bash 5.x (Linux / POSIX)</th>
+          <th style="width:27%">PowerShell 7 (objetos .NET)</th>
+          <th style="width:28%">Python 3.12</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Paradigma pipeline</strong></td><td>Flujo de texto plano (bytes/líneas)</td><td>Objetos .NET tipados</td><td>Iteradores / generadores / estructuras</td></tr>
+        <tr><td><strong>Comprobar fichero</strong></td><td><code>[[ -f "$f" ]]</code></td><td><code>Test-Path -Path $f -PathType Leaf</code></td><td><code>Path(f).is_file()</code></td></tr>
+        <tr><td><strong>Leer línea a línea</strong></td><td><code>while IFS= read -r l; do ...; done &lt; "$f"</code></td><td><code>Get-Content $f | ForEach-Object { $_ }</code></td><td><code>with open(f, encoding="utf-8") as fh:</code></td></tr>
+        <tr><td><strong>Filtrar líneas/items</strong></td><td><code>grep -E 'patron' "$f"</code></td><td><code>Where-Object { $_.Campo -match 'p' }</code></td><td><code>[x for x in items if patron.search(x)]</code></td></tr>
+        <tr><td><strong>Parsear CSV</strong></td><td><code>awk -F';'</code> (frágil ante comillas)</td><td><code>Import-Csv $f -Delimiter ';'</code></td><td><code>csv.reader(fh, delimiter=';', strict=True)</code></td></tr>
+        <tr><td><strong>Parsear JSON</strong></td><td>Utilidad externa <code>jq '.campo'</code></td><td><code>Get-Content $f | ConvertFrom-Json</code></td><td><code>json.load(fh)</code></td></tr>
+        <tr><td><strong>Hash SHA-256</strong></td><td><code>sha256sum "$f"</code></td><td><code>Get-FileHash $f -Algorithm SHA256</code></td><td><code>hashlib.file_digest(fh, "sha256")</code></td></tr>
+        <tr><td><strong>Error estricto</strong></td><td><code>set -euo pipefail</code></td><td><code>$ErrorActionPreference = 'Stop'</code></td><td>Excepciones (no silenciadas)</td></tr>
+        <tr><td><strong>Capturar fallo</strong></td><td><code>cmd || { echo err &gt;&amp;2; exit 1; }</code></td><td><code>try { cmd -ErrorAction Stop } catch {}</code></td><td><code>try: ... except Err: ...</code></td></tr>
+        <tr><td><strong>Redirigir stderr</strong></td><td><code>cmd &gt; out 2&gt;&amp;1</code></td><td><code>cmd &gt; out.txt 2&gt;&amp;1</code> (<code>*&gt;</code> los 6 flujos)</td><td><code>logging.FileHandler(...)</code></td></tr>
+        <tr><td><strong>Código de salida</strong></td><td><code>exit 0</code> / <code>$?</code> (0 = éxito)</td><td><code>exit 0</code> / <code>$?</code> (bool) / <code>$LASTEXITCODE</code></td><td><code>sys.exit(0)</code> (0 = éxito)</td></tr>
+        <tr><td><strong>Arg. posicional 1.º</strong></td><td><code>"$1"</code> (script: <code>$0</code>)</td><td><code>param($x)</code> o <code>$args[0]</code></td><td><code>sys.argv[1]</code> (script: <code>sys.argv[0]</code>)</td></tr>
+      </tbody>
+    </table>
+    <p>Nota sobre <strong><code>hashlib.file_digest</code></strong>: incorporado en Python 3.11, calcula el resumen criptográfico en flujo (por bloques) sin cargar el fichero entero en memoria.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Dos confusiones cruzadas muy típicas: <strong>1)</strong> El primer argumento de usuario es <strong><code>$1</code> en Bash</strong>, <strong><code>sys.argv[1]</code> en Python</strong>, pero <strong><code>args[0]</code> en Java/C#</strong> y <code>$args[0]</code> en PowerShell. <strong>2)</strong> Bash usa <code>awk</code>/<code>cut</code> porque su tubería solo lleva <em>texto</em>; PowerShell evita trocear texto porque su tubería lleva <em>objetos</em> (y por eso <code>Select-Object</code> o <code>Where-Object</code> acceden a propiedades con punto).</p>
+  </div>
+
+  <!-- ==================== BLOQUE 5 ==================== -->
+  <h2 id="b5" class="section-heading page-break" data-toc="5. Automatización robótica de procesos (RPA)" data-running="5. RPA y excepciones">
+    <span class="sec-num">05</span>Automatización robótica de procesos (RPA) y excepciones
+  </h2>
+
+  <p>En la Administración pública abundan aplicaciones veteranas que todavía sostienen procedimientos esenciales pero carecen de APIs modernas o cuyo coste de sustitución inmediata es inasumible. Cuando el personal dedica horas a copiar un NIF de una hoja de cálculo, pegarlo en un formulario web, descargar un PDF y adjuntarlo en el gestor documental, aparece la <strong>Automatización Robótica de Procesos (RPA)</strong>. Un robot software bien diseñado elimina trabajo repetitivo y errores de tecleo; mal diseñado, multiplica fallos a gran velocidad si no separa correctamente las excepciones de negocio de los fallos técnicos.</p>
+
+  <!-- 5.1 -->
+  <h3 id="b5-1" class="sub-heading" data-anchors="repaso1-II-3-4-0">
+    5.1 Qué es RPA, comparativa con scripting/API/BPM y procesos candidatos
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>No es un brazo mecánico en una oficina ni un chatbot con inteligencia artificial. Un robot <strong>RPA</strong> es un programa que actúa sobre la pantalla igual que una persona: abre una aplicación, inicia sesión, lee un campo, rellena un formulario, pulsa un botón y guarda un justificante —sin tocar el código fuente de los sistemas que conecta (integración <em>no invasiva</em> en la capa de presentación)—. Igual que no contratarías un coche para cruzar una habitación, tampoco conviene desplegar RPA si el sistema ya ofrece una <strong>API</strong> limpia; se usa precisamente como puente ágil cuando no la hay.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Evaluar si un trámite administrativo es buen candidato a RPA</p>
+    <p>Un servicio tramita 600 solicitudes semanales de abono de tasas: los datos llegan en un CSV estructurado, el funcionario copia cada referencia en una aplicación heredada de escritorio sin API, descarga el resguardo PDF y anota el número de asiento en el registro. Analizamos los criterios de idoneidad:</p>
+    <ol>
+      <li><strong>Alto volumen y repetitividad:</strong> 600 casos/semana con los mismos 8 clics → cumple.</li>
+      <li><strong>Basado en reglas claras y deterministas:</strong> no requiere juicio discrecional jurídico ni valorar méritos subjetivos → cumple.</li>
+      <li><strong>Entradas digitales y estructuradas:</strong> CSV UTF-8 validado previamente → cumple.</li>
+      <li><strong>Baja variabilidad y aplicación estable:</strong> la interfaz apenas cambia de diseño → cumple.</li>
+      <li><strong>Sin API disponible:</strong> si mañana el proveedor habilita un servicio REST oficial, convendría migrar a integración <strong>API-first</strong> por ser más rápida, robusta y barata de mantener.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>RPA frente a tecnologías afines (<em>hiperautomatización</em>):</strong> los exámenes suelen mezclar RPA con scripting, integración por API, BPM e inteligencia artificial. Esta tabla delimita exactamente cada pieza:</p>
+    <table class="wrap-code">
+      <thead>
+        <tr>
+          <th style="width:18%">Enfoque</th>
+          <th style="width:27%">Capa en la que opera</th>
+          <th style="width:29%">Fortaleza principal</th>
+          <th style="width:26%">Límite / cuándo preferir otro</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Scripting tradicional</strong></td>
+          <td>Sistema operativo, ficheros, CLI, APIs locales.</td>
+          <td>Ligero, sin licencias costosas, control total (Bash/PS/Python).</td>
+          <td>No incluye de serie orquestador, colas, bóveda ni captura visual de UI heredada.</td>
+        </tr>
+        <tr>
+          <td><strong>Integración API / ESB / iPaaS</strong></td>
+          <td>Capa de servicios / datos (HTTP REST, SOAP, colas).</td>
+          <td><strong>Opción preferente (<em>API-first</em>):</strong> rápida, con contrato explícito y resistente a cambios visuales.</td>
+          <td>Requiere que el sistema disponga de API y a veces desarrollo en origen.</td>
+        </tr>
+        <tr>
+          <td><strong>RPA</strong></td>
+          <td><strong>Capa de presentación (UI)</strong> de apps existentes (sin modificarlas).</td>
+          <td>Despliegue rápido sobre sistemas legados sin API; conecta varias aplicaciones dispares.</td>
+          <td>Más frágil si cambia el diseño de la pantalla; menor rendimiento que una API.</td>
+        </tr>
+        <tr>
+          <td><strong>BPM</strong> (gestión de procesos)</td>
+          <td>Orquestación <em>end-to-end</em> de personas, tareas, plazos y sistemas.</td>
+          <td>Rediseña y gobierna el proceso completo (BPMN 2.0, expedientes largos).</td>
+          <td>Un bot RPA puede ser una <em>tarea automática</em> dentro de un flujo BPM, no lo sustituye.</td>
+        </tr>
+        <tr>
+          <td><strong>IA / IDP</strong></td>
+          <td>Comprensión de datos no estructurados (PDF escaneados, texto libre, correo).</td>
+          <td><em>Intelligent Document Processing</em>: OCR + clasificación/extracción con modelos ML/LLM.</td>
+          <td>Probabilístico (requiere revisión humana en baja confianza); se combina con RPA → <strong>hiperautomatización</strong>.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p><strong>Criterios de selección de procesos (matriz de idoneidad):</strong> el candidato óptimo combina tareas <em>repetitivas</em>, <em>basadas en reglas</em>, <em>digitales/estructuradas</em>, de <em>alto volumen</em>, <em>baja tasa de excepciones funcionales</em> y con <em>aplicaciones estables</em>. Por el contrario, conviene <strong>descartar</strong> un proceso si las reglas cambian cada semana, depende de documentos manuscritos ilegibles sin IDP, exige valoración discrecional humana (o si automatizarlo sin cobertura legal de actuación administrativa automatizada vulnera garantías) o está a punto de retirarse.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Tres ideas directas para preguntas conceptuales: <strong>1)</strong> RPA no consiste en reprogramar ni sustituir las aplicaciones heredadas, sino en automatizar la <strong>interacción sobre su interfaz existente</strong> de forma no invasiva. <strong>2)</strong> Si dos aplicaciones ya exponen APIs estables, la integración por <strong>API es preferible a RPA</strong> (menor fragilidad y mayor velocidad). <strong>3)</strong> RPA es <strong>determinista</strong> (reglas explícitas); combinarlo con IA/OCR/IDP y BPM para procesar documentos no estructurados de extremo a extremo conforma la llamada <strong>hiperautomatización</strong>.</p>
+  </div>
+
+  <!-- 5.2 -->
+  <h3 id="b5-2" class="sub-heading">
+    5.2 Arquitectura RPA, bots atendidos vs desatendidos e interacción
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Una automatización empresarial seria no es una macro grabada en el portátil de un empleado. Piensa en una flotilla de reparto: hay una <strong>mesa de diseño de rutas</strong> donde se crean y prueban los recorridos (<em>Studio</em>), una <strong>central de operaciones</strong> que reparte paquetes, guarda las llaves en una caja fuerte, programa turnos y vigila incidentes (<em>Orchestrator / Control Room</em>), y los <strong>repartidores</strong> que ejecutan la ruta (<em>Bot Runners / Agents</em>) —ya sea como copilotos junto a una persona o trabajando solos de madrugada en un servidor—.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Ciclo de vida de un ítem en una cola de trabajo (Work Queue)</p>
+    <ol>
+      <li><strong>Carga (estado <code>New</code>):</strong> un proceso productor valida el lote CSV diario e inserta 200 solicitudes en la cola del Orquestador identificadas por una clave única de negocio (<code>oficina-referencia</code>).</li>
+      <li><strong>Despacho (estado <code>In Progress</code>):</strong> dos bots desatendidos piden trabajo en paralelo. El Orquestador asigna de forma atómica un ítem distinto a cada uno (bloqueo exclusivo para evitar que ambos procesen la misma solicitud).</li>
+      <li><strong>Ejecución resiliente:</strong> el bot localiza el campo mediante su <strong>selector accesible</strong> (ID HTML o atributo UIA, no coordenadas <code>(x=420, y=310)</code>) y espera dinámicamente a que aparezca el botón «Confirmar» (en lugar de poner un <code>sleep(5)</code> a ciegas).</li>
+      <li><strong>Cierre del estado:</strong> si obtiene el justificante, marca <strong><code>Successful</code></strong> y guarda la referencia; si detecta dato inválido, marca <strong><code>Failed (Business Exception)</code></strong> sin reintentar; si cae la app, marca <strong><code>Retried</code></strong> y relanza la cola con un nuevo intento.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>Componentes troncales de una plataforma RPA empresarial:</strong></p>
+    <ul>
+      <li><strong>Studio / Designer (entorno de desarrollo):</strong> herramienta visual (a menudo de bajo código + expresiones en .NET/Python/JS) para diseñar flujos, gestionar variables, definir selectores y depurar paso a paso.</li>
+      <li><strong>Orchestrator / Control Room (plano de control centralizado):</strong> gestiona el ciclo de vida de los paquetes publicados (versionado y despliegue), el planificador (<em>triggers</em> por horario o evento), las <strong>colas de trabajo (<em>work queues</em>)</strong>, los parámetros de configuración (<em>assets</em>), la <strong>bóveda de credenciales cifrada</strong> (<em>credential vault</em>), la monitorización, los logs de auditoría y los tableros SLA.</li>
+      <li><strong>Bot Runner / Robot Agent (motor de ejecución):</strong> agente instalado en el puesto del usuario o en una máquina virtual dedicada que ejecuta los paquetes autorizados e informa de su estado al Orquestador.</li>
+    </ul>
+
+    <p><strong>Bots atendidos (<em>attended</em>) frente a desatendidos (<em>unattended</em>) e híbridos:</strong></p>
+    <table class="wrap-code">
+      <thead>
+        <tr>
+          <th style="width:19%">Característica</th>
+          <th style="width:28%">Bot atendido (<em>attended</em>)</th>
+          <th style="width:29%">Bot desatendido (<em>unattended</em>)</th>
+          <th style="width:24%">Modelo híbrido</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Disparador</strong></td><td>Accionado bajo demanda por un humano (clic, atajo).</td><td>Planificador, cola de trabajo o evento API (sin intervención).</td><td>Atendido dispara partes lentas en bots desatendidos.</td></tr>
+        <tr><td><strong>Entorno e identidad</strong></td><td>Estación del usuario; usa su sesión activa interactiva.</td><td>Servidor / VDI dedicado con <strong>identidad técnica propia</strong> y credenciales en bóveda.</td><td>Combina escritorio humano + granja de servidores.</td></tr>
+        <tr><td><strong>Caso de uso típico</strong></td><td>Asistente en atención al público: rellena pantallas mientras la persona decide y firma.</td><td>Conciliaciones nocturnas, cargas masivas 24×7, emisión de informes por lotes.</td><td><em>Human-in-the-loop</em>: humano valida excepciones de baja confianza/IDP.</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>Mecanismos de interacción (de mayor a menor robustez):</strong> (1) <strong>API / conectores nativos</strong> (prioridad máxima: sin dependencia de pantalla); (2) <strong>Selectores de interfaz / DOM / accesibilidad</strong> (árbol HTML/CSS/XPath en navegadores, MSAA/UIA/Java Access Bridge en escritorio): resisten cambios de resolución, tema o posición de ventana; (3) <strong>Visión por computador y OCR / IDP</strong> (útil en escritorios remotos tipo Citrix/RDP donde no llega el árbol DOM o en PDF escaneados; exige umbral de confianza); y (4) <strong>Coordenadas fijas / grabación de ratón</strong> (la más frágil: cualquier aviso emergente, zoom o resolución distinta rompe el bot). De igual modo, las <strong>esperas dinámicas por estado</strong> (<em>wait for element / ready state</em> con <em>timeout</em>) son obligatorias frente a pausas fijas arbitrarias (<code>sleep</code>).</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Tres contrastes clásicos de tribunal: <strong>1)</strong> <em>Atendido</em> = bajo demanda junto al empleado en su escritorio; <em>desatendido</em> = 24×7 en entorno dedicado con cuenta propia, lanzado por agenda o cola. <strong>2)</strong> Los <strong>selectores de controles</strong> (DOM/accesibilidad) superan siempre en robustez a las coordenadas de pantalla o capturas fijas. <strong>3)</strong> Las colas de trabajo (<em>work queues</em>) desacoplan productores de consumidores, permiten paralelizar varios bots sin colisiones y habilitan la gestión individualizada de reintentos y auditoría.</p>
+  </div>
+
+  <!-- 5.3 -->
+  <h3 id="b5-3" class="sub-heading" data-anchors="repaso1-II-3-4-3 repaso1-II-3-4-4">
+    5.3 Tratamiento de excepciones en RPA, idempotencia y seguridad
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Si un robot intenta dar de alta una subvención y el formulario responde «NIF caducado», pulsar «Enviar» diez veces seguidas no va a renovar el NIF por arte de magia: solo perderá tiempo y ensuciará el registro. En cambio, si el navegador muestra «Error 503: servidor temporalmente ocupado», esperar unos segundos y reintentar sí suele funcionar. Toda la resiliencia de un bot RPA gira en torno a esa pregunta: <strong>¿falló el dato (no reintentar) o falló la máquina/red (reintentar con orden y límite)?</strong></p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Pérdida de respuesta tras pulsar «Enviar» (patrón check-before-act)</p>
+    <p>Un bot desatendido tramita la solicitud <code>OF04-2026-00918</code>, rellena el formulario y pulsa «Enviar». Justo entonces se corta la red y salta un <em>timeout</em> (<strong>excepción de sistema</strong>). El bot no sabe si el servidor llegó a grabar el alta antes de cortarse:</p>
+    <ol>
+      <li><strong>Error fatal si reintenta a ciegas:</strong> volver a rellenar y pulsar «Enviar» duplicaría el registro administrativo.</li>
+      <li><strong>Reinicio limpio:</strong> cierra la sesión colgada, reabre la aplicación y vuelve a iniciar sesión desde un estado inicial conocido.</li>
+      <li><strong>Comprobación previa (<em>check-before-act</em>) por clave estable:</strong> consulta el registro de destino buscando <code>OF04-2026-00918</code> (nunca confiando en un «número de última línea» que cambia si otro fichero viene desordenado).</li>
+      <li><strong>Decisión idempotente:</strong> si ya consta el asiento, descarga el justificante y marca la cola como <code>Successful</code>; si se acredita que no existe, reintenta el envío (máximo 3 veces con espera creciente); si persiste la incertidumbre técnica tras agotar reintentos, mueve el ítem a la <strong>cola de revisión / DLQ</strong> para conciliación humana.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p><strong>Clasificación operativa de excepciones en RPA (núcleo de examen):</strong></p>
+    <table class="wrap-code">
+      <thead>
+        <tr>
+          <th style="width:20%">Criterio</th>
+          <th style="width:40%">Excepción de Negocio (<em>Business Rule Exception</em>, BRE)</th>
+          <th style="width:40%">Excepción de Sistema / Aplicación (<em>System / App Exception</em>, SE)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Causa raíz</strong></td><td>Los datos o el expediente incumplen una regla funcional o de validación conocida.</td><td>Fallo técnico transitorio, de infraestructura, red o interfaz de la aplicación.</td></tr>
+        <tr><td><strong>Ejemplos reales</strong></td><td>NIF/IBAN inválido, documento caducado, importe negativo, falta anexo obligatorio, clave duplicada con distinto importe (conflicto).</td><td><code>HTTP 503</code> / <em>timeout</em> de red, navegador congelado, selector no encontrado tras bloqueo, sesión expirada, caída de BD o disco lleno.</td></tr>
+        <tr><td><strong>¿Se reintenta?</strong></td><td><strong>NO.</strong> Reintentar con el mismo dato produce siempre el mismo fallo.</td><td><strong>SÍ, con límite máximo</strong> (p. ej., 3 intentos) y <strong><em>backoff</em> exponencial</strong> (p. ej., 5 s → 15 s → 45 s) + <em>jitter</em>.</td></tr>
+        <tr><td><strong>Acción sobre la app</strong></td><td>No suele requerir reiniciar la app: limpia el formulario y pasa al siguiente ítem.</td><td><strong>Reinicio limpio</strong> (cerrar/matar proceso colgado, reabrir y autenticar en estado base).</td></tr>
+        <tr><td><strong>Destino final</strong></td><td>Marca <code>Failed (Business)</code>, notifica al gestor funcional/subsanación y registra motivo.</td><td>Si agota reintentos, pasa a <strong><em>Dead-Letter Queue</em> (DLQ)</strong> o revisión de TI + alerta/captura sanitizada.</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>Idempotencia, atomicidad y trazabilidad:</strong> en procesos por lotes persistentes, la unicidad se garantiza con una clave externa estable en una base de datos con restricción <code>UNIQUE</code> y transacción atómica (no con un diccionario en memoria que se borra al reiniciar el proceso). Cada ítem registra estado, marcas de tiempo (ISO 8601 UTC), versión del bot, correlación (<em>trace ID</em>), resultado y motivo codificado.</p>
+
+    <p><strong>Seguridad, cumplimiento normativo y gobierno en el sector público:</strong></p>
+    <ul>
+      <li><strong>Gestión de credenciales y mínimo privilegio:</strong> las contraseñas, tokens y claves API <strong>nunca</strong> deben escribirse en claro (<em>hardcoded</em>) dentro del flujo ni en Git; se almacenan cifradas en la <strong>bóveda de credenciales</strong> del Orquestador. Cada bot desatendido usa una cuenta técnica nominal dedicada con los permisos estrictamente necesarios (principio de mínimo privilegio), sujeta a rotación y revocación.</li>
+      <li><strong>Separación de entornos y control de cambios:</strong> desarrollo (DEV), pruebas/preproducción (TEST/PRE) con datos anonimizados o sintéticos, y producción (PROD), con revisión por pares y versionado antes del despliegue.</li>
+      <li><strong>Protección de datos (RGPD) y ENS (RD 311/2022):</strong> principio de minimización en logs y capturas de error (no volcar DNI completos, IBAN ni datos de salud en ficheros de traza ni correos de alerta; enmascarar o sanitizar). Retención limitada conforme a normativa de archivo y auditoría. Si el bot adopta o emite actos administrativos automatizados, debe respetarse el régimen de <strong>actuación administrativa automatizada (AAA)</strong> del art. 41 de la Ley 40/2015 (órgano competente, transparencia, sello electrónico o CSV y auditoría).</li>
+    </ul>
+  </div>
+
+  <!-- SVG 4 (Figura 3): Arquitectura RPA + bifurcación de excepciones -->
+  <figure class="diagram">
+    <svg viewBox="0 0 680 218" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arquitectura RPA y tratamiento de excepciones de negocio vs sistema">
+      <defs>
+        <marker id="arr-n" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,1 L7,4 L0,7 z" fill="#0f2942"/>
+        </marker>
+        <marker id="arr-g" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,1 L7,4 L0,7 z" fill="#2c7a7b"/>
+        </marker>
+        <marker id="arr-o" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,1 L7,4 L0,7 z" fill="#b7791f"/>
+        </marker>
+      </defs>
+      <!-- Zona superior: Arquitectura RPA -->
+      <rect x="6" y="6" width="668" height="90" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.9"/>
+      <text x="16" y="19" font-family="IBM Plex Sans, sans-serif" font-size="7.2" font-weight="700" fill="#0f2942">A. ARQUITECTURA DE PLATAFORMA RPA</text>
+
+      <!-- Studio -->
+      <rect x="16" y="27" width="112" height="58" rx="3" fill="#ffffff" stroke="#1e3a5f" stroke-width="1.2"/>
+      <text x="72" y="42" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.6" font-weight="700" fill="#1e3a5f">Studio / Designer</text>
+      <text x="72" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#4a5568">Diseño de flujos</text>
+      <text x="72" y="64" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#4a5568">Selectores DOM / UIA</text>
+      <text x="72" y="74" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#4a5568">Versionado (DEV→PROD)</text>
+
+      <line x1="128" y1="56" x2="152" y2="56" stroke="#0f2942" stroke-width="1.2" marker-end="url(#arr-n)"/>
+      <text x="140" y="51" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.6" fill="#4a5568">publica</text>
+
+      <!-- Orchestrator -->
+      <rect x="154" y="25" width="218" height="62" rx="3" fill="#edf2f7" stroke="#0f2942" stroke-width="1.3"/>
+      <text x="263" y="39" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.6" font-weight="700" fill="#0f2942">Orchestrator / Control Room</text>
+      <rect x="163" y="45" width="64" height="34" rx="2" fill="#ffffff" stroke="#2c7a7b" stroke-width="0.9"/>
+      <text x="195" y="60" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.2" font-weight="700" fill="#2c7a7b">Work Queue</text>
+      <text x="195" y="71" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.6" fill="#4a5568">New / In Prog.</text>
+      <rect x="232" y="45" width="64" height="34" rx="2" fill="#ffffff" stroke="#b7791f" stroke-width="0.9"/>
+      <text x="264" y="60" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.2" font-weight="700" fill="#8c5a11">Cred. Vault</text>
+      <text x="264" y="71" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.6" fill="#4a5568">Cifrado / RBAC</text>
+      <rect x="301" y="45" width="62" height="34" rx="2" fill="#ffffff" stroke="#1e3a5f" stroke-width="0.9"/>
+      <text x="332" y="60" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.2" font-weight="700" fill="#1e3a5f">Logs / SLA</text>
+      <text x="332" y="71" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.6" fill="#4a5568">Agenda · Alert.</text>
+
+      <!-- Flechas a bots -->
+      <line x1="372" y1="43" x2="404" y2="43" stroke="#0f2942" stroke-width="1.1" marker-end="url(#arr-n)"/>
+      <line x1="372" y1="69" x2="404" y2="69" stroke="#0f2942" stroke-width="1.1" marker-end="url(#arr-n)"/>
+
+      <!-- Bots -->
+      <rect x="406" y="27" width="128" height="27" rx="3" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1.1"/>
+      <text x="470" y="39" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.9" font-weight="700" fill="#2c7a7b">Bot Atendido (Attended)</text>
+      <text x="470" y="49" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.8" fill="#4a5568">PC usuario · bajo demanda humana</text>
+
+      <rect x="406" y="58" width="128" height="27" rx="3" fill="#f5f8fc" stroke="#2b6cb0" stroke-width="1.1"/>
+      <text x="470" y="70" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.9" font-weight="700" fill="#2b6cb0">Bot Desatendido (Unattended)</text>
+      <text x="470" y="80" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.8" fill="#4a5568">VM/servidor 24×7 · cola/agenda</text>
+
+      <line x1="534" y1="41" x2="554" y2="52" stroke="#0f2942" stroke-width="1"/>
+      <line x1="534" y1="71" x2="554" y2="60" stroke="#0f2942" stroke-width="1" marker-end="url(#arr-n)"/>
+
+      <!-- Apps destino -->
+      <rect x="556" y="29" width="108" height="54" rx="3" fill="#ffffff" stroke="#0f2942" stroke-width="1.1"/>
+      <text x="610" y="44" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7" font-weight="700" fill="#0f2942">Sistemas destino</text>
+      <text x="610" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#4a5568">1.º API REST / SOAP</text>
+      <text x="610" y="66" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#4a5568">2.º UI (DOM / UIA)</text>
+      <text x="610" y="76" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#4a5568">3.º OCR / IDP</text>
+
+      <!-- Zona inferior: Bifurcación de excepciones -->
+      <rect x="6" y="106" width="668" height="106" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+      <text x="16" y="119" font-family="IBM Plex Sans, sans-serif" font-size="7.2" font-weight="700" fill="#0f2942">B. TRATAMIENTO DE EXCEPCIONES POR CADA ÍTEM DE LA COLA</text>
+
+      <!-- Inicio ítem -->
+      <rect x="16" y="140" width="94" height="40" rx="3" fill="#f5f8fc" stroke="#1e3a5f" stroke-width="1.1"/>
+      <text x="63" y="157" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7" font-weight="700" fill="#1e3a5f">Procesar ítem</text>
+      <text x="63" y="169" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.9" fill="#4a5568">check-before-act</text>
+
+      <!-- Tres ramas -->
+      <line x1="110" y1="146" x2="152" y2="132" stroke="#2c7a7b" stroke-width="1.2" marker-end="url(#arr-g)"/>
+      <line x1="110" y1="160" x2="152" y2="160" stroke="#b7791f" stroke-width="1.2" marker-end="url(#arr-o)"/>
+      <line x1="110" y1="174" x2="152" y2="189" stroke="#0f2942" stroke-width="1.2" marker-end="url(#arr-n)"/>
+
+      <!-- Rama OK -->
+      <rect x="154" y="122" width="218" height="22" rx="3" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1.1"/>
+      <text x="263" y="136" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" font-weight="700" fill="#2c7a7b">Éxito → Successful · guardar justificante + siguiente</text>
+
+      <!-- Rama BRE -->
+      <rect x="154" y="149" width="218" height="24" rx="3" fill="#fdfaf2" stroke="#b7791f" stroke-width="1.2"/>
+      <text x="263" y="160" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.6" font-weight="700" fill="#8c5a11">Business Rule Exception (dato/regla)</text>
+      <text x="263" y="169" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.9" fill="#4a5568">NO reintentar · regla fija</text>
+
+      <line x1="372" y1="161" x2="404" y2="161" stroke="#b7791f" stroke-width="1.2" marker-end="url(#arr-o)"/>
+      <rect x="406" y="149" width="256" height="24" rx="3" fill="#fdfaf2" stroke="#b7791f" stroke-width="1"/>
+      <text x="534" y="160" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.5" font-weight="700" fill="#8c5a11">Failed (Business) → bandeja subsanación / negocio</text>
+      <text x="534" y="169" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.8" fill="#4a5568">Registra motivo (RGPD) y pasa al siguiente ítem</text>
+
+      <!-- Rama SE -->
+      <rect x="154" y="178" width="218" height="26" rx="3" fill="#edf2f7" stroke="#0f2942" stroke-width="1.2"/>
+      <text x="263" y="189" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.6" font-weight="700" fill="#0f2942">System / Application Exception (técnico)</text>
+      <text x="263" y="199" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.9" fill="#4a5568">Reinicio limpio + backoff (¿intentos &lt; máx?)</text>
+
+      <line x1="372" y1="191" x2="404" y2="191" stroke="#0f2942" stroke-width="1.2" marker-end="url(#arr-n)"/>
+      <rect x="406" y="178" width="128" height="26" rx="3" fill="#f5f8fc" stroke="#2b6cb0" stroke-width="1"/>
+      <text x="470" y="189" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" font-weight="700" fill="#2b6cb0">Sí → Retried</text>
+      <text x="470" y="199" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.7" fill="#4a5568">vuelve a cola (5s→15s→45s)</text>
+
+      <line x1="534" y1="191" x2="552" y2="191" stroke="#0f2942" stroke-width="1.1" marker-end="url(#arr-n)"/>
+      <rect x="554" y="178" width="108" height="26" rx="3" fill="#ffffff" stroke="#0f2942" stroke-width="1.1"/>
+      <text x="608" y="189" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" font-weight="700" fill="#0f2942">No → DLQ / TI</text>
+      <text x="608" y="199" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.7" fill="#4a5568">alerta + captura sanit.</text>
+    </svg>
+    <figcaption>Figura 3 · Arquitectura de plataforma RPA (<em>Studio</em>, <em>Orchestrator</em>, bots atendidos y desatendidos) y bifurcación estricta entre <em>Business Rule Exception</em> y <em>System Exception</em>.</figcaption>
+  </figure>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Graba a fuego cuatro reglas de oro: <strong>1)</strong> <strong>Excepción de negocio = NO se reintenta</strong> (error de dato o regla funcional); <strong>Excepción de sistema = SÍ se reintenta</strong> con máximo acotado, espera creciente y reinicio limpio. <strong>2)</strong> Los reintentos sin <strong>idempotencia</strong> (clave estable + <em>check-before-act</em>) generan registros duplicados tras un <em>timeout</em>. <strong>3)</strong> Nunca anotes solo el «último número de línea» como control de reanudación. <strong>4)</strong> Jamás guardes contraseñas dentro del script ni vuelques datos personales en claro en los logs o capturas de error.</p>
+  </div>
+
+  <!-- ==================== BLOQUE 6 · CHULETA FINAL ==================== -->
+  <h2 id="b6" class="section-heading page-break" data-toc="6. Hoja de referencia rápida (chuleta)" data-running="6. Hoja de referencia rápida">
+    <span class="sec-num">06</span>Hoja de referencia rápida (chuleta de examen)
+  </h2>
+
+  <div class="chuleta">
+    <div class="chuleta-grid">
+      <div class="chuleta-col">
+        <div class="chuleta-box">
+          <h4>Operadores, bits y precedencia (de mayor a menor)</h4>
+          <table class="wrap-code">
+            <thead>
+              <tr><th style="width:26%">Grupo</th><th style="width:36%">Operadores</th><th style="width:38%">Trampa clave</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Agrupación</strong></td><td><code>() [] . f()</code></td><td>Paréntesis primero siempre.</td></tr>
+              <tr><td><strong>Unarios / pot.</strong></td><td><code>++ -- ! ~ - + **</code></td><td><code>++x</code> cambia antes; <code>x++</code> después. Py: <code>-2**2 == -4</code>.</td></tr>
+              <tr><td><strong>Mult. / div.</strong></td><td><code>* / // %</code></td><td>C/Java: <code>-7/2 == -3</code> (0). Py: <code>-7//2 == -4</code> (−∞).</td></tr>
+              <tr><td><strong>Adit. / despl.</strong></td><td><code>+ -</code> · <code>&lt;&lt; &gt;&gt; &gt;&gt;&gt;</code></td><td><code>&gt;&gt;&gt;</code> (Java): rellena con 0 (lógico).</td></tr>
+              <tr><td><strong>Relacionales</strong></td><td><code>&lt; &lt;= &gt; &gt;=</code> · <code>== != is</code></td><td>Java String: <code>.equals()</code>, no <code>==</code>. Py: <code>is None</code>.</td></tr>
+              <tr><td><strong>Bit a bit</strong></td><td><code>&amp;</code> &gt; <code>^</code> &gt; <code>|</code></td><td><strong><code>^</code> es XOR</strong> (<code>10^6=12</code>, <code>6^3=5</code>, <code>0x55^0x47=18</code>).</td></tr>
+              <tr><td><strong>Lógicos</strong></td><td><code>!</code>/<code>not</code> &gt; <code>&amp;&amp;</code>/<code>and</code> &gt; <code>||</code>/<code>or</code></td><td>Cortocircuito: <code>n!=0 and t/n&gt;3</code>.</td></tr>
+              <tr><td><strong>Tern. / asig.</strong></td><td><code>?:</code> · <code>= += -=</code></td><td>Asociatividad Der. → Izq.</td></tr>
+            </tbody>
+          </table>
+          <p class="note-small" style="margin:2pt 0 0 0;"><strong>C escapes:</strong> <code>\a</code> alerta · <code>\b</code> back · <code>\f</code> form feed · <code>\n</code> LF · <code>\r</code> CR · <code>\t</code> tab H · <code>\v</code> tab V · <code>\0</code> nulo.</p>
+        </div>
+
+        <div class="chuleta-box">
+          <h4>Paso de parámetros y modelos de memoria</h4>
+          <table class="wrap-code">
+            <thead>
+              <tr><th style="width:27%">Modalidad</th><th style="width:36%">Qué se copia / pasa</th><th style="width:37%">¿Altera variable origen?</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Por valor</strong></td><td>Copia del dato</td><td>No (C, prim. Java, <code>struct</code> C#).</td></tr>
+              <tr><td><strong>Por referencia</strong></td><td>Dirección / alias</td><td>Sí, E/S (C++ <code>&amp;</code>, C# <code>ref</code>/<code>out</code>).</td></tr>
+              <tr><td><strong>Valor-resultado</strong></td><td>Copia ida y vuelta</td><td>Sí, al salir normalmente (Ada).</td></tr>
+              <tr><td><strong><em>Call by sharing</em></strong></td><td>Copia de referencia</td><td>Mutar: sí · Reasignar: no (Py, Java obj., JS, C# <code>class</code>).</td></tr>
+            </tbody>
+          </table>
+          <p class="note-small" style="margin:2pt 0 0 0;"><strong>Java 8 primitivos:</strong> <code>byte</code>(8), <code>short</code>(16), <code>int</code>(32), <code>long</code>(64), <code>float</code>(32), <code>double</code>(64), <code>char</code>(16), <code>boolean</code> (sin <code>.equals()</code>). <strong>Longitudes:</strong> Java <code>arr.length</code> / <code>str.length()</code> / <code>list.size()</code> · C# <code>arr.Length</code> / <code>str.Length</code> / <code>list.Count</code>.</p>
+        </div>
+      </div>
+
+      <div class="chuleta-col">
+        <div class="chuleta-box">
+          <h4>Recursividad, bucles y excepciones</h4>
+          <ul>
+            <li><strong>Bucles:</strong> <code>while</code>/<code>for</code> (mín. <strong>0</strong>) · <code>do-while</code> (mín. <strong>1</strong>, repite mientras cierto) · <code>REPEAT...UNTIL</code> (mín. <strong>1</strong>, sale cuando cierto). Conteo <code>[a,b]</code> = <code>b−a+1</code>; <code>[a,b)</code> = <code>b−a</code>.</li>
+            <li><strong><em>Stack frame</em>:</strong> parámetros + var. locales + dir. de retorno + registros (<em>NO</em> «número de iteración»). Sin caso base o avance → <em>stack overflow</em>.</li>
+            <li><strong>Cola (TCO):</strong> última operación es la llamada recursiva; CPython y JVM estándar <em>no</em> hacen TCO automático. Fibonacci ingenuo = O(2<sup>n</sup>); memoizado/iterativo = O(n).</li>
+            <li><strong>Euclides:</strong> <code>mcd(a,b) = mcd(b, a%b)</code>, base <code>b==0 → a</code>. Py: <code>a, b = b, a % b</code>.</li>
+            <li><strong>Python <code>try</code>:</strong> <code>except</code> (solo fallo) · <code>else</code> (solo sin fallo) · <code>finally</code> (<strong>siempre</strong>). Cierre auto: <code>with</code> (Py) · <code>try-with-resources</code> (Java) · <code>using</code>/<code>IDisposable</code> (C#).</li>
+            <li><strong>Java <code>Throwable</code>:</strong> <code>Error</code> (JVM, no capturar) vs <code>Exception</code> (<em>checked</em>) → <code>RuntimeException</code> (<em>unchecked</em>).</li>
+          </ul>
+        </div>
+
+        <div class="chuleta-box">
+          <h4>Ficheros, validación y regex</h4>
+          <ul>
+            <li><strong>Modos:</strong> <code>r</code> lee · <code>w</code> <strong>trunca</strong> y escribe · <code>a</code> añade al final · <code>x</code> falla si existe · <code>r+</code> R/W sin truncar · <code>b</code> binario (bytes).</li>
+            <li><strong>Higiene:</strong> <code>encoding="utf-8-sig"</code> (BOM <code>EF BB BF</code>), <code>newline=""</code> en CSV, <code>Decimal</code> para dinero, <em>streaming</em> O(1) RAM, <code>resolve()+is_relative_to()</code> (<em>path traversal</em>), SHA-256.</li>
+            <li><strong>Escritura atómica:</strong> <code>.tmp</code> (mismo FS) → <code>flush()</code> + <code>fsync()</code> → <code>os.replace()</code>.</li>
+            <li><strong>Regex:</strong> <code>^</code> inicio · <code>$</code> fin (Py <code>\Z</code>) · <code>.</code> cualq. · <code>\d \w \s</code> · <code>* + ? {n,m}</code> (greedy) · <code>*? +?</code> (lazy) · <code>(?:...)</code> no capt. · <strong>ReDoS</strong>: evitar <code>(a+)+$</code> (usar límites/RE2).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="chuleta-box">
+      <h4>Comparativa rápida de scripting: Bash 5.x vs PowerShell 7 vs Python 3.12</h4>
+      <table class="wrap-code">
+        <thead>
+          <tr>
+            <th style="width:18%">Concepto</th>
+            <th style="width:27%">Bash (flujo de texto)</th>
+            <th style="width:27%">PowerShell (objetos .NET)</th>
+            <th style="width:28%">Python 3 (multiplataforma)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Seguridad / estricto</strong></td><td><code>#!/usr/bin/env bash</code> · <code>set -euo pipefail</code></td><td><code>Set-StrictMode -Version Latest</code> · <code>$ErrorActionPreference='Stop'</code></td><td><code>python3 -m venv .venv</code> · <code>shell=False</code> en <code>subprocess</code></td></tr>
+          <tr><td><strong>Comillas / var.</strong></td><td><code>"$v"</code> expande seguro · <code>'$v'</code> literal · <code>$#/$@/$?/$1</code></td><td><code>$_</code> objeto actual · <code>-eq -ne -gt -like -match -and</code></td><td><code>f"{v}"</code> · <code>sys.argv[1]</code> · <code>[a*a for a in l if a&gt;1]</code></td></tr>
+          <tr><td><strong>Redir. / errores</strong></td><td><code>&gt; out 2&gt;&amp;1</code> (orden crítico!) · <code>0</code> = éxito</td><td><code>try { cmd -ErrorAction Stop } catch {}</code> · <code>$LASTEXITCODE</code></td><td><code>try/except/else/finally</code> · <code>logging</code> · <code>sys.exit(0)</code></td></tr>
+          <tr><td><strong>CSV / filtros / test</strong></td><td><code>grep -E</code>, <code>sed -E</code>, <code>awk -F';'</code>, <code>sort | uniq -c</code>, <code>[[ -f "$f" ]]</code></td><td><code>Import-Csv</code>, <code>Where-Object</code>, <code>ForEach-Object</code>, <code>Test-Path</code></td><td><code>csv.reader(..., strict=True)</code>, <code>json</code>, <code>pathlib.Path</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="chuleta-box">
+      <h4>RPA (Automatización Robótica de Procesos) y 8 trampas de última hora</h4>
+      <div class="chuleta-grid" style="margin-bottom:3pt;">
+        <div class="chuleta-col">
+          <ul>
+            <li><strong>Arquitectura:</strong> <em>Studio</em> (diseño) → <em>Orchestrator</em> (colas, agenda, bóveda cifrada, logs) → <em>Bot Runner</em>. Prioridad: <strong>API &gt; Selectores DOM/UIA &gt; OCR/IDP &gt; Coordenadas</strong>.</li>
+            <li><strong>Atendido vs desatendido:</strong> copiloto bajo demanda (sesión usuario) vs servidor 24×7 (identidad técnica dedicada, cola/agenda).</li>
+          </ul>
+        </div>
+        <div class="chuleta-col">
+          <ul>
+            <li><strong>BRE (Negocio):</strong> dato/regla inválida → <strong>NO se reintenta</strong> → bandeja de subsanación.</li>
+            <li><strong>SE (Sistema):</strong> red/timeout/UI colgada → <strong>SÍ se reintenta</strong> (máx. N + <em>backoff</em> + reinicio limpio) → <strong>DLQ</strong>. Siempre con <strong>idempotencia</strong> (<em>check-before-act</em>).</li>
+          </ul>
+        </div>
+      </div>
+      <table class="wrap-code">
+        <thead>
+          <tr><th style="width:24%">Tema</th><th style="width:76%">Regla rápida para descartar el distractor al instante</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Traductores</strong></td><td>Bytecode ≠ código máquina · Transpilador = fuente a fuente (mismo nivel, p. ej. TS→JS) · C++ = 3.ª generación.</td></tr>
+          <tr><td><strong>Java / C# / C++</strong></td><td>Sobrecarga ≠ solo tipo de retorno · C++ global oculta: <code>::a</code> · C# <code>namespace</code> no protege acceso · <code>ILogger.LogWarning</code> (no <code>LogWarn</code>).</td></tr>
+          <tr><td><strong>ADO.NET / Async</strong></td><td><code>ExecuteReader</code> (filas), <code>ExecuteNonQuery</code> (escritura), <code>ExecuteScalar</code> (1 valor) · C# asíncrono: <code>async Task</code> / <code>async Task&lt;T&gt;</code>.</td></tr>
+          <tr><td><strong>Scratch / SQL / PHP</strong></td><td>Scratch = visual por bloques · SQL = declarativo (C/Pascal/Ada = imperativos) · PHP = <code>$var</code>, dinámico, <code>global</code>/<code>$GLOBALS</code>.</td></tr>
+          <tr><td><strong>Bash orden <code>2&gt;&amp;1</code></strong></td><td><code>cmd &gt; f 2&gt;&amp;1</code> captura ambos en <code>f</code>; <code>cmd 2&gt;&amp;1 &gt; f</code> deja <em>stderr</em> en pantalla.</td></tr>
+          <tr><td><strong>PowerShell <code>catch</code></strong></td><td>Sin <code>-ErrorAction Stop</code> (o <code>$ErrorActionPreference='Stop'</code>), un error no terminante de cmdlet <em>no</em> entra en <code>catch</code>.</td></tr>
+          <tr><td><strong>Ficheros / seguridad</strong></td><td>Solo extensión no valida · <code>replace("../","")</code> no frena <em>path traversal</em> · <code>shell=True</code> + entrada externa = inyección de comandos.</td></tr>
+          <tr><td><strong>RPA / RGPD / ENS</strong></td><td>Credenciales en bóveda (jamás en código) · logs sanitizados (minimización RGPD) · decisión pública automatizada → art. 41 Ley 40/2015 (AAA).</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</body>
+</html>
