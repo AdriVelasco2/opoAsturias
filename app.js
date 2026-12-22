@@ -67,11 +67,102 @@ function topicList(filter='') {
     return '<section class="topic-group"><h2>'+(block==='General' ? 'Parte general' : 'Bloque '+block+' · '+topics[0].label)+'</h2><div class="card rows">'+topics.map(t=>'<a class="row" href="#tema/'+t.id+'"><span class="code">'+t.id+'</span><strong>'+escapeHtml(t.title)+'</strong><span class="muted count">'+count(t.id)+' preguntas'+(topicStatus(t.id).studied?' · ✓ Estudiado':'')+(topicStatus(t.id).level?' · Nivel '+topicStatus(t.id).level+'/5':'')+(s.topics[t.id]?.right+s.topics[t.id]?.wrong?' · Practicado':'')+'</span><span class="arrow" aria-hidden="true">→</span></a>').join('')+'</div></section>';
   }).join('');
 }
+function pdfExercisePage(id) {
+  const rows=window.studyReview.contents[id]||[];
+  const hit=rows.find(([label])=>/Entrenamiento|Supuesto|Ejercicios/i.test(label));
+  return hit?hit[1]:null;
+}
+function exerciseList() {
+  const store=window.topicExercises||{};
+  return [...new Set(program.map(t=>t.block))].map(block=>{
+    const topics=program.filter(t=>t.block===block);
+    const items=topics.map(t=>{
+      const ex=store[t.id];
+      if (ex) return '<a class="row" href="#ejercicios/'+t.id+'"><span class="code">'+t.id+'</span><strong>'+escapeHtml(t.title)+'</strong><span class="muted count">'+ex.items.length+' ejercicios con solución</span><span class="arrow" aria-hidden="true">→</span></a>';
+      const pg=pdfExercisePage(t.id);
+      const hrefPdf=escapeHtml(t.pdf)+(pg?'#page='+pg:'');
+      const note=pg?'En el PDF del tema (pág. '+pg+')':'En el PDF del tema';
+      return '<a class="row exercise-row-pdf" href="'+hrefPdf+'" target="_blank" rel="noopener"><span class="code">'+t.id+'</span><strong>'+escapeHtml(t.title)+'</strong><span class="muted count">'+note+'</span><span class="arrow" aria-hidden="true">↗</span></a>';
+    }).join('');
+    return '<section class="topic-group"><h2>'+(block==='General' ? 'Parte general' : 'Bloque '+block+' · '+topics[0].label)+'</h2><div class="card rows">'+items+'</div></section>';
+  }).join('');
+}
+function syllabusTabs(active) {
+  return '<div class="test-tabs" role="tablist" aria-label="Secciones de Temario">'+
+    '<a href="#temario" '+(active!=='ejercicios'?'aria-current="page"':'')+'>Temas del programa (28)</a>'+
+    '<a href="#temario/ejercicios" '+(active==='ejercicios'?'aria-current="page"':'')+'>Ejercicios prácticos</a></div>';
+}
 function syllabus(block) {
+  const tabs=syllabusTabs(block);
+  if (block==='ejercicios') {
+    const store=window.topicExercises||{};
+    const webTopics=Object.keys(store).length;
+    const totalWeb=Object.values(store).reduce((n,v)=>n+v.items.length,0);
+    return header('PRÁCTICA POR TEMA','Ejercicios prácticos',
+      webTopics+' temas con '+totalWeb+' ejercicios graduados y solución paso a paso en la web; los 11 temas previos conservan sus ejercicios al final de su PDF.')+
+      tabs+exerciseList();
+  }
   const filter=groups.find(g=>g[0]===block)?.[1]||'';
   return header('PROGRAMA OFICIAL','Temario','Consulta los 10 temas generales y los 18 específicos del Anexo II.')+
+    tabs+
     '<p><a href="output/pdf/Temario-Grupo-B.pdf" target="_blank" rel="noopener">Abrir el temario completo con índice ↗</a> · <a href="output/pdf/Temas-por-separado.zip" download>Descargar los 28 PDF en ZIP</a></p>'+
     '<label class="sr-only" for="topic-search">Buscar un tema</label><input id="topic-search" type="search" value="'+escapeHtml(filter)+'" placeholder="Buscar por tema, código o concepto…"><div id="topic-list">'+topicList(filter)+'</div>';
+}
+function formatExerciseInline(s) {
+  const chunks=[];
+  const re=/`([^`]+)`/g;
+  let last=0, m;
+  while ((m=re.exec(s))!==null) {
+    chunks.push(escapeHtml(s.slice(last,m.index)).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>'));
+    chunks.push('<code>'+escapeHtml(m[1])+'</code>');
+    last=re.lastIndex;
+  }
+  chunks.push(escapeHtml(s.slice(last)).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>'));
+  return chunks.join('').replace(/\n/g,'<br>');
+}
+function formatExerciseText(text) {
+  const src=String(text||'');
+  const out=[];
+  const re=/```[\w-]*\n([\s\S]*?)```/g;
+  let last=0, m;
+  function pushProse(chunk) {
+    for (const para of chunk.split(/\n\n+/)) {
+      const trimmed=para.trim();
+      if (trimmed) out.push('<p>'+formatExerciseInline(trimmed)+'</p>');
+    }
+  }
+  while ((m=re.exec(src))!==null) {
+    pushProse(src.slice(last,m.index));
+    out.push('<pre class="tai-code"><code>'+escapeHtml(m[1].replace(/\n$/,''))+'</code></pre>');
+    last=re.lastIndex;
+  }
+  pushProse(src.slice(last));
+  return out.join('');
+}
+function exercisePage(id) {
+  const t=byTopic[id];
+  const ex=(window.topicExercises||{})[id];
+  if (!t || !ex) return missing();
+  const guideCard=ex.guide?.length
+    ? '<section class="card panel exercise-guide"><h2>'+escapeHtml(ex.guideTitle||'Guía práctica')+'</h2><ul class="points">'+ex.guide.map(g=>'<li>'+formatExerciseInline(g)+'</li>').join('')+'</ul></section>'
+    : '';
+  const cards=ex.items.map((item,i)=>
+    '<article class="card panel exercise-web" id="'+escapeHtml(item.id)+'">'+
+      '<div class="exercise-head"><h2>'+(i+1)+'. '+escapeHtml(item.title)+'</h2><span class="chip">'+escapeHtml(item.level)+'</span></div>'+
+      '<div class="exercise-prompt">'+formatExerciseText(item.prompt)+'</div>'+
+      (item.options?.length?'<ul class="exercise-options">'+item.options.map(o=>'<li>'+formatExerciseInline(o)+'</li>').join('')+'</ul>':'')+
+      '<details class="solution"><summary>Ver solución paso a paso</summary><div class="solution-body">'+formatExerciseText(item.solution)+'</div></details>'+
+    '</article>'
+  ).join('');
+  return href('temario/ejercicios','← Ejercicios del temario','back')+
+    header(t.id+' · '+escapeHtml(t.label),'Ejercicios de '+escapeHtml(t.title),
+      ex.items.length+' ejercicios graduados con solución detallada paso a paso.')+
+    '<div class="actions exercise-actions">'+
+      href('tema/'+t.id,'Ver ficha del tema')+
+      '<a class="button" href="'+escapeHtml(t.pdf)+'" target="_blank" rel="noopener">Abrir PDF del tema ↗</a>'+
+      '<button class="button" type="button" data-toggle-solutions="show">Mostrar todas las soluciones</button>'+
+    '</div>'+
+    '<div class="stack">'+guideCard+cards+'</div>';
 }
 function studyLinks(id) {
   const links = window.studySources.filter(([topics]) => topics.split(' ').includes(id));
@@ -91,7 +182,11 @@ function topicPage(id) {
       '<li><a target="_blank" rel="noopener" href="'+escapeHtml(t.pdf)+'#page='+n+'">'+escapeHtml(label)+' · pág. '+n+'</a></li>').join('')+'</ol></details>'+
     '<p>'+escapeHtml(window.studyReview.scope[id])+'</p><p class="source">'+
     (t.block==='General'||id==='III-7'?'Pendiente de cotejo en la fecha de corte del BOPA.':'Contraste técnico realizado. Las versiones indicadas son referencias de estudio.')+'</p>'+
-    '</section><section class="card panel"><h2>Test del tema</h2><p>'+count(id)+' preguntas disponibles.</p>'+href('tests/'+id,'Configurar test','button primary')+
+    '</section>'+
+    ((window.topicExercises||{})[id]
+      ? '<section class="card panel"><h2>Ejercicios prácticos</h2><p>'+window.topicExercises[id].items.length+' ejercicios graduados con solución detallada en la web.</p>'+href('ejercicios/'+id,'Abrir ejercicios →','button primary')+'</section>'
+      : '')+
+    '<section class="card panel"><h2>Test del tema</h2><p>'+count(id)+' preguntas disponibles.</p>'+href('tests/'+id,'Configurar test','button primary')+
     (taiPool.some(q=>q.topic===id)?'<p>'+href('tests/tai/'+id,'Practicar solo TAI · '+taiFinal.filter(q=>q.topic===id).length+' con plantilla definitiva','inline')+'</p>':'')+
     (['II-2','II-3','II-4','II-6'].includes(id) ? '<p><a href="https://www.w3schools.com/quiztest/" target="_blank" rel="noopener">Cuestionarios de práctica en W3Schools ↗</a></p>' : '')+
     '</section></div></div>';
@@ -266,9 +361,9 @@ function tick() {
 function render(moveFocus=true) {
   const [page,id,subpage]=(location.hash.slice(1)||'inicio').split('/');
   if(page==='content') return;
-  const section=({tema:'temario',caso:'practico',sesion:'tests',resultado:'tests'})[page]||page;
+  const section=({tema:'temario',ejercicios:'temario',caso:'practico',sesion:'tests',resultado:'tests'})[page]||page;
   frame(section);
-  const routes={inicio:dashboard,metodos:methods,temario:syllabus,tema:topicPage,tests:testBuilder,sesion:session,resultado:result,practico:practical,caso:casePage,progreso:progressPage,estadisticas:statistics,repaso:review};
+  const routes={inicio:dashboard,metodos:methods,temario:syllabus,tema:topicPage,ejercicios:exercisePage,tests:testBuilder,sesion:session,resultado:result,practico:practical,caso:casePage,progreso:progressPage,estadisticas:statistics,repaso:review};
   const view=Object.hasOwn(routes,page)?routes[page]:missing;
   main.innerHTML=(storageFailed?'<p class="notice" role="status">No se puede guardar el progreso en este navegador. Los resultados estarán disponibles durante esta sesión.</p>':'')+view(id,subpage);
   const a=state.active;
@@ -321,6 +416,13 @@ document.addEventListener('click',event=>{
   }
   if(button.dataset.repeat) return start('repetir',button.dataset.repeat);
   if(button.dataset.download) return downloadCase(button.dataset.download);
+  if(button.dataset.toggleSolutions) {
+    const open=button.dataset.toggleSolutions==='show';
+    main.querySelectorAll('.exercise-web details.solution').forEach(d=>{d.open=open;});
+    button.dataset.toggleSolutions=open?'hide':'show';
+    button.textContent=open?'Ocultar soluciones':'Mostrar todas las soluciones';
+    return;
+  }
   if(button.dataset.step!==undefined && state.active) {
     state.active.index=Number(button.dataset.step);
     persist();

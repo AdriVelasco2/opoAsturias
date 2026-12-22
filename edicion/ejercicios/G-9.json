@@ -1,0 +1,137 @@
+{
+  "topic": "G-9",
+  "guideTitle": "Qué hay que saber resolver en un supuesto o test de G-9",
+  "guide": [
+    "**Distinguir las capas de acceso:** separar portal informativo (`www.asturias.es` / `administracion.gob.es`, art. 39 Ley 40/2015), sede electrónica (`sede.asturias.es` / `sede.administracion.gob.es`, art. 38) y sede electrónica asociada (sustituye a la subsede, art. 10.1 RD 203/2021).",
+    "**Separar identidad, autenticación, autorización y firma:** en la Ley 39/2015 basta identificarse con carácter general (art. 11.1) y solo se exige firma en cinco actuaciones tasadas (art. 11.2: solicitudes, declaraciones responsables/comunicaciones, recursos, desistir y renunciar).",
+    "**Ubicar los servicios comunes por función exacta:** conectividad (`Red SARA` / `TESTA`), identidad/firma (`Cl@ve`, `Autentica`, `FIRe`, `AutoFirma`, `@firma`, `VALIDe`, `Port@firmas`, `TS@`), inventarios/registro (`SIA`, `DIR3`, `SIR`, `ORVE`, `GEISER`, `Apoder@`), notificaciones y datos (`NOTIFIC@`, `DEHú`, `PID/SVD` + `SCSPv3`, `FACe`), y archivo/gestión (`INSIDE`, `ARCHIVE`, `eVisor`, `ALMACÉN`, `NEDAES`, `Servinómina`, `SOROLLA2`, `BADARAL`, `CIRCABC`).",
+    "**Dominar las cifras y reformas vigentes a diciembre de 2026:** `AEAD` (RD 1118/2024, sucesora de la SGAD), `RD 203/2021` (act. 02/04/2025 por DF 2.ª del `RD 255/2025`), certificados cualificados máx. `5 años` (`Ley 6/2020`) frente a DNIe `2 años` (`art. 11.3 RD 255/2025`), `CSV` disponible mín. `5 años` en la AGE, `eIDAS2` (EUDI Wallet antes del `24/12/2026`), y `Ley 2/1995` de Asturias (`art. 6 ter` tras `Ley 4/2025`).",
+    "**No confundir vocabularios ni estándares:** eIDAS niveles `bajo / sustancial / alto`; Anexos `I` firma · `II` QSCD · `III` sello · `IV` sitio web; `certificado cualificado` (nunca «reconocido»); `SCSPv3` = Librerías + Cliente Ligero + SCSP-WS (SOAP es el protocolo, no un producto)."
+  ],
+  "items": [
+    {
+      "id": "G-9-ej-1",
+      "title": "Mini-supuesto práctico · Nuevo servicio digital de ayudas en el Principado de Asturias",
+      "level": "Supuesto práctico",
+      "prompt": "Una consejería del Principado de Asturias va a lanzar un nuevo procedimiento de subvenciones para pequeñas empresas y personas físicas no obligadas electrónicamente, accesible desde `www.asturias.es` y tramitable en `sede.asturias.es`. También podrá solicitarlo una ciudadana residente en Francia y personas mayores sin medios electrónicos desde un concejo asturiano.\n\n**Diseña la arquitectura jurídica y técnica indicando, paso a paso:**\n1. Qué papel cumplen `www.asturias.es`, `sede.asturias.es`, la posible sede asociada y los elementos mínimos del art. 11 del RD 203/2021 antes de abrir el plazo (incluidas las garantías transversales).\n2. Cómo se resuelven la identificación, la firma local/en la nube, el acceso transfronterizo UE y la preparación para la **EUDI Wallet (eIDAS2)**, así como la asistencia presencial en el concejo.\n3. Qué servicios comunes se integran por **Red SARA** para el registro interadministrativo, la consulta *once-only* de datos (evitando pedir papeles ya en poder de la AAPP), la validación de firmas, la notificación fehaciente, la emisión automática de certificados y la preservación a largo plazo del expediente.\n4. Qué tres controles evita que un fallo de diseño invalide el procedimiento (aviso vs notificación, código SIA vs DIR3, CSV vs número de registro).",
+      "solution": "**1. Capas de acceso y contenido previo (Ley 40/2015, RD 203/2021 y Ley 2/1995 de Asturias)**\n- **Portal `www.asturias.es`** (art. 39 Ley 40/2015 y art. 6 ter Ley 2/1995 tras la Ley 4/2025): difunde las bases e información clara de la ayuda. Leer la página no inicia el procedimiento ni genera asiento.\n- **Sede electrónica `sede.asturias.es`** (art. 38 Ley 40/2015 y arts. 9–12 RD 203/2021): dirección bajo titularidad y responsabilidad pública donde se formaliza la solicitud con certificado cualificado de autenticación de sitio web (QWAC) y canal TLS. Si se crease una dirección específica para la convocatoria dependiente de la sede principal, sería una **sede electrónica asociada** (art. 10.1 RD 203/2021, que sustituye a la extinta «subsede»), con idénticas garantías.\n- **Requisitos obligatorios antes de abrir:** acto de creación publicado en el BOPA y directorio del PAGe, contenido mínimo completo del **art. 11.1** (titular, acto de creación, mapa/accesibilidad/protección de datos, sistemas de identificación y firma admitidos, **normativa reguladora del Registro**, fecha/hora oficiales y días inhábiles, aviso de incidencias técnicas, catálogo de trámites y relación de actuaciones administrativas automatizadas con su diseño y transparencia) y servicios del **art. 11.2** (verificador de certificados/sellos/CSV, quejas y sugerencias, reclamación de accesibilidad, modelos normalizados y directorio OAMR), además de códigos **DIR3** (art. 11.3), cumplimiento del **ENS (RD 311/2022)**, **ENI (RD 4/2010)** y accesibilidad (**RD 1112/2018**, EN 301 549 v3.2.1/WCAG 2.1 AA en transición a v4.1.1/WCAG 2.2).\n\n**2. Identificación, firma, acceso UE/EUDI Wallet y asistencia presencial**\n- **Obligados vs no obligados:** las empresas están obligadas a relacionarse electrónicamente (art. 14.2 Ley 39/2015), igual que sus representantes (art. 32.2 RD 203/2021); las personas físicas no obligadas pueden elegir canal (un cambio voluntario surte efectos desde el **5.º día hábil siguiente**, art. 3.2 RD 203/2021).\n- **Identificación y firma:** para consultar el estado basta identificarse (art. 11.1); para **formular la solicitud, presentar declaraciones responsables o recurrir** se exige firma (art. 11.2). La sede se integra con **Cl@ve** (Cl@ve Móvil, Cl@ve Permanente, DNIe/certificados) y usa **FIRe** para ofrecer con una sola integración tanto firma local (**AutoFirma**) como firma en la nube (**Cl@ve Firma**).\n- **Ciudadana francesa y EUDI Wallet:** el acceso transfronterizo se enruta **a través de Cl@ve → nodo eIDAS español** mediante **SAML 2.0** (niveles *bajo, sustancial o alto*, art. 8 eIDAS). Para **eIDAS2 (Regl. (UE) 2024/1183, plazo 24/12/2026)**, la sede se prepara para aceptar la **EUDI Wallet** vía OpenID4VP/OIDC (PID y **QEAA** / declaraciones de atributos, además de la firma cualificada gratuita para personas físicas con fines no profesionales).\n- **Personas mayores sin medios en el concejo:** acuden a una **OAMR** (art. 4.a RD 203/2021). El funcionario inscrito en el **Registro de Funcionarios Habilitados** (interoperable con AGE/CCAA/EELL, art. 31.3) digitaliza sus papeles (copia auténtica) y, si procede, firma en su nombre previa identificación y **consentimiento expreso por escrito** del que entrega copia (art. 12.2 Ley 39/2015 y art. 30 RD 203/2021). Si el solicitante prefiere delegar, se inscribe poder *apud acta* en el **REA / Apoder@**.\n\n**3. Integración de servicios comunes sobre la Red SARA (art. 13 ENI y art. 65 RD 203/2021)**\n- **Registro y catálogos:** el trámite se cataloga en **SIA**, la unidad/oficina se codifica en **DIR3**, la OAMR municipal usa **ORVE** (o **GEISER** en la AGE) y el asiento + anexos viajan por **SIR** conforme a **SICRES 3.0**.\n- **Consulta *once-only* de datos:** el órgano instructor llama a la **PID/SVD** mediante el portfolio **SCSPv3** (Librerías SCSPv3 o SCSP-WS; o Cliente Ligero para consultas manuales) para verificar identidad (Policía), desempleo (SEPE), titulación (Educación) o estar al corriente (AEAT/TGSS), dejando traza de fecha/hora, trámite y empleado (art. 62 RD 203/2021).\n- **Validación y firma interna:** el servidor valida las firmas presentadas mediante **@firma** (TSL, OCSP/CRL; **VALIDe** para comprobación web manual) y sella el instante con **TS@** (RFC 3161). Los técnicos firman propuestas y resoluciones mediante **Port@firmas**. Para un certificado de trámite automático (AAA, art. 41 Ley 40/2015), se usa **sello electrónico de órgano** o **CSV** (si se entrega copia impresa a un ciudadano no obligado, se usa **eVisor**).\n- **Notificación y archivo:** el órgano emite la resolución vía **NOTIFIC@** hacia la **DEHú** (buzón único alojado en `sede.administracion.gob.es`; y papel para no obligados que lo eligieron). Durante la tramitación el expediente vive en **INSIDE** (CMIS) y al cerrarse pasa a **ARCHIVE** / Archivo Electrónico Único del Principado con formato **PAdES/XAdES -XL (B-LT) o -A (B-LTA)**.\n\n**4. Tres errores críticos que se evitan con este diseño**\n- **Aviso ≠ notificación:** el correo/SMS de aviso es auxiliar (art. 41.6 Ley 39/2015); la notificación produce efectos por la puesta a disposición en DEHú y el acceso (o transcurso de 10 días naturales, art. 43).\n- **SIA ≠ DIR3:** confundir el código del procedimiento (SIA) con el del órgano/oficina (DIR3) provoca errores de enrutamiento en SIR y rechazos en FACe.\n- **CSV ≠ asiento registral:** el número de registro prueba fecha/hora de entrada; el CSV permite recuperar y cotejar en sede la integridad de un documento emitido por la Administración."
+    },
+    {
+      "id": "G-9-ej-2",
+      "title": "Test 1 · Portal de internet, sede electrónica y sede electrónica asociada",
+      "level": "Básico",
+      "prompt": "Conforme a los artículos 38 y 39 de la Ley 40/2015 y al Real Decreto 203/2021, señala la afirmación **correcta**:",
+      "options": [
+        "a) El artículo 38 de la Ley 40/2015 define el portal de internet y exige que emplee el dominio `.gob.es` en todas las comunidades autónomas.",
+        "b) La sede electrónica asociada mantiene la misma consideración y garantías que una sede electrónica y sustituye a la antigua subsede del derogado RD 1671/2009.",
+        "c) Consultar una convocatoria en un portal de internet informativo genera automáticamente un asiento en el registro electrónico.",
+        "d) Si una sede electrónica enlaza a otra sede titularidad de un organismo distinto, la titular de la primera pasa a responder íntegramente de la veracidad de los contenidos de la segunda."
+      ],
+      "solution": "**Respuesta correcta: b).**\n- **b) Correcta:** el **art. 10.1 del RD 203/2021** regula la *sede electrónica asociada* (que reemplaza a la antigua «subsede» del derogado RD 1671/2009) y le atribuye la consideración de sede electrónica a todos los efectos.\n- **a) Falsa:** el **art. 38** regula la *sede electrónica* y el **art. 39** el *portal de internet*; además, el dominio `.gob.es` es obligatorio solo en la AGE (art. 18.2 RD 203/2021), no en las CCAA (Asturias usa `.es`).\n- **c) Falsa:** leer un portal informativo orienta al ciudadano pero no inicia trámites ni produce asientos de registro.\n- **d) Falsa:** según el **art. 12.2 RD 203/2021**, cuando una sede enlaza a otra sede o asociada, responde de la integridad, veracidad y actualización de la información de destino el **titular de esa segunda sede**, sin perjuicio de la debida diligencia de la primera."
+    },
+    {
+      "id": "G-9-ej-3",
+      "title": "Test 2 · Uso obligatorio de identificación y firma (art. 11 Ley 39/2015)",
+      "level": "Básico",
+      "prompt": "¿Para cuál de las siguientes actuaciones **NO** forma parte de los cinco supuestos tasados en los que la Administración puede exigir obligatoriamente firma electrónica según el artículo 11.2 de la Ley 39/2015?",
+      "options": [
+        "a) Formular una solicitud.",
+        "b) Presentar una declaración responsable o comunicación.",
+        "c) Consultar el estado de tramitación de un expediente en el que se es interesado.",
+        "d) Desistir de acciones o renunciar a derechos."
+      ],
+      "solution": "**Respuesta correcta: c).**\n- Según el **art. 11.1 de la Ley 39/2015**, con carácter general basta acreditar previamente la **identidad** (por ejemplo, para consultar el estado de un expediente).\n- El **art. 11.2** solo permite exigir el uso obligatorio de **firma** en cinco actuaciones tasadas (regla *S-D-I-D-R*): **a)** formular solicitudes, **b)** presentar declaraciones responsables o comunicaciones, **c)** interponer recursos, **d)** desistir de acciones y **e)** renunciar a derechos.\n- Por tanto, las opciones a), b) y d) sí están incluidas en el art. 11.2, mientras que la mera consulta (**c**) solo requiere identificación."
+    },
+    {
+      "id": "G-9-ej-4",
+      "title": "Test 3 · Contenido mínimo de sede, canales de asistencia y RFH (RD 203/2021)",
+      "level": "Intermedio",
+      "prompt": "Señala la opción que combina **tres afirmaciones correctas** según el Real Decreto 203/2021:",
+      "options": [
+        "a) Contenido mínimo sede: normativa reguladora del Registro (art. 11.1.e) · Canal de asistencia art. 4: cita previa · RFH interoperable con otros países de la UE.",
+        "b) Contenido mínimo sede: listado de PAGe que la referencian · Canal de asistencia art. 4: correo electrónico · RFH interoperable con el SIR.",
+        "c) Contenido mínimo sede: normativa reguladora del Registro (art. 11.1.e) · Canal de asistencia art. 4: redes sociales · RFH interoperable con CCAA y entidades locales.",
+        "d) Contenido mínimo sede: relación de canales de acceso electrónico · Canal de asistencia art. 4: telefónico · RFH interoperable con la PID."
+      ],
+      "solution": "**Respuesta correcta: c).**\n- **Contenido mínimo de la sede (art. 11.1 RD 203/2021):** la letra **e)** exige la *normativa reguladora del Registro* al que se acceda a través de la sede. No figuran ni el listado de PAGe que la referencian ni la relación de canales de acceso electrónico.\n- **Canales de asistencia (art. 4 RD 203/2021):** presencial (OAMR), portales de internet y sedes electrónicas, **redes sociales**, telefónico, correo electrónico y otros del art. 12 Ley 39/2015. La *cita previa* no es un canal, sino una forma de organizar la atención presencial.\n- **Registro de Funcionarios Habilitados (art. 31.3 RD 203/2021):** debe ser plenamente interoperable con los registros o sistemas equivalentes de las **CCAA y las entidades locales**, no con otros Estados de la UE, ni con el SIR ni con la PID."
+    },
+    {
+      "id": "G-9-ej-5",
+      "title": "Test 4 · PAGe, Carpeta Ciudadana y marco digital del Principado de Asturias",
+      "level": "Intermedio",
+      "prompt": "Respecto al Punto de Acceso General electrónico (PAGe), la Carpeta Ciudadana estatal y la normativa asturiana, indica la respuesta **correcta**:",
+      "options": [
+        "a) La Carpeta Ciudadana estatal es accesible desde la sede electrónica del PAGe (`sede.administracion.gob.es`) y permite conocer qué datos propios obran en poder del sector público estatal con las limitaciones legales vigentes.",
+        "b) Un familiar directo puede entrar libremente en la Carpeta Ciudadana del interesado sin representación legal ni poder inscrito en el REA.",
+        "c) El portal informativo del PAGe de la AGE es `administracion.gob.es` y en él, pero no en su sede electrónica, se aloja la DEHú.",
+        "d) En Asturias, la Ley 2/1995 carece de previsión legal sobre su portal institucional `www.asturias.es` y sobre su archivo electrónico único."
+      ],
+      "solution": "**Respuesta correcta: a).**\n- **a) Correcta:** según el **art. 8 del RD 203/2021**, la Carpeta Ciudadana es accesible a través de la **sede electrónica del PAGe** de la AGE (`sede.administracion.gob.es`) y permite el seguimiento de procedimientos propios, el acceso a comunicaciones/notificaciones y conocer qué datos obran en poder del sector público estatal, *sin perjuicio de las limitaciones establecidas por la normativa vigente*.\n- **b) Falsa:** solo acceden el propio interesado, sus representantes legales o quien ostente un **poder general del art. 6.4.a Ley 39/2015** inscrito en el REA.\n- **c) Falsa:** según el **art. 7.4 RD 203/2021**, la **DEHú** está alojada en la **sede electrónica** del PAGe (`sede.administracion.gob.es`).\n- **d) Falsa:** la **Ley del Principado de Asturias 4/2025, de 19 de noviembre** (publicada el 02/12/2025, en vigor 22/12/2025) modificó la **Ley 2/1995** añadiendo el **art. 6 ter** (portal `https://www.asturias.es` y servicios digitales), el Registro Electrónico General de Apoderamientos y el **Archivo Electrónico Único**."
+    },
+    {
+      "id": "G-9-ej-6",
+      "title": "Test 5 · Servicios comunes de la AGE y europeos (emparejamiento exacto)",
+      "level": "Intermedio",
+      "prompt": "¿Cuál de las siguientes asociaciones entre servicio común y función es **correcta**?",
+      "options": [
+        "a) `NEDAES` → consulta de nóminas por el empleado público · `Servinómina` → cálculo y contabilidad completa de la nómina.",
+        "b) `CIRCABC` → herramienta de código abierto de la Comisión Europea para trabajo en grupo e intercambio de información colaborativo.",
+        "c) `ALMACÉN` → archivo definitivo de expedientes cerrados conforme al ENI · `ENVIA` → envío de ficheros grandes por la Red SARA.",
+        "d) `eVisor` → plataforma de validación automática de certificados en servidor · `INSIDE` → envío de notificaciones electrónicas a la DEHú."
+      ],
+      "solution": "**Respuesta correcta: b).**\n- **b) Correcta:** **CIRCABC** (*Communication and Information Resource Centre for Administrations, Businesses and Citizens*) es una herramienta europea de código abierto para espacios privados de colaboración e intercambio de información.\n- **a) Falsa (invertida):** **NEDAES** gestiona la nómina completa; **Servinómina** permite al empleado *consultarla* (no confundir con **SOROLLA2**, gestión económico-presupuestaria, ni con **BADARAL**, apoyo a gestión de personal).\n- **c) Falsa:** el archivo definitivo es **ARCHIVE**; el envío de ficheros de gran volumen por la Red SARA es **ALMACÉN** (no existe un servicio común llamado «ENVIA»).\n- **d) Falsa:** **eVisor** genera copias auténticas en papel y justificantes de firma (la validación servidor es **@firma**); **INSIDE** es el gestor documental vivo compatible con CMIS (la emisión de notificaciones es **NOTIFIC@**)."
+    },
+    {
+      "id": "G-9-ej-7",
+      "title": "Test 6 · eIDAS (910/2014), anexos, nodo eIDAS español y eIDAS2 (2024/1183)",
+      "level": "Trampa examen",
+      "prompt": "Respecto al Reglamento eIDAS (UE) 910/2014 y su reforma por el Reglamento (UE) 2024/1183 (eIDAS2), señala la afirmación **correcta**:",
+      "options": [
+        "a) El artículo 8 de eIDAS establece los niveles de seguridad «básico, medio y avanzado» y el nodo eIDAS español se integra con las Administraciones a través de @firma.",
+        "b) El Anexo III de eIDAS exige que el certificado cualificado de sello electrónico indique los nombres de dominio del sitio web y admita seudónimos de personas jurídicas.",
+        "c) El nodo eIDAS español intercambia mensajes conforme a SAML 2.0 en el ámbito de la UE (integrándose las AAPP vía Cl@ve), y eIDAS2 obliga a ofrecer al menos una EUDI Wallet antes del 24 de diciembre de 2026 manteniendo los niveles bajo, sustancial y alto.",
+        "d) Conforme a eIDAS2, la firma cualificada mediante la EUDI Wallet es gratuita incluso para actos profesionales y comerciales de grandes empresas."
+      ],
+      "solution": "**Respuesta correcta: c).**\n- **c) Correcta:** el nodo eIDAS español conecta los nodos de la **UE** con mensajes **SAML 2.0** y las AAPP españolas se integran **a través de Cl@ve** (no directamente ni vía @firma). **eIDAS2 (Regl. (UE) 2024/1183)** conserva los niveles **bajo, sustancial y alto** (art. 8) y fija el plazo del **24 de diciembre de 2026** para que cada Estado miembro ofrezca al menos una Cartera Europea de Identidad Digital (**EUDI Wallet**) certificada.\n- **a) Falsa:** los niveles no son «básico, medio y avanzado» y la integración es vía **Cl@ve**, no vía @firma.\n- **b) Falsa:** el **Anexo III** regula certificados cualificados de **sello electrónico** (nombre del creador y, si procede, número de registro; **no** admite seudónimo). Los nombres de dominio y la ciudad/Estado pertenecen al **Anexo IV** (autenticación de sitios web).\n- **d) Falsa:** eIDAS2 garantiza firma cualificada gratuita mediante la cartera solo a **personas físicas** para fines **no profesionales**."
+    },
+    {
+      "id": "G-9-ej-8",
+      "title": "Test 7 · Ley 6/2020 (seudónimos y vigencia) y DNIe (RD 255/2025)",
+      "level": "Trampa examen",
+      "prompt": "Indica cuál de las siguientes afirmaciones sobre la Ley 6/2020 y el DNI electrónico (RD 255/2025) es **INCORRECTA**:",
+      "options": [
+        "a) El periodo de vigencia de los certificados cualificados no será superior a 5 años (art. 4.2 Ley 6/2020), mientras que los certificados del DNIe tienen una validez específica de 2 años (art. 11.3 RD 255/2025).",
+        "b) El prestador que consigne un seudónimo en un certificado cualificado debe revelar la verdadera identidad del titular únicamente si este lo autoriza expresamente.",
+        "c) En el chip del DNIe, la imagen de la fotografía reside en la zona de seguridad, los certificados de autenticación y firma en la zona privada (con PIN de 8 a 16 caracteres) y el certificado de la CA intermedia en la zona pública.",
+        "d) El DNIe 3.0 emplea RSA de 2048 bits, SHA-256 y los cifrados simétricos 3DES y AES; y DNIeDroid permite su lectura por NFC en Android usando el CAN y el PIN."
+      ],
+      "solution": "**Respuesta correcta (la INCORRECTA): b).**\n- **b) Falsa:** conforme al **art. 8.3 de la Ley 6/2020**, el prestador está **obligado** a revelar la identidad real del titular cuando lo soliciten los **órganos judiciales y otras autoridades públicas** en el ejercicio de funciones legalmente atribuidas; no depende del consentimiento del titular. Además, no constatar la identidad ni conservar la documentación constituye infracción grave (art. 18.3.l).\n- **a) Correcta:** art. 4.2 Ley 6/2020 (máx. 5 años) y art. 11.3 RD 255/2025 (2 años / 24 meses para los certificados del DNIe; derogado el RD 1553/2005).\n- **c) Correcta:** la zona de seguridad almacena filiación, fotografía y firma manuscrita (y biometría dactilar); la privada almacena autenticación y firma bajo PIN; y la pública, CA intermedia, Diffie-Hellman y certificado de componente.\n- **d) Correcta:** especificaciones criptográficas del chip DNIe 3.0 (sin MD5, RC5, Blowfish ni ElGamal) y funcionamiento del middleware oficial **DNIeDroid**."
+    },
+    {
+      "id": "G-9-ej-9",
+      "title": "Test 8 · Formatos AdES, preservación a largo plazo, TSA y firma múltiple",
+      "level": "Trampa examen",
+      "prompt": "Señala la opción **correcta** sobre formatos, niveles AdES, sellado de tiempo y firmas múltiples:",
+      "options": [
+        "a) En la contrafirma (countersignature), varios firmantes suscriben el mismo documento de forma independiente y el orden de las firmas es indiferente.",
+        "b) El nivel `-C` de AdES ya incluye embebidos los certificados completos y las respuestas OCSP/CRL para validar la firma aunque desaparezca la CA.",
+        "c) Para obtener un sello de tiempo conforme a RFC 3161 (TSP), el cliente envía el documento completo en claro a la TSA para que esta lo cifre con su clave privada.",
+        "d) El nivel `-XL` (equivalente al perfil ETSI *baseline* `B-LT`) incorpora los propios certificados y la información de revocación (OCSP/CRL) para validación a largo plazo, y `-A` (`B-LTA`) añade sellos de archivo periódicos."
+      ],
+      "solution": "**Respuesta correcta: d).**\n- **d) Correcta:** en la pila AdES (`CAdES`, `XAdES`, `PAdES`), **`-XL` (`B-LT`)** incrusta los certificados completos y las respuestas OCSP/CRL permitiendo validar a largo plazo; **`-A` (`B-LTA`)** añade resellados periódicos de archivo frente al debilitamiento criptográfico.\n- **a) Falsa:** eso describe la **cofirma** (firma en paralelo). En la **contrafirma** cada firmante firma la *firma anterior* formando una cadena en la que **el orden sí importa**.\n- **b) Falsa:** el nivel **`-C`** solo añade *referencias* (hashes/URLs) a los certificados y datos de revocación; quien embebe los objetos completos es `-XL` (`B-LT`).\n- **c) Falsa:** en **RFC 3161**, el cliente envía únicamente el **resumen (*hash*)** del documento a la TSA, no el contenido completo, preservando la confidencialidad."
+    },
+    {
+      "id": "G-9-ej-10",
+      "title": "Test 9 · PID, SCSPv3, FIRe y régimen jurídico del CSV",
+      "level": "Trampa examen",
+      "prompt": "Señala la opción **correcta** respecto a la interoperabilidad de datos, las herramientas de firma de la AGE y el Código Seguro de Verificación (CSV):",
+      "options": [
+        "a) «SCSP – SOAP» es uno de los productos del portfolio oficial SCSPv3, y la PID ofrece el servicio estándar de «consulta de datos de patrimonio» de la AEAT.",
+        "b) FIRe integra en una sola interfaz la firma con certificados locales (vía AutoFirma) y en la nube (vía Cl@ve Firma), y en el ámbito estatal el CSV debe estar disponible para cotejo directo y gratuito en sede al menos 5 años.",
+        "c) Cl@ve contempla tres modalidades de claves concertadas: Cl@ve Ocasional (PIN), Cl@ve Diaria y Cl@ve Permanente de validez ilimitada.",
+        "d) La creación de un sistema de CSV en la AGE solo exige un acuerdo verbal del jefe de servicio, sin informe del Centro Criptológico Nacional."
+      ],
+      "solution": "**Respuesta correcta: b).**\n- **b) Correcta:** **FIRe** unifica firma local (**AutoFirma**) y en la nube (**Cl@ve Firma**). Además, conforme al **art. 21.4.e del RD 203/2021**, el plazo mínimo de disponibilidad en sede estatal para verificar un documento mediante **CSV** es de **5 años** (salvo plazo sectorial superior).\n- **a) Falsa (doble error):** el portfolio **SCSPv3** reúne únicamente **Librerías SCSPv3**, **Cliente Ligero SCSPv3** y **SCSP-WS** (SOAP es el protocolo subyacente, no un producto); y en la **PID** no existe «consulta de datos de patrimonio» (de la AEAT se consultan nivel de renta o estar al corriente).\n- **c) Falsa (doble error):** **no existe «Cl@ve Diaria»**, y **Cl@ve Permanente** tiene validez duradera *pero no ilimitada*.\n- **d) Falsa:** el **art. 21.4 RD 203/2021** exige resolución de la Subsecretaría o Presidencia/Dirección del organismo, **previo informe del Centro Criptológico Nacional (CCN) y del órgano TIC central (AEAD, antes SGAD)**."
+    }
+  ]
+}

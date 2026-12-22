@@ -1,0 +1,137 @@
+{
+  "topic": "G-10",
+  "guideTitle": "Qué hay que saber resolver en papel en G-10 (plazos, notificaciones, expediente y ENI)",
+  "guide": [
+    "1. Clasifica primero el tipo de plazo: horas (art. 30.1: hábiles, máx. 24 h, minuto a minuto), días hábiles (regla general art. 30.2: excluye sábados, domingos y festivos), días naturales (solo si ley/UE lo indica, p. ej. los 10 días naturales de rechazo electrónico del art. 43.2) o meses/años (art. 30.4: fecha a fecha, último día si falta equivalente y prórroga si es inhábil por art. 30.5).",
+    "2. En el registro electrónico (art. 31), separa disponibilidad técnica (24×7×365 con hora oficial de la sede) y efectos jurídicos: un envío en día inhábil dentro de plazo se reputa presentado a primera hora del primer día hábil siguiente conservando orden de prelación, pero el 24 h NO permite presentar fuera de un plazo ya vencido a las 23:59:59.",
+    "3. Aplica el calendario correcto: en el registro electrónico rige únicamente el calendario publicado en la sede del registro (art. 31.3), sin aplicar el inhábil cruzado del art. 30.6.",
+    "4. En notificaciones, nunca confundas los 10 días hábiles para cursarla (art. 40.2), los 10 días naturales de rechazo automático en DEHú/sede (art. 43.2, solo obligados o elegidos), la irrelevancia invalidante de omitir el aviso email/SMS (art. 41.6), los 2 intentos en papel (3 días siguientes, cruce 15:00 h, ≥ 3 h de margen, > 14 años) y el anuncio en el TEU del BOE (art. 44, solo si infructuosa).",
+    "5. En gestión documental e interoperabilidad, recuerda los metadatos mínimos obligatorios de la NTI de Documento Electrónico (sin resolución, idioma ni fuente de datos), los 200 ppp en B/N, color y escala de grises (Digitalización), las exclusiones del art. 70.4 (salvo informes preceptivos y facultativos previos), los formatos del Catálogo de Estándares (sin BMP), las 3+1 dimensiones del art. 6 RD 4/2010 frente a las 4 del EIF y la distinción entre las 12 NTI aprobadas en BOE y el mandato ampliado de la DA 1.ª por el RD 203/2021."
+  ],
+  "items": [
+    {
+      "id": "G-10-ej-1",
+      "title": "Ejercicio 1 · Registro electrónico en día inhábil y orden de prelación (art. 31)",
+      "level": "Básico",
+      "prompt": "En el calendario del Principado de Asturias de 2026 son inhábiles el sábado 5 de diciembre, el domingo 6 (Constitución), el lunes 7 (traslado en Asturias) y el martes 8 (Inmaculada). El plazo para presentar una solicitud en días hábiles ante la sede autonómica vence el miércoles 9 de diciembre de 2026. Tres interesados presentan sus solicitudes por el REG:\n• A: domingo 06/12/2026 a las 19:20:00\n• B: lunes 07/12/2026 a las 08:00:00\n• C: miércoles 09/12/2026 a las 08:30:00\n¿Qué afirmación es correcta respecto a la admisión en plazo y al orden legal de prelación?",
+      "options": [
+        "a) Las tres están en plazo; jurídicamente A y B se reputan presentadas a primera hora del miércoles 09/12/2026 con orden A → B → C.",
+        "b) A y B son inadmitidas por presentarse en día inhábil; solo C está en plazo.",
+        "c) Las tres están en plazo, pero C tiene preferencia sobre A y B por haberse presentado en un día hábil real.",
+        "d) A y B se reputan presentadas el lunes 07/12/2026 y solo C el miércoles 09/12/2026."
+      ],
+      "solution": "Respuesta correcta: a).\nPaso 1 · Comprobar calendario aplicable (art. 31.3 Ley 39/2015): en la sede electrónica del Principado de Asturias son inhábiles los días 5, 6, 7 y 8 de diciembre de 2026. El primer día hábil siguiente es el miércoles 09/12/2026.\nPaso 2 · Disponibilidad y validez (art. 31.2.a): el REG admite documentos las 24 horas todos los días del año. Como el plazo aún no había vencido (vencía el miércoles 09/12/2026 a las 23:59:59), las tres entradas están en plazo.\nPaso 3 · Efecto y prelación (art. 31.2.b): los documentos presentados en días inhábiles se reputan presentados en la primera hora del primer día hábil siguiente (miércoles 09/12/2026), respetando el orden efectivo de hora en que entraron y considerándose anteriores a los presentados en ese primer día hábil. Por tanto, el asiento conserva su fecha real (06/12, 07/12 y 09/12) y el orden legal de prelación es A → B → C."
+    },
+    {
+      "id": "G-10-ej-2",
+      "title": "Ejercicio 2 · Plazo mensual sin día equivalente y regla de fin de plazo 24 h",
+      "level": "Intermedio",
+      "prompt": "Una resolución se notifica electrónicamente (acceso efectivo) el domingo 31 de enero de 2027, abriendo un plazo de 1 mes para interponer recurso de alzada. Sabiendo que 2027 no es año bisiesto y que el 28 de febrero de 2027 es domingo (no hay otros festivos en la sede), ¿cuándo vence exactamente el plazo y qué ocurre si el interesado sube el recurso por el REG el martes 02/03/2027 a las 00:05:00?",
+      "options": [
+        "a) Vence el domingo 28/02/2027 a las 23:59:59; el envío del 02/03/2027 está fuera de plazo.",
+        "b) Vence el lunes 01/03/2027 a las 23:59:59; el envío del martes 02/03/2027 a las 00:05:00 está fuera de plazo (extemporáneo) aunque el REG admita el envío y emita recibo.",
+        "c) Vence el martes 02/03/2027 porque el cómputo de un mes empieza el lunes 01/02/2027; está en plazo.",
+        "d) Vence el lunes 01/03/2027, pero como el REG está abierto 24 h, presentar a las 00:05:00 del día siguiente se entiende realizado a última hora del lunes."
+      ],
+      "solution": "Respuesta correcta: b).\nPaso 1 · Inicio y regla de fecha a fecha (art. 30.4 Ley 39/2015): el plazo en meses se computa a partir del día siguiente al de notificación (01/02/2027) y vence el mismo día equivalente en el mes de vencimiento (día 31 de febrero).\nPaso 2 · Mes sin día equivalente (art. 30.4 párrafo 2.º): como febrero de 2027 solo tiene 28 días (no es bisiesto), el vencimiento se fija en el último día del mes: domingo 28/02/2027.\nPaso 3 · Prórroga de último día inhábil (art. 30.5): al ser domingo (inhábil), el último día se prorroga al primer día hábil siguiente: lunes 01/03/2027 hasta las 23:59:59 (hora oficial de la sede, art. 31.2).\nPaso 4 · Fin de plazo vs disponibilidad 24 h: el hecho de que el registro electrónico funcione 24 h no extiende ni prorroga un plazo ya vencido. El envío del martes 02/03/2027 a las 00:05:00 genera recibo técnico, pero es extemporáneo (fuera de plazo)."
+    },
+    {
+      "id": "G-10-ej-3",
+      "title": "Ejercicio 3 · Cómputo de plazo expresado en horas hábiles (art. 30.1)",
+      "level": "Intermedio",
+      "prompt": "Una norma con rango de ley fija un plazo urgente de 12 horas (sin especificar naturales) para aportar una alegación técnica. La notificación se practica efectivamente el viernes 20 de noviembre de 2026 a las 17:30:00 (sin festivos en el intervalo salvo sábado y domingo). ¿En qué fecha y hora exactas vence el plazo?",
+      "options": [
+        "a) Sábado 21/11/2026 a las 05:30:00.",
+        "b) Lunes 23/11/2026 a las 05:30:00.",
+        "c) Lunes 23/11/2026 a las 12:00:00.",
+        "d) Lunes 23/11/2026 a las 17:30:00."
+      ],
+      "solution": "Respuesta correcta: b).\nPaso 1 · Naturaleza del plazo (art. 30.1 Ley 39/2015): salvo que ley o Derecho de la UE dispongan otro cómputo, los plazos señalados por horas se entienden hábiles. Son hábiles todas las horas del día que formen parte de un día hábil (no solo el horario de oficina), y se cuentan de hora en hora y de minuto en minuto desde la notificación (sin superar 24 h).\nPaso 2 · Tramo del viernes 20/11/2026 (hábil): de 17:30:00 a 24:00:00 transcurren 6 horas y 30 minutos hábiles (quedan 5 horas y 30 minutos).\nPaso 3 · Sábado 21/11 y domingo 22/11: son días inhábiles, de modo que sus 48 horas no consumen plazo.\nPaso 4 · Tramo del lunes 23/11/2026 (hábil): desde las 00:00:00 sumamos las 5 horas y 30 minutos restantes → el plazo vence el lunes 23/11/2026 a las 05:30:00."
+    },
+    {
+      "id": "G-10-ej-4",
+      "title": "Ejercicio 4 · Rechazo automático en DEHú (10 días naturales, art. 43.2)",
+      "level": "Trampa examen",
+      "prompt": "Una sociedad limitada (sujeto obligado del art. 14.2.a) recibe una puesta a disposición en la DEHú el viernes 4 de diciembre de 2026 a las 09:00:00 (en Asturias son inhábiles el sáb. 5, dom. 6, lun. 7 traslado Constitución y mar. 8 Inmaculada). El correo de aviso del art. 41.6 no llega por un error del servidor de correo de la empresa, y nadie accede a la notificación. ¿Cuándo se entiende rechazada la notificación y qué debe hacer la Administración?",
+      "options": [
+        "a) Al no llegar el aviso de correo, la notificación es nula y debe repetirse desde cero.",
+        "b) Cuenta 10 días hábiles en Asturias: vence el martes 22/12/2026 y se publica anuncio en el TEU del BOE.",
+        "c) Cuenta 10 días naturales desde el día siguiente (hasta el lunes 14/12/2026 a las 23:59:59): se entiende rechazada el martes 15/12/2026 a las 00:00:00, se da por efectuado el trámite y sigue el procedimiento SIN publicar anuncio en el BOE.",
+        "d) Al ser el 7 y el 8 de diciembre festivos, se prorroga automáticamente hasta el miércoles 16/12/2026."
+      ],
+      "solution": "Respuesta correcta: c).\nPaso 1 · Validez pese a falta de aviso (art. 41.6 Ley 39/2015 y art. 43.1 RD 203/2021): el correo/SMS de aviso es meramente informativo; su omisión no invalida la notificación.\nPaso 2 · Regla de los 10 días naturales (art. 43.2 Ley 39/2015): al ser sujeto obligado, transcurridos diez días naturales desde la puesta a disposición sin acceso al contenido se entiende rechazada. Al ser naturales, NO se excluyen sábados, domingos ni los festivos del 6, 7 y 8 de diciembre.\nPaso 3 · Conteo exacto desde el día siguiente al 04/12/2026: día 1 sáb. 05/12 · día 2 dom. 06/12 · día 3 lun. 07/12 · día 4 mar. 08/12 · día 5 mié. 09/12 · día 6 jue. 10/12 · día 7 vie. 11/12 · día 8 sáb. 12/12 · día 9 dom. 13/12 · día 10 lunes 14/12/2026 (hasta las 23:59:59). Sin acceso, se registra rechazo automático el martes 15/12/2026 a las 00:00:00 (nota operativa: si se aplicara cómputo exacto de 240 h serían las 09:00 del 14/12, pero la práctica habitual de DEHú agota el décimo día natural completo).\nPaso 4 · Por qué no va al BOE: el rechazo (expreso o automático) da por efectuado el trámite (art. 41.5) y continúa el procedimiento; el anuncio en el TEU del BOE (art. 44) se reserva para la notificación infructuosa."
+    },
+    {
+      "id": "G-10-ej-5",
+      "title": "Ejercicio 5 · Ampliación (art. 32) frente a tramitación de urgencia (art. 33)",
+      "level": "Trampa examen",
+      "prompt": "En un trámite ordinario de alegaciones de 10 días hábiles iniciado por notificación del lunes 09/11/2026 (sin festivos en todo el mes), analiza ambos escenarios independientes: (1) ¿Cuál es la fecha máxima si se concede la mayor ampliación ordinaria posible del art. 32 antes del vencimiento? (2) ¿Cuál sería el vencimiento si, en vez de ampliarse, se acordase la tramitación de urgencia del art. 33? Y además: ¿cabría reducir a la mitad el plazo de un recurso de reposición por urgencia?",
+      "options": [
+        "a) Ampliación máx.: lunes 30/11/2026 (+5 hábiles); urgencia: lunes 16/11/2026 (5 hábiles); NO cabe reducir por urgencia la presentación de solicitudes ni recursos.",
+        "b) Ampliación máx.: lunes 07/12/2026 (+10 hábiles); urgencia: lunes 16/11/2026; SÍ reduce recursos.",
+        "c) Ampliación máx.: lunes 30/11/2026 (+5 hábiles); urgencia: martes 17/11/2026 (6 hábiles); NO reduce solicitudes pero SÍ recursos.",
+        "d) No cabe ampliar plazos superiores a 5 días ni aplicar urgencia a trámites de alegaciones."
+      ],
+      "solution": "Respuesta correcta: a).\nPaso 1 · Plazo ordinario base (10 días hábiles desde día siguiente al lunes 09/11/2026): #1 mar 10/11, #2 mié 11/11, #3 jue 12/11, #4 vie 13/11, (sáb 14 y dom 15 inh.), #5 lun 16/11, #6 mar 17/11, #7 mié 18/11, #8 jue 19/11, #9 vie 20/11, (sáb 21 y dom 22 inh.), #10 lunes 23/11/2026.\nPaso 2 · Ampliación máxima (art. 32.1 y 32.3): no puede exceder de la mitad del plazo (10 / 2 = 5 días hábiles adicionales) y debe solicitarse y acordarse ANTES del vencimiento. Sumando 5 días hábiles tras el lunes 23/11: #1 mar 24, #2 mié 25, #3 jue 26, #4 vie 27, (sáb 28 y dom 29 inh.), #5 lunes 30/11/2026.\nPaso 3 · Tramitación de urgencia (art. 33.1): reduce a la mitad los plazos ordinarios (10 / 2 = 5 días hábiles). Contando desde el 09/11: #1 mar 10, #2 mié 11, #3 jue 12, #4 vie 13, (sáb 14 y dom 15 inh.), #5 lunes 16/11/2026.\nPaso 4 · Exclusión expresa del art. 33.1: la urgencia NO reduce los plazos relativos a la presentación de solicitudes ni de recursos. Ni el acuerdo de ampliación ni el de urgencia son recurribles de forma autónoma (arts. 32.3 y 33.2)."
+    },
+    {
+      "id": "G-10-ej-6",
+      "title": "Ejercicio 6 · Práctica de notificación en papel (art. 42.2 Ley 39/2015)",
+      "level": "Intermedio",
+      "prompt": "Una persona física no obligada electrónicamente (ni que haya elegido ese canal) debe recibir una notificación en papel en su domicilio. El primer intento tiene lugar el martes 17 de noviembre de 2026 a las 11:30 horas y no hay nadie. ¿Qué segundo intento cumple íntegramente el art. 42.2 de la Ley 39/2015?",
+      "options": [
+        "a) Miércoles 18/11/2026 a las 14:45 horas (puesto que hay más de 3 horas respecto a las 11:30).",
+        "b) Jueves 19/11/2026 a las 16:00 horas, pudiendo recogerla una persona de 15 años que se encuentre en el domicilio y haga constar su identidad.",
+        "c) Lunes 23/11/2026 a las 16:30 horas (contando 3 días hábiles después).",
+        "d) Miércoles 18/11/2026 a las 16:00 horas, pero solo si el destinatario tiene al menos 18 años o la recoge su cónyuge."
+      ],
+      "solution": "Respuesta correcta: b).\nPaso 1 · Regla de los 3 días siguientes (art. 42.2 Ley 39/2015): tras el intento fallido del martes 17/11/2026, el segundo (y único) intento debe realizarse dentro de los tres días siguientes: miércoles 18/11, jueves 19/11 o viernes 20/11/2026. El lunes 23/11 se excede.\nPaso 2 · Franja horaria (corte 15:00 h) y margen de 3 horas: si el primer intento fue antes de las 15:00 h (11:30 h), el segundo DEBE realizarse después de las 15:00 h y con al menos 3 horas de diferencia. Las 14:45 h incumple la franja (sigue siendo antes de las 15:00 h). Las 16:00 h cumple ambas condiciones (>15:00 h y 4 h 30 min de diferencia respecto a 11:30).\nPaso 3 · Edad mínima para recepción: puede hacerse cargo cualquier persona mayor de 14 años que esté en el domicilio y haga constar su identidad. Una persona de 15 años es mayor de 14 años y está legitimada. Además, recuerda que la notificación debe ponerse igualmente a disposición voluntaria en la sede electrónica (art. 42.1)."
+    },
+    {
+      "id": "G-10-ej-7",
+      "title": "Ejercicio 7 · Mini-supuesto integrador: digitalización, expediente ENI y NTI",
+      "level": "Mini-supuesto práctico",
+      "prompt": "Una consejería del Principado de Asturias tramita una ayuda solicitada presencialmente en una OAMR por un particular, que aporta dos certificados en papel. Durante la instrucción se elaboran: (i) un borrador interno con notas del técnico sobre posibles mejoras futuras de la convocatoria; (ii) un informe facultativo solicitado por el órgano instructor antes de dictar resolución; y (iii) la resolución final firmada. El expediente debe remitirse a un órgano revisor. Responde razonadamente:\n1) ¿Cómo debe digitalizar la OAMR los dos certificados en papel (resolución, estado de elaboración y qué ocurre con el papel original)?\n2) ¿Qué elementos de los indicados (i, ii y iii) forman parte del expediente electrónico según el art. 70 Ley 39/2015?\n3) ¿Qué garantiza el índice electrónico y quién debe firmarlo o sellarlo?\n4) ¿Es válido almacenar el certificado digitalizado en formato BMP o es preferible TIFF/PDF/A? Justifícalo con la NTI de Catálogo de Estándares y menciona al menos 5 metadatos mínimos obligatorios (y 2 que NO lo sean).",
+      "solution": "Solución estructurada paso a paso:\n1) Digitalización y copias auténticas en OAMR (art. 16.5 y art. 27 Ley 39/2015; arts. 39 y 53 RD 203/2021; NTI Digitalización Res. 19/07/2011): el funcionario habilitado inscrito en el registro interoperable escanea los dos documentos en papel con una resolución mínima de 200 ppp (tanto en blanco y negro como en color o escala de grises), respetando la fidelidad e integridad visual y geometría del original. Genera copias electrónicas auténticas con estado de elaboración EE03 (copia auténtica de documento en papel) e identificador del documento origen, y las firma electrónicamente. Los originales en papel se devuelven al interesado en el acto; si por cualquier motivo no pudieran devolverse en ese momento, se custodian a su disposición durante 6 meses (art. 53 RD 203/2021), salvo norma que exija custodia específica o valor histórico/artístico.\n2) Contenido y exclusiones del expediente electrónico (art. 70.2 y 70.4 Ley 39/2015): (i) el borrador interno con notas y opiniones QUEDA EXCLUIDO por ser información auxiliar o de apoyo; (ii) el informe facultativo solicitado antes de dictar resolución SÍ FORMA PARTE del expediente, porque el art. 70.4 salva expresamente tanto los informes preceptivos como los facultativos solicitados antes de la resolución final; (iii) la resolución final (copia electrónica certificada/firmada) SÍ FORMA PARTE del expediente, junto con la solicitud, las copias auténticas de entrada y el acuse de notificación.\n3) Índice electrónico autenticado (art. 70.3 Ley 39/2015 y art. 51 RD 203/2021): el foliado del expediente se realiza mediante un índice electrónico numerado (XML según NTI Expediente Electrónico) que lista ordenadamente todos los documentos con sus identificadores y huellas. Su autenticación garantiza la integridad e inmutabilidad del expediente desde su firma y permite su recuperación futura. Debe ser firmado por el titular del órgano que conforme el expediente o sellado electrónicamente si el expediente se forma de manera automática.\n4) Formato y metadatos NTI: BMP NO es válido porque no figura en la categoría «Formatos ficheros – Imagen y/o texto» de la NTI de Catálogo de Estándares (Res. 03/10/2012). Son válidos PDF/A (recomendado para preservación a largo plazo) y TIFF (imagen rasterizada). Metadatos mínimos obligatorios (NTI Documento Electrónico): Versión NTI, Identificador, Órgano (DIR3), Fecha de captura, Origen (0 ciudadano / 1 Administración), Estado de elaboración (EE03), Nombre de formato, Tipo documental y Tipo de firma (más CSV/definición si usa CSV e ID de documento origen por ser copia). NO son metadatos mínimos obligatorios: resolución, idioma ni fuente de datos."
+    },
+    {
+      "id": "G-10-ej-8",
+      "title": "Ejercicio 8 · Sujetos obligados (art. 14) y derecho a no aportar documentos (art. 28)",
+      "level": "Básico",
+      "prompt": "Señala la opción CORRECTA conforme a los artículos 14 y 28 de la Ley 39/2015 (en su redacción consolidada vigente):",
+      "options": [
+        "a) Un empleado público está obligado a relacionarse electrónicamente para cualquier trámite personal con la Administración, incluso ajeno a su puesto de trabajo.",
+        "b) En un procedimiento sancionador o de inspección, el interesado puede oponerse expresamente a que la Administración consulte datos o documentos ya obrantes en otras Administraciones.",
+        "c) Una comunidad de propietarios (entidad sin personalidad jurídica) está obligada al canal electrónico; en cambio, una arquitecta colegiada que tramita una ayuda personal ajena a su ejercicio profesional puede elegir papel.",
+        "d) Si un sujeto obligado presenta una solicitud presencialmente en papel en una OAMR, se tendrá como fecha definitiva de presentación la del sello presencial en papel."
+      ],
+      "solution": "Respuesta correcta: c).\n• Por qué c) es correcta: el art. 14.2.b obliga en todo caso a las entidades sin personalidad jurídica (como comunidades de propietarios), y el art. 14.2.c obliga a los profesionales de colegiación obligatoria únicamente en ejercicio de su actividad profesional (no en trámites privados como ciudadana).\n• Por qué fallan las demás: a) el art. 14.2.e limita la obligación de los empleados públicos a los trámites realizados por razón de su condición de empleado público; b) el art. 28.2 excluye expresamente el derecho de oposición en el ejercicio de potestades sancionadoras o de inspección; d) el art. 68.4 obliga a requerir subsanación electrónica y fija como fecha de presentación la de la subsanación electrónica."
+    },
+    {
+      "id": "G-10-ej-9",
+      "title": "Ejercicio 9 · Copia auténtica (15 días hábiles, art. 27.4) y calendario único (art. 31.3)",
+      "level": "Intermedio",
+      "prompt": "Un ciudadano solicita una copia auténtica de una resolución administrativa mediante el REG de un organismo estatal el martes 3 de noviembre de 2026 (no hay festivos en esa sede durante noviembre). Además, el 9 de noviembre es festivo local en su municipio, pero hábil en la sede del registro electrónico. ¿Cuándo vence el plazo máximo para expedir la copia según el art. 27.4 Ley 39/2015 y qué efecto tiene ese festivo local?",
+      "options": [
+        "a) Vence el miércoles 25/11/2026 porque el festivo local del 9 de noviembre es inhábil en todo caso (art. 30.6).",
+        "b) Vence el martes 24/11/2026; el festivo local del municipio del interesado NO se aplica al registro electrónico (art. 31.3 excluye el art. 30.6).",
+        "c) Vence el miércoles 18/11/2026 porque el plazo del art. 27.4 son 15 días naturales.",
+        "d) Vence el martes 17/11/2026 porque el plazo de expedición de copias auténticas es de 10 días hábiles."
+      ],
+      "solution": "Respuesta correcta: b).\nPaso 1 · Plazo aplicable (art. 27.4 Ley 39/2015): salvo excepciones derivadas de la Ley 19/2013, las copias auténticas solicitadas deben expedirse en el plazo de 15 días (hábiles por art. 30.2) desde la recepción de la solicitud en el registro electrónico competente.\nPaso 2 · Regla del calendario único (art. 31.3 vs art. 30.6): en los registros electrónicos rige exclusivamente el calendario de días inhábiles publicado en la sede electrónica según su ámbito territorial, SIN aplicar el art. 30.6. Por tanto, el lunes 09/11/2026 cuenta como hábil.\nPaso 3 · Conteo exacto desde el día siguiente al martes 03/11/2026: #1 mié 04, #2 jue 05, #3 vie 06, (sáb 07 y dom 08 inh.), #4 lun 09, #5 mar 10, #6 mié 11, #7 jue 12, #8 vie 13, (sáb 14 y dom 15 inh.), #9 lun 16, #10 mar 17, #11 mié 18, #12 jue 19, #13 vie 20, (sáb 21 y dom 22 inh.), #14 lun 23 y #15 martes 24/11/2026."
+    },
+    {
+      "id": "G-10-ej-10",
+      "title": "Ejercicio 10 · ENI (RD 4/2010 mod. RD 203/2021), dimensiones, auditoría y NTI",
+      "level": "Trampa examen",
+      "prompt": "Respecto al Esquema Nacional de Interoperabilidad (RD 4/2010, modificado por DF 2.ª RD 203/2021) y sus Normas Técnicas de Interoperabilidad, señala la afirmación CORRECTA:",
+      "options": [
+        "a) El art. 6 del RD 4/2010 contempla las dimensiones organizativa, semántica, técnica y jurídica, y su Guía de auditoría agrupa los controles en marco organizativo, operacional y medidas de protección.",
+        "b) La DF 2.ª del RD 203/2021 suprimió el art. 19 del RD 4/2010 y amplió la DA 1.ª con previsiones como Plan de Direccionamiento, reutilización de activos en modo producto/servicio y Sistema de Referencia de documentos; en cambio, no existe ninguna NTI de «plan de seguridad para gestión de ciberataques».",
+        "c) La NTI de Política de firma y sello electrónicos vigente es la Resolución de 19 de julio de 2011, y el modelo actual de intercambio registral en SIR es SICRES 2.0.",
+        "d) El archivo electrónico único y las copias electrónicas se regulan exclusivamente por el EIF europeo, sin intervención de la licencia EUPL."
+      ],
+      "solution": "Respuesta correcta: b).\n• Por qué b) es correcta: la DF 2.ª del RD 203/2021 actualizó los arts. 9, 11, 14, 16–18, la DA 1.ª y el Anexo del RD 4/2010, suprimió el art. 19 (prestadores de certificación, ya regidos por eIDAS) y las DAs 3.ª y 4.ª, y añadió al mandato de la DA 1.ª.1 las letras m–v (entre ellas, Plan de Direccionamiento [q], reutilización de activos en modo producto y servicio [r] y Sistema de Referencia de documentos y repositorios de confianza [u]). No existe ninguna NTI de «plan de seguridad para gestión de ciberataques» (la seguridad corresponde al ENS, RD 311/2022).\n• Por qué fallan las demás: a) el art. 6 del RD 4/2010 enumera tres dimensiones (organizativa, semántica y técnica) más la dimensión temporal (la jurídica es del EIF europeo), y el tercer bloque de la Guía de auditoría del ENI (2016) se llama «medidas técnicas» (no «medidas de protección», que es del ENS); c) la NTI de Política de firma y sello vigente es la Resolución de 27/10/2016 (BOE 03/11/2016), que derogó la de 2011, y el modelo registral actual evoluciona de SICRES 3.0 a SICRES 4.0 (Res. 22/07/2021); d) el archivo electrónico único y las copias tienen regulación nacional (arts. 17 y 27 Ley 39/2015, RD 203/2021 y ENI) y el art. 16 RD 4/2010 recomienda la licencia EUPL."
+    }
+  ]
+}

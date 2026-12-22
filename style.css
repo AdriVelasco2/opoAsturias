@@ -346,3 +346,21 @@ dialog::backdrop{background:#10231f66;backdrop-filter:blur(3px)}
   .study-editor label{justify-content:space-between;gap:6px;font-size:.85rem}
   .study-editor label:first-child{justify-content:start;gap:10px}
 }
+/* Ejercicios prácticos por tema */
+.exercise-guide{border-left:4px solid var(--green);background:var(--paper)}
+.exercise-guide .points li{margin:8px 0}
+.exercise-web{display:grid;gap:10px}
+.exercise-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.exercise-head h2{margin:0;font-size:1.12rem}
+.exercise-prompt p{color:var(--ink)!important;margin-top:8px}
+.exercise-prompt p:first-child{margin-top:0}
+.exercise-prompt code,.exercise-options code,.solution-body code,.exercise-guide code{font:.9em/1.45 Consolas,monospace;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:.05em .28em;color:var(--heading)}
+.exercise-options{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:6px}
+.exercise-options li{padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:.92rem;color:var(--ink)}
+.exercise-web .solution{margin:4px 0 0;background:var(--tint);border:1px solid var(--border);border-radius:10px;padding:11px 15px}
+.exercise-web .solution summary{color:var(--heading)}
+.solution-body{margin-top:8px;font-size:.92rem;color:var(--ink)}
+.solution-body p{color:var(--ink)!important;margin-top:8px}
+.solution-body p:first-child{margin-top:0}
+.exercise-actions{margin-bottom:14px}
+.exercise-row-pdf{text-decoration:none}

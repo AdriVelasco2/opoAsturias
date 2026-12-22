@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>G-9 · Acceso electrónico y servicios comunes</title>
+  <link rel="stylesheet" href="../editorial.css">
+</head>
+<body>
+
+  <!-- ==================== PORTADA / CABECERA LIMPIA ==================== -->
+  <header class="cover-header" data-code="G-9" data-block="Parte general" data-title="G-9 · Acceso electrónico y servicios comunes">
+    <p class="eyebrow">OpoAsturias · Cuerpo Técnico de Informática (Grupo B) · Turno libre</p>
+    <div class="title-row">
+      <span class="topic-badge">G-9</span>
+      <h1 class="doc-title">Acceso electrónico y servicios comunes</h1>
+    </div>
+    <p class="meta-strip">
+      <span>Parte general · Tema 9</span>
+      <span>Principado de Asturias · Convocatoria BOPA 11/12/2026 (2026-10112)</span>
+      <span>Vigencia de referencia: diciembre de 2026 (RD 203/2021 act. 02/04/2025 · eIDAS2 · RD 1118/2024)</span>
+    </p>
+  </header>
+
+  <section class="epigrafe-box">
+    <p class="epigrafe-label">Epígrafe oficial (Anexo II · BOPA)</p>
+    <p class="epigrafe-text">Instrumentos para el acceso electrónico a las Administraciones públicas: sedes electrónicas, canales y puntos de acceso, identificación y autenticación. Infraestructuras y servicios comunes en materia de administración electrónica</p>
+  </section>
+
+  <!-- Mapa visual del tema -->
+  <section class="topic-map">
+    <p class="topic-map-title">Mapa visual del tema · Del canal ciudadano a las infraestructuras compartidas</p>
+    <svg viewBox="0 0 680 128" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa de bloques del tema G-9">
+      <defs>
+        <marker id="map-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,1 L7,4 L0,7 z" fill="#4a5568"/>
+        </marker>
+      </defs>
+      <rect x="4" y="8" width="210" height="76" rx="4" fill="#f5f8fc" stroke="#0f2942" stroke-width="1.2"/>
+      <rect x="4" y="8" width="210" height="20" rx="4" fill="#0f2942"/>
+      <text x="109" y="21" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="8.2" font-weight="700" fill="#ffffff">1. Canales, PAGe y sedes</text>
+      <text x="109" y="40" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.5" fill="#1a202c">Portal vs sede vs sede asociada (RD 203/2021)</text>
+      <text x="109" y="53" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.5" fill="#1a202c">PAGe · Carpeta Ciudadana · Asturias (art. 6 ter)</text>
+      <text x="109" y="66" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.5" fill="#1a202c">OAMR · Funcionarios habilitados · Apoderamiento</text>
+
+      <line x1="214" y1="46" x2="233" y2="46" stroke="#4a5568" stroke-width="1.1" marker-end="url(#map-arr)"/>
+
+      <rect x="235" y="8" width="210" height="76" rx="4" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1.2"/>
+      <rect x="235" y="8" width="210" height="20" rx="4" fill="#2c7a7b"/>
+      <text x="340" y="21" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="8.2" font-weight="700" fill="#ffffff">2. Identidad, firma y confianza</text>
+      <text x="340" y="40" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.5" fill="#1a202c">Identificar vs firmar (arts. 9–11 Ley 39/2015)</text>
+      <text x="340" y="53" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.5" fill="#1a202c">eIDAS / eIDAS2 (EUDI Wallet) · Ley 6/2020</text>
+      <text x="340" y="66" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.5" fill="#1a202c">DNIe (RD 255/2025) · AdES · TSA · CRL/OCSP</text>
+
+      <line x1="445" y1="46" x2="464" y2="46" stroke="#4a5568" stroke-width="1.1" marker-end="url(#map-arr)"/>
+
+      <rect x="466" y="8" width="210" height="76" rx="4" fill="#fafbfd" stroke="#1e3a5f" stroke-width="1.2"/>
+      <rect x="466" y="8" width="210" height="20" rx="4" fill="#1e3a5f"/>
+      <text x="571" y="21" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="8.2" font-weight="700" fill="#ffffff">3. Servicios comunes (AEAD / SARA)</text>
+      <text x="571" y="40" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.5" fill="#1a202c">Red SARA/TESTA · Cl@ve · @firma · FIRe</text>
+      <text x="571" y="53" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.5" fill="#1a202c">SIA · DIR3 · SIR/ORVE/GEISER · Apoder@</text>
+      <text x="571" y="66" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.5" fill="#1a202c">DEHú/NOTIFIC@ · PID/SCSPv3 · FACe · ARCHIVE</text>
+
+      <rect x="4" y="96" width="672" height="24" rx="3" fill="#edf2f7" stroke="#cbd5e1" stroke-width="0.8"/>
+      <text x="340" y="111" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.8" font-weight="600" fill="#0f2942">Hilo conductor: cada solicitud ciudadana atraviesa un canal público, acredita identidad/voluntad y viaja por servicios comunes interoperables</text>
+    </svg>
+  </section>
+
+  <!-- Índice estructurado -->
+  <nav class="toc" aria-label="Índice del tema">
+    <p class="toc-title">Índice estructurado</p>
+    <ul class="toc-list">
+      <li class="toc-main"><a href="#g1">1. Canales, portales, PAGe y sedes electrónicas</a></li>
+      <li class="toc-sub"><a href="#g1-1">1.1 Portal, sede electrónica y sede asociada</a></li>
+      <li class="toc-sub"><a href="#g1-2">1.2 Creación, contenido mínimo y condiciones técnicas</a></li>
+      <li class="toc-sub"><a href="#g1-3">1.3 PAGe, Carpeta Ciudadana y Principado de Asturias</a></li>
+      <li class="toc-sub"><a href="#g1-4">1.4 Canales de asistencia, OAMR y representación</a></li>
+
+      <li class="toc-main"><a href="#g2">2. Identificación, autenticación, firma y sellado</a></li>
+      <li class="toc-sub"><a href="#g2-1">2.1 Identificación, autenticación, autorización y firma</a></li>
+      <li class="toc-sub"><a href="#g2-2">2.2 Identificación y firma de la Administración</a></li>
+      <li class="toc-sub"><a href="#g2-3">2.3 eIDAS (910/2014) y eIDAS2 (2024/1183)</a></li>
+      <li class="toc-sub"><a href="#g2-4">2.4 Ley 6/2020, certificados y revocación</a></li>
+      <li class="toc-sub"><a href="#g2-5">2.5 DNI electrónico, MiDNI y RD 255/2025</a></li>
+      <li class="toc-sub"><a href="#g2-6">2.6 Tipos, niveles y formatos de firma electrónica</a></li>
+
+      <li class="toc-main"><a href="#g3">3. Infraestructuras y servicios comunes</a></li>
+      <li class="toc-sub"><a href="#g3-1">3.1 Gobernanza (AEAD), Red SARA, Red 060 y TESTA</a></li>
+      <li class="toc-sub"><a href="#g3-2">3.2 Identidad y firma: Cl@ve, @firma, FIRe y Port@firmas</a></li>
+      <li class="toc-sub"><a href="#g3-3">3.3 Inventarios, registro y poder: SIA, DIR3, SIR y Apoder@</a></li>
+      <li class="toc-sub"><a href="#g3-4">3.4 Notificaciones, PID/SCSPv3 y factura (FACe)</a></li>
+      <li class="toc-sub"><a href="#g3-5">3.5 Archivo, INSIDE, ACCEDA y otros transversales</a></li>
+
+      <li class="toc-main"><a href="#g4">4. Hoja de referencia rápida (chuleta)</a></li>
+    </ul>
+  </nav>
+
+  <!-- ==================== BLOQUE 1 ==================== -->
+  <h2 id="g1" class="section-heading page-break" data-toc="1. Canales, portales, PAGe y sedes electrónicas" data-running="1. Canales, PAGe y sedes">
+    <span class="sec-num">01</span>Canales, portales, PAGe y sedes electrónicas
+  </h2>
+
+  <p>Cuando una ciudadana o una empresa quiere relacionarse con la Administración por internet, no aterriza en una única aplicación monolítica. Lo que percibe como «la web del Principado» o «la web del Estado» es en realidad una arquitectura en capas que separa claramente los espacios puramente informativos de los espacios con validez jurídica formal, e incorpora además una red de asistencia humana para que nadie quede excluido. Entender esa frontera es esencial porque determina qué garantías técnicas se exigen en cada dirección web y quién responde legalmente si un plazo se publica mal o un justificante falla.</p>
+
+  <!-- 1.1 -->
+  <h3 id="g1-1" class="sub-heading" data-anchors="serie1-G-9-1 tai-li-2016-p1-018 repaso1-G-9-1-0 repaso1-G-9-1-1">
+    1.1 Portal de internet, sede electrónica y sede electrónica asociada
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Piensa en un edificio público físico. El <strong>tablón de anuncios y el folleto de la entrada</strong> sirven para orientarte, informarte de horarios y decirte a qué ventanilla ir; son equivalentes al <strong>portal de internet</strong>. En cambio, la <strong>ventanilla oficial donde entregas una solicitud y te sellan el resguardo</strong> requiere certeza sobre quién atiende, qué horario oficial rige y quién responde por ese acto; esa es la <strong>sede electrónica</strong>. Cuando una organización es muy grande y abre una ventanilla especializada para un área concreta (por ejemplo, tributos o contratación) sin crear un ministerio distinto, surge la <strong>sede electrónica asociada</strong>, que sustituye a la antigua «subsede».</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Solicitar una ayuda cultural en Asturias</p>
+    <ol>
+      <li><strong>Descubrimiento en el portal informativo:</strong> Marta busca información en un buscador y llega a una noticia de <code>www.asturias.es</code> que resume requisitos, importes y fechas de una ayuda cultural. Leer esa noticia o descargarse un folleto en PDF es consultar el <em>portal de internet</em>: orienta, pero <strong>no inicia ningún procedimiento ni genera asiento de entrada</strong>.</li>
+      <li><strong>Salto a la sede electrónica:</strong> al pulsar «Iniciar tramitación», el navegador la redirige a <code>sede.asturias.es</code> bajo conexión cifrada HTTPS con un certificado cualificado de autenticación de sitio web. Aquí ya está en la <em>sede electrónica</em>, donde constan el titular, la fecha y hora oficiales y los sistemas de firma admitidos.</li>
+      <li><strong>Trámite especializado en sede asociada (en el ámbito estatal o sectorial):</strong> si en vez de una ayuda autonómica Marta necesitara gestionar un trámite ante una sede sectorial vinculada al PAGe estatal, entraría en una <em>sede electrónica asociada</em> (por ejemplo, la sede de un ministerio asociada a <code>sede.administracion.gob.es</code>), que disfruta exactamente del mismo régimen de garantías y responsabilidad que una sede principal.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>La distinción normativa entre portal y sede nace en los <strong>artículos 38 y 39 de la Ley 40/2015 (LRJSP)</strong> y se desarrolla en los <strong>artículos 5, 6, 9 y 10 del RD 203/2021</strong> (consolidado BOE 02/04/2025, que derogó el antiguo RD 1671/2009). Conviene dominar las diferencias estructurales entre las tres figuras:</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:20%">Figura</th>
+          <th style="width:20%">Norma de referencia</th>
+          <th style="width:32%">Finalidad y alcance</th>
+          <th style="width:28%">Garantías y evolución normativa</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Portal de internet</strong></td>
+          <td>Art. 39 Ley 40/2015 · Arts. 5–6 RD 203/2021</td>
+          <td>Punto de acceso electrónico titularidad de una AAPP u organismo público que da acceso a información publicada y, en su caso, enlaza a la sede.</td>
+          <td>Criterios de imagen institucional, reutilización, accesibilidad, transparencia y medidas del ENS (art. 5.3). No exige identificación de la ciudadanía para leer.</td>
+        </tr>
+        <tr>
+          <td><strong>Sede electrónica</strong></td>
+          <td>Art. 38 Ley 40/2015 · Arts. 9–12 RD 203/2021</td>
+          <td>Dirección electrónica disponible por redes de telecomunicaciones para realizar todas las actuaciones y trámites que requieran identificación de la AAPP y, en su caso, identificación o firma del interesado.</td>
+          <td><strong>Titularidad y responsabilidad pública</strong> sobre integridad, veracidad y actualización (art. 38.2). Comunicaciones seguras (38.4), certificado cualificado de sitio web (38.6) y dominio <code>.gob.es</code> en la AGE (art. 18.2 RD 203/2021).</td>
+        </tr>
+        <tr>
+          <td><strong>Sede electrónica asociada</strong></td>
+          <td>Art. 10.1 RD 203/2021</td>
+          <td>Creada vinculada a una sede electrónica principal por razones técnicas u organizativas (p. ej., sedes departamentales vinculadas al PAGe estatal).</td>
+          <td><strong>Tiene consideración de sede electrónica a todos los efectos</strong> (mismas garantías, contenido mínimo y responsabilidad). <strong>Sustituye a la «subsede»</strong> del derogado RD 1671/2009.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Un matiz clave del <strong>artículo 38.2 de la Ley 40/2015</strong> y del <strong>artículo 12 del RD 203/2021</strong> afecta a la cadena de responsabilidad: la sede electrónica se encuentra bajo titularidad de una Administración, organismo público o entidad de derecho público, que responde de la integridad, veracidad y actualización de la información y servicios de <em>su competencia</em>. Cuando una sede <strong>enlaza</strong> a otra sede o sede asociada distinta, el responsable de lo publicado en destino es el titular de esa segunda sede (sin perjuicio de la debida diligencia del primero). Del mismo modo, cuando una sede aloja procedimientos cuya competencia corresponde a otro órgano u otra Administración, el responsable sustantivo sigue siendo el órgano competente de ese procedimiento.</p>
+    <p>En la práctica, las Administraciones pueden además adherirse a sedes existentes (art. 58 RD 203/2021) para evitar proliferación innecesaria de URLs. Por su parte, la creación de portales de internet en el ámbito estatal (art. 6 RD 203/2021, no básico) sigue criterios de racionalización de la imagen institucional y requiere igualmente cumplir las obligaciones de accesibilidad y seguridad del Esquema Nacional de Seguridad.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>No confundas el <strong>artículo 38</strong> (sede electrónica) con el <strong>artículo 39</strong> (portal de internet) de la Ley 40/2015: los tribunales suelen copiar la definición del portal y atribuirla a la sede, o viceversa. Recuerda también que la figura de la <strong>subsede electrónica desapareció</strong> con la derogación del RD 1671/2009; hoy la denominación correcta es <strong>sede electrónica asociada</strong>. Tampoco des por válido que un portal o una sede se definan por «tener presencia en redes sociales» o «requerir una app móvil obligatoria».</p>
+  </div>
+
+  <!-- 1.2 -->
+  <h3 id="g1-2" class="sub-heading" data-anchors="tai-li-2024-p1-017 tai24a-17">
+    1.2 Creación, contenido mínimo, servicios y condiciones técnicas de la sede
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>No basta con colgar un formulario en un subdominio bonito y llamarlo «sede electrónica». Si un ciudadano presenta un recurso a las 23:55 del último día de plazo, necesita saber si ese reloj es oficial, si hoy es inhábil en su comunidad, qué hacer si el servidor se cayó a las 23:40 y cómo comprobar que el justificante PDF que descargó es auténtico. Por eso la ley fija un <strong>acta de nacimiento formal</strong>, un <strong>contenido mínimo obligatorio</strong> y unas <strong>condiciones de calidad técnica</strong> (disponibilidad, seguridad, accesibilidad e interoperabilidad) que toda sede debe ofrecer siempre.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Auditar una nueva sede antes de abrirla al público</p>
+    <ol>
+      <li><strong>Publicación del acto de creación:</strong> antes de encender el servicio se publica la resolución de creación en el boletín oficial correspondiente (BOE, BOPA en Asturias o BOP para entidades locales) y en el directorio del PAGe, fijando ámbito, dirección electrónica, titular y órganos gestores (art. 10.2 RD 203/2021).</li>
+      <li><strong>Comprobación del contenido mínimo:</strong> el técnico verifica que en el pie y las secciones de la sede estén visibles los nueve bloques del art. 11.1 —entre ellos, la <strong>normativa reguladora del Registro</strong> al que se accede, la fecha y hora oficiales sincronizadas con el Real Instituto y Observatorio de la Armada (ROA) junto al calendario de días inhábiles, el aviso de incidencias técnicas y la lista de actuaciones administrativas automatizadas—.</li>
+      <li><strong>Pruebas de los servicios obligatorios y condiciones técnicas:</strong> se comprueba que funcionan el verificador de certificados de sede, el cotejo de CSV, el enlace a quejas y sugerencias, el formulario de reclamación de accesibilidad (RD 1112/2018), el directorio geográfico de OAMR y el listado de códigos de identificación de órganos (DIR3), todo ello certificado conforme al ENS y cumpliendo los requisitos de accesibilidad e interoperabilidad.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>El <strong>artículo 10 del RD 203/2021</strong> exige que el acto o resolución de creación o supresión de una sede electrónica o sede asociada se publique en el boletín oficial correspondiente (en entidades locales, el boletín oficial de la provincia) y en el directorio del PAGe. Debe determinar al menos: (a) ámbito de aplicación; (b) dirección electrónica de referencia (y las sedes asociadas iniciales); (c) titular; y (d) órgano u órganos encargados de la gestión y de los servicios. En la <strong>AGE</strong> (art. 10.3–4, no básico), la creación o supresión requiere orden ministerial o resolución de presidencia/dirección del organismo, <em>previo informe favorable</em> de los ministerios competentes en política territorial/función pública y transformación digital, acompañado de una memoria justificativa y económica de eficiencia (volumen de trámites, impacto presupuestario, reducción de tiempos y cargas).</p>
+
+    <p>Por su parte, el <strong>artículo 11 del RD 203/2021</strong> separa con precisión el <strong>contenido mínimo</strong> (apartado 1), los <strong>servicios mínimos</strong> (apartado 2) y el <strong>listado de códigos orgánicos</strong> (apartado 3):</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%">Bloque art. 11</th>
+          <th style="width:82%">Elementos exigibles en toda sede electrónica o sede electrónica asociada</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Contenido mínimo</strong><br>(art. 11.1, letras a–i)</td>
+          <td><strong>a)</strong> Identificación de la sede/asociada, titular y órganos competentes de gestión. <strong>b)</strong> Identificación y acceso al acto/disposición de creación (directamente o mediante enlace a su publicación en el boletín oficial). <strong>c)</strong> Información de uso (mapa o equivalente, propiedad intelectual, protección de datos y accesibilidad). <strong>d)</strong> Relación de sistemas de identificación y firma admitidos. <strong>e)</strong> <strong>Normativa reguladora del Registro</strong> al que se acceda a través de la sede. <strong>f)</strong> Fecha y hora oficiales y calendario de días inhábiles a efectos de cómputo de plazos. <strong>g)</strong> Información de incidencias técnicas que imposibiliten el funcionamiento ordinario y ampliación del plazo no vencido acordada. <strong>h)</strong> Relación actualizada de servicios, procedimientos y trámites disponibles. <strong>i)</strong> Relación actualizada de <strong>actuaciones administrativas automatizadas</strong>, con descripción de su diseño y funcionamiento, rendición de cuentas, transparencia y datos usados en su configuración y aprendizaje.</td>
+        </tr>
+        <tr>
+          <td><strong>Servicios mínimos</strong><br>(art. 11.2, letras a–i)</td>
+          <td><strong>a)</strong> Acceso a servicios/trámites con indicación de plazos máximos de duración (excluidas ampliaciones/suspensiones). <strong>b)</strong> Enlace para quejas y sugerencias. <strong>c)</strong> Mecanismos de comunicación y procedimiento de reclamación sobre accesibilidad web y apps móviles. <strong>d)</strong> Sistema de verificación de los certificados de la sede. <strong>e)</strong> Verificación de los sellos electrónicos de los órganos incluidos. <strong>f)</strong> Comprobación de autenticidad e integridad de documentos con <strong>CSV</strong>. <strong>g)</strong> Acceso a modelos y sistemas de presentación masiva (uso voluntario). <strong>h)</strong> Modelos normalizados de presentación de solicitudes. <strong>i)</strong> Directorio geográfico de oficinas de asistencia en materia de registros (OAMR).</td>
+        </tr>
+        <tr>
+          <td><strong>Códigos</strong> (11.3)</td>
+          <td>En virtud del art. 66.1 de la Ley 39/2015, listado actualizado de <strong>códigos de identificación vigentes</strong> de órganos, centros o unidades administrativas (codificación unívoca <strong>DIR3</strong>).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>A estos requisitos funcionales se añaden las <strong>condiciones transversales</strong> derivadas del artículo 38.3–6 de la Ley 40/2015 y del artículo 2 del RD 203/2021 (principios de neutralidad tecnológica, accesibilidad, facilidad de uso, interoperabilidad, proporcionalidad, y personalización/proactividad):</p>
+    <ul>
+      <li><strong>Disponibilidad y continuidad:</strong> operación continua (24×7, salvo mantenimiento planificado anunciado con antelación). Si una incidencia técnica impide la presentación, el órgano competente debe anunciarla en la sede y puede ampliar plazos no vencidos conforme al art. 32.4 de la Ley 39/2015 (recogido en art. 11.1.g RD 203/2021).</li>
+      <li><strong>Seguridad (ENS · RD 311/2022):</strong> el art. 38.4 Ley 40/2015 exige comunicaciones seguras y los portales/sedes deben aplicar el <strong>Esquema Nacional de Seguridad</strong> (el texto literal de 2021 cita el RD 3/2010, derogado y sustituido desde mayo de 2022 por el <strong>RD 311/2022</strong>), con análisis de riesgos, categorización (básica/media/alta), TLS robusto y certificado cualificado de autenticación de sitio web (art. 18 RD 203/2021).</li>
+      <li><strong>Accesibilidad digital (RD 1112/2018 y EN 301 549):</strong> transpone la Directiva (UE) 2016/2102 para sitios web y aplicaciones móviles del sector público; obliga a publicar una <em>declaración de accesibilidad</em>, ofrecer mecanismo de comunicación/reclamación y cumplir la norma europea <strong>EN 301 549</strong>. Conviene precisar la versión vigente a finales de 2026: históricamente la referencia armonizada fue <strong>EN 301 549 v3.2.1</strong> (alineada con <strong>WCAG 2.1 nivel AA</strong>); en septiembre de 2026 ETSI/CEN/CENELEC publicaron la <strong>EN 301 549 v4.1.1</strong>, que incorpora los criterios adicionales de <strong>WCAG 2.2</strong> y armoniza los capítulos 10 y 11 (documentos y software no web) con WCAG2ICT.</li>
+      <li><strong>Interoperabilidad (ENI · RD 4/2010):</strong> estándares abiertos y neutralidad tecnológica (art. 2.a RD 203/2021), reutilización de documentos y expedientes conforme a las Normas Técnicas de Interoperabilidad (NTI) y conexión electrónica de inventarios y registros (SIA, DIR3, SIR).</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Un clásico de test es preguntar qué pertenece al <strong>contenido mínimo del art. 11.1 RD 203/2021</strong> frente a inventos plausibles. Sí figura la <strong>normativa reguladora del Registro</strong> al que se accede (letra e) y la información sobre actuaciones administrativas automatizadas (letra i). <strong>NO</strong> figuran la «relación de canales de acceso electrónico», ni la «relación de PAGe que la referencian», ni se exige un «enlace directo al Boletín Oficial» general (solo el acceso directo o mediante enlace <em>al acto de creación</em> en el boletín, letra b).</p>
+  </div>
+
+  <!-- 1.3 -->
+  <h3 id="g1-3" class="sub-heading" data-anchors="tai-li-2016-p1-r2 tai-li-2025-ext-p1-017 repaso1-G-9-1-2 repaso1-G-9-4-4">
+    1.3 Punto de Acceso General electrónico (PAGe), Carpeta Ciudadana y Principado de Asturias
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Con decenas de ministerios, organismos autónomos, consejerías y ayuntamientos, obligar al ciudadano a memorizar cientos de direcciones web distintas sería inviable. El <strong>Punto de Acceso General electrónico (PAGe)</strong> actúa como el gran «vestíbulo único» de cada Administración: desde ahí encuentras información, buscas trámites y saltas a cualquiera de sus sedes. Dentro de esa sede del PAGe vive tu «despacho privado»: la <strong>Carpeta Ciudadana</strong>, donde ves de un vistazo todos tus expedientes abiertos, notificaciones pendientes y datos que obran en poder del sector público.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Seguir un expediente desde Mi Carpeta Ciudadana</p>
+    <ol>
+      <li><strong>Entrada por el PAGe estatal:</strong> Luis accede a <code>administracion.gob.es</code> (portal informativo del PAGe) y entra en su sede electrónica <code>sede.administracion.gob.es</code>, que da acceso a todas las sedes y sedes asociadas de la AGE y aloja la <strong>DEHú</strong> y el verificador estatal de CSV.</li>
+      <li><strong>Identificación en su área personalizada:</strong> se identifica mediante Cl@ve Móvil o certificado electrónico (cualquiera de los sistemas del art. 9.2 Ley 39/2015) para abrir su <strong>Carpeta Ciudadana</strong> (también disponible en la app oficial <em>Mi Carpeta Ciudadana</em>).</li>
+      <li><strong>Consulta agregada de datos y trámites:</strong> comprueba el estado de tramitación de una solicitud estatal (y de aquellas CCAA/EELL adheridas conforme al art. 59 RD 203/2021), accede a sus notificaciones y consulta qué datos suyos constan en poder del sector público estatal —por ejemplo, titulación, situación laboral o padrón—, siempre <em>con las limitaciones legales</em> aplicables (secretos, seguridad, procedimientos reservados). Si quisiera delegar esa consulta en un asesor, necesitaría que este figurase con un <strong>poder general del art. 6.4.a Ley 39/2015</strong> inscrito en el Registro Electrónico de Apoderamientos.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>El <strong>artículo 7 del RD 203/2021</strong> obliga a <em>todas</em> las Administraciones Públicas a disponer de un <strong>PAGe</strong> que facilite el acceso a servicios, trámites e información de sus órganos, organismos y entidades vinculadas o dependientes. El PAGe cuenta con su propia <strong>sede electrónica</strong>, desde la que se enlaza a todas las sedes y sedes asociadas de esa Administración y que puede integrar un área personalizada.</p>
+    <ul>
+      <li><strong>PAGe de la AGE (art. 7.4 RD 203/2021, no básico):</strong> heredero del PAG regulado por la <strong>Orden HAP/1949/2014</strong>, mantiene como portal informativo <code>https://administracion.gob.es</code> y como dirección de referencia de su sede electrónica <code>https://sede.administracion.gob.es</code>. Aloja tres piezas clave: (1) la <strong>Dirección Electrónica Habilitada única (DEHú)</strong> del art. 43 Ley 39/2015; (2) el servicio de comprobación/recuperación de documentos estatales por <strong>CSV</strong> o firma/sello cualificado; y (3) la interoperabilidad con portales oficiales de la UE (por ejemplo, la <em>Pasarela Digital Única</em> / <em>Your Europe</em> del Reglamento (UE) 2018/1724, art. 7.5). Su gestión corresponde al ministerio competente en política territorial/función pública en colaboración con el órgano TIC estatal central (hoy la <strong>AEAD</strong>, sucesora de la SGAD).</li>
+      <li><strong>Carpeta Ciudadana del sector público estatal (art. 8 RD 203/2021):</strong> es el área personalizada del interesado accesible a través de la <strong>sede electrónica del PAGe de la AGE</strong>. Pueden acceder: (a) el propio interesado; (b) sus representantes legales; y (c) quien ostente un <strong>poder general del art. 6.4.a Ley 39/2015</strong> inscrito en el REA. Funcionalidades: seguimiento de procedimientos en los que es interesado (art. 53.1.a Ley 39/2015), acceso a comunicaciones y notificaciones, consulta de datos en poder del sector público estatal (<em>con las limitaciones de la normativa vigente</em>) y obtención de certificaciones administrativas. El interesado debe custodiar diligentemente sus sistemas de identificación (art. 8.4).</li>
+      <li><strong>Adhesión autonómica y local (art. 59 RD 203/2021):</strong> comunidades autónomas y entidades locales pueden adherirse para ofrecer también sus datos, avisos y estado de expedientes dentro de la Carpeta Ciudadana estatal (a través de la app móvil <em>Mi Carpeta Ciudadana</em> y web), interoperando sin obligar al ciudadano a cambiar de aplicación.</li>
+      <li><strong>Principado de Asturias (Ley 2/1995, art. 6 ter tras Ley 4/2025):</strong> la <strong>Ley del Principado de Asturias 4/2025, de 19 de noviembre</strong> (novena modificación de la Ley 2/1995 de Régimen Jurídico de la Administración del Principado de Asturias, publicada el 02/12/2025 y en vigor desde el 22/12/2025) introdujo los artículos <strong>6 ter a 6 septies</strong> para actualizar su marco digital: el <strong>artículo 6 ter</strong> consagra expresamente el portal institucional <code>https://www.asturias.es</code> y los servicios digitales a la ciudadanía, junto con la tramitación en <code>sede.asturias.es</code>, un proceso público de evaluación/rediseño de entornos digitales coordinado por la consejería competente en servicios digitales, el Registro Electrónico General de Apoderamientos autonómico y el <strong>Archivo Electrónico Único</strong> del Principado.</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Tres trampas frecuentes sobre Carpeta Ciudadana y PAGe: (1) <strong>no</strong> permite ver los expedientes «de los familiares» salvo representación legal o poder general inscrito en el REA; (2) el derecho a ver qué datos nuestros obran en poder del sector público estatal <strong>no es absoluto</strong> («sin ninguna limitación»), sino que está sujeto a las limitaciones legales aplicables; (3) la URL informativa del PAGe es <code>administracion.gob.es</code> y la de su <em>sede electrónica</em> es <code>sede.administracion.gob.es</code> (donde reside la DEHú).</p>
+  </div>
+
+  <!-- 1.4 -->
+  <h3 id="g1-4" class="sub-heading" data-anchors="tai-li-2025-ext-p1-015 tai-li-2025-ext-p1-018 repaso1-G-9-1-3 repaso1-G-9-4-0">
+    1.4 Canales de asistencia, oficinas OAMR, funcionarios habilitados y representación
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Obligar a relacionarse electrónicamente a empresas y profesionales tiene sentido, pero dejar sin ayuda a una persona mayor que no tiene certificado digital ni ordenador quebraría la igualdad ante la ley. Por eso la Administración mantiene <strong>múltiples canales de asistencia</strong> (presencial, telefónico, correo electrónico, redes sociales y web) y la figura del <strong>funcionario habilitado</strong> en las oficinas de asistencia en materia de registros (OAMR): una especie de «ventanilla puente» que digitaliza tus papeles, expide copias auténticas o incluso firma electrónicamente en tu nombre si tú das tu consentimiento expreso.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Firma asistida y apoderamiento apud acta en una OAMR</p>
+    <ol>
+      <li><strong>Derecho de elección del ciudadano no obligado:</strong> Antonio (persona física no incluida en los arts. 14.2 ni 14.3 Ley 39/2015) acude a una OAMR de Oviedo con una solicitud en papel porque no dispone de Cl@ve ni certificado. Aunque hubiera elegido relacionarse electrónicamente antes, podría cambiar de canal y ese cambio surtiría efecto a partir del <strong>quinto día hábil siguiente</strong> a la constancia en el órgano tramitador (art. 3.2 RD 203/2021).</li>
+      <li><strong>Digitalización y copia auténtica:</strong> la empleada de la OAMR digitaliza sus anexos en papel, genera copias electrónicas auténticas (art. 27 Ley 39/2015) y le devuelve los originales.</li>
+      <li><strong>Identificación o firma por funcionario habilitado:</strong> al tratarse de un trámite habilitado por el organismo, Antonio se identifica con su DNI ante la funcionaria inscrita en el <strong>Registro de Funcionarios Habilitados</strong> y firma un documento de <strong>consentimiento expreso por escrito</strong>. La funcionaria ejecuta la firma con su propio certificado de empleado público; el sistema deja traza de ambos (interesado y asistente) y le entrega copia del consentimiento y del recibo registral.</li>
+      <li><strong>Alternativa: apoderar a un tercero (apud acta):</strong> si Antonio prefiriera que su hija presentara los escritos futuros, puede otorgar un apoderamiento <em>apud acta</em> compareciendo presencialmente en la OAMR o electrónicamente en la sede, inscribiendo el poder en el Registro Electrónico de Apoderamientos (REA).</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>El <strong>artículo 3 del RD 203/2021</strong> recuerda quiénes están obligados a relacionarse electrónicamente (<strong>art. 14.2 Ley 39/2015</strong>: personas jurídicas, entidades sin personalidad jurídica, profesionales de colegiación obligatoria en ejercicio de su actividad, quienes representen a un obligado y empleados públicos para trámites por razón de su condición) y los colectivos reglamentarios del <strong>art. 14.3</strong> (en la AGE, por real decreto u orden ministerial publicados en el PAGe y sede). Los representantes de obligados también están obligados a usar medios electrónicos (art. 32.2 RD 203/2021). Para las personas físicas <em>no obligadas</em>, optar por medios electrónicos o revocar dicha opción surte efectos a partir del <strong>5.º día hábil siguiente</strong> a la constancia.</p>
+
+    <p>El <strong>artículo 4 del RD 203/2021</strong> enumera taxativamente los <strong>canales de asistencia</strong> para el acceso a los servicios electrónicos:</p>
+    <ul>
+      <li><strong>a) Presencial:</strong> a través de las oficinas de asistencia (OAMR). La <em>cita previa</em> es una técnica organizativa de la atención presencial, no un canal autónomo de esta lista.</li>
+      <li><strong>b) Portales de internet y sedes electrónicas.</strong></li>
+      <li><strong>c) Redes sociales.</strong></li>
+      <li><strong>d) Telefónico</strong> (por ejemplo, el 060 en la AGE o el 012 en Asturias).</li>
+      <li><strong>e) Correo electrónico.</strong></li>
+      <li><strong>f) Cualquier otro canal</strong> que se establezca conforme al art. 12 de la Ley 39/2015.</li>
+    </ul>
+
+    <p>La <strong>asistencia mediante funcionario público habilitado</strong> (art. 12.2 y 12.3 Ley 39/2015; arts. 30 y 31 RD 203/2021) exige tres requisitos acumulativos: (1) que el interesado no esté obligado electrónicamente (excluido arts. 14.2–3) y carezca de medios; (2) identificación presencial del interesado y <strong>consentimiento expreso por escrito</strong> del que quede constancia (copia al ciudadano); y (3) que el trámite figure en la relación pública actualizada del organismo y el funcionario esté inscrito en el <strong>Registro de Funcionarios Habilitados (RFH)</strong>. En dicho registro constan habilitaciones para (a) identificación y firma de interesados, (b) expedición de copias auténticas y (c) el personal que presta servicios en las OAMR (que reúne ambas). Conforme al <strong>art. 31.3 RD 203/2021</strong> (desarrollo del art. 12.3 Ley 39/2015), el RFH de la AGE debe ser <strong>plenamente interoperable con los registros o sistemas equivalentes de las CCAA y las entidades locales</strong> para verificar la validez de las habilitaciones.</p>
+
+    <p>Respecto a la <strong>representación y los apoderamientos</strong> (arts. 5 y 6 Ley 39/2015; art. 32 RD 203/2021), la acreditación puede realizarse mediante apoderamiento <em>apud acta</em> (presencial en OAMR o electrónico en sede), inscripción en el REA (general o particular), <strong>certificado cualificado de representante</strong> (que en el caso de persona jurídica habilita para cualquier actuación ante cualquier AAPP, art. 32.4 RD 203/2021) o documento público notarial / inscripción mercantil. Los tres tipos de poder inscribibles en el REA (art. 6.4 Ley 39/2015) son: (a) <strong>poder general</strong> para cualquier actuación ante cualquier Administración; (b) poder para cualquier actuación ante una Administración u organismo concreto; y (c) poder limitado a <strong>trámites determinados</strong>. Su vigencia máxima es de <strong>5 años</strong> desde la inscripción, prorrogables antes del vencimiento por periodos sucesivos de hasta 5 años, y son revocables en cualquier momento.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Dos preguntas clásicas de examen: (1) la <strong>cita previa</strong> no es uno de los canales de asistencia del art. 4 RD 203/2021 (sí lo son las redes sociales, el teléfono y el correo electrónico); (2) la interoperabilidad exigida al <strong>Registro de Funcionarios Habilitados</strong> (art. 31.3 RD 203/2021) es con los registros equivalentes de <strong>CCAA y entidades locales</strong> —no con otros países de la UE, ni con el SIR, ni con la PID—. Además, recuerda que para acceder a la Carpeta Ciudadana en nombre de otro solo basta el <strong>poder general del art. 6.4.a</strong> (o representación legal).</p>
+  </div>
+
+  <!-- SVG 1: Arquitectura de canales, PAGe, portales y sedes -->
+  <figure class="diagram">
+    <svg viewBox="0 0 680 218" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arquitectura de canales, portales, PAGe y sedes electrónicas">
+      <defs>
+        <marker id="d1-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,1 L7,4 L0,7 z" fill="#1e3a5f"/>
+        </marker>
+        <marker id="d1-teal" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,1 L7,4 L0,7 z" fill="#2c7a7b"/>
+        </marker>
+      </defs>
+
+      <!-- Capa usuarios y canales -->
+      <rect x="8" y="10" width="136" height="196" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+      <rect x="8" y="10" width="136" height="22" rx="4" fill="#1e3a5f"/>
+      <text x="76" y="24" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.8" font-weight="700" fill="#ffffff">Canales (art. 4 RD 203/2021)</text>
+
+      <rect x="18" y="42" width="116" height="26" rx="3" fill="#ffffff" stroke="#1e3a5f" stroke-width="0.9"/>
+      <text x="76" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.5" font-weight="600" fill="#0f2942">Web / Móvil (HTTPS)</text>
+      <text x="76" y="64" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#4a5568">Portales, sedes y apps</text>
+
+      <rect x="18" y="76" width="116" height="34" rx="3" fill="#f4fafa" stroke="#2c7a7b" stroke-width="0.9"/>
+      <text x="76" y="89" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.5" font-weight="600" fill="#2c7a7b">Presencial · OAMR</text>
+      <text x="76" y="99" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.7" fill="#4a5568">Funcionario habilitado (RFH)</text>
+      <text x="76" y="107" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.5" fill="#64748b">Digitalización · Apud acta</text>
+
+      <rect x="18" y="118" width="116" height="24" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+      <text x="76" y="133" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.3" fill="#1a202c">Teléfono (060 / 012)</text>
+
+      <rect x="18" y="149" width="116" height="22" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+      <text x="76" y="163" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.3" fill="#1a202c">Correo electrónico</text>
+
+      <rect x="18" y="177" width="116" height="22" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+      <text x="76" y="191" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.3" fill="#1a202c">Redes sociales (+ otros art. 12)</text>
+
+      <!-- Capa Estatal (AGE) -->
+      <rect x="172" y="10" width="246" height="114" rx="4" fill="#f5f8fc" stroke="#0f2942" stroke-width="1.1"/>
+      <rect x="172" y="10" width="246" height="20" rx="4" fill="#0f2942"/>
+      <text x="295" y="23" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.8" font-weight="700" fill="#ffffff">Ámbito Estatal (AGE) · PAGe y sedes (.gob.es)</text>
+
+      <rect x="182" y="38" width="108" height="34" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="0.9"/>
+      <text x="236" y="51" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.4" font-weight="600" fill="#0f2942">Portal informativo</text>
+      <text x="236" y="61" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.4" fill="#4a5568">administracion.gob.es</text>
+      <text x="236" y="69" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#64748b">Art. 39 Ley 40/2015</text>
+
+      <rect x="300" y="38" width="108" height="34" rx="3" fill="#ffffff" stroke="#0f2942" stroke-width="1.1"/>
+      <text x="354" y="50" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.3" font-weight="700" fill="#0f2942">Sede del PAGe</text>
+      <text x="354" y="60" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.1" fill="#1e3a5f">sede.administracion.gob.es</text>
+      <text x="354" y="69" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#64748b">Cert. sitio web · CSV</text>
+
+      <line x1="290" y1="55" x2="299" y2="55" stroke="#1e3a5f" stroke-width="1" marker-end="url(#d1-arr)"/>
+
+      <rect x="182" y="80" width="108" height="35" rx="3" fill="#edf2f7" stroke="#1e3a5f" stroke-width="0.9"/>
+      <text x="236" y="93" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.2" font-weight="700" fill="#0f2942">Carpeta Ciudadana</text>
+      <text x="236" y="103" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#4a5568">Art. 8 RD 203/2021</text>
+      <text x="236" y="111" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.2" fill="#4a5568">Expedientes · Mis datos</text>
+
+      <rect x="300" y="80" width="108" height="35" rx="3" fill="#edf2f7" stroke="#1e3a5f" stroke-width="0.9"/>
+      <text x="354" y="93" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.2" font-weight="700" fill="#0f2942">DEHú (alojada aquí)</text>
+      <text x="354" y="103" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#4a5568">Art. 43 Ley 39/2015</text>
+      <text x="354" y="111" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.2" fill="#4a5568">Notificaciones únicas</text>
+
+      <!-- Capa Principado de Asturias -->
+      <rect x="172" y="134" width="246" height="72" rx="4" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1.1"/>
+      <rect x="172" y="134" width="246" height="20" rx="4" fill="#2c7a7b"/>
+      <text x="295" y="147" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.7" font-weight="700" fill="#ffffff">Principado de Asturias · Ley 2/1995 (Ley 4/2025)</text>
+
+      <rect x="182" y="162" width="108" height="34" rx="3" fill="#ffffff" stroke="#2c7a7b" stroke-width="0.9"/>
+      <text x="236" y="175" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.3" font-weight="600" fill="#2c7a7b">Portal (art. 6 ter)</text>
+      <text x="236" y="185" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.6" fill="#4a5568">www.asturias.es</text>
+      <text x="236" y="193" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#64748b">Info y acceso servicios</text>
+
+      <rect x="300" y="162" width="108" height="34" rx="3" fill="#ffffff" stroke="#2c7a7b" stroke-width="1.1"/>
+      <text x="354" y="175" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.3" font-weight="700" fill="#2c7a7b">Sede electrónica</text>
+      <text x="354" y="185" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.6" fill="#1e3a5f">sede.asturias.es</text>
+      <text x="354" y="193" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#64748b">Trámites · REA · Archivo</text>
+
+      <line x1="290" y1="179" x2="299" y2="179" stroke="#2c7a7b" stroke-width="1" marker-end="url(#d1-teal)"/>
+
+      <!-- Sedes asociadas y garantías -->
+      <rect x="444" y="10" width="228" height="196" rx="4" fill="#fafbfd" stroke="#1e3a5f" stroke-width="1"/>
+      <rect x="444" y="10" width="228" height="20" rx="4" fill="#4a5568"/>
+      <text x="558" y="23" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.6" font-weight="700" fill="#ffffff">Sedes asociadas y requisitos art. 11</text>
+
+      <rect x="456" y="39" width="204" height="36" rx="3" fill="#ffffff" stroke="#1e3a5f" stroke-width="0.9"/>
+      <text x="558" y="52" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.4" font-weight="700" fill="#0f2942">Sedes electrónicas asociadas (art. 10.1)</text>
+      <text x="558" y="63" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.6" fill="#4a5568">Sustituyen a las antiguas «subsedes»</text>
+      <text x="558" y="71" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#64748b">Mismo nivel legal de garantías que la sede principal</text>
+
+      <rect x="456" y="84" width="204" height="62" rx="3" fill="#fdfaf2" stroke="#b7791f" stroke-width="0.9"/>
+      <text x="558" y="96" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.2" font-weight="700" fill="#8c5a11">Contenido mínimo visible (art. 11.1)</text>
+      <text x="466" y="108" font-family="IBM Plex Sans, sans-serif" font-size="6.5" fill="#1a202c">• Titular, acto de creación y mapa/accesibilidad</text>
+      <text x="466" y="118" font-family="IBM Plex Sans, sans-serif" font-size="6.5" fill="#1a202c">• Sistemas de firma + normativa del Registro</text>
+      <text x="466" y="128" font-family="IBM Plex Sans, sans-serif" font-size="6.5" fill="#1a202c">• Fecha/hora oficial, inhábiles e incidencias</text>
+      <text x="466" y="138" font-family="IBM Plex Sans, sans-serif" font-size="6.5" fill="#1a202c">• Trámites + actuaciones automatizadas (i)</text>
+
+      <rect x="456" y="155" width="204" height="42" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+      <text x="558" y="168" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.2" font-weight="700" fill="#0f2942">Condiciones transversales obligatorias</text>
+      <text x="558" y="179" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.5" fill="#4a5568">Disponibilidad 24×7 · ENS (RD 311/2022)</text>
+      <text x="558" y="189" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.5" fill="#4a5568">RD 1112/2018 (EN 301 549) · ENI (RD 4/2010)</text>
+
+      <!-- Flechas de conexión entre capas -->
+      <line x1="144" y1="55" x2="171" y2="55" stroke="#1e3a5f" stroke-width="1.1" marker-end="url(#d1-arr)"/>
+      <line x1="144" y1="93" x2="171" y2="175" stroke="#2c7a7b" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#d1-teal)"/>
+      <line x1="418" y1="56" x2="455" y2="56" stroke="#1e3a5f" stroke-width="1.1" marker-end="url(#d1-arr)"/>
+      <line x1="295" y1="124" x2="295" y2="133" stroke="#4a5568" stroke-width="1" stroke-dasharray="2,2"/>
+    </svg>
+    <figcaption>Figura 1 · Arquitectura de canales de asistencia, portales informativos, PAGe estatal, Principado de Asturias y sedes electrónicas asociadas (RD 203/2021).</figcaption>
+  </figure>
+
+  <!-- ==================== BLOQUE 2 ==================== -->
+  <h2 id="g2" class="section-heading page-break" data-toc="2. Identificación, autenticación, firma y sellado" data-running="2. Identificación, firma y confianza">
+    <span class="sec-num">02</span>Identificación, autenticación, firma y sellado
+  </h2>
+
+  <p>Una vez que la persona llega al canal adecuado —la sede electrónica—, surge la segunda gran pregunta técnica y jurídica: <em>¿quién está al otro lado de la pantalla y cómo demuestra que realmente quiere presentar ese documento sin que nadie lo altere por el camino?</em> Responder con rigor exige separar tres procesos que en la conversación diaria se mezclan (identificación, autenticación y autorización), distinguirlos de la firma electrónica, conocer cómo se acredita la propia Administración y entender el paraguas europeo de confianza formado por eIDAS, eIDAS2, la Ley 6/2020 y el nuevo DNIe.</p>
+
+  <!-- 2.1 -->
+  <h3 id="g2-1" class="sub-heading" data-anchors="serie1-G-9-2 repaso1-G-9-2-0 repaso1-G-9-2-1 repaso1-G-9-2-2 repaso1-G-9-2-3">
+    2.1 Identificación, autenticación, autorización y firma (Leyes 39/2015 y 40/2015)
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Imagina entrar en un edificio de oficinas con seguridad. Decir en voz alta «soy Laura Gómez» es <strong>identificación</strong> (declarar quién dices ser). Enseñar tu DNI para que el guardia confirme que la foto coincide contigo es <strong>autenticación</strong> (comprobar esa identidad declarada). Comprobar en el listado si Laura tiene permiso para subir a la planta 4 es <strong>autorización</strong> (decidir qué operaciones puede hacer). Finalmente, estampar tu rúbrica en un contrato para asumir sus consecuencias y sellarlo para que no cambien una cifra después es <strong>firma</strong> (manifestar voluntad, consentimiento e integridad). Un error clásico de diseño web es creer que haber iniciado sesión (autenticación) sustituye sin más a firmar un recurso administrativo.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Consultar un expediente frente a interponer un recurso</p>
+    <ol>
+      <li><strong>Inicio de sesión con Cl@ve Móvil:</strong> Laura abre <code>sede.asturias.es</code>, introduce su DNI/NIE (identificación) y confirma el acceso con el factor temporal en su móvil (autenticación). A continuación, la sede verifica que Laura es la interesada titular de ese expediente (autorización) y le muestra el estado de tramitación. Para esa simple consulta <strong>basta identificarse</strong> (art. 11.1 Ley 39/2015).</li>
+      <li><strong>Cambio de actuación a recurso de reposición:</strong> Laura decide recurrir la resolución. Como interponer un recurso es una de las cinco actuaciones tasadas del <strong>art. 11.2 Ley 39/2015</strong>, la sede le exige ahora <strong>firma electrónica</strong>: ya no basta saber quién es; debe quedar vinculada su voluntad de recurrir con el contenido exacto del escrito y sus anexos.</li>
+      <li><strong>Uso de identificación como firma (art. 10.4):</strong> si un trámite concreto lo prevé expresamente su normativa y garantiza voluntad y consentimiento, la Administración puede admitir un sistema de identificación como firma; y al revés, cuando se firma electrónicamente conforme al art. 10, la identidad se entiende ya acreditada mediante el propio acto de la firma (art. 10.5).</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>Los <strong>artículos 9, 10 y 11 de la Ley 39/2015</strong> (desarrollados en los <strong>arts. 26 a 29 del RD 203/2021</strong>) construyen la regla general de relación electrónica de los interesados:</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:20%">Concepto</th>
+          <th style="width:28%">Qué demuestra exactamente</th>
+          <th style="width:52%">Sistemas admitidos y requisitos operativos (Leyes 39/2015 y RD 203/2021)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Identificación</strong><br>(art. 9 Ley 39/2015)</td>
+          <td>Acreditar nombre y apellidos o razón social ante la AAPP (vía verificación previa).</td>
+          <td><strong>a)</strong> Certificados cualificados de firma electrónica (TSL). <strong>b)</strong> Certificados cualificados de sello electrónico (TSL). <strong>c)</strong> Clave concertada u otros sistemas con registro previo y comunicación/autorización previa de la <strong>AEAD</strong> (antigua SGAD), con <em>vacatio</em> de <strong>2 meses</strong> e informe vinculante en <strong>10 días</strong> de la Secretaría de Estado de Seguridad (solo denegable por seguridad pública). Debe garantizarse siempre a) o b).</td>
+        </tr>
+        <tr>
+          <td><strong>Autenticación</strong></td>
+          <td>Comprobar que quien afirma tener una identidad la posee realmente (credencial).</td>
+          <td>Validación criptográfica de certificados X.509 o comprobación de factores de conocimiento (contraseña), posesión (OTP/móvil/tarjeta) o inherencia (biometría local). Base de protocolos como <strong>SAML 2.0</strong> y <strong>OIDC</strong>.</td>
+        </tr>
+        <tr>
+          <td><strong>Autorización</strong></td>
+          <td>Decidir qué acciones o expedientes concretos puede ejecutar la identidad verificada.</td>
+          <td>Comprobación de rol (RBAC/ABAC), titularidad como interesado o facultades vigentes de representación/apoderamiento (REA, art. 5–6 Ley 39/2015).</td>
+        </tr>
+        <tr>
+          <td><strong>Firma electrónica</strong><br>(art. 10 Ley 39/2015)</td>
+          <td>Autenticidad de la <strong>voluntad y consentimiento</strong> + <strong>integridad e inalterabilidad</strong> del documento (y no repudio en cualificada).</td>
+          <td><strong>a)</strong> Firma cualificada o avanzada basada en certificado cualificado de firma. <strong>b)</strong> Sello cualificado o avanzado basado en certificado cualificado de sello. <strong>c)</strong> Otros sistemas válidos con registro previo y autorización AEAD/SGAD. <strong>Regla de oro (art. 11.2):</strong> solo obligatoria para las <strong>5 actuaciones tasadas</strong>: (1) formular solicitudes, (2) presentar declaraciones responsables o comunicaciones, (3) interponer recursos, (4) desistir de acciones y (5) renunciar a derechos.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Un requisito crítico de soberanía de datos en los sistemas de la <strong>letra c)</strong> (arts. 9.3 y 10.3 Ley 39/2015): sus recursos técnicos de recogida, almacenamiento, tratamiento y gestión deben situarse en territorio de la <strong>Unión Europea</strong> —y en <strong>territorio español</strong> si tratan categorías especiales de datos del art. 9 del RGPD—, permaneciendo disponibles para autoridades judiciales y administrativas y prohibiéndose su transferencia internacional salvo decisión de adecuación europea u obligación internacional. Además, todo sistema aceptado por la AGE sirve para acreditar la identificación frente a <em>todas</em> las AAPP salvo prueba en contrario (art. 9.4).</p>
+    <p>En cuanto a la responsabilidad por mal uso de credenciales, el <strong>art. 15.4 del RD 203/2021</strong> aclara que la Administración no responde de la utilización por terceros de los medios de identificación o firma del interesado, salvo que concurran los requisitos de responsabilidad patrimonial del art. 32 de la Ley 40/2015.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Dos preguntas fijas de tribunal: (1) memoriza la regla <strong>S-D-I-D-R</strong> de las <strong>5 actuaciones</strong> donde puede exigirse firma obligatoria (art. 11.2 Ley 39/2015): <em>Solicitudes, Declaraciones responsables/comunicaciones, Interponer recursos, Desistir de acciones y Renunciar a derechos</em>; fuera de ellas (p. ej., consultar un expediente o aportar un anexo de subsanación sin solicitud nueva), basta identificarse. (2) En los sistemas de la letra c), no olvides el binomio <strong>2 meses</strong> desde la comunicación + informe vinculante de la Secretaría de Estado de Seguridad en <strong>10 días</strong>, y servidores en la <strong>UE</strong> (o <strong>España</strong> si hay categorías especiales art. 9 RGPD).</p>
+  </div>
+
+  <!-- 2.2 -->
+  <h3 id="g2-2" class="sub-heading" data-anchors="repaso1-G-9-4-1 repaso1-G-9-4-2 repaso1-G-9-4-3">
+    2.2 Identificación y firma de la Administración: sede, sello, CSV y empleado público
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>En la ventanilla electrónica no solo se identifica el ciudadano: la propia Administración tiene que demostrar que la web es auténtica, que un certificado de empadronamiento generado de madrugada salió realmente del Ayuntamiento aunque nadie lo firmara a mano, y que un decreto dictado por una jefa de servicio lleva su firma oficial. Para no usar una única llave para todo, la ley separa cuatro herramientas según <em>quién actúa</em>: el edificio digital (<strong>sede</strong>), la institución en automático (<strong>sello electrónico</strong> o <strong>CSV</strong>), el funcionario de carne y hueso (<strong>certificado de empleado público</strong>) y la comunicación cerrada entre máquinas (<strong>entornos cerrados</strong>).</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Emitir un certificado automático de estar al corriente</p>
+    <ol>
+      <li><strong>Actuación administrativa automatizada (AAA):</strong> una pyme solicita a las 03:00 h un certificado de estar al corriente de pagos tributarios en Asturias. El sistema consulta la base de datos y genera el PDF sin intervención directa de ningún empleado público en ese acto concreto (art. 41 Ley 40/2015).</li>
+      <li><strong>Garantía de origen e integridad:</strong> como no interviene un humano, la resolución administrativa no puede ir con firma de empleado público. El motor lo firma automáticamente con el <strong>sello electrónico de órgano</strong> (basado en certificado cualificado de sello, con NIF y denominación del órgano) o genera un <strong>Código Seguro de Verificación (CSV)</strong> único impreso en el margen de cada página.</li>
+      <li><strong>Cotejo posterior en papel:</strong> la empresa imprime el PDF y lo entrega a una entidad. Esa entidad teclea el CSV en <code>sede.asturias.es</code> (o en <code>sede.administracion.gob.es</code> si es estatal), recupera el documento electrónico original y comprueba que coincide letra por letra. El CSV es un mecanismo de verificación documental, distinto del número de asiento registral.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>Los <strong>artículos 40 a 45 de la Ley 40/2015</strong> y los <strong>artículos 15 a 22 del RD 203/2021</strong> regulan los cinco instrumentos de identificación y firma del sector público:</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:23%">Instrumento</th>
+          <th style="width:18%">Base normativa</th>
+          <th style="width:34%">Función y requisitos técnicos</th>
+          <th style="width:25%">Órganos y plazos clave</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Sede electrónica</strong><br>(cert. de sitio web)</td>
+          <td>Art. 38.6 Ley 40/2015 · Art. 18 RD 203/2021</td>
+          <td>Identifica la sede/asociada y cifra el canal TLS mediante certificado cualificado de autenticación de sitio web (QWAC). Dominio <code>.gob.es</code> en la AGE.</td>
+          <td>No firma documentos ni sustituye la voluntad de un trámite; protege el sitio y el transporte.</td>
+        </tr>
+        <tr>
+          <td><strong>Sello electrónico</strong><br>(de órgano/AAPP)</td>
+          <td>Arts. 40 y 42.a Ley 40/2015 · Art. 19 RD 203/2021</td>
+          <td>Identifica electrónicamente a una persona jurídica u órgano (certificado cualificado con tipo «sello electrónico», nombre y NIF del suscriptor; identidad del titular si es de órgano).</td>
+          <td>Relación pública de sellos en sede/portal. En la AGE se crea por resolución de Subsecretaría o Presidencia/Dirección.</td>
+        </tr>
+        <tr>
+          <td><strong>Código Seguro de Verificación (CSV)</strong></td>
+          <td>Art. 42.b Ley 40/2015 · Art. 21 RD 203/2021</td>
+          <td>Código único vinculado al documento y órgano (y, en su caso, firmante). Cualquier cambio genera un CSV distinto. En intercambios interadministrativos se le puede superponer un sello electrónico (art. 21.3).</td>
+          <td>Disponible en sede para cotejo directo y gratuito <strong>mínimo 5 años</strong> (AGE, art. 21.4.e). Creación en AGE requiere informe previo de <strong>CCN y SGAD/AEAD</strong>.</td>
+        </tr>
+        <tr>
+          <td><strong>Actuación automatizada (AAA)</strong></td>
+          <td>Art. 41 Ley 40/2015 · Art. 13 RD 203/2021</td>
+          <td>Acto realizado <em>íntegramente</em> por medios electrónicos sin intervención directa de empleado público en cada caso concreto. Firma mediante sello electrónico o CSV.</td>
+          <td>Debe fijar previamente órganos de: <strong>definición</strong> (especificaciones), <strong>supervisión y control</strong>, en su caso <strong>auditoría</strong>, y <strong>responsable ante impugnaciones</strong>.</td>
+        </tr>
+        <tr>
+          <td><strong>Firma de empleado público</strong></td>
+          <td>Art. 43 Ley 40/2015 · Art. 22 RD 203/2021</td>
+          <td>Certificado electrónico cualificado que identifica al titular del puesto/cargo (o de forma conjunta al empleado y al órgano/AAPP en que sirve).</td>
+          <td>Actuación ordinaria con intervención humana. Compatible con uso de <em>seudónimo</em> en casos de seguridad/protección (art. 43.2).</td>
+        </tr>
+        <tr>
+          <td><strong>Entornos cerrados</strong></td>
+          <td>Art. 44 Ley 40/2015</td>
+          <td>Intercambio electrónico de datos entre AAPP (o entre órganos) en redes cerradas/corporativas bajo condiciones previamente acordadas.</td>
+          <td>Requiere garantizar identidad de emisores y seguridad/integridad de datos (p. ej., convenios entre Administraciones).</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Completa este marco el <strong>artículo 17 del RD 203/2021</strong> (Política de firma electrónica y de certificados en la AGE), aprobada por resolución de la persona titular de la Secretaría de Estado de Digitalización e Inteligencia Artificial y publicada en el BOE y en la sede del PAGe, así como el <strong>artículo 45 de la Ley 40/2015</strong>, que exige asegurar la conservación de documentos electrónicos en todos los casos (archivado, interoperabilidad y preservación).</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Fíjate en tres detalles con los que suelen cazar: (1) el <strong>certificado de sede</strong> cifra y autentica el sitio web, pero <strong>no</strong> acredita voluntad de solicitar nada ni firma actos; (2) el plazo mínimo de disponibilidad de un <strong>CSV en sede estatal</strong> (art. 21.4.e RD 203/2021) es de <strong>5 años</strong> (salvo norma sectorial mayor), transcurrido el cual se solicita al órgano emisor; y (3) para crear un sistema de CSV en la AGE hace falta informe previo del <strong>CCN</strong> y del órgano TIC central (<strong>AEAD</strong>, sucesora de la SGAD).</p>
+  </div>
+
+  <!-- 2.3 -->
+  <h3 id="g2-3" class="sub-heading" data-anchors="tai-li-2025-ext-p1-012 tai-li-2025-p1-013 tai-li-2018-p1-013 tai-pi-2018-p1-001 tai-li-2024-p1-018">
+    2.3 Reglamento eIDAS (910/2014) y reforma eIDAS2 (2024/1183): niveles, servicios de confianza y EUDI Wallet
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Imagina que una arquitecta alemana quiere colegiarse o licitar en Oviedo sin viajar a España. Antes del mercado único digital, cada país inventaba sus propios certificados y el DNI electrónico de un Estado no valía en la sede del vecino. El <strong>Reglamento eIDAS</strong> (de 2014) creó un «pasaporte de confianza común» europeo: si tu medio de identificación o tu firma cualificada cumple reglas comunes, el resto de Estados miembros debe reconocerla. Diez años después, <strong>eIDAS2</strong> (2024) da el siguiente salto: lleva esa identidad directamente al móvil mediante la <strong>Cartera Europea de Identidad Digital (EUDI Wallet)</strong>, capaz de guardar tu carné de identidad, tu título universitario o tus poderes y mostrar solo el dato necesario.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Acceso transfronterizo con el nodo eIDAS y la EUDI Wallet</p>
+    <ol>
+      <li><strong>Modelo federado eIDAS (hoy operativo):</strong> la arquitecta alemana entra en una sede española y pulsa «Acceder con Cl@ve». El sistema la redirige al selector europeo, donde elige Alemania. La sede española no habla directamente con Berlín: se integra a través de <strong>Cl@ve</strong>, que se conecta al <strong>nodo eIDAS español</strong>, y este intercambia aserciones de identidad en formato <strong>SAML 2.0</strong> con el nodo alemán (dentro del ámbito de la UE, no de la OCDE).</li>
+      <li><strong>Salto a la EUDI Wallet (eIDAS2, despliegue dic. 2026):</strong> con la cartera europea instalada en su teléfono, solicita una <em>declaración electrónica cualificada de atributos (QEAA)</em> —por ejemplo, su título de arquitecta— emitida por su colegio/universidad y la presenta ante la sede pública mediante protocolos <strong>OpenID4VP / OpenID4VCI</strong> (basados en OIDC/OAuth 2.0), revelando solo la mayoría de edad o la titulación sin entregar una fotocopia entera del documento.</li>
+      <li><strong>Firma cualificada gratuita:</strong> para firmar el escrito de solicitud con fines <em>no profesionales</em>, la cartera europea le permite generar una <strong>firma electrónica cualificada de forma gratuita</strong> para personas físicas, con plena equivalencia jurídica a la firma manuscrita.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>El <strong>Reglamento (UE) 910/2014 (eIDAS)</strong> derogó la Directiva 1999/93/CE y es directamente aplicable en toda la UE. El <strong>Reglamento (UE) 2024/1183 (eIDAS2)</strong>, de 11 de abril de 2024 y en vigor desde el <strong>20 de mayo de 2024</strong>, lo modifica en profundidad sin eliminar sus pilares clásicos.</p>
+
+    <p><strong>1. Niveles de seguridad de identificación electrónica (art. 8 eIDAS, mantenidos en eIDAS2):</strong> todo sistema de identificación electrónica notificado debe especificar uno de estos tres niveles exactos: <strong>bajo</strong> (grado de confianza limitado), <strong>sustancial</strong> (grado de confianza sustancial, habitualmente doble factor) o <strong>alto</strong> (grado de confianza mayor que el sustancial, p. ej., DNIe o EUDI Wallet). El reconocimiento mutuo obliga a aceptar medios de otro Estado de nivel igual o superior al exigido por el trámite nacional.</p>
+
+    <p><strong>2. Nodo eIDAS español:</strong> pasarela que interconecta los nodos de los Estados miembros de la <strong>UE</strong> (no países de la OCDE) para el reconocimiento transfronterizo de <em>medios de identificación electrónica</em> (no documentos físicos en soporte papel). Emplea intercambio de mensajes bajo el estándar <strong>SAML 2.0</strong>. Las Administraciones españolas <strong>no se integran directamente</strong> con el nodo eIDAS, sino <strong>a través de Cl@ve</strong>.</p>
+
+    <p><strong>3. Catálogo de servicios de confianza y Anexos I–IV de eIDAS:</strong></p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:23%">Servicio / Categoría</th>
+          <th style="width:18%">Artículo / Anexo</th>
+          <th style="width:59%">Características y requisitos clave</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Firma electrónica</strong><br>(persona física)</td>
+          <td>Arts. 3.10–12, 25–26 · <strong>Anexo I</strong> (cert.) · <strong>Anexo II</strong> (QSCD)</td>
+          <td><strong>Simple:</strong> datos lógicamente asociados usados para firmar. <strong>Avanzada (art. 26):</strong> (a) vinculada de manera única al firmante; (b) permite identificarlo; (c) creada con datos bajo su <em>control exclusivo</em> con alto nivel de confianza; (d) detecta cualquier modificación ulterior. <strong>Cualificada:</strong> avanzada + dispositivo cualificado (QSCD, Anexo II) + certificado cualificado (Anexo I: nombre del firmante o seudónimo claramente indicado). Equivalente a la firma manuscrita.</td>
+        </tr>
+        <tr>
+          <td><strong>Sello electrónico</strong><br>(persona jurídica)</td>
+          <td>Arts. 3.25–27, 35–36 · <strong>Anexo III</strong></td>
+          <td>Mismo esquema triple (simple, avanzado art. 36, cualificado). Garantiza <strong>origen e integridad</strong> de datos de una persona jurídica. El <strong>Anexo III letra c)</strong> exige al menos el <em>nombre del creador del sello y, cuando proceda, el número de registro oficial</em> (letra d: datos de validación; letra e: periodo de validez). <strong>No admite seudónimo.</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Sello de tiempo</strong></td>
+          <td>Arts. 41–42</td>
+          <td>Vincula datos con un instante temporal (fuente UTC) firmado/sellado por el prestador cualificado; presume exactitud de fecha/hora e integridad.</td>
+        </tr>
+        <tr>
+          <td><strong>Entrega electrónica certificada (QERDS)</strong></td>
+          <td>Arts. 43–44</td>
+          <td>Presunción cuádruple: integridad, remitente identificado, destinatario identificado y exactitud de fecha/hora de envío y recepción.</td>
+        </tr>
+        <tr>
+          <td><strong>Autenticación de sitio web (QWAC)</strong></td>
+          <td>Art. 45 · <strong>Anexo IV</strong></td>
+          <td>Anexo IV: nombre (o seudónimo si es persona física, letra c), dirección con ciudad y Estado (letra d) y nombres de dominio (letra e). eIDAS2 exige a los navegadores reconocer los QWAC y mostrar la identidad del titular de forma visible.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p><strong>4. Novedades nucleares de eIDAS2 (Reglamento (UE) 2024/1183):</strong> (a) <strong>Cartera Europea de Identidad Digital (EUDI Wallet):</strong> cada Estado miembro debe poner a disposición de ciudadanía y empresas al menos una cartera <strong>antes del 24 de diciembre de 2026</strong> (24 meses desde los primeros actos de ejecución), certificada bajo esquema de ciberseguridad —en España, esquema nacional provisional gestionado por el <strong>CCN como ANCC</strong> conforme al Regl. de Ejecución (UE) 2024/2981—; (b) <strong>PID</strong> (datos de identificación personal) y <strong>declaraciones electrónicas de atributos</strong> (<strong>QEAA</strong> cualificadas y EAA emitidas por o en nombre de organismos públicos); (c) <strong>firma cualificada gratuita</strong> mediante la cartera para personas físicas con fines <strong>no profesionales</strong>; (d) reconocimiento expreso de la <strong>gestión de dispositivos cualificados remotos de creación de firma/sello</strong> (firma en la nube); y (e) <strong>archivo electrónico cualificado</strong> y libros mayores electrónicos (<em>electronic ledgers</em>).</p>
+    <p>En materia de <strong>responsabilidad de prestadores (art. 13 eIDAS)</strong>, ambos responden por daños causados intencionadamente o por negligencia, pero hay una <em>inversión de la carga de la prueba</em>: frente al no cualificado debe probarse su culpa; frente al <strong>prestador cualificado</strong>, la intención o negligencia se <strong>presumen salvo prueba en contrario</strong>.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Cuatro trampas de test muy frecuentes: (1) los niveles de eIDAS son <strong>bajo, sustancial y alto</strong> —nunca «básico, medio y avanzado» ni «nivel 1, 2 y 3»—; (2) no mezcles los anexos: <strong>I = firma, II = dispositivo QSCD, III = sello, IV = sitio web</strong> (los nombres de dominio y la ciudad/Estado son del Anexo IV, no del III, y el III no admite seudónimo); (3) el <strong>nodo eIDAS español</strong> usa <strong>SAML 2.0</strong> y la integración de las AAPP se hace vía <strong>Cl@ve</strong> (no vía @firma); (4) recuerda la <em>terminología vigente</em>: «certificado/firma <strong>cualificada</strong>», nunca «reconocida» (vocablo de la derogada Ley 59/2003).</p>
+  </div>
+
+  <!-- 2.4 -->
+  <h3 id="g2-4" class="sub-heading" data-anchors="tai-li-2023-p1-012 tai-li-2025-p1-014 repaso1-G-9-3-0 repaso1-G-9-3-1 repaso1-G-9-3-2 repaso1-G-9-3-3 repaso1-G-9-3-4">
+    2.4 Ley 6/2020: certificados cualificados, seudónimos, vigencia y revocación (CRL vs OCSP)
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Un certificado electrónico es como un carné plastificado que un tercero de confianza (la autoridad de certificación, como la FNMT-RCM) entrega tras comprobar tu identidad: une tu nombre con tu <strong>clave pública</strong>, igual que la foto te une a tu cara. Pero ese carné no puede durar para siempre ni seguir siendo válido si pierdes la cartera donde guardabas tu <strong>clave privada</strong>. Por eso existen dos formas distintas de que muera un certificado —<strong>caducidad</strong> (se cumplió la fecha prevista) y <strong>revocación</strong> (se anuló antes de tiempo)— y dos formas rápidas de consultar en directo si sigue vivo: descargar una lista negra (<strong>CRL</strong>) o preguntar en tiempo real (<strong>OCSP</strong>).</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Compromiso de un certificado de empleada pública y comprobación</p>
+    <ol>
+      <li><strong>Expedición y uso asimétrico:</strong> la FNMT-RCM emite un certificado cualificado X.509 v3 con vigencia de 3 años (dentro del tope de <strong>5 años</strong>). El certificado publica la <em>clave pública</em>; la <em>clave privada</em> permanece bajo control exclusivo de la titular para firmar documentos.</li>
+      <li><strong>Pérdida del dispositivo y revocación:</strong> al extraviar su tarjeta inteligente al cabo de 14 meses, la titular solicita la <strong>revocación inmediata</strong>. El certificado deja de ser válido antes de su caducidad natural; la extinción por revocación produce efectos desde que el prestador publica la circunstancia en su servicio de estado.</li>
+      <li><strong>Validación CRL frente a OCSP:</strong> cuando @firma valida una firma hecha el día siguiente, comprueba la cadena de confianza (hasta la CA raíz), la vigencia temporal, el uso autorizado y el estado: si usa una <strong>CRL</strong> (lista firmada que se publica periódicamente), puede tener cierto retardo hasta la siguiente descarga; si consulta <strong>OCSP</strong> (RFC 6960, pregunta puntual «¿sigue válido el número de serie X?»), obtiene una respuesta instantánea <em>good / revoked / unknown</em> con mucho menos tráfico de red.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>La <strong>Ley 6/2020, de 11 de noviembre</strong>, reguladora de determinados aspectos de los servicios electrónicos de confianza, <strong>derogó la Ley 59/2003 de firma electrónica</strong> y complementa al Reglamento eIDAS en España. Sus reglas esenciales para Grupo B son:</p>
+    <ul>
+      <li><strong>Extinción y periodo máximo de vigencia (art. 4 Ley 6/2020):</strong> los certificados se extinguen por <strong>caducidad</strong> (fin del plazo previsto) o por <strong>revocación</strong> (invalidación anticipada por el prestador); también cabe la <em>suspensión temporal</em> mientras se verifica una incidencia o pérdida. El <strong>art. 4.2</strong> fija que la vigencia de los <strong>certificados cualificados no será superior a 5 años</strong> (ojo a la regla especial del DNIe: <strong>2 años</strong> por el art. 11.3 RD 255/2025).</li>
+      <li><strong>Comprobación de identidad (art. 7):</strong> presencia física o métodos equivalentes remotos (como video-identificación conforme a las condiciones aprobadas por el órgano supervisor) —el RD 203/2021 art. 27.1 (redactado por la DF 2.ª del RD 255/2025, consolidado BOE 02/04/2025) remite expresamente al art. 7 de la Ley 6/2020 y fija los atributos mínimos de identificación de persona física (nombre, apellidos y DNI/NIE/NICC/NIF inequívoco)—.</li>
+      <li><strong>Uso de seudónimos (arts. 6.1.a, 8.2, 8.3 y 18.3.l Ley 6/2020):</strong> se admiten seudónimos en certificados cualificados de firma y de autenticación de sitio web de <em>personas físicas</em> siempre que conste de forma inequívoca. El prestador debe <strong>constatar la verdadera identidad</strong> y conservar la documentación acreditativa (no hacerlo es <strong>infracción grave</strong>, art. 18.3.l), y está <strong>obligado</strong> —sin requerir permiso del titular— a <strong>revelar la identidad real</strong> cuando lo soliciten órganos judiciales y otras autoridades públicas en ejercicio de funciones legalmente atribuidas.</li>
+      <li><strong>Otras obligaciones y cifras (art. 9 Ley 6/2020):</strong> conservación de la información sobre servicios prestados durante <strong>15 años</strong> desde la extinción del certificado; seguro de responsabilidad civil mínimo de <strong>1.500.000 €</strong> (+ <strong>500.000 €</strong> por cada servicio cualificado adicional, salvo sector público); comunicación de cese de actividad con al menos <strong>2 meses</strong> de antelación. El prestador responde íntegramente por las actuaciones en que delegue (art. 10).</li>
+      <li><strong>FNMT-RCM y prestadores de confianza:</strong> en España operan prestadores públicos como la <em>Fábrica Nacional de Moneda y Timbre - Real Casa de la Moneda</em> (FNMT-RCM, que emite certificados de persona física, representante y AAPP bajo TSL), la Dirección General de la Policía (DNIe), autoridades autonómicas y prestadores privados incluidos en la <strong>Lista de Confianza de Prestadores Cualificados (TSL)</strong> que supervisa el Ministerio para la Transformación Digital y de la Función Pública.</li>
+    </ul>
+
+    <p><strong>Comparativa técnica de comprobación de estado (estándar X.509 v3):</strong></p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:20%">Mecanismo</th>
+          <th style="width:18%">Estándar</th>
+          <th style="width:34%">Funcionamiento técnico</th>
+          <th style="width:28%">Ventaja e inconveniente</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>CRL</strong><br>(<em>Certificate Revocation List</em>)</td>
+          <td>RFC 5280</td>
+          <td>Lista periódica firmada por la CA con todos los números de serie revocados (y motivo/fecha) antes de expirar.</td>
+          <td>Funciona sin conexión tras descargarla y protege privacidad (no revela qué cert. se consulta), pero ocupa mucho y tiene <strong>latencia</strong> hasta la siguiente publicación.</td>
+        </tr>
+        <tr>
+          <td><strong>OCSP</strong><br>(<em>Online Certificate Status Protocol</em>)</td>
+          <td>RFC 6960</td>
+          <td>Petición/respuesta cliente-servidor en tiempo real por HTTP sobre un certificado concreto (<em>good / revoked / unknown</em>); variante <em>OCSP Stapling</em> en TLS.</td>
+          <td>Estado <strong>casi instantáneo</strong> y mensajes mínimos; pero añade dependencia de disponibilidad del <em>responder</em> (salvo <em>stapling</em>) y latencia de red.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Memoriza cuatro números de la <strong>Ley 6/2020</strong>: vigencia máxima general de certificados cualificados = <strong>5 años</strong> (DNIe = <strong>2 años</strong>); conservación documental del prestador = <strong>15 años</strong> tras la extinción; seguro = <strong>1,5 M€</strong> (+ <strong>500.000 €</strong> por servicio adicional); aviso de cese = <strong>2 meses</strong>. Y en <strong>seudónimos</strong>, no te confundas: <em>sí</em> están permitidos en firma y sitio web de personas físicas (no solo en sello —de hecho el sello no admite seudónimo—) y el prestador está <strong>obligado</strong> a revelar la identidad ante jueces/autoridades aunque el titular no lo autorice.</p>
+  </div>
+
+  <!-- 2.5 -->
+  <h3 id="g2-5" class="sub-heading" data-anchors="tai-li-2025-p1-012 tai-li-2021-p1-014 tai-li-2021-p1-016 tai-li-2019-p1-014">
+    2.5 DNI electrónico: marco RD 255/2025, arquitectura del chip, criptografía y MiDNI
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>El DNI electrónico (DNIe) es la llave maestra de identidad en España porque combina en una sola tarjeta física dos cosas muy distintas: un documento visual que miras con los ojos y un <strong>ordenador criptográfico diminuto</strong> (el chip) que custodia claves privadas que <em>jamás</em> pueden salir de él. Para proteger cada dato según su sensibilidad, el chip se divide en tres compartimentos como si fuera una caja fuerte bancaria: una sala de lectura libre, un archivo personal que solo se abre en comisaría y una cámara acorazada protegida por tu PIN.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Renovar certificados y usar el DNIe desde el móvil</p>
+    <ol>
+      <li><strong>Tarjeta viva, certificados caducados:</strong> un ciudadano de 35 años tiene un DNI físico válido por <strong>10 años</strong>, pero sus certificados electrónicos de autenticación y firma caducan a los <strong>2 años (24 meses)</strong> (art. 11.3 RD 255/2025). No puede renovarlos por internet: debe acudir presencialmente a un <strong>Punto de Actualización del DNIe (PAD)</strong> en una oficina de expedición, verificar su huella dactilar y fijar o mantener su <strong>PIN (de 8 a 16 caracteres)</strong>.</li>
+      <li><strong>Lectura por NFC con Android (DNIeDroid):</strong> sin lector USB, acerca su DNIe 3.0 o 4.0 al sensor NFC del móvil. El middleware oficial <strong>DNIeDroid</strong> (de la Dirección General de la Policía) le pide el <strong>CAN</strong> (número de 6 dígitos impreso en el anverso) para abrir el canal cifrado PACE/3DES/AES con el chip y el <strong>PIN</strong> para desbloquear la zona privada y firmar o autenticarse.</li>
+      <li><strong>Identificación digital en el móvil (MiDNI):</strong> amparado en el nuevo RD 255/2025, también dispone de la versión digital del DNI en el móvil para acreditarse presencial o remotamente con plena eficacia jurídica (plazo de adaptación de entidades públicas y privadas de 12 meses hasta el 02/04/2026, DT 3.ª).</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>El <strong>Real Decreto 255/2025, de 1 de abril</strong> (publicado y en vigor el <strong>02/04/2025</strong>) <strong>deroga expresamente el RD 1553/2005</strong> y adapta el DNI a los Reglamentos (UE) 2019/1157 y 2024/1183 (eIDAS2), regulando por primera vez el DNI en sus versiones <strong>física y digital (MiDNI)</strong>. Vigencia de la <strong>tarjeta física</strong> (art. 7.1): 2 años (&lt;5 años), 5 años (5–29), 10 años (30–69), &gt;10 años (≥70, con fecha) y 1 año excepcional. Vigencia de los <strong>certificados electrónicos del chip</strong> (art. 11.3): <strong>2 años (24 meses)</strong>. El Ministerio para la Transformación Digital y de la Función Pública supervisa el cumplimiento de la DGP como prestador cualificado.</p>
+
+    <p><strong>Las tres zonas lógicas del chip del DNIe:</strong></p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:20%">Zona del chip</th>
+          <th style="width:22%">Control de acceso</th>
+          <th style="width:58%">Contenido exacto almacenado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Zona pública</strong></td>
+          <td>Libre lectura (sin PIN)</td>
+          <td>Certificado de la <strong>CA intermedia emisora</strong>, claves de intercambio <strong>Diffie-Hellman</strong> y <strong>certificado de componente</strong> (usado para autenticar la tarjeta y abrir el canal seguro con el lector).</td>
+        </tr>
+        <tr>
+          <td><strong>Zona privada</strong></td>
+          <td>Protegida por <strong>PIN</strong><br>(8 a 16 caracteres)</td>
+          <td>Los dos certificados cualificados del ciudadano: el de <strong>Autenticación</strong> (<em>Digital Signature</em>) y el de <strong>Firma</strong> (<em>Non-Repudiation</em>), junto con sus claves privadas que <em>nunca</em> abandonan el chip.</td>
+        </tr>
+        <tr>
+          <td><strong>Zona de seguridad</strong></td>
+          <td>Lectura ciudadana en <strong>PAD</strong> / autoridad con acceso</td>
+          <td>Datos de filiación, <strong>imagen digitalizada de la fotografía</strong>, imagen de la firma manuscrita y plantillas biométricas de las dos impresiones dactilares (interoperables).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p><strong>Evolución DNIe 3.0 → DNIe 4.0 y especificaciones criptográficas:</strong> el DNIe 3.0 incorporó la interfaz sin contacto <strong>NFC</strong> (con protección contra lectura oculta mediante el código <strong>CAN</strong> de 6 dígitos en el anverso) y permitió el uso móvil mediante middlewares como <strong>DNIeDroid</strong> (Android). A nivel criptográfico, el chip del DNIe 3.0 opera con <strong>RSA de 2048 bits</strong> (autenticación y firma), función resumen <strong>SHA-256</strong> y cifrado simétrico <strong>Triple DES (3DES) y AES</strong> para el canal seguro tarjeta-lector (no emplea MD5, RC5, Blowfish ni ElGamal; y PGP no es un algoritmo sino un sistema de correo/ficheros). El <strong>DNIe 4.0</strong> (desplegado desde 2021 conforme al Reglamento (UE) 2019/1157) armoniza el diseño europeo, incorpora bandera UE, mejora la capacidad del chip y criptografía más moderna (como curvas elípticas en el acceso/autenticación de canal), manteniendo el soporte NFC para su integración progresiva con <strong>MiDNI</strong> y la <strong>EUDI Wallet</strong>.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>¡Atención a las tres trampas clásicas del DNIe en exámenes TAI! (1) La <strong>imagen de la fotografía</strong> está en la <strong>zona de seguridad</strong> (no en la pública); los certificados de autenticación y firma en la <strong>privada</strong> (con PIN); y la CA intermedia + componente en la <strong>pública</strong>. (2) Los certificados del DNIe duran <strong>2 años (24 meses)</strong> (art. 11.3 RD 255/2025 —el RD 1553/2005 ya está derogado—) y se renuevan <strong>presencialmente en un PAD</strong>, nunca por internet. (3) Para Android NFC con <strong>DNIeDroid</strong> se necesita <strong>CAN (6 dígitos) + PIN (8–16 caracteres)</strong>. (4) No confundas <strong>SHA-256 / RSA-2048 / AES / 3DES</strong> con algoritmos descartados (MD5, RC5, Blowfish, ElGamal) ni con <em>PGP</em>.</p>
+  </div>
+
+  <!-- 2.6 -->
+  <h3 id="g2-6" class="sub-heading" data-anchors="serie1-G-9-3 tai-li-2019-p1-013 tai-pi-2018-p2-s1-006 repaso1-G-9-2-4">
+    2.6 Tipos, niveles, empaquetado y formatos de firma electrónica (AdES, TSA, cofirma y contrafirma)
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Firmar digitalmente un documento <strong>no lo cifra</strong> (si alguien lo intercepta puede leerlo, igual que ves la tinta de un contrato impreso): lo que hace es calcular una «huella matemática» (<em>hash</em>) del contenido y sellarla con tu clave privada. Si alguien altera una sola coma o añade un cero a un importe, la huella deja de coincidir y la firma se rompe. Además, si quieres demostrar <em>dentro de veinte años</em> —cuando el certificado ya habrá caducado— que tu firma fue válida el día en que se hizo, debes guardar junto a la firma la «foto notarial» de la hora exacta (<strong>sello de tiempo</strong>) y de la validez de los certificados en ese instante.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Elegir formato, nivel y orden de firmas para un expediente</p>
+    <ol>
+      <li><strong>Empaquetado según el tipo de archivo:</strong> si una consejería firma una resolución en PDF para que cualquier ciudadano la abra en su visor habitual, elige <strong>PAdES</strong> (firma incrustada dentro del PDF). Si firma una factura XML (Facturae) o metadatos ENI, emplea <strong>XAdES</strong>. Si firma un vídeo, un comprimido ZIP o un binario arbitrario, usa <strong>CAdES</strong>; y si necesita empaquetar varios ficheros juntos en un único contenedor ZIP con sus firmas, opta por <strong>ASiC</strong> (<em>Associated Signature Containers</em>).</li>
+      <li><strong>Preservación a largo plazo:</strong> para que una resolución de subvención siga siendo verificable dentro de diez años, no basta una firma básica (<code>-BES</code> / <code>B-B</code>). Se añade un <strong>sello de tiempo</strong> RFC 3161 (<code>-T</code> / <code>B-T</code>), se incrustan los certificados y las respuestas OCSP/CRL vigentes (<code>-XL</code> / <code>B-LT</code>) y se programa un resellado de archivo periódico (<code>-A</code> / <code>B-LTA</code>) que protege frente al envejecimiento de algoritmos criptográficos.</li>
+      <li><strong>Varios firmantes (cofirma frente a contrafirma):</strong> en un acta firmada por tres vocales de un tribunal al mismo nivel, todos firman el mismo documento de forma independiente: es una <strong>cofirma</strong> (firma en paralelo; el orden es indiferente). Si en cambio el técnico firma una propuesta y después su directora firma <em>la firma del técnico</em> para refrendarla, es una <strong>contrafirma</strong> (firma en cadena; el orden sí importa).</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>Una firma electrónica válida aporta <strong>vinculación con el firmante e integridad</strong> (detección de alteraciones posteriores) según el mecanismo, y en el nivel cualificado también presunción de autoría y no repudio. <em>No implica cifrado obligatorio del documento</em> ni aprobación automática del trámite.</p>
+
+    <p><strong>1. Los cuatro formatos AdES (ETSI) y sus modos de empaquetado:</strong></p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:15%">Formato</th>
+          <th style="width:21%">Estándar base</th>
+          <th style="width:32%">Documentos idóneos</th>
+          <th style="width:32%">Modos habituales de empaquetado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>CAdES</strong></td>
+          <td>CMS (RFC 5652, binario ASN.1)</td>
+          <td>Cualquier fichero binario o de texto (imágenes, ZIP, ejecutables, ofimática genérica).</td>
+          <td><em>Attached / Enveloping</em> (firma envuelve los datos) o <em>Detached</em> (firma en fichero <code>.csig/.p7s</code> separado).</td>
+        </tr>
+        <tr>
+          <td><strong>XAdES</strong></td>
+          <td>XMLDSig (XML)</td>
+          <td>Documentos estructurados XML (Facturae, metadatos ENI, asientos registrales).</td>
+          <td><strong>Enveloped</strong> (firma dentro del XML), <strong>Enveloping</strong> (XML dentro de la firma) o <strong>Detached</strong> (XML externo referenciado).</td>
+        </tr>
+        <tr>
+          <td><strong>PAdES</strong></td>
+          <td>PDF / ISO 32000</td>
+          <td>Documentos PDF legibles directamente por usuarios finales y visores estándar.</td>
+          <td>Integrada en el propio diccionario del PDF (no genera fichero aparte; soporta firmas incrementales y firma visual).</td>
+        </tr>
+        <tr>
+          <td><strong>ASiC</strong></td>
+          <td>Contenedor ZIP (ETSI EN 319 162)</td>
+          <td>Múltiples archivos heterogéneos agrupados con firmas CAdES o XAdES.</td>
+          <td><strong>ASiC-S</strong> (un objeto firmado) o <strong>ASiC-E</strong> (extendido: varios objetos y manifiestos <code>META-INF/</code>).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p><strong>2. Niveles de evolución AdES (clásicos vs perfiles ETSI <em>baseline</em> actuales):</strong> los niveles se apilan de forma acumulativa para garantizar validez creciente en el tiempo:</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%">Perfil clásico</th>
+          <th style="width:18%">Perfil baseline</th>
+          <th style="width:64%">Qué añade al nivel anterior (y qué problema resuelve)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>-BES</code> / <code>-EPES</code></td><td><strong>B-B</strong> (<em>Basic</em>)</td><td>Firma básica con el certificado del firmante (<code>-EPES</code> añade referencia explícita a una política de firma).</td></tr>
+        <tr><td><code>-T</code> (<em>Timestamp</em>)</td><td><strong>B-T</strong></td><td>Añade un <strong>sello de tiempo</strong> (<strong>TSA · RFC 3161</strong>) sobre la firma para probar que existía antes de caducar o revocarse el certificado.</td></tr>
+        <tr><td><code>-C</code> (<em>Complete</em>)</td><td><em>(Integrado en B-LT)</em></td><td>Añade <em>referencias</em> (hashes/URLs) a toda la cadena de certificados y a las pruebas de revocación (CRL/OCSP).</td></tr>
+        <tr><td><code>-X</code> (<em>eXtended</em>)</td><td><em>(Integrado en B-LT)</em></td><td>Aplica un sello de tiempo adicional sobre esas referencias (<code>-X1</code> / <code>-X2</code>) para impedir su sustitución posterior.</td></tr>
+        <tr><td><code>-XL</code> (<em>eXtended Long</em>)</td><td><strong>B-LT</strong> (<em>Long-Term</em>)</td><td>Incorpora <strong>embebidos</strong> los propios certificados completos y las respuestas OCSP/CRL: permite <strong>validar a largo plazo</strong> incluso si la CA desaparece.</td></tr>
+        <tr><td><code>-A</code> (<em>Archive</em>)</td><td><strong>B-LTA</strong> (<em>Archive</em>)</td><td>Añade <strong>sellos de tiempo de archivo periódicos</strong> con algoritmos más fuertes para renovar la protección cuando los hashes/claves iniciales queden débiles.</td></tr>
+      </tbody>
+    </table>
+    <p>El <strong>sellado de tiempo</strong> estándar se apoya en el protocolo <strong>TSP / RFC 3161</strong>: el cliente nunca envía el documento entero a la TSA (<em>Time Stamping Authority</em>), sino únicamente su resumen criptográfico (<em>hash</em>); la TSA concatena el <em>hash</em> con la hora oficial UTC y lo firma con su propia clave privada devolviendo un <em>Time-Stamp Token</em> (TST), garantizando confidencialidad del contenido y prueba temporal exacta.</p>
+    <p>Por último, tanto CAdES como XAdES (y herramientas como AutoFirma) admiten <strong>cofirma</strong> (varios firmantes suscriben simultáneamente o en paralelo el mismo contenido; orden indiferente) y <strong>contrafirma</strong> (<em>countersignature</em>: cada nuevo firmante firma la firma anterior formando una cadena jerárquica donde el orden sí importa).</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Tres clásicos de test: (1) distingue bien <strong><code>-XL</code> / <code>B-LT</code></strong> (incluye los <em>propios</em> certificados y OCSP/CRL para validación a largo plazo) de <strong><code>-C</code></strong> (solo <em>referencias</em>) y de <strong><code>-A</code> / <code>B-LTA</code></strong> (sellos de archivo periódicos); (2) en <strong>contrafirma</strong> cada firmante firma la <em>firma anterior</em> (el orden importa), mientras que en <strong>cofirma</strong> todos firman el <em>documento</em> (el orden es indiferente); (3) la <strong>TSA RFC 3161</strong> recibe el <strong>hash</strong>, no el documento completo, y <strong>firmar no cifra</strong>.</p>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Síntesis operativa · Diagnóstico rápido de fallos de identificación, firma y confianza</p>
+    <p>En la práctica diaria de un puesto técnico de Grupo B (y en supuestos prácticos), localizar la capa exacta del fallo evita perder horas depurando el componente equivocado:</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:24%">Síntoma en sede o registro</th>
+          <th style="width:28%">Causa técnica más probable</th>
+          <th style="width:48%">Comprobación y acción correcta</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>La firma valida hoy, pero falla al cabo de 3 años</strong></td>
+          <td>Firma en nivel básico (<code>-BES</code> / <code>B-B</code>) sin sellado de tiempo ni OCSP/CRL embebidos.</td>
+          <td>Comprobar si existe perfil <code>-T</code>/<code>-XL</code> (<code>B-LT</code>) o <code>-A</code> (<code>B-LTA</code>). No sustituir la firma original; conservar evidencias históricas del momento de firma.</td>
+        </tr>
+        <tr>
+          <td><strong>Alerta «firma inválida: digest mismatch»</strong></td>
+          <td>El documento fue alterado tras firmarse (incluso un metadato o espacio en blanco).</td>
+          <td>Comparar hashes SHA-256 contra la copia íntegra del registro/INSIDE. Conservar ambas versiones y recabar nueva firma si hubo rectificación.</td>
+        </tr>
+        <tr>
+          <td><strong>Certificado de persona física válido, pero acceso denegado</strong></td>
+          <td>Falta de <strong>autorización</strong> o poder insuficiente/caducado en el <strong>REA</strong> (no es fallo de autenticación).</td>
+          <td>Verificar en <code>Apoder@</code> que el poder cubre ese trámite concreto y sigue vigente (máx. 5 años) o pedir subsanación de representación sin borrar el intento.</td>
+        </tr>
+        <tr>
+          <td><strong>Error de conexión al nodo eIDAS o a Cl@ve</strong></td>
+          <td>Desalineación de reloj (<em>clock skew</em>) o metadatos SAML 2.0 caducados / nivel eIDAS insuficiente.</td>
+          <td>Sincronizar NTP con UTC, revisar certificado de firma de aserciones SAML 2.0 y confirmar si el trámite exige nivel <em>sustancial</em> o <em>alto</em> (art. 8 eIDAS).</td>
+        </tr>
+        <tr>
+          <td><strong>DNIe no reconocido en Android por NFC</strong></td>
+          <td>CAN incorrecto, PIN bloqueado o certificados del chip caducados (2 años, art. 11.3 RD 255/2025).</td>
+          <td>Confirmar CAN de 6 dígitos (anverso) en <strong>DNIeDroid</strong>; si los certificados han expirado, renovar presencialmente en un <strong>PAD</strong> con huella dactilar.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SVG 2: Flujo de identificación, firma y EUDI Wallet -->
+  <figure class="diagram">
+    <svg viewBox="0 0 680 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flujo de identificación y firma electrónica con Cl@ve, nodo eIDAS, EUDI Wallet, FIRe y @firma">
+      <defs>
+        <marker id="d2-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,1 L7,4 L0,7 z" fill="#1e3a5f"/>
+        </marker>
+        <marker id="d2-teal" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,1 L7,4 L0,7 z" fill="#2c7a7b"/>
+        </marker>
+        <marker id="d2-gold" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,1 L7,4 L0,7 z" fill="#b7791f"/>
+        </marker>
+      </defs>
+
+      <!-- Columna 1: Ciudadanía y credenciales -->
+      <rect x="8" y="10" width="136" height="200" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+      <rect x="8" y="10" width="136" height="20" rx="4" fill="#0f2942"/>
+      <text x="76" y="23" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.5" font-weight="700" fill="#ffffff">1. Persona usuaria / UE</text>
+
+      <rect x="17" y="38" width="118" height="32" rx="3" fill="#ffffff" stroke="#0f2942" stroke-width="0.9"/>
+      <text x="76" y="51" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.2" font-weight="600" fill="#0f2942">DNIe 3.0/4.0 · Cert. X.509</text>
+      <text x="76" y="61" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#4a5568">Local · NFC (CAN+PIN) · MiDNI</text>
+
+      <rect x="17" y="77" width="118" height="30" rx="3" fill="#ffffff" stroke="#2c7a7b" stroke-width="0.9"/>
+      <text x="76" y="90" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.2" font-weight="600" fill="#2c7a7b">Cl@ve Móvil / Permanente</text>
+      <text x="76" y="100" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" fill="#4a5568">Claves concertadas (art. 9.2.c)</text>
+
+      <rect x="17" y="114" width="118" height="32" rx="3" fill="#fdfaf2" stroke="#b7791f" stroke-width="0.9"/>
+      <text x="76" y="127" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.2" font-weight="600" fill="#8c5a11">EUDI Wallet (eIDAS2)</text>
+      <text x="76" y="137" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.2" fill="#4a5568">PID · QEAA · Firma cualif. gratis</text>
+
+      <rect x="17" y="153" width="118" height="26" rx="3" fill="#edf2f7" stroke="#64748b" stroke-width="0.9"/>
+      <text x="76" y="169" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7" fill="#1a202c">Nodo UE (otro Estado)</text>
+
+      <rect x="17" y="185" width="118" height="19" rx="2" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.7"/>
+      <text x="76" y="197" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.2" fill="#4a5568">Niveles: bajo · sustancial · alto</text>
+
+      <!-- Columna 2: Sede electrónica y clientes -->
+      <rect x="169" y="10" width="142" height="200" rx="4" fill="#f5f8fc" stroke="#1e3a5f" stroke-width="1"/>
+      <rect x="169" y="10" width="142" height="20" rx="4" fill="#1e3a5f"/>
+      <text x="240" y="23" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.5" font-weight="700" fill="#ffffff">2. Sede + Capa de firma</text>
+
+      <rect x="179" y="38" width="122" height="36" rx="3" fill="#ffffff" stroke="#1e3a5f" stroke-width="1"/>
+      <text x="240" y="51" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.3" font-weight="700" fill="#0f2942">Sede electrónica</text>
+      <text x="240" y="61" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.2" fill="#4a5568">TLS + QWAC (.gob.es / .es)</text>
+      <text x="240" y="70" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#64748b">Verifica identidad y voluntad</text>
+
+      <rect x="179" y="88" width="122" height="50" rx="3" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1"/>
+      <text x="240" y="101" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.4" font-weight="700" fill="#2c7a7b">FIRe (integración única)</text>
+      <rect x="186" y="107" width="52" height="24" rx="2" fill="#ffffff" stroke="#2c7a7b" stroke-width="0.7"/>
+      <text x="212" y="118" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.2" font-weight="600" fill="#0f2942">AutoFirma</text>
+      <text x="212" y="127" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.6" fill="#4a5568">cert. local</text>
+      <rect x="242" y="107" width="52" height="24" rx="2" fill="#ffffff" stroke="#2c7a7b" stroke-width="0.7"/>
+      <text x="268" y="118" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.2" font-weight="600" fill="#0f2942">Cl@ve Firma</text>
+      <text x="268" y="127" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.6" fill="#4a5568">en la nube</text>
+
+      <rect x="179" y="150" width="122" height="48" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="0.9"/>
+      <text x="240" y="164" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.2" font-weight="600" fill="#0f2942">Formatos AdES emitidos</text>
+      <text x="240" y="176" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.3" fill="#1e3a5f">CAdES · XAdES · PAdES · ASiC</text>
+      <text x="240" y="187" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#64748b">B-B → B-T → B-LT → B-LTA</text>
+
+      <!-- Columna 3: Federación y validación -->
+      <rect x="336" y="10" width="160" height="200" rx="4" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1"/>
+      <rect x="336" y="10" width="160" height="20" rx="4" fill="#2c7a7b"/>
+      <text x="416" y="23" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.5" font-weight="700" fill="#ffffff">3. Federación y validación</text>
+
+      <rect x="346" y="38" width="140" height="40" rx="3" fill="#ffffff" stroke="#2c7a7b" stroke-width="1"/>
+      <text x="416" y="51" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.5" font-weight="700" fill="#2c7a7b">Cl@ve (pasarela común)</text>
+      <text x="416" y="61" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.1" fill="#4a5568">SAML 2.0 / OIDC (OpenID4VP)</text>
+      <text x="416" y="71" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#64748b">Conecta con IdP nacionales y UE</text>
+
+      <rect x="346" y="88" width="140" height="32" rx="3" fill="#fdfaf2" stroke="#b7791f" stroke-width="0.9"/>
+      <text x="416" y="101" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.2" font-weight="700" fill="#8c5a11">Nodo eIDAS español</text>
+      <text x="416" y="111" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.1" fill="#4a5568">Intercambio SAML 2.0 (UE)</text>
+
+      <rect x="346" y="130" width="140" height="40" rx="3" fill="#ffffff" stroke="#0f2942" stroke-width="1.1"/>
+      <text x="416" y="143" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.5" font-weight="700" fill="#0f2942">@firma (plataforma AGE)</text>
+      <text x="416" y="153" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" fill="#4a5568">Valida cert., firma y cadena TSL</text>
+      <text x="416" y="163" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#64748b">Front web ciudadano: VALIDe</text>
+
+      <rect x="346" y="178" width="140" height="24" rx="3" fill="#edf2f7" stroke="#64748b" stroke-width="0.8"/>
+      <text x="416" y="193" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.6" font-weight="600" fill="#1a202c">TS@ · Sellado de tiempo (RFC 3161)</text>
+
+      <!-- Columna 4: Prestadores y evidencias -->
+      <rect x="520" y="10" width="152" height="200" rx="4" fill="#fafbfd" stroke="#1e3a5f" stroke-width="1"/>
+      <rect x="520" y="10" width="152" height="20" rx="4" fill="#4a5568"/>
+      <text x="596" y="23" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.5" font-weight="700" fill="#ffffff">4. Confianza y preservación</text>
+
+      <rect x="530" y="39" width="132" height="44" rx="3" fill="#ffffff" stroke="#0f2942" stroke-width="0.9"/>
+      <text x="596" y="52" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.2" font-weight="700" fill="#0f2942">Prestadores cualificados</text>
+      <text x="596" y="62" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" fill="#4a5568">FNMT-RCM · DGP (DNIe) · otros</text>
+      <text x="596" y="72" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.2" fill="#64748b">Lista de Confianza (TSL España)</text>
+
+      <rect x="530" y="94" width="132" height="36" rx="3" fill="#f5f8fc" stroke="#1e3a5f" stroke-width="0.9"/>
+      <text x="596" y="107" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.2" font-weight="700" fill="#1e3a5f">Estado de certificados</text>
+      <text x="596" y="118" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.3" fill="#1a202c">OCSP (tiempo real) / CRL</text>
+      <text x="596" y="126" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="5.9" fill="#64748b">Acceso gratuito al sector público</text>
+
+      <rect x="530" y="140" width="132" height="30" rx="3" fill="#f4fafa" stroke="#2c7a7b" stroke-width="0.9"/>
+      <text x="596" y="153" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.2" font-weight="700" fill="#2c7a7b">Hora oficial UTC (ROA)</text>
+      <text x="596" y="163" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#4a5568">Firma hash → Time-Stamp Token</text>
+
+      <rect x="530" y="178" width="132" height="24" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+      <text x="596" y="193" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.6" fill="#1a202c">CSV / Sello · eVisor (papel)</text>
+
+      <!-- Flechas -->
+      <line x1="135" y1="54" x2="178" y2="54" stroke="#1e3a5f" stroke-width="1" marker-end="url(#d2-arr)"/>
+      <line x1="135" y1="92" x2="178" y2="62" stroke="#2c7a7b" stroke-width="1" marker-end="url(#d2-teal)"/>
+      <line x1="135" y1="130" x2="178" y2="68" stroke="#b7791f" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#d2-gold)"/>
+      <path d="M135,166 L153,166 L153,204 L323,204 L323,104 L345,104" fill="none" stroke="#64748b" stroke-width="0.95" stroke-dasharray="3,2" marker-end="url(#d2-arr)"/>
+      <line x1="301" y1="56" x2="345" y2="56" stroke="#2c7a7b" stroke-width="1.1" marker-end="url(#d2-teal)"/>
+      <line x1="240" y1="74" x2="240" y2="87" stroke="#1e3a5f" stroke-width="1" marker-end="url(#d2-arr)"/>
+      <line x1="240" y1="138" x2="240" y2="149" stroke="#1e3a5f" stroke-width="1" marker-end="url(#d2-arr)"/>
+      <line x1="301" y1="170" x2="345" y2="152" stroke="#1e3a5f" stroke-width="1.1" marker-end="url(#d2-arr)"/>
+      <line x1="416" y1="78" x2="416" y2="87" stroke="#b7791f" stroke-width="1" marker-end="url(#d2-gold)"/>
+      <line x1="486" y1="146" x2="529" y2="112" stroke="#1e3a5f" stroke-width="1" marker-end="url(#d2-arr)"/>
+      <line x1="486" y1="158" x2="529" y2="64" stroke="#1e3a5f" stroke-width="0.9" stroke-dasharray="2,2" marker-end="url(#d2-arr)"/>
+      <line x1="486" y1="190" x2="529" y2="155" stroke="#2c7a7b" stroke-width="1" marker-end="url(#d2-teal)"/>
+    </svg>
+    <figcaption>Figura 2 · Flujo completo de identificación y firma electrónica: credenciales, capa FIRe (AutoFirma / Cl@ve Firma), pasarela Cl@ve y nodo eIDAS (SAML 2.0), validación @firma (TSL, OCSP/CRL) y sellado de tiempo TS@ (RFC 3161).</figcaption>
+  </figure>
+
+  <!-- ==================== BLOQUE 3 ==================== -->
+  <h2 id="g3" class="section-heading page-break" data-toc="3. Infraestructuras y servicios comunes" data-running="3. Infraestructuras y servicios comunes">
+    <span class="sec-num">03</span>Infraestructuras y servicios comunes de Administración Electrónica
+  </h2>
+
+  <p>Si cada ministerio, cada comunidad autónoma y cada ayuntamiento tuviera que programar desde cero su propio sistema de firma, su registro interconectado, su plataforma de notificaciones y su catálogo de organismos, el coste se multiplicaría por mil y las aplicaciones no hablarían entre sí. Para evitar esa fragmentación, los <strong>artículos 155 a 158 de la Ley 40/2015</strong> y los <strong>artículos 56 a 65 del RD 203/2021</strong> impulsan la reutilización de <strong>infraestructuras y servicios comunes</strong>: piezas horizontales que desarrolla y mantiene el Estado (hoy a través de la <strong>AEAD</strong>) y a las que el Principado de Asturias y las entidades locales se adhieren para compartir interoperabilidad, ahorro y garantías jurídicas.</p>
+
+  <!-- 3.1 -->
+  <h3 id="g3-1" class="sub-heading" data-anchors="tai-li-2019-p2-s2-r1">
+    3.1 Gobernanza común (AEAD), Red SARA, Red 060 y conexión europea TESTA
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Antes de enviar certificados, facturas o asientos registrales entre administraciones hace falta construir las «autopistas privadas» por las que circularán sin exponerse al tráfico ordinario de internet. La <strong>Red SARA</strong> es esa autopista interadministrativa segura en España: conecta la red del Estado con la de Asturias, el resto de comunidades autónomas y los ayuntamientos, y enlaza en su extremo internacional con <strong>TESTA</strong>, la autopista equivalente de las instituciones europeas. Alrededor de esa red opera además la <strong>Red 060</strong>, que coordina la atención multicanal a la ciudadanía.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · ¿Cómo viaja una consulta desde Oviedo hasta Bruselas?</p>
+    <ol>
+      <li><strong>Punto de acceso autonómico:</strong> un trámite gestionado en el Principado de Asturias necesita consultar si una empresa figura registrada en un organismo estatal (o intercambiar un asiento con Madrid). El servidor autonómico nunca sale por la internet pública abierta hacia un servicio interno estatal.</li>
+      <li><strong>Transporte por Red SARA:</strong> la petición sale por la red corporativa del Principado y atraviesa el Punto de Presencia (PdP) hacia la <strong>Red SARA</strong>, una red privada de altas prestaciones, cifrada y monitorizada, que garantiza calidad de servicio y cumplimiento del ENS (art. 13 ENI, RD 4/2010). Por ella circulan servicios comunes como la <strong>PID</strong>, <strong>@firma</strong> o el <strong>SIR</strong>.</li>
+      <li><strong>Salto europeo mediante TESTA:</strong> si la consulta implica a un organismo de otro Estado miembro de la UE (por ejemplo, verificación de identidad vía nodo eIDAS o el sistema técnico <em>Once-Only</em> del Regl. (UE) 2018/1724), la Red SARA enlaza directamente con la red europea <strong>TESTA</strong> (<em>Trans-European Services for Telematics between Administrations</em>).</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <ul>
+      <li><strong>Gobernanza y sucesión SGAD → AEAD:</strong> el <strong>Real Decreto 1118/2024, de 5 de noviembre</strong> (BOE 06/11/2024) aprobó el Estatuto de la <strong>Agencia Estatal de Administración Digital (AEAD)</strong>, organismo público que sucede a la antigua <em>Secretaría General de Administración Digital (SGAD)</em> —y antes a la DTIC— en la provisión, operación y evolución de los servicios e infraestructuras TIC comunes y transversales de la AGE (coordinado con el <strong>RD 1125/2024, de 5 de noviembre</strong>, sobre organización y gobernanza de la administración digital). Por ello, cuando normas de 2015–2021 mencionan literalmente a la «SGAD», sus funciones operativas recaen hoy en la AEAD (salvo ámbitos sectoriales singulares excluidos o con régimen propio, como AEAT, Seguridad Social, Defensa/CNI, Justicia, IGAE, contratación de Hacienda, Interior/FCSE o SNS).</li>
+      <li><strong>Red SARA (Sistemas de Aplicaciones y Redes para las Administraciones):</strong> infraestructura de comunicaciones e interconexión de redes públicas españolas (AGE, CCAA, EELL y otros organismos constitucionales y universidades). El <strong>art. 13 del ENI (RD 4/2010)</strong> establece que las AAPP la utilizarán <em>preferentemente</em> para comunicarse entre sí. Ofrece conectividad privada IPv4/IPv6, servicios horizontales, mensajería, pasarelas SMS/correo y alojamiento de servicios compartidos. En la práctica asturiana, el Principado se integra en SARA como red autonómica conectada (lo que habilita el uso compartido previsto en el <strong>art. 65 RD 203/2021</strong> y el <strong>art. 157 Ley 40/2015</strong>).</li>
+      <li><strong>TESTA / sTESTA:</strong> red paneuropea privada y segura gestionada en el ámbito de la Comisión Europea para el intercambio de datos entre Administraciones nacionales e instituciones comunitarias; España se conecta a ella a través de la Red SARA.</li>
+      <li><strong>Red 060:</strong> iniciativa y red multicanal de atención ciudadana impulsada para ofrecer acceso coordinado (presencial mediante oficinas integradas, telefónico a través del <strong>060</strong> y electrónico mediante el PAGe) a la información y servicios públicos de AGE, CCAA y EELL adheridas (en Asturias coexiste con la atención autonómica <strong>012</strong>).</li>
+      <li><strong>CTT (Centro de Transferencia de Tecnología) y PAe:</strong> el <em>Portal de Administración Electrónica (PAe)</em> y su <strong>CTT</strong> publican y comparten el código fuente, guías y soluciones reutilizables de la Administración (art. 158 Ley 40/2015 y art. 64 RD 203/2021).</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Pregunta recurrente de examen: la <strong>Red SARA</strong> enlaza con las instituciones europeas a través de <strong>TESTA</strong> (no a través de Internet comercial, ni de EDUSAT, ni de GEANT) y su uso preferente interadministrativo viene impuesto por el <strong>artículo 13 del ENI (RD 4/2010)</strong>. No confundas <strong>Red SARA</strong> (transporte y conectividad) con <strong>SIR</strong> (intercambio de asientos registrales que viaja <em>por encima</em> de SARA) ni con el <strong>CTT</strong> (repositorio de soluciones reutilizables).</p>
+  </div>
+
+  <!-- 3.2 -->
+  <h3 id="g3-2" class="sub-heading" data-anchors="serie1-G-9-4 tai-li-2016-p1-020 tai-li-2018-p1-017 tai-li-2019-p1-020 repaso1-G-9-0-0 repaso1-G-9-0-4">
+    3.2 Identidad y firma compartidas: Cl@ve, Autentica, @firma, VALIDe, FIRe, AutoFirma y Port@firmas
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Para que un servicio web de la Administración no tenga que saber cómo funciona cada tarjeta inteligente, cada navegador moderno o cada país europeo, existen siete piezas comunes especializadas: una puerta única para identificarse (<strong>Cl@ve</strong> para ciudadanía y <strong>Autentica</strong> para empleados públicos), un «adaptador universal» para firmar (<strong>FIRe</strong>, que une la firma local con <strong>AutoFirma</strong> y la firma en la nube con <strong>Cl@ve Firma</strong>), un motor automático que comprueba si las firmas y certificados valen (<strong>@firma</strong>, con su escaparate web <strong>VALIDe</strong>) y una bandeja interna para que directivos y técnicos firmen expedientes en grupo (<strong>Port@firmas</strong>).</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Dos recorridos: ciudadana en sede y técnico en oficina</p>
+    <ol>
+      <li><strong>Ciudadana presentando una solicitud:</strong> en <code>sede.asturias.es</code> pulsa «Acceder» y <strong>Cl@ve</strong> le ofrece elegir DNIe/certificado, <strong>Cl@ve Móvil</strong> (evolución de Cl@ve PIN, validez ocasional muy limitada), <strong>Cl@ve Permanente</strong> (validez duradera no ilimitada) o acceso UE (vía nodo eIDAS). Al firmar la solicitud, la sede invoca una sola interfaz —<strong>FIRe</strong>—: si la ciudadana usa su certificado local en ordenador se lanza <strong>AutoFirma</strong>; si prefiere firmar desde el móvil sin lector usa <strong>Cl@ve Firma</strong> (certificado centralizado en la nube).</li>
+      <li><strong>Validación técnica en servidor:</strong> el backend de la sede recibe el documento firmado y llama por servicios web (vía Red SARA) a <strong>@firma</strong>, que verifica formato, huella, cadena de confianza TSL y estado OCSP/CRL. Si la propia ciudadana quiere comprobar a mano el justificante descargado, entra en la web pública <strong>VALIDe</strong>.</li>
+      <li><strong>Tramitación interna del órgano:</strong> el expediente llega al técnico y al jefe de servicio, que lo aprueban y firman en cadena (o en paralelo) desde la bandeja de firma <strong>Port@firmas</strong> (web o móvil), integrándose con el gestor de expedientes.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>Cada herramienta cumple un cometido exacto dentro de la arquitectura de identidad y firma de la AGE (y de las CCAA/EELL adheridas):</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:19%">Servicio</th>
+          <th style="width:20%">Destinatario / Uso</th>
+          <th style="width:61%">Función exacta y detalles técnicos clave</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Cl@ve</strong><br>(Orden PRE/1838/2014)</td>
+          <td>Ciudadanía y empresas<br>(AAPP integradas)</td>
+          <td>Plataforma común de identificación, autenticación y firma del sector público basada en claves concertadas con registro previo (art. 9.2.c Ley 39/2015). Integra: <strong>Cl@ve Ocasional (Cl@ve PIN / Cl@ve Móvil)</strong> (validez muy limitada, uso esporádico), <strong>Cl@ve Permanente</strong> (usuario+contraseña, validez duradera <em>no ilimitada</em>, con doble factor opcional para nivel sustancial), <strong>DNIe/certificados</strong>, <strong>nodo eIDAS</strong> (SAML 2.0) y <strong>Cl@ve Firma</strong>.</td>
+        </tr>
+        <tr>
+          <td><strong>Cl@ve Firma</strong></td>
+          <td>Ciudadanía (firma remota)</td>
+          <td>Servicio de <strong>firma electrónica en la nube</strong> basado en certificados centralizados custodiados en un HSM remoto (dispositivo cualificado bajo control exclusivo del titular mediante Cl@ve Permanente + OTP), sin instalar drivers ni llevar tarjeta.</td>
+        </tr>
+        <tr>
+          <td><strong>Autentica</strong></td>
+          <td>Empleados públicos</td>
+          <td>Plataforma común de autenticación e identificación federada específica para el acceso de <strong>empleados públicos</strong> a aplicaciones internas (no orientada a ciudadanos).</td>
+        </tr>
+        <tr>
+          <td><strong>@firma</strong></td>
+          <td>Sistemas y aplicaciones (<em>back-end</em>)</td>
+          <td><strong>Plataforma común de validación</strong> de certificados electrónicos (X.509, TSL, OCSP/CRL) y de firmas electrónicas (CAdES, XAdES, PAdES, ASiC) para todo el sector público (art. 16 RD 203/2021). Ofrece acceso libre y gratuito a las AAPP adheridas.</td>
+        </tr>
+        <tr>
+          <td><strong>VALIDe</strong></td>
+          <td>Ciudadanía y técnicos (<em>front-end</em> web)</td>
+          <td>Aplicación web pública construida sobre @firma para validar firmas, verificar certificados y visualizar/comprobar documentos firmados electrónicamente desde el navegador.</td>
+        </tr>
+        <tr>
+          <td><strong>Cliente @firma / AutoFirma</strong></td>
+          <td>Puesto de usuario (escritorio/móvil)</td>
+          <td><strong>AutoFirma</strong> es la aplicación de escritorio multiplataforma (evolución del antiguo <em>applet</em> MiniApplet/Cliente @firma, obsoleto tras la retirada de NPAPI/Java en navegadores) para generar firmas electrónicas locales (CAdES, XAdES, PAdES, cofirma/contrafirma) con certificados en software, DNIe o tarjeta.</td>
+        </tr>
+        <tr>
+          <td><strong>FIRe</strong></td>
+          <td>Desarrolladores e integradores</td>
+          <td><strong>Solución Integral de Firma electrónica</strong> del CTT: con una <em>única integración</em> permite a una aplicación firmar tanto con <strong>certificados locales</strong> (vía AutoFirma) como con <strong>certificados en la nube</strong> (vía Cl@ve Firma o prestadores externos).</td>
+        </tr>
+        <tr>
+          <td><strong>Port@firmas</strong></td>
+          <td>Órganos y empleados públicos</td>
+          <td>Solución horizontal que integra la firma en los <strong>flujos de trabajo internos</strong>: circuitos en cascada o paralelo, vistos buenos, delegaciones, avisos, formatos CAdES/XAdES/PAdES, servicios web y versión móvil (Port@firmas móvil).</td>
+        </tr>
+        <tr>
+          <td><strong>TS@</strong></td>
+          <td>Aplicaciones AAPP</td>
+          <td>Plataforma común de <strong>sellado de tiempo</strong> (RFC 3161) para emitir tokens temporales fiables y soportar perfiles avanzados AdES (<code>-T</code>, <code>-XL/B-LT</code>, <code>-A/B-LTA</code>).</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Nota terminológica de vigencia: el Acuerdo del Consejo de Ministros publicado por la <strong>Orden PRE/1838/2014</strong> atribuyó inicialmente el sistema Cl@ve a la antigua DTIC; sus funciones pasaron a la SGAD y actualmente corresponden a la <strong>AEAD</strong> (RD 1118/2024).</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>No te dejes engañar por cuatro distracciones clásicas de TAI: (1) <strong>NO existe ninguna «Cl@ve Diaria»</strong> (las modalidades son ocasional/PIN/Móvil, permanente —no ilimitada— y Firma, además de DNIe/certificados y nodo eIDAS); (2) no confundas <strong>FIRe</strong> (capa unificada local + nube), <strong>AutoFirma</strong> (aplicación cliente para certificados locales), <strong>VALIDe</strong> (validador web), <strong>@firma</strong> (plataforma servidor de validación) y <strong>STORK</strong> (antiguo proyecto europeo piloto de identidad transfronteriza, precedente de eIDAS); (3) <strong>DIR3, SIA y SIR</strong> no identifican usuarios: quien lo hace ante múltiples AAPP es <strong>Cl@ve</strong>; (4) <strong>Port@firmas</strong> sí soporta circuitos en cascada/paralelo, CAdES/XAdES/PAdES y versión móvil.</p>
+  </div>
+
+  <!-- 3.3 -->
+  <h3 id="g3-3" class="sub-heading" data-anchors="tai-li-2019-p1-019 repaso1-G-9-0-1 repaso1-G-9-0-2 repaso1-G-9-0-3">
+    3.3 Inventarios, registro electrónico y apoderamientos: SIA, DIR3, GEISER, ORVE, SIR y Apoder@
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Cuando un ciudadano entrega un escrito en un pequeño concejo asturiano dirigido a un ministerio en Madrid, para que ese papel digitalizado llegue sin perderse ni un minuto hacen falta tres cosas: un <strong>catálogo común de trámites</strong> para saber de qué procedimiento se trata (<strong>SIA</strong>), un <strong>código postal único de todas las oficinas y órganos</strong> del país para saber a quién enviarlo (<strong>DIR3</strong>) y una <strong>red de correos electrónicos registrales certificados</strong> que conecte las aplicaciones de ventanilla (<strong>GEISER</strong> u <strong>ORVE</strong>) a través de un intercambiador central (<strong>SIR</strong>). Si además actúa un gestor en nombre del ciudadano, hace falta comprobar el poder en el registro compartido <strong>Apoder@</strong>.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Intercambio registral de Asturias a un Ministerio</p>
+    <ol>
+      <li><strong>Entrada en ventanilla OAMR:</strong> una vecina de Gijón acude a una OAMR con un escrito dirigido a la Dirección General de Tráfico (o a un servicio estatal). La funcionaria abre <strong>ORVE</strong> (aplicación web en la nube para oficinas municipales/autonómicas) o <strong>GEISER</strong> (en oficinas integradas de la AGE), digitaliza el documento con copia auténtica y selecciona el procedimiento en el catálogo <strong>SIA</strong>.</li>
+      <li><strong>Enrutamiento con código DIR3:</strong> para evitar ambigüedades por cambios de nombre ministerial, elige el código único <strong>DIR3</strong> del órgano destinatario (p. ej., formato alfanumérico de unidad orgánica <code>E0... / A03... / L01...</code> y oficina de registro <code>O0...</code>).</li>
+      <li><strong>Envío electrónico por SIR:</strong> la aplicación empaqueta asiento, metadatos y anexos conforme al estándar <strong>SICRES 3.0</strong> y lo envía a través del <strong>SIR</strong> (por Red SARA). La oficina de destino recibe el asiento en segundos, genera confirmación/acuse de recibo (ACK) y evita el envío físico en papel. Confundir el código SIA (del trámite) con el código DIR3 (del órgano) enviaría el escrito a un destino erróneo o inválido.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>El <strong>artículo 9 del ENI (RD 4/2010)</strong> y los <strong>artículos 37 a 40 y 60 del RD 203/2021</strong> (junto al art. 16 de la Ley 39/2015 sobre Registro Electrónico General) sustentan estas seis piezas:</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:16%">Servicio</th>
+          <th style="width:24%">Siglas / Naturaleza</th>
+          <th style="width:60%">Función operativa y estándar asociado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>SIA</strong></td>
+          <td>Sistema de Información Administrativa</td>
+          <td>Inventario y catálogo unificado de <strong>procedimientos administrativos y servicios</strong> prestados por todas las AAPP (identificador único de trámite). Alimenta el PAGe y la Carpeta Ciudadana.</td>
+        </tr>
+        <tr>
+          <td><strong>DIR3</strong></td>
+          <td>Directorio Común de Unidades Orgánicas y Oficinas</td>
+          <td>Inventario unificado y común de <strong>unidades orgánicas, órganos y oficinas</strong> de registro y atención al público de todas las AAPP con codificación unívoca. Alimenta directamente a <strong>SIR</strong>, <strong>FACe</strong> (OF/OC/UT), SIA y las sedes (art. 11.3 RD 203/2021).</td>
+        </tr>
+        <tr>
+          <td><strong>SIR</strong></td>
+          <td>Sistema de Interconexión de Registros</td>
+          <td>Infraestructura básica (art. 60 RD 203/2021) que interconecta los registros electrónicos de AGE, CCAA y EELL sobre la Red SARA para el <strong>intercambio electrónico de asientos registrales</strong> (asiento + anexos digitalizados + acuses), eliminando el correo postal. Usa el estándar de intercambio <strong>SICRES 3.0</strong> (NTI de Modelo de Datos para Intercambio de Asientos).</td>
+        </tr>
+        <tr>
+          <td><strong>ORVE</strong></td>
+          <td>Oficina de Registro Virtual</td>
+          <td>Servicio en la nube (SaaS) que permite a cualquier entidad local o autonómica adherida digitalizar papel, generar asientos con sello y conectarse a <strong>SIR</strong> sin instalar software de registro propio.</td>
+        </tr>
+        <tr>
+          <td><strong>GEISER</strong></td>
+          <td>Gestión Integrada de Servicios de Registro</td>
+          <td>Solución integral de oficina de registro y back-office registral (usada masivamente en la AGE y entidades adheridas): gestión de entradas/salidas, digitalización certificada, copias auténticas y conexión nativa con <strong>SIR</strong>, SIA y DIR3.</td>
+        </tr>
+        <tr>
+          <td><strong>Apoder@</strong><br>(REA)</td>
+          <td>Registro Electrónico de Apoderamientos</td>
+          <td>Aplicación común que soporta el <strong>REA de la AGE</strong> (art. 6 Ley 39/2015), interoperable con registros particulares y autonómicos/locales. Inscribe los tres tipos de poder (general, organismo o trámite concreto), permitiendo altas <em>apud acta</em>, consultas y revocaciones en tiempo real.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Recuerda también el papel de <strong>REG</strong> (Registro Electrónico General de la AGE, art. 38 RD 203/2021, vinculado al PAGe) y la obligación del art. 60.1 RD 203/2021 de que las aplicaciones de registro de todas las AAPP sean interoperables entre sí y con sus gestores de expedientes internos.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Cuidado con el trío de tres letras que más confusiones provoca en tests rápidos: <strong>SIA</strong> = <em>procedimientos y servicios</em> (qué trámite haces); <strong>DIR3</strong> = <em>unidades orgánicas y oficinas</em> (a qué oficina/órgano va, usado por SIR y FACe); <strong>SIR</strong> = <em>intercambio de asientos registrales</em> (no comprueba habilitaciones de funcionarios ni consulta datos de ciudadanos). Y recuerda distinguir <strong>ORVE</strong> (aplicación ligera en nube para digitalizar y conectar a SIR, típica de EELL/OAMR) de <strong>GEISER</strong> (gestión registral integral de la oficina).</p>
+  </div>
+
+  <!-- 3.4 -->
+  <h3 id="g3-4" class="sub-heading" data-anchors="tai-li-2025-p1-021 tai-li-2025-ext-p1-019 repaso1-G-9-1-4">
+    3.4 Notificaciones, intermediación de datos y factura electrónica: NOTIFIC@, DEHú, PID/SCSPv3 y FACe
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Una Administración moderna debe cumplir tres promesas cotidianas: <strong>no volver a pedirte un papel que ella ya tiene</strong> (principio <em>once-only</em>: lo resuelve la <strong>PID/SVD</strong> hablando con el protocolo <strong>SCSP</strong>), <strong>notificarte sus decisiones en un único buzón fehaciente</strong> aunque te escriban varios ministerios y ayuntamientos (<strong>NOTIFIC@</strong> emite y <strong>DEHú</strong> centraliza tu buzón), y <strong>recibir las facturas de tus proveedores por una ventanilla estándar</strong> sin PDFs sueltos por correo electrónico (<strong>FACe</strong> para B2G y <strong>FACeB2B</strong> entre empresas).</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Conceder una subvención sin pedir certificados en papel</p>
+    <ol>
+      <li><strong>Consulta automática en la PID/SVD:</strong> una consejería asturiana tramita una beca. En vez de pedirle al solicitante que traiga certificados en papel (art. 28.2 Ley 39/2015), el gestor consulta por Red SARA la <strong>Plataforma de Intermediación de Datos (PID)</strong> usando el protocolo <strong>SCSPv3</strong>: verifica identidad ante la Dirección General de la Policía, situación de desempleo ante el SEPE y título académico ante el Ministerio de Educación (y de la AEAT puede comprobar renta o estar al corriente de obligaciones tributarias).</li>
+      <li><strong>Resolución y notificación fehaciente:</strong> resuelta la ayuda, el organismo entrega la resolución al centro emisor <strong>NOTIFIC@</strong>, que la canaliza hacia el buzón único estatal <strong>DEHú</strong> (y, si el ciudadano no es obligado y eligió papel, también a impresión postal). El correo electrónico de aviso es meramente <em>auxiliar</em> (art. 41.6 Ley 39/2015): lo que produce efectos es la puesta a disposición y el acceso o transcurso de 10 días naturales (art. 43 Ley 39/2015).</li>
+      <li><strong>Facturación de un proveedor:</strong> la empresa que suministró equipos para el programa envía su factura XML en formato <strong>Facturae</strong> a través de <strong>FACe</strong> indicando los tres códigos <strong>DIR3</strong> obligatorios (Oficina Contable, Órgano Gestor y Unidad Tramitadora).</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <ul>
+      <li><strong>NOTIFIC@ (Servicio Compartido de Gestión de Notificaciones):</strong> plataforma de <em>back-end</em> para los <strong>organismos emisores</strong> que gestiona centralizadamente el ciclo de envío de notificaciones y comunicaciones hacia el ciudadano (en papel mediante centro de impresión, por comparecencia en sede/Carpeta Ciudadana y mediante la DEHú), optimizando costes y devolviendo acuses de recibo.</li>
+      <li><strong>DEHú (Dirección Electrónica Habilitada única):</strong> portal/buzón único de acceso ciudadano (alojado en <code>sede.administracion.gob.es</code>, art. 7.4 y art. 44 RD 203/2021, art. 43 Ley 39/2015) que <strong>centraliza las notificaciones y comunicaciones</strong> de las distintas AAPP adheridas (AGE, CCAA y EELL). Sustituyó a la antigua DEH heredada (060/Correos). Recuerda la distinción jurídica entre <em>aviso</em> informativo (SMS/email, cuya falta no invalida la notificación) y <em>puesta a disposición</em> fehaciente.</li>
+      <li><strong>PID / SVD (Plataforma de Intermediación de Datos / Servicio de Verificación y Consulta de Datos):</strong> amparada en el <strong>art. 28.2 Ley 39/2015</strong>, el <strong>art. 155 Ley 40/2015</strong> y los <strong>arts. 61–62 RD 203/2021</strong>, permite a los órganos tramitadores consultar datos que obran en poder de otras AAPP (sustituyendo a los certificados administrativos en papel; deja traza de fecha/hora, procedimiento y empleado público). Además actúa como punto de conexión español con el sistema técnico europeo <em>Once-Only</em> (art. 14 del Regl. (UE) 2018/1724, Pasarela Digital Única, art. 62.3 RD 203/2021).
+        <br><em>Catálogo real de servicios frecuentes:</em> identidad (Dirección General de la Policía), residencia/padrón (INE), prestaciones por desempleo (SEPE), títulos universitarios y no universitarios (Ministerio de Educación/Universidades), nivel de renta y estar al corriente de obligaciones tributarias (AEAT), estar al corriente con la Seguridad Social (TGSS), familia numerosa/discapacidad (CCAA), etc. <strong>Precisión clave:</strong> no existe un servicio de <em>«consulta de datos de patrimonio»</em> en el catálogo estándar de la PID.</li>
+      <li><strong>Protocolo SCSP y Portfolio SCSPv3 (Sustitución de Certificados en Soporte Papel):</strong> especificación estándar XML sobre mensajería SOAP con la que dialogan los organismos requirentes, la PID (nodo intermediador) y los organismos cedentes/emisores. El <strong>portfolio oficial SCSPv3</strong> está formado exactamente por <strong>tres productos</strong>: (1) <strong>Librerías SCSPv3</strong> (Java y .NET, para integrar requirentes y emisores); (2) <strong>Cliente Ligero SCSPv3</strong> (aplicación web para hacer consultas manuales sin desarrollo propio); y (3) <strong>SCSP-WS</strong> (recubrimiento que expone un servicio web simplificado). <em>«SCSP – SOAP» NO es un producto</em> del portfolio (SOAP es el protocolo de mensajería subyacente).</li>
+      <li><strong>FACe (Punto General de Entrada de Facturas Electrónicas, Ley 25/2013):</strong> ventanilla única B2G para remitir facturas electrónicas en formato <strong>Facturae</strong> (firmado con XAdES) a las Administraciones públicas adheridas, enrutadas mediante la tripleta <strong>DIR3</strong> (OC/OG/UT). <strong>FACeB2B</strong> extiende la plataforma a la facturación electrónica entre contratistas y subcontratistas en contratos públicos (B2B).</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>Dos preguntas literales recientes de TAI que debes clavar: (1) en el catálogo de la <strong>PID</strong> sí figuran identidad (Policía), desempleo (SEPE) y títulos no universitarios (Educación), pero <strong>NO existe «consulta de datos de patrimonio»</strong> (de la AEAT se consulta renta o estar al corriente); (2) en el <strong>portfolio SCSPv3</strong> están las <em>Librerías SCSPv3</em>, el <em>Cliente Ligero SCSPv3</em> y <em>SCSP-WS</em> —<strong>«SCSP – SOAP» NO es un producto</strong> del portfolio—. Y distingue siempre <strong>NOTIFIC@</strong> (emisión desde la Administración) de <strong>DEHú</strong> (buzón único donde recibe el ciudadano).</p>
+  </div>
+
+  <!-- 3.5 -->
+  <h3 id="g3-5" class="sub-heading" data-anchors="tai-li-2023-p1-018 tai-li-2021-p1-023 tai-li-2021-p1-024">
+    3.5 Gestión documental, archivo, sede reutilizable y otros servicios transversales
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Una vez que un expediente electrónico ha sido recibido, validado, firmado y resuelto, todavía queda lo más largo: <strong>guardarlo ordenado mientras dura el trámite</strong> (<strong>INSIDE</strong>), <strong>conservarlo íntegro durante décadas tras cerrarse</strong> (<strong>ARCHIVE</strong>) y poder entregar una copia imprimible con valor jurídico a quien no usa ordenador (<strong>eVisor</strong>). A esas piezas nucleares se suman herramientas compartidas de sede y pago (<strong>ACCEDA</strong>, <strong>Pasarela de pagos</strong>), envío de archivos pesados (<strong>ALMACÉN</strong>), colaboración europea (<strong>CIRCABC</strong>) y gestión interna de personal y presupuestos (<strong>NEDAES</strong>, <strong>Servinómina</strong>, <strong>SOROLLA2</strong>, <strong>BADARAL</strong>).</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Cierre, copia en papel y envío pesado de un expediente</p>
+    <ol>
+      <li><strong>Expediente vivo en INSIDE y cierre en ARCHIVE:</strong> durante la instrucción, un organismo almacena documentos firmados, metadatos ENI y versiones dentro de <strong>INSIDE</strong> (gestor documental compatible con CMIS). Al dictarse resolución firme y finalizar el plazo operativo, el expediente completo foliado (con índice electrónico y sellado) se transfiere al archivo electrónico definitivo <strong>ARCHIVE</strong> (o al Archivo Electrónico Único del Principado, Ley 2/1995 tras Ley 4/2025).</li>
+      <li><strong>Entrega en papel con eVisor:</strong> uno de los interesados no obligados pide una copia impresa de su resolución firmada electrónicamente. La oficina utiliza <strong>eVisor</strong> para generar un justificante de firma y una copia auténtica imprimible con CSV/QR verificable.</li>
+      <li><strong>Envío de planos de 2 GB con ALMACÉN:</strong> para remitir un proyecto arquitectónico demasiado grande para el correo electrónico ordinario, el técnico lo deposita en el servicio <strong>ALMACÉN</strong> sobre la Red SARA, que genera un enlace seguro de descarga con caducidad.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:19%">Servicio</th>
+          <th style="width:20%">Ámbito / Tipo</th>
+          <th style="width:61%">Función exacta y distinciones clave</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>INSIDE</strong></td>
+          <td>Expediente y documento vivo</td>
+          <td><em>Infraestructura y Sistemas de Documentación Electrónica</em>. Abstracción de gestor documental conforme al estándar <strong>CMIS</strong> (OASIS) y las NTI del ENI; almacena documentos, firmas, metadatos y versiones, exponiéndolos por servicios web.</td>
+        </tr>
+        <tr>
+          <td><strong>ARCHIVE</strong></td>
+          <td>Archivo definitivo (ENI / art. 17 Ley 39/2015)</td>
+          <td>Aplicación web de <strong>archivo definitivo electrónico</strong> multidepartamental conforme al RD 4/2010 (ENI) y al art. 55 RD 203/2021 (Archivo Electrónico Único). Asegura conservación, autenticidad, integridad y preservación a largo plazo.</td>
+        </tr>
+        <tr>
+          <td><strong>ACCEDA / ACCEDA2</strong></td>
+          <td>Sede electrónica reutilizable</td>
+          <td>Plataforma compartida (especialmente multisede en la nube) para implantar <strong>sedes electrónicas y gestión de procedimientos</strong> de forma rápida sin desarrollar una sede desde cero; integrada con Cl@ve, @firma, SIR y Pasarela de pagos.</td>
+        </tr>
+        <tr>
+          <td><strong>eVisor</strong></td>
+          <td>Copias en papel y justificantes</td>
+          <td>Aplicación web común de la AGE que genera <strong>copias auténticas en papel de documentos firmados electrónicamente</strong> y justificantes de firma (útil para ciudadanos no obligados electrónicamente).</td>
+        </tr>
+        <tr>
+          <td><strong>ALMACÉN</strong></td>
+          <td>Transferencia de ficheros grandes</td>
+          <td>Servicio común sobre la Red SARA para el <strong>envío y recepción de ficheros de gran volumen</strong> entre usuarios y organismos públicos (no existe un servicio común llamado «ENVIA»).</td>
+        </tr>
+        <tr>
+          <td><strong>Pasarela de pagos</strong></td>
+          <td>Recaudación / Tasas</td>
+          <td>Servicio horizontal que permite el <strong>pago electrónico de tasas, precios públicos y sanciones</strong> (tarjeta, cuenta bancaria, NRC) integrado en las sedes electrónicas y conectado con la AEAT/entidades colaboradoras.</td>
+        </tr>
+        <tr>
+          <td><strong>CIRCABC</strong></td>
+          <td>Colaboración europea</td>
+          <td><em>Communication and Information Resource Centre for Administrations, Businesses and Citizens</em>: herramienta de código abierto de la <strong>Comisión Europea</strong> para <strong>trabajo en grupo e intercambio de información</strong> en espacios privados colaborativos.</td>
+        </tr>
+        <tr>
+          <td><strong>NEDAES</strong></td>
+          <td>Nómina interna AGE</td>
+          <td><em>Nómina Estándar Descentralizada de la Administración del Estado</em>: solución común del Ministerio de Hacienda para la <strong>gestión completa de la nómina</strong> de empleados públicos (cálculo, contabilidad, etc.).</td>
+        </tr>
+        <tr>
+          <td><strong>Servinómina</strong></td>
+          <td>Autoservicio empleado</td>
+          <td>Portal/servicio que permite al empleado público <strong>consultar sus nóminas</strong> (en organismos que usan NEDAES); <em>no</em> calcula ni contabiliza la nómina.</td>
+        </tr>
+        <tr>
+          <td><strong>SOROLLA2</strong></td>
+          <td>Gestión económica</td>
+          <td>Aplicación común de <strong>gestión económico-presupuestaria</strong> (gastos, contabilidad presupuestaria e inventario) para departamentos y organismos de la AGE.</td>
+        </tr>
+        <tr>
+          <td><strong>BADARAL</strong></td>
+          <td>Recursos humanos</td>
+          <td>Solución común de <strong>apoyo a la gestión de personal</strong> en la AGE, integrada con el Registro Central de Personal (RCP).</td>
+        </tr>
+      </tbody>
+    </table>
+    <p><em>Aclaración de nombres que suelen inducir confusión en bibliografía externa:</em> <strong>PLATEA</strong> es la plataforma de administración electrónica del Gobierno Vasco (no un servicio común estatal de la AGE), y <strong>e-Informa</strong> es un servicio comercial privado de información empresarial (tampoco un servicio público común). En los concursos de la AGE conviene no mezclarlos con el catálogo oficial de la AEAD/CTT.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen</p>
+    <p>En preguntas de emparejamiento de servicios comunes TAI no caigas en los cuatro cruces clásicos: (1) <strong>NEDAES</strong> = gestiona/calcula la nómina; <strong>Servinómina</strong> = solo permite al empleado <em>consultarla</em>; <strong>SOROLLA2</strong> = gestión económico-presupuestaria; <strong>BADARAL</strong> = gestión de personal (RCP). (2) <strong>INSIDE</strong> = repositorio documental en vivo (CMIS); <strong>ARCHIVE</strong> = archivo definitivo de expedientes cerrados. (3) <strong>ALMACÉN</strong> = ficheros grandes por Red SARA (no «ENVIA»). (4) <strong>CIRCABC</strong> = colaboración/trabajo en grupo de la Comisión Europea; <strong>eVisor</strong> = copias auténticas en papel y justificantes de firma (no consulta de nóminas).</p>
+  </div>
+
+  <!-- SVG 3: Ecosistema conectado de servicios comunes en torno a Red SARA -->
+  <figure class="diagram">
+    <svg viewBox="0 0 680 232" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ecosistema conectado de servicios comunes en torno a la Red SARA">
+      <defs>
+        <marker id="d3-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,1 L7,4 L0,7 z" fill="#1e3a5f"/>
+        </marker>
+        <marker id="d3-teal" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,1 L7,4 L0,7 z" fill="#2c7a7b"/>
+        </marker>
+      </defs>
+
+      <!-- Banda superior: Acceso ciudadano y entidades -->
+      <rect x="8" y="8" width="150" height="40" rx="4" fill="#f5f8fc" stroke="#0f2942" stroke-width="1"/>
+      <text x="83" y="24" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.4" font-weight="700" fill="#0f2942">AGE · PAGe / Sedes</text>
+      <text x="83" y="36" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#4a5568">ACCEDA · Carpeta · DEHú</text>
+
+      <rect x="174" y="8" width="174" height="40" rx="4" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1.1"/>
+      <text x="261" y="24" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.4" font-weight="700" fill="#2c7a7b">Principado de Asturias</text>
+      <text x="261" y="36" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#4a5568">www.asturias.es · sede.asturias.es</text>
+
+      <rect x="364" y="8" width="144" height="40" rx="4" fill="#f8fafc" stroke="#4a5568" stroke-width="1"/>
+      <text x="436" y="24" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.4" font-weight="700" fill="#1a202c">EELL y otras CCAA</text>
+      <text x="436" y="36" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#4a5568">OAMR · Adhesión art. 65</text>
+
+      <rect x="524" y="8" width="148" height="40" rx="4" fill="#fdfaf2" stroke="#b7791f" stroke-width="1"/>
+      <text x="598" y="24" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.3" font-weight="700" fill="#8c5a11">Unión Europea (TESTA)</text>
+      <text x="598" y="36" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" fill="#4a5568">eIDAS · OOTS · CIRCABC</text>
+
+      <!-- Núcleo central: Red SARA -->
+      <rect x="8" y="68" width="664" height="32" rx="4" fill="#0f2942"/>
+      <text x="340" y="82" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="8.6" font-weight="700" fill="#ffffff">RED SARA · Autopista privada interadministrativa (art. 13 ENI · RD 4/2010)</text>
+      <text x="340" y="94" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.6" fill="#cbd5e1">Gobernanza: AEAD (RD 1118/2024, sucesora de SGAD) · Enlace europeo sTESTA · Atención ciudadana Red 060</text>
+
+      <!-- Conectores superiores -->
+      <line x1="83" y1="48" x2="83" y2="67" stroke="#1e3a5f" stroke-width="1.2" marker-end="url(#d3-arr)" marker-start="url(#d3-arr)"/>
+      <line x1="261" y1="48" x2="261" y2="67" stroke="#2c7a7b" stroke-width="1.2" marker-end="url(#d3-teal)" marker-start="url(#d3-teal)"/>
+      <line x1="436" y1="48" x2="436" y2="67" stroke="#4a5568" stroke-width="1.2" marker-end="url(#d3-arr)" marker-start="url(#d3-arr)"/>
+      <line x1="598" y1="48" x2="598" y2="67" stroke="#b7791f" stroke-width="1.2" marker-end="url(#d3-arr)" marker-start="url(#d3-arr)"/>
+
+      <!-- 4 dominios de servicios comunes abajo -->
+      <!-- Dominio 1 -->
+      <rect x="8" y="120" width="158" height="102" rx="4" fill="#f5f8fc" stroke="#1e3a5f" stroke-width="1"/>
+      <rect x="8" y="120" width="158" height="18" rx="4" fill="#1e3a5f"/>
+      <text x="87" y="132" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" font-weight="700" fill="#ffffff">Identidad, firma y sellado</text>
+      <text x="17" y="150" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#0f2942">• <tspan font-weight="700">Cl@ve</tspan> (Móvil/Perm./Firma)</text>
+      <text x="17" y="162" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#0f2942">• <tspan font-weight="700">Autentica</tspan> (emp. público)</text>
+      <text x="17" y="174" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#0f2942">• <tspan font-weight="700">@firma</tspan> / <tspan font-weight="700">VALIDe</tspan> (valida)</text>
+      <text x="17" y="186" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#0f2942">• <tspan font-weight="700">FIRe</tspan> + <tspan font-weight="700">AutoFirma</tspan></text>
+      <text x="17" y="198" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#0f2942">• <tspan font-weight="700">Port@firmas</tspan> · <tspan font-weight="700">TS@</tspan></text>
+      <text x="17" y="210" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#0f2942">• <tspan font-weight="700">CSV</tspan> / Sello · <tspan font-weight="700">eVisor</tspan></text>
+
+      <!-- Dominio 2 -->
+      <rect x="176" y="120" width="158" height="102" rx="4" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1"/>
+      <rect x="176" y="120" width="158" height="18" rx="4" fill="#2c7a7b"/>
+      <text x="255" y="132" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" font-weight="700" fill="#ffffff">Inventarios, registro y poder</text>
+      <text x="185" y="150" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#0f2942">• <tspan font-weight="700">SIA</tspan> (catálogo trámites)</text>
+      <text x="185" y="162" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#0f2942">• <tspan font-weight="700">DIR3</tspan> (órganos y oficinas)</text>
+      <text x="185" y="174" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#0f2942">• <tspan font-weight="700">SIR</tspan> (SICRES 3.0)</text>
+      <text x="185" y="186" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#0f2942">• <tspan font-weight="700">ORVE</tspan> (registro nube EELL)</text>
+      <text x="185" y="198" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#0f2942">• <tspan font-weight="700">GEISER</tspan> (oficina integral)</text>
+      <text x="185" y="210" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#0f2942">• <tspan font-weight="700">Apoder@</tspan> (REA) · <tspan font-weight="700">RFH</tspan></text>
+
+      <!-- Dominio 3 -->
+      <rect x="344" y="120" width="160" height="102" rx="4" fill="#fafbfd" stroke="#1e3a5f" stroke-width="1"/>
+      <rect x="344" y="120" width="160" height="18" rx="4" fill="#4a5568"/>
+      <text x="424" y="132" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" font-weight="700" fill="#ffffff">Datos, avisos y facturación</text>
+      <text x="353" y="150" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#0f2942">• <tspan font-weight="700">PID / SVD</tspan> (datos once-only)</text>
+      <text x="353" y="162" font-family="IBM Plex Sans, sans-serif" font-size="6.5" fill="#4a5568">  SCSPv3: Libs · Ligero · WS</text>
+      <text x="353" y="175" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#0f2942">• <tspan font-weight="700">NOTIFIC@</tspan> (emisión órganos)</text>
+      <text x="353" y="187" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#0f2942">• <tspan font-weight="700">DEHú</tspan> (buzón único ciudadano)</text>
+      <text x="353" y="199" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#0f2942">• <tspan font-weight="700">FACe</tspan> / <tspan font-weight="700">FACeB2B</tspan> (Facturae)</text>
+      <text x="353" y="211" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#0f2942">• <tspan font-weight="700">Pasarela de pagos</tspan></text>
+
+      <!-- Dominio 4 -->
+      <rect x="514" y="120" width="158" height="102" rx="4" fill="#fdfaf2" stroke="#b7791f" stroke-width="1"/>
+      <rect x="514" y="120" width="158" height="18" rx="4" fill="#8c5a11"/>
+      <text x="593" y="132" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" font-weight="700" fill="#ffffff">Archivo y back-office AGE</text>
+      <text x="523" y="150" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#0f2942">• <tspan font-weight="700">INSIDE</tspan> (exp. vivo CMIS)</text>
+      <text x="523" y="162" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#0f2942">• <tspan font-weight="700">ARCHIVE</tspan> (archivo definitivo)</text>
+      <text x="523" y="174" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#0f2942">• <tspan font-weight="700">ALMACÉN</tspan> (ficheros grandes)</text>
+      <text x="523" y="186" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#0f2942">• <tspan font-weight="700">NEDAES</tspan> (gestión nómina)</text>
+      <text x="523" y="198" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#0f2942">• <tspan font-weight="700">Servinómina</tspan> (consulta emp.)</text>
+      <text x="523" y="210" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#0f2942">• <tspan font-weight="700">SOROLLA2</tspan> · <tspan font-weight="700">BADARAL</tspan></text>
+
+      <!-- Conectores inferiores -->
+      <line x1="87" y1="100" x2="87" y2="119" stroke="#1e3a5f" stroke-width="1.1" marker-end="url(#d3-arr)" marker-start="url(#d3-arr)"/>
+      <line x1="255" y1="100" x2="255" y2="119" stroke="#2c7a7b" stroke-width="1.1" marker-end="url(#d3-teal)" marker-start="url(#d3-teal)"/>
+      <line x1="424" y1="100" x2="424" y2="119" stroke="#4a5568" stroke-width="1.1" marker-end="url(#d3-arr)" marker-start="url(#d3-arr)"/>
+      <line x1="593" y1="100" x2="593" y2="119" stroke="#8c5a11" stroke-width="1.1" marker-end="url(#d3-arr)" marker-start="url(#d3-arr)"/>
+    </svg>
+    <figcaption>Figura 3 · Ecosistema conectado de infraestructuras y servicios comunes de Administración Electrónica articulado en torno a la Red SARA.</figcaption>
+  </figure>
+
+  <!-- ==================== BLOQUE 4 · CHULETA FINAL ==================== -->
+  <h2 id="g4" class="section-heading page-break" data-toc="4. Hoja de referencia rápida (chuleta)" data-running="4. Hoja de referencia rápida">
+    <span class="sec-num">04</span>Hoja de referencia rápida (chuleta de examen)
+  </h2>
+
+  <div class="chuleta">
+    <div class="chuleta-box">
+      <h4>Tabla maestra de servicios comunes e infraestructuras (AEAD / Red SARA)</h4>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:17%">Sigla / Pieza</th>
+            <th style="width:50%">Función exacta</th>
+            <th style="width:33%">Norma / Quién lo usa</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Red SARA / TESTA</strong></td><td>Red privada interadministrativa; enlaza con las instituciones UE vía sTESTA.</td><td>Art. 13 ENI (RD 4/2010) · AGE, CCAA, EELL</td></tr>
+          <tr><td><strong>Red 060</strong></td><td>Atención ciudadana multicanal coordinada (060, oficinas, web; 012 en Asturias).</td><td>Acuerdos interadministrativos</td></tr>
+          <tr><td><strong>Cl@ve / Cl@ve Firma</strong></td><td>Identificación/autenticación común (PIN/Móvil, Permanente, nodo eIDAS SAML 2.0) y firma en nube.</td><td>Orden PRE/1838/2014 · Art. 9.2.c Ley 39/2015</td></tr>
+          <tr><td><strong>Autentica</strong></td><td>Autenticación federada para aplicaciones internas de empleados públicos.</td><td>Uso interno AAPP (no ciudadanía)</td></tr>
+          <tr><td><strong>@firma / VALIDe</strong></td><td>@firma: validación servidor de cert./firmas (TSL, OCSP/CRL). VALIDe: portal web público.</td><td>Art. 16 RD 203/2021 · Libre/gratuito AAPP</td></tr>
+          <tr><td><strong>FIRe / AutoFirma</strong></td><td>FIRe: integración única local + nube. AutoFirma: app cliente para firma local.</td><td>CTT / AEAD · Sedes y ciudadanos</td></tr>
+          <tr><td><strong>Port@firmas / TS@</strong></td><td>Port@firmas: circuitos de firma (cascada/paralelo, móvil). TS@: sellado de tiempo RFC 3161.</td><td>Órganos y empleados / Aplicaciones</td></tr>
+          <tr><td><strong>SIA / DIR3</strong></td><td>SIA: inventario de procedimientos y servicios. DIR3: códigos de unidades y oficinas.</td><td>Art. 9 ENI · Art. 11.3 RD 203/2021</td></tr>
+          <tr><td><strong>SIR / ORVE / GEISER</strong></td><td>SIR: intercambio de asientos (SICRES 3.0). ORVE: registro nube EELL. GEISER: integral.</td><td>Art. 60 RD 203/2021 · Art. 16 Ley 39/2015</td></tr>
+          <tr><td><strong>Apoder@ (REA) / RFH</strong></td><td>Apoder@: Registro Electrónico de Apoderamientos (máx. 5 a.). RFH: funcionarios habilitados.</td><td>Arts. 6 y 12 Ley 39/2015 · Arts. 31–32 RD 203</td></tr>
+          <tr><td><strong>NOTIFIC@ / DEHú</strong></td><td>NOTIFIC@: emisión desde órganos. DEHú: buzón único ciudadano en sede del PAGe.</td><td>Arts. 41–43 Ley 39/2015 · Art. 44 RD 203</td></tr>
+          <tr><td><strong>PID (SVD) / SCSPv3</strong></td><td>Consulta datos once-only (sin «patrimonio»). SCSPv3: Librerías, Cliente Ligero y SCSP-WS.</td><td>Art. 28.2 Ley 39 · Arts. 61–62 RD 203 · OOTS</td></tr>
+          <tr><td><strong>FACe / FACeB2B</strong></td><td>Punto único de facturas electrónicas Facturae (DIR3: OC/OG/UT); B2B entre contratistas.</td><td>Ley 25/2013 · Proveedores y AAPP</td></tr>
+          <tr><td><strong>INSIDE / ARCHIVE</strong></td><td>INSIDE: gestión documental viva (CMIS). ARCHIVE: archivo definitivo electrónico.</td><td>ENI (RD 4/2010) · Art. 55 RD 203/2021</td></tr>
+          <tr><td><strong>ACCEDA2 / eVisor</strong></td><td>ACCEDA2: sedes reutilizables multisede. eVisor: copias auténticas en papel y justificantes.</td><td>CTT / AEAD · Organismos y OAMR</td></tr>
+          <tr><td><strong>ALMACÉN / Pagos</strong></td><td>ALMACÉN: envío de ficheros grandes por Red SARA. Pasarela: tasas y precios públicos.</td><td>Uso interno AAPP / Sedes electrónicas</td></tr>
+          <tr><td><strong>CIRCABC</strong></td><td>Herramienta europea de código abierto para colaboración y trabajo en grupo.</td><td>Comisión Europea / AAPP</td></tr>
+          <tr><td><strong>NEDAES / Servinómina</strong></td><td>NEDAES: gestión de nómina. Servinómina: consulta por el empleado. <em>SOROLLA2</em>: econ. · <em>BADARAL</em>: RRHH.</td><td>Ministerio de Hacienda / Empleados AGE</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="chuleta-grid">
+      <div class="chuleta-col">
+        <div class="chuleta-box">
+          <h4>Portal vs sede vs sede asociada vs PAGe</h4>
+          <ul>
+            <li><strong>Portal (art. 39 Ley 40):</strong> informativo; puede enlazar a la sede; ENS (art. 5.3 RD 203).</li>
+            <li><strong>Sede (art. 38 Ley 40):</strong> trámites con identificación/firma; titularidad/responsabilidad pública; cert. sitio web (QWAC); <code>.gob.es</code> en AGE.</li>
+            <li><strong>Sede asociada (art. 10.1 RD 203):</strong> sustituye a la <strong>subsede</strong>; idéntico nivel de garantías.</li>
+            <li><strong>PAGe (art. 7 RD 203):</strong> <code>administracion.gob.es</code> (portal) + <code>sede.administracion.gob.es</code> (aloja DEHú, Carpeta Ciudadana art. 8 y cotejo CSV).</li>
+            <li><strong>Asturias:</strong> <code>www.asturias.es</code> (art. 6 ter Ley 2/1995 tras Ley 4/2025) + <code>sede.asturias.es</code>.</li>
+            <li><strong>Contenido sede (art. 11.1):</strong> titular, creación, mapa/accesib., sistemas firma, <strong>normativa Registro (e)</strong>, hora oficial/inhábiles, incidencias, trámites, AAA (i).</li>
+            <li><strong>Canales asistencia (art. 4 RD 203):</strong> presencial (OAMR), portales/sedes, redes sociales, teléfono, correo e-mail, otros art. 12. <em>Cita previa NO es canal.</em></li>
+            <li><strong>RFH (art. 31.3 RD 203):</strong> interoperable con CCAA y EELL. <strong>Firma 5 casos (art. 11.2):</strong> Solicitudes, Declaraciones/com., Interponer recursos, Desistir, Renunciar.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="chuleta-col">
+        <div class="chuleta-box">
+          <h4>eIDAS/eIDAS2 · Ley 6/2020 · DNIe · Formatos AdES</h4>
+          <ul>
+            <li><strong>eIDAS (910/2014):</strong> niveles <strong>bajo, sustancial, alto</strong> (art. 8). Anexos: <strong>I</strong> firma · <strong>II</strong> QSCD · <strong>III</strong> sello (sin seudónimo) · <strong>IV</strong> sitio web. Firma avanzada (art. 26): 4 requisitos.</li>
+            <li><strong>eIDAS2 (2024/1183):</strong> EUDI Wallet antes del <strong>24/12/2026</strong> (CCN = ANCC), PID + <strong>QEAA</strong>, firma cualif. gratuita no profesional, firma remota, QWAC oblig. navegadores.</li>
+            <li><strong>Ley 6/2020:</strong> vigencia máx. cualificados <strong>5 años</strong> · seudónimos (firma/web persona física; obligación revelar a jueces/autoridades, grave 18.3.l) · conservación <strong>15 a.</strong> · seguro <strong>1,5 M€ + 500 k€</strong> · cese <strong>2 m.</strong> · <em>no usar «reconocida»</em>.</li>
+            <li><strong>DNIe (RD 255/2025, deroga 1553/2005):</strong> cert. <strong>2 años</strong> (PAD presencial, PIN 8–16); MiDNI digital. Zonas: <em>pública</em> (CA interm., DH, comp.), <em>privada</em> (autent., firma + PIN), <em>seguridad</em> (filiación, foto, firma manuscrita). Cripto 3.0: RSA 2048, SHA-256, 3DES/AES. NFC: DNIeDroid (CAN 6 díg. + PIN).</li>
+            <li><strong>AdES:</strong> <strong>CAdES</strong> (binario) · <strong>XAdES</strong> (XML: env./envel./det.) · <strong>PAdES</strong> (PDF) · <strong>ASiC</strong> (ZIP). Niveles: <code>-BES/-EPES</code> (B-B) → <code>-T</code> (B-T, TSA RFC 3161) → <code>-C/-X</code> → <code>-XL</code> (B-LT, embebe OCSP/CRL) → <code>-A</code> (B-LTA).</li>
+            <li><strong>Varios firmantes:</strong> <em>Cofirma</em> (paralelo, orden indiferente) vs <em>Contrafirma</em> (firma la firma anterior, orden importa).</li>
+            <li><strong>Plazos clave G-9:</strong> cambio canal volunt. <strong>5 días hábiles</strong> · sis. art. 9.2.c/10.2.c <strong>2 meses</strong> (+ inf. SES <strong>10 d.</strong>) · CSV mín. <strong>5 años</strong> · poder REA máx. <strong>5 años</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="chuleta-box" style="margin-top:4pt;">
+      <h4>Protocolos, estándares de referencia y 6 trampas rápidas de última hora</h4>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:18%">Ámbito</th>
+            <th style="width:36%">Estándar / protocolo / norma clave</th>
+            <th style="width:46%">Trampa clásica de test que conviene descartar al instante</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Federación e identidad</strong></td><td><code>SAML 2.0</code> (Cl@ve / nodo eIDAS) · <code>OIDC / OpenID4VP / OpenID4VCI</code> (EUDI Wallet) · <code>X.509 v3</code></td><td>Las AAPP españolas no se conectan directamente al nodo eIDAS ni por @firma: lo hacen vía <strong>Cl@ve</strong> (ámbito UE, no OCDE).</td></tr>
+          <tr><td><strong>Estado y tiempo</strong></td><td><code>CRL</code> (RFC 5280) · <code>OCSP</code> (RFC 6960) · <code>TSP / TSA</code> (RFC 3161, solo envía <em>hash</em>)</td><td>La TSA nunca recibe el documento entero. Una conexión HTTPS/TLS (cert. de sitio web) no expresa voluntad de firmar una solicitud.</td></tr>
+          <tr><td><strong>Intercambio y archivo</strong></td><td><code>SICRES 3.0</code> (SIR) · <code>SCSPv3</code> (SOAP subyacente) · <code>Facturae</code> (XAdES, FACe) · <code>CMIS</code> (INSIDE)</td><td>«SCSP – SOAP» no es un producto del portfolio SCSPv3. La PID no tiene «datos de patrimonio». «ENVIA» no existe: es <strong>ALMACÉN</strong>.</td></tr>
+          <tr><td><strong>Accesibilidad y seg.</strong></td><td><code>ENS</code> (RD 311/2022) · <code>ENI</code> (RD 4/2010) · <code>RD 1112/2018</code> (EN 301 549 v3.2.1 → v4.1.1 / WCAG 2.2)</td><td>Los portales (art. 5.3 RD 203/2021) también deben aplicar el ENS, no solo las sedes. La cita previa no es un canal del art. 4 RD 203/2021.</td></tr>
+          <tr><td><strong>Gobernanza y normas</strong></td><td><code>AEAD</code> (RD 1118/2024, sucesora SGAD) · <code>RD 203/2021</code> (act. 02/04/2025) · <code>RD 255/2025</code> (deroga 1553/2005)</td><td>No confundas <em>Ley 6/2020</em> (sustituye a la derogada 59/2003): di siempre <strong>cualificado</strong>, nunca «reconocido».</td></tr>
+          <tr><td><strong>No son servicios AGE</strong></td><td><code>PLATEA</code> (Gobierno Vasco) · <code>e-Informa</code> (servicio comercial privado) · <code>STORK</code> (piloto UE histórico)</td><td>No mezcles herramientas autonómicas ni proyectos históricos con los servicios comunes vigentes de la AEAD/CTT.</td></tr>
+        </tbody>
+      </table>
+      <p class="note-small" style="margin:2pt 0 0 0;"><strong>Nota de contraste para la fecha de corte del BOPA:</strong> verificar el despliegue operativo efectivo de la EUDI Wallet española tras el 24/12/2026 (Regl. (UE) 2024/1183), la adaptación completa a MiDNI (DT 3.ª RD 255/2025) y la armonización oficial europea de la nueva EN 301 549 v4.1.1 (WCAG 2.2).</p>
+    </div>
+  </div>
+
+</body>
+</html>

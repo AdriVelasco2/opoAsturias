@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>G-10 · Gestión electrónica y ENI</title>
+  <link rel="stylesheet" href="../editorial.css">
+</head>
+<body>
+
+  <!-- ==================== PORTADA / CABECERA LIMPIA ==================== -->
+  <header class="cover-header" data-code="G-10" data-block="Parte general" data-title="G-10 · Gestión electrónica y ENI">
+    <p class="eyebrow">OpoAsturias · Cuerpo Técnico de Informática (Grupo B) · Turno libre</p>
+    <div class="title-row">
+      <span class="topic-badge">G-10</span>
+      <h1 class="doc-title">Gestión electrónica y ENI</h1>
+    </div>
+    <p class="meta-strip">
+      <span>Parte general · Tema 10</span>
+      <span>Principado de Asturias · Convocatoria BOPA 11/12/2026 (2026-10112)</span>
+      <span>Vigencia de referencia: Ley 39/2015 (BOE 06/11/2024) · RD 203/2021 (BOE 02/04/2025) · RD 4/2010 ENI (BOE 06/11/2024)</span>
+    </p>
+  </header>
+
+  <section class="epigrafe-box">
+    <p class="epigrafe-label">Epígrafe oficial (Anexo II · BOPA)</p>
+    <p class="epigrafe-text">La gestión electrónica de los procedimientos administrativos: registros, notificaciones y uso de medios electrónicos. Nociones de Esquema Nacional de Interoperabilidad, aprobado por Real Decreto 4/2010, de 8 de enero.</p>
+  </section>
+
+  <!-- Mapa visual del tema -->
+  <section class="topic-map">
+    <p class="topic-map-title">Mapa visual del tema · Ciclo completo de un procedimiento electrónico interoperable</p>
+    <svg viewBox="0 0 680 132" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa visual de los cinco bloques del tema G-10">
+      <defs>
+        <marker id="arr-g10" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,1 L7,4 L0,7 z" fill="#4a5568"/>
+        </marker>
+      </defs>
+      <!-- Bloque 1 -->
+      <rect x="4" y="8" width="126" height="78" rx="4" fill="#f5f8fc" stroke="#0f2942" stroke-width="1.1"/>
+      <rect x="4" y="8" width="126" height="20" rx="4" fill="#0f2942"/>
+      <text x="67" y="21" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.8" font-weight="700" fill="#ffffff">1 · Uso de medios</text>
+      <text x="67" y="40" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" fill="#1a202c">Art. 2 RD 203/2021</text>
+      <text x="67" y="52" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" fill="#1a202c">Sujetos obligados (art. 14)</text>
+      <text x="67" y="64" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" fill="#1a202c">Principio once-only</text>
+      <text x="67" y="76" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" fill="#4a5568">(art. 28 Ley 39/2015)</text>
+
+      <line x1="130" y1="47" x2="140" y2="47" stroke="#4a5568" stroke-width="1.1" marker-end="url(#arr-g10)"/>
+
+      <!-- Bloque 2 -->
+      <rect x="142" y="8" width="126" height="78" rx="4" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1.1"/>
+      <rect x="142" y="8" width="126" height="20" rx="4" fill="#2c7a7b"/>
+      <text x="205" y="21" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.8" font-weight="700" fill="#ffffff">2 · Registro y plazos</text>
+      <text x="205" y="40" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" fill="#1a202c">REG, asiento y recibo</text>
+      <text x="205" y="52" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" fill="#1a202c">OAMR · SIR / SICRES 4.0</text>
+      <text x="205" y="64" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" fill="#1a202c">24x7x365 · día inhábil</text>
+      <text x="205" y="76" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" fill="#4a5568">(arts. 16 y 30–33)</text>
+
+      <line x1="268" y1="47" x2="278" y2="47" stroke="#4a5568" stroke-width="1.1" marker-end="url(#arr-g10)"/>
+
+      <!-- Bloque 3 -->
+      <rect x="280" y="8" width="126" height="78" rx="4" fill="#f5f8fc" stroke="#1e3a5f" stroke-width="1.1"/>
+      <rect x="280" y="8" width="126" height="20" rx="4" fill="#1e3a5f"/>
+      <text x="343" y="21" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.8" font-weight="700" fill="#ffffff">3 · Notificaciones</text>
+      <text x="343" y="40" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" fill="#1a202c">10 días hábiles envío</text>
+      <text x="343" y="52" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" fill="#1a202c">Aviso ≠ notificación</text>
+      <text x="343" y="64" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" fill="#1a202c">DEHú · 10 días naturales</text>
+      <text x="343" y="76" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" fill="#4a5568">TEU BOE · arts. 40–46</text>
+
+      <line x1="406" y1="47" x2="416" y2="47" stroke="#4a5568" stroke-width="1.1" marker-end="url(#arr-g10)"/>
+
+      <!-- Bloque 4 -->
+      <rect x="418" y="8" width="126" height="78" rx="4" fill="#fafbfd" stroke="#0f2942" stroke-width="1.1"/>
+      <rect x="418" y="8" width="126" height="20" rx="4" fill="#0f2942"/>
+      <text x="481" y="21" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.8" font-weight="700" fill="#ffffff">4 · Doc., exp. y archivo</text>
+      <text x="481" y="40" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" fill="#1a202c">Validez art. 26 · CSV</text>
+      <text x="481" y="52" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" fill="#1a202c">Copia auténtica (200 ppp)</text>
+      <text x="481" y="64" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" fill="#1a202c">Índice firmado (art. 70)</text>
+      <text x="481" y="76" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" fill="#4a5568">Archivo único (art. 17)</text>
+
+      <line x1="544" y1="47" x2="554" y2="47" stroke="#4a5568" stroke-width="1.1" marker-end="url(#arr-g10)"/>
+
+      <!-- Bloque 5 -->
+      <rect x="556" y="8" width="120" height="78" rx="4" fill="#fdfaf2" stroke="#b7791f" stroke-width="1.1"/>
+      <rect x="556" y="8" width="120" height="20" rx="4" fill="#b7791f"/>
+      <text x="616" y="21" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.8" font-weight="700" fill="#ffffff">5 · ENI y catálogo NTI</text>
+      <text x="616" y="40" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" fill="#1a202c">3 principios · 3+1 dim.</text>
+      <text x="616" y="52" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" fill="#1a202c">EIF · SIA/DIR3/CISE</text>
+      <text x="616" y="64" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" fill="#1a202c">EUPL · CTT · estándares</text>
+      <text x="616" y="76" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" fill="#4a5568">12 NTI + DA 1.ª RD 4/2010</text>
+
+      <!-- Barra transversal inferior -->
+      <rect x="4" y="96" width="672" height="28" rx="3" fill="#edf2f7" stroke="#cbd5e1" stroke-width="0.8"/>
+      <text x="340" y="109" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.6" font-weight="600" fill="#0f2942">Eje común: Ley 39/2015 (procedimiento) + RD 203/2021 (desarrollo electrónico y reforma del ENI) + RD 4/2010 (interoperabilidad)</text>
+      <text x="340" y="119" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7" fill="#4a5568">Conecta directamente con G-9 (infraestructuras comunes: Red SARA, Cl@ve, @firma, DIR3, SIA, SIR, DEHú) y con el ENS (RD 311/2022)</text>
+    </svg>
+  </section>
+
+  <!-- Índice estructurado -->
+  <nav class="toc" aria-label="Índice del tema">
+    <p class="toc-title">Índice estructurado</p>
+    <ul class="toc-list">
+      <li class="toc-main"><a href="#g1">1. Uso obligatorio y voluntario de medios electrónicos</a></li>
+      <li class="toc-sub"><a href="#g1-1">1.1 Principios de actuación electrónica y alcance</a></li>
+      <li class="toc-sub"><a href="#g1-2">1.2 Sujetos obligados, elección de canal y oposiciones</a></li>
+      <li class="toc-sub"><a href="#g1-3">1.3 Principio once-only y aportación de documentos</a></li>
+
+      <li class="toc-main"><a href="#g2">2. Registros electrónicos y cómputo de plazos</a></li>
+      <li class="toc-sub"><a href="#g2-1">2.1 REG, asientos, recibo y lugares de presentación</a></li>
+      <li class="toc-sub"><a href="#g2-2">2.2 Interconexión registral: SIR, SICRES, GEISER y ORVE</a></li>
+      <li class="toc-sub"><a href="#g2-3">2.3 Cómputo general y reglas del registro electrónico</a></li>
+
+      <li class="toc-main"><a href="#g3">3. Notificaciones electrónicas y comunicaciones</a></li>
+      <li class="toc-sub"><a href="#g3-1">3.1 Notificación vs publicación y contenido mínimo</a></li>
+      <li class="toc-sub"><a href="#g3-2">3.2 Aviso previo, excepciones y práctica en papel</a></li>
+      <li class="toc-sub"><a href="#g3-3">3.3 Comparecencia, DEHú, 10 días naturales y TEU</a></li>
+
+      <li class="toc-main"><a href="#g4">4. Documento, copia auténtica, expediente y archivo</a></li>
+      <li class="toc-sub"><a href="#g4-1">4.1 Documento electrónico, validez y marca de tiempo</a></li>
+      <li class="toc-sub"><a href="#g4-2">4.2 Copia electrónica auténtica y digitalización</a></li>
+      <li class="toc-sub"><a href="#g4-3">4.3 Expediente administrativo electrónico e índice</a></li>
+      <li class="toc-sub"><a href="#g4-4">4.4 Archivo electrónico único y preservación digital</a></li>
+
+      <li class="toc-main"><a href="#g5">5. Esquema Nacional de Interoperabilidad y NTI</a></li>
+      <li class="toc-sub"><a href="#g5-1">5.1 Objeto, principios, dimensiones, EIF y auditoría</a></li>
+      <li class="toc-sub"><a href="#g5-2">5.2 Inventarios, semántica y estándares abiertos</a></li>
+      <li class="toc-sub"><a href="#g5-3">5.3 Reutilización, EUPL, CTT y política de firma</a></li>
+      <li class="toc-sub"><a href="#g5-4">5.4 Catálogo íntegro de las NTI del ENI</a></li>
+
+      <li class="toc-main"><a href="#g6">6. Hoja de referencia rápida (chuleta)</a></li>
+    </ul>
+  </nav>
+
+  <!-- ==================== BLOQUE 1 ==================== -->
+  <h2 id="g1" class="section-heading page-break" data-toc="1. Uso obligatorio y voluntario de medios electrónicos" data-running="1. Medios electrónicos">
+    <span class="sec-num">01</span>Uso obligatorio y voluntario de medios electrónicos
+  </h2>
+
+  <p>En una Administración digital, el canal electrónico deja de ser una ventanilla accesoria para convertirse en el carril ordinario de trabajo. Sin embargo, antes de estudiar cómo se registra un escrito, cómo se notifica una resolución o cómo se archiva un expediente, hace falta responder a una pregunta previa: <strong>quién puede elegir</strong> entre papel e Internet, <strong>quién está obligado</strong> a tramitar electrónicamente y qué documentos ya no tiene sentido pedirle al ciudadano porque obran en poder público. Ese es el punto de arranque que fijan la <strong>Ley 39/2015</strong> (texto consolidado BOE 06/11/2024) y su reglamento de desarrollo, el <strong>Real Decreto 203/2021</strong> (consolidado BOE 02/04/2025).</p>
+
+  <h3 id="g1-1" class="sub-heading" data-anchors="tai-li-2025-p1-022">
+    1.1 Principios de actuación electrónica y alcance del marco normativo
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Imagina que abres una sede electrónica para solicitar una beca y la web te obliga a instalar un complemento propietario que solo funciona en un navegador antiguo, te pregunta tres veces datos que ya están en el padrón y usa un menú incomprensible. Aunque el trámite esté «digitalizado», fracasa. Los principios de actuación electrónica existen para evitar que la Administración se limite a «poner un PDF en Internet» y obligarla, en cambio, a diseñar servicios accesibles, neutrales, sencillos, interoperables y capaces de anticiparse a lo que necesita cada persona.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Aplicar los principios del art. 2 RD 203/2021</p>
+    <p>Una consejería rediseña la tramitación de ayudas al alquiler juvenil y revisa su portal con los principios del <strong>art. 2 del RD 203/2021</strong>:</p>
+    <ol>
+      <li><strong>Personalización y proactividad:</strong> en lugar de mostrar un formulario en blanco, el portal recupera la identidad verificada, los datos de empadronamiento y la renta (previa verificación del marco legal) para ofrecer un borrador <em>precumplimentado</em> y enviar alertas sobre convocatorias acordes al perfil del usuario.</li>
+      <li><strong>Neutralidad tecnológica y accesibilidad:</strong> permite completar la solicitud desde cualquier sistema operativo o navegador mediante estándares abiertos, cumpliendo las pautas de accesibilidad para personas con discapacidad.</li>
+      <li><strong>Proporcionalidad y facilidad de uso:</strong> exige firma cualificada solo cuando el riesgo jurídico del trámite lo requiere (por ejemplo, la solicitud definitiva o un recurso), evitando pedir certificados complejos para una simple consulta de estado.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>El <strong>Real Decreto 203/2021, de 30 de marzo</strong> (que derogó el antiguo RD 1671/2009), desarrolla conjuntamente la <strong>Ley 39/2015</strong> (relación <em>ad extra</em>: procedimiento común con ciudadanía) y la <strong>Ley 40/2015</strong> (relación <em>ad intra</em>: funcionamiento electrónico del sector público). Sus disposiciones se dictan al amparo del art. 149.1.18.ª CE con carácter básico, salvo los artículos expresamente reservados al ámbito estatal (por ejemplo, arts. 38.1, 40, 42.5, 48, 53.5, 55.2 y la DA 1.ª del Reglamento, según la DF 1.ª.3 del propio RD 203/2021).</p>
+    <p>El <strong>artículo 2 del Reglamento (RD 203/2021)</strong> obliga a todo el sector público a respetar <strong>seis principios generales</strong> en su actuación y funcionamiento electrónico:</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:27%">Principio (art. 2 RD 203/2021)</th>
+          <th style="width:73%">Contenido operativo clave</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Neutralidad tecnológica y adaptabilidad</strong></td><td>No imponer hardware, software o plataformas propietarias concretas; favorecer estándares abiertos e independencia frente al progreso tecnológico.</td></tr>
+        <tr><td><strong>Accesibilidad</strong></td><td>Garantizar la igualdad de acceso para toda la ciudadanía, con especial atención a personas con discapacidad y mayores.</td></tr>
+        <tr><td><strong>Facilidad de uso</strong></td><td>Diseñar portales, sedes y formularios comprensibles que reduzcan la complejidad administrativa y el tiempo de tramitación.</td></tr>
+        <tr><td><strong>Interoperabilidad</strong></td><td>Capacidad de los sistemas para compartir datos y posibilitar el intercambio de información y conocimiento (remisión directa al ENI).</td></tr>
+        <tr><td><strong>Proporcionalidad</strong></td><td>Exigir solo las garantías, niveles de identificación/firma y medidas de seguridad adecuados a la naturaleza y riesgo del trámite.</td></tr>
+        <tr><td><strong>Personalización y proactividad</strong></td><td>Capacidad de proporcionar <strong>servicios precumplimentados</strong> y <strong>anticiparse a las posibles necesidades del usuario final</strong>, partiendo del conocimiento adquirido sobre este.</td></tr>
+      </tbody>
+    </table>
+    <p class="note-small">Además, ten presente que la <strong>disposición final segunda del RD 203/2021</strong> actualizó el ENI (RD 4/2010), y su <strong>artículo 3</strong> garantiza el derecho y el deber de relacionarse electrónicamente en el marco de los arts. 13 y 14 de la Ley 39/2015.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas frecuentes</p>
+    <p>El tribunal suele definir el principio de <strong>personalización y proactividad</strong> con sus palabras exactas («servicios precumplimentados y anticiparse a las posibles necesidades del usuario final») frente a distractores que hablan de cambiar colores o temas visuales de la sede, de autenticación multifactor personalizada o de intercambio genérico de datos. Tampoco confundas el carácter básico del RD 203/2021 con sus preceptos solo estatales (como el art. 42.5 sobre puesta a disposición obligatoria en DEHú o la DA 1.ª sobre procesos selectivos en la AGE).</p>
+  </div>
+
+  <h3 id="g1-2" class="sub-heading" data-anchors="tai-li-2019-p1-017">
+    1.2 Sujetos obligados, derecho a elegir canal y procesos selectivos
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Obligar a una persona mayor sin ordenador a presentar en PDF la solicitud de una ayuda vulneraría sus derechos; en cambio, exigir a una sociedad limitada o a un abogado colegiado en ejercicio que tramite electrónicamente es razonable y agiliza a toda la Administración. Por eso el <strong>artículo 14 de la Ley 39/2015</strong> traza una frontera clara entre quienes <em>eligen libremente</em> y quienes <em>tienen la obligación</em> de usar el canal digital.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · ¿Quién puede presentar un recurso en papel?</p>
+    <ol>
+      <li><strong>Una vecina particular (persona física sin colegiación aplicable al caso)</strong> que recurre una multa de tráfico: puede elegir papel o sede electrónica <em>en todo momento</em>, e incluso empezar en papel y pasarse a electrónico más adelante (art. 14.1).</li>
+      <li><strong>Una asociación cultural inscrita</strong> (persona jurídica) o una <strong>comunidad de propietarios</strong> (entidad sin personalidad jurídica): ambas están <strong>obligadas</strong> al canal electrónico para cualquier trámite (art. 14.2.a y b).</li>
+      <li><strong>Una arquitecta colegiada</strong>: si presenta el visado de un proyecto en ejercicio de su profesión está <strong>obligada</strong> (art. 14.2.c); si pide una ayuda personal para la matrícula de sus hijos actúa como ciudadana particular y <strong>puede elegir papel</strong>.</li>
+      <li><strong>El hermano sin obligación electrónica que actúa como representante de una empresa</strong>: como representa a un sujeto obligado, queda <strong>obligado</strong> a tramitar electrónicamente en ese procedimiento (art. 14.2.d).</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>El <strong>artículo 14.1 de la Ley 39/2015</strong> reconoce a las personas físicas el derecho a elegir <strong>en todo momento</strong> si se comunican por medios electrónicos o no, salvo obligación legal o reglamentaria, y a <strong>modificar el medio elegido en cualquier momento</strong> (la modificación surte efecto para actuaciones sucesivas). Cuando no están obligadas y carecen de medios, las <strong>oficinas de asistencia en materia de registros (OAMR)</strong> les asisten e incluso pueden identificar o firmar en su nombre con su consentimiento expreso (art. 12 Ley 39/2015).</p>
+    <p>En sentido contrario, el <strong>artículo 14.2</strong> impone la relación electrónica <em>en todo caso</em> y para <em>cualquier trámite</em> de un procedimiento administrativo a cinco colectivos mínimos:</p>
+    <ul>
+      <li><strong>a) Personas jurídicas</strong> (sociedades mercantiles, asociaciones, fundaciones, cooperativas, etc.).</li>
+      <li><strong>b) Entidades sin personalidad jurídica</strong> (comunidades de bienes, comunidades de propietarios, herencias yacentes, uniones temporales de empresas).</li>
+      <li><strong>c) Profesionales de colegiación obligatoria</strong>, <em>solo</em> para los trámites y actuaciones realizados <strong>en ejercicio de dicha actividad profesional</strong>; la propia ley incluye expresamente en todo caso a <strong>notarios y registradores de la propiedad y mercantiles</strong>.</li>
+      <li><strong>d) Quienes representen a un interesado obligado</strong> a relacionarse electrónicamente (el deber se «contagia» por razón de la representación).</li>
+      <li><strong>e) Empleados de las Administraciones Públicas</strong>, para los trámites y actuaciones que realicen <strong>por razón de su condición de empleado público</strong>, en la forma que determine reglamentariamente cada Administración.</li>
+    </ul>
+    <p>Por encima de esos cinco mínimos, el <strong>artículo 14.3</strong> habilita a cada Administración a extender reglamentariamente la obligación electrónica a determinados procedimientos y colectivos de personas físicas cuando quede acreditado (por su capacidad económica, técnica, dedicación profesional u otros motivos) que disponen de acceso y disponibilidad de medios. Un ejemplo emblemático en el empleo público es la <strong>disposición adicional primera del RD 203/2021</strong>, que exige a los participantes en <strong>procesos selectivos convocados por la Administración General del Estado</strong> y sus organismos públicos realizar por medios electrónicos las solicitudes y trámites (y de forma paralela las convocatorias autonómicas, como la asturiana, suelen imponerlo con base en el art. 14.3 y su normativa propia). Si un sujeto obligado presenta un documento presencialmente en papel, el <strong>art. 68.4 de la Ley 39/2015</strong> obliga a requerirle su subsanación electrónica, considerándose como fecha de presentación aquella en que haya sido realizada la subsanación electrónica (conforme al art. 14.1 del RD 203/2021, este criterio también se aplica si presenta en registro sin usar el medio electrónico obligatorio).</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas frecuentes</p>
+    <p>Tres clásicos de test: (1) un <strong>profesional colegiado</strong> NO está obligado en toda su vida privada, solo en los trámites propios de su actividad colegiada; (2) un <strong>empleado público</strong> NO está obligado para cualquier trámite personal (como un permiso de obras privado), solo en los derivados de su condición de empleado público; (3) si un obligado presenta una solicitud en papel en ventanilla, la fecha válida para computar su plazo NO es la del sello en papel, sino la de la <strong>subsanación electrónica posterior</strong> (art. 68.4 Ley 39/2015).</p>
+  </div>
+
+  <h3 id="g1-3" class="sub-heading">
+    1.3 Principio de una sola vez (<em>once-only</em>) y aportación de documentos
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Nada frustra más al ciudadano que hacer de «cartero entre oficinas públicas»: pedir un certificado de estar al corriente en una ventanilla para entregarlo en papel en la ventanilla de al lado. El principio de una sola vez (<em>once-only</em>), plasmado en el <strong>artículo 28 de la Ley 39/2015</strong>, invierte esa carga: si la información ya la tiene la propia Administración o cualquier otra Administración, debe consultarla ella internamente por medios electrónicos.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Solicitud de beca con consulta de datos</p>
+    <ol>
+      <li><strong>Inicio del formulario:</strong> la convocatoria pide acreditar identidad, título universitario y nivel de renta. El solicitante no adjunta ninguno de esos tres certificados.</li>
+      <li><strong>Verificación electrónica:</strong> la consejería consulta identidad y titulación mediante la <strong>Plataforma de Intermediación de Datos (PID / SCSPv3)</strong> (art. 28.2), ya que el interesado no se ha opuesto. (Para datos fiscales tributarios se requiere consentimiento expreso cuando así lo exija la ley especial, p. ej., Ley General Tributaria).</li>
+      <li><strong>Documento aportado antes:</strong> si el aspirante presentó un certificado de discapacidad en 2023 ante otro órgano autonómico, basta indicar <em>en qué momento y ante qué órgano</em> lo presentó para que la Administración lo recabe (art. 28.3).</li>
+      <li><strong>Oposición y excepción:</strong> si el ciudadano marca oposición expresa a la consulta, deberá aportar los documentos por sí mismo. En cambio, en una inspección laboral o un expediente sancionador, <strong>no cabe oposición</strong> (art. 28.2).</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>El <strong>artículo 28 de la Ley 39/2015</strong> articula las garantías del derecho a no aportar datos y documentos (complementado por el art. 53.1.d de la misma Ley y los arts. 61–62 del RD 203/2021 sobre transmisiones y plataformas de intermediación):</p>
+    <ul>
+      <li><strong>Documentos ya en poder de la Administración o elaborados por otra (art. 28.2):</strong> la Administración actuante puede consultarlos o recabarlos electrónicamente a través de sus redes corporativas o plataformas de intermediación de datos, <strong>salvo oposición expresa</strong> del interesado (o salvo que una ley especial exija consentimiento expreso). <strong>No cabe oposición</strong> cuando la aportación se exija en el ejercicio de <strong>potestades sancionadoras o de inspección</strong>.</li>
+      <li><strong>Informes preceptivos ya elaborados (art. 28.2 párrafo 3.º):</strong> si lo elaboró un órgano distinto al tramitador, debe remitirlo en el plazo de <strong>10 días</strong> desde la solicitud. Transcurrido ese plazo, se informa al interesado de que puede aportarlo él mismo o esperar a su remisión oficial.</li>
+      <li><strong>No exigencia de originales ni documentos superfluos (art. 28.3):</strong> la Administración no puede exigir originales salvo que la normativa aplicable lo imponga excepcionalmente, ni pedir documentos no exigidos o ya aportados antes (indicando cuándo y ante qué órgano). Solo <em>excepcionalmente</em>, si le resulta imposible recabarlos electrónicamente, podrá volver a pedírselos al interesado.</li>
+      <li><strong>Original en papel exigido excepcionalmente (art. 28.4) y cotejo (art. 28.5):</strong> si una norma exige excepcionalmente un original en papel en un procedimiento electrónico, el interesado debe obtener previamente una <strong>copia auténtica</strong> (art. 27). Si existen dudas sobre la calidad o la relevancia del documento aportado, la Administración puede requerir <strong>de manera motivada el cotejo</strong> exhibiendo el original.</li>
+      <li><strong>Eficacia y veracidad (art. 28.6–7):</strong> las copias que aportan los interesados tienen eficacia <em>exclusivamente en el ámbito de la actividad de las Administraciones Públicas</em>, y el interesado se responsabiliza de la veracidad de los documentos que presente.</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas frecuentes</p>
+    <p>Cuidado con la regla tras la reforma de la LO 3/2018 (DF 12.ª, que modificó el art. 28.2 y 28.3 Ley 39/2015): hoy la regla general es <strong>presunción de consulta salvo oposición</strong>, y <em>no</em> consentimiento previo en todo caso (el consentimiento expreso solo opera cuando lo exija una ley especial, como en materia tributaria). Recuerda también que la oposición <strong>no cabe</strong> en potestades sancionadoras o de inspección, y que las copias aportadas por ciudadanos solo surten eficacia dentro de las AAPP.</p>
+  </div>
+
+  <!-- ==================== BLOQUE 2 ==================== -->
+  <h2 id="g2" class="section-heading page-break" data-toc="2. Registros electrónicos y cómputo de plazos" data-running="2. Registros y cómputo">
+    <span class="sec-num">02</span>Registros electrónicos y cómputo de plazos
+  </h2>
+
+  <p>Si el Bloque 1 resolvía quién entra por la puerta digital y qué lleva en la mano, el Bloque 2 describe el <strong>mostrador oficial</strong> que sella la hora exacta de entrada y pone en marcha los relojes legales. En la Administración electrónica, ese papel corresponde al <strong>Registro Electrónico General (REG)</strong> y a las reglas del <strong>artículo 31 de la Ley 39/2015</strong>, que separan con precisión cuándo se puede <em>entregar</em> un documento y cuándo empieza a <em>correr el plazo</em>.</p>
+
+  <h3 id="g2-1" class="sub-heading" data-anchors="repaso1-G-10-2-0 repaso1-G-10-2-1 repaso1-G-10-2-2">
+    2.1 Registro Electrónico General, asientos, recibo y lugares de presentación
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Antiguamente, la prueba de que habías entregado una instancia era un sello de tinta azul sobre tu fotocopia con la fecha del día. En Internet no hay papel ni tinta, pero la necesidad probatoria es idéntica o mayor: demostrar <em>qué</em> entregaste, <em>qué anexos</em> acompañaban a la solicitud, <em>cuándo</em> ocurrió exactamente según un reloj oficial fiable y bajo <em>qué número único</em> quedó anotado en el libro oficial.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Alta de un asiento registral y recibo automático</p>
+    <ol>
+      <li><strong>Entrada del ciudadano:</strong> Laura presenta en la sede autonómica una solicitud de subvención junto con dos anexos en PDF (memoria y presupuesto).</li>
+      <li><strong>Anotación (asiento):</strong> el REG asigna un número correlativo único respetando estrictamente el orden temporal de recepción, recoge la fecha y hora oficial de la sede, el epígrafe de naturaleza, la identificación de Laura, el órgano destinatario y una referencia al contenido (art. 16.2–3).</li>
+      <li><strong>Emisión del recibo automático:</strong> el sistema descarga al instante un justificante que incluye una <strong>copia autenticada</strong> del documento principal (con fecha, hora y número de entrada) y un recibo acreditativo de los dos anexos que garantiza su integridad y no repudio mediante huella/código.</li>
+      <li><strong>Si Laura va presencialmente:</strong> acude a una <strong>oficina de asistencia en materia de registros (OAMR)</strong>; el funcionario digitaliza los papeles para crear copias electrónicas auténticas, registra el asiento y le devuelve los originales en el acto (salvo norma que obligue a custodiar el soporte físico).</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>El <strong>artículo 16 de la Ley 39/2015</strong> y los <strong>artículos 37 a 40 del RD 203/2021</strong> regulan la arquitectura y funcionamiento de los registros:</p>
+    <ul>
+      <li><strong>Registro Electrónico General (REG) (art. 16.1 Ley 39/2015; arts. 37–38 RD 203/2021):</strong> cada Administración dispone de un único REG para asentar todo documento presentado o recibido (y, potestativamente, las salidas oficiales). Los organismos y entidades vinculados o dependientes pueden tener su propio registro electrónico, siempre <strong>plenamente interoperable e interconectado</strong> con el REG, que actúa como portal de acceso. Las disposiciones de creación se publican en el diario oficial correspondiente y están disponibles en sede, indicando el órgano gestor, la fecha y hora oficial y los días inhábiles.</li>
+      <li><strong>Datos obligatorios del asiento (art. 16.3):</strong> número, epígrafe expresivo de su naturaleza, fecha y hora de presentación, identificación del interesado, órgano remitente (si procede), persona u órgano destinatario y referencia al contenido. Una vez registrado, el documento se cursa <strong>sin dilación</strong> al destinatario (art. 16.2).</li>
+      <li><strong>Cinco lugares válidos de presentación (art. 16.4):</strong> (a) el registro electrónico de la Administración destinataria o de <em>cualquier</em> sujeto del art. 2.1; (b) las oficinas de <strong>Correos</strong> (en la forma reglamentaria, en sobre abierto para sellado); (c) representaciones diplomáticas u oficinas consulares de España en el extranjero; (d) las <strong>OAMR</strong>; y (e) cualquier otro que establezcan las disposiciones vigentes.</li>
+      <li><strong>Control de formatos, código malicioso y exclusiones (art. 16.8 Ley 39/2015; art. 39 RD 203/2021):</strong> las Administraciones pueden exigir formatos compatibles con el ENI. Si se detecta <strong>código malicioso</strong> en documentos ya registrados, se requiere subsanación al interesado (art. 39.2 RD 203/2021). <strong>No se tendrán por presentados</strong> los documentos cuyo régimen especial establezca otra forma obligatoria de presentación (art. 16.8), circunstancia que el órgano competente debe comunicar indicando los requisitos específicos.</li>
+    </ul>
+    <p>Cada Administración debe publicar además una relación actualizada de sus OAMR (art. 16.7), que en el ámbito estatal se detallan en el art. 40 del RD 203/2021.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas frecuentes</p>
+    <p>Ojo con tres confusiones habituales: (1) el <strong>recibo automático</strong> no es un simple correo que dice «recibido», sino una <em>copia autenticada</em> del documento con fecha, hora y número más la acreditación de anexos garantizando integridad y no repudio; (2) el REG puede anotar la <strong>salida</strong> de documentos oficiales, pero la redacción legal dice «también se <em>podrán</em> anotar», mientras que las entradas son obligatorias; (3) no confundas las <strong>OAMR</strong> (unidades presenciales que asisten y digitalizan devolviendo originales) con los antiguos «registros auxiliares» no interconectados.</p>
+  </div>
+
+  <h3 id="g2-2" class="sub-heading" data-anchors="repaso1-G-10-2-3">
+    2.2 Interconexión registral: SIR, SICRES, GEISER y ORVE
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>La Ley te permite entregar un escrito dirigido a un ministerio estatal en el registro de tu ayuntamiento asturiano. ¿Cómo llega ese escrito a Madrid sin volver a meterlo en un sobre de papel ni tardar una semana en llegar por valija? Mediante una autopista telemática común donde todos los registros hablan el mismo idioma de datos y usan el mismo directorio de códigos de oficina.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Intercambio de una solicitud con dos anexos</p>
+    <ol>
+      <li><strong>Captura y recibo en origen:</strong> un ayuntamiento recibe una solicitud dirigida a una consejería autonómica con dos anexos. El sistema emite recibo que identifica los <strong>tres documentos</strong> (principal + 2 anexos) y preserva la fecha real de entrada en origen.</li>
+      <li><strong>Localización y empaquetado:</strong> el registro consulta el código unívoco del órgano destino en <strong>DIR3</strong>, valida los metadatos mínimos y genera un mensaje XML conforme al modelo <strong>SICRES</strong> (3.0 o 4.0).</li>
+      <li><strong>Transmisión por SIR:</strong> la plataforma <strong>SIR</strong> envía el asiento y los tres ficheros de forma cifrada y certificada. Si los anexos superan el límite de tamaño de SIR, se depositan en un repositorio de intercambio seguro y se remite la referencia (art. 39.4 RD 203/2021).</li>
+      <li><strong>Verificación en destino:</strong> la consejería coteja que han llegado los tres archivos frente a la relación de anexos del asiento; si faltara uno, investiga el intercambio técnico (confrontando recibo de origen y mensajes de control SICRES) <em>antes</em> de molestar al ciudadano pidiéndole repetir una aportación ya acreditada. Un detalle crítico: un código DIR3 que pierda sus ceros a la izquierda al abrirse en una hoja de cálculo puede apuntar a una oficina errónea aunque el archivo sea legible.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>El último párrafo del <strong>art. 16.4 de la Ley 39/2015</strong> y el <strong>art. 60 del RD 203/2021</strong> imponen que los registros electrónicos de todas las Administraciones sean plenamente interoperables para garantizar la transmisión telemática inmediata de asientos y documentos:</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:20%">Componente</th>
+          <th style="width:24%">Tipo / normativa</th>
+          <th style="width:56%">Función operativa en la interconexión registral</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>SIR</strong></td><td>Infraestructura común AGE (art. 60 RD 203/2021)</td><td>Sistema de Interconexión de Registros: enruta de forma segura y con acuses los asientos y documentos electrónicos entre administraciones sobre Red SARA.</td></tr>
+        <tr><td><strong>SICRES 3.0 / 4.0</strong></td><td>NTI de intercambio registral (2011 y act. 2021)</td><td>Modelo de datos XML común (Origen, Destino, Interesado, Asiento, Anexo, Control). <strong>SICRES 4.0</strong> (Res. 22/07/2021) integra el segmento de Asunto en Asiento y refuerza metadatos, referencias a documentos y control de errores/reintentos.</td></tr>
+        <tr><td><strong>DIR3</strong></td><td>Directorio Común (art. 9 RD 4/2010)</td><td>Catálogo oficial que asigna un código alfanumérico único a cada unidad orgánica y oficina de registro para evitar ambigüedades en el enrutamiento.</td></tr>
+        <tr><td><strong>GEISER / ORVE</strong></td><td>Servicios comunes en la nube (AGE)</td><td>Aplicaciones ofrecidas por el Estado a organismos y EELL para gestionar oficinas de registro conectadas a SIR sin desarrollar software propio (ORVE actúa como oficina virtual para EELL; GEISER como gestión integral de registro).</td></tr>
+      </tbody>
+    </table>
+    <p>En la práctica, existen <strong>dos fechas diferenciadas</strong> que el sistema debe preservar por separado: la fecha de presentación en el registro de origen (que acredita el cumplimiento de plazo por el interesado) y la fecha de recepción efectiva en el registro electrónico de la Administración competente (que suele activar el plazo de resolución de esta última, art. 21.3.b Ley 39/2015). El archivo final de los documentos intercambiados corresponde al órgano competente para tramitar el procedimiento (art. 39.6 RD 203/2021).</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas frecuentes</p>
+    <p>No confundas <strong>SIR</strong> (la red/plataforma de intercambio), <strong>SICRES</strong> (la NTI del modelo de datos XML del asiento) y <strong>ORVE/GEISER</strong> (aplicaciones de gestión de oficina de registro conectadas a SIR). Además, recuerda la regla del <strong>art. 39.4 RD 203/2021</strong>: cuando un fichero supera el tamaño máximo admitido por SIR, se deposita en un <strong>repositorio de intercambio de ficheros</strong> y se sustituye el adjunto por su puesta a disposición (no se rechaza el asiento ni se obliga a fragmentar a mano en papel).</p>
+  </div>
+
+  <h3 id="g2-3" class="sub-heading" data-anchors="serie1-G-10-4 repaso1-G-10-0-2 repaso1-G-10-0-3 repaso1-G-10-0-4 repaso1-G-10-2-4">
+    2.3 Cómputo general de plazos y reglas especiales del registro electrónico
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>El registro electrónico nunca echa la persiana: acepta un recurso un domingo a las 23:40 o un festivo de Navidad. Pero que la puerta esté abierta 24 horas al día no significa que los plazos legales dejen de existir ni que puedas entregar tarde una solicitud. La clave está en distinguir entre la <strong>disponibilidad técnica</strong> (siempre abierto) y el <strong>efecto jurídico en el calendario</strong> (qué día cuenta como presentado).</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Cómputo real en Asturias (diciembre de 2026)</p>
+    <p>En el calendario laboral oficial del <strong>Principado de Asturias en 2026</strong>, el domingo 6 de diciembre (Constitución) se traslada al <strong>lunes 7 de diciembre</strong>, y el <strong>martes 8</strong> es la Inmaculada Concepción; por tanto, sábado 5, domingo 6, lunes 7 y martes 8 son inhábiles en la sede asturiana (siguiente hábil: <strong>miércoles 9 de diciembre</strong>).</p>
+    <ol>
+      <li><strong>Caso A · Plazo de 1 mes (art. 30.4 y 30.5):</strong> te notifican una resolución el viernes <strong>06/11/2026</strong>. El cómputo mensual empieza el día siguiente y vence de fecha a fecha el domingo <strong>06/12/2026</strong>. Al ser inhábil, se prorroga en Asturias saltando sáb. 5, dom. 6, lun. 7 y mar. 8 hasta el <strong>miércoles 09/12/2026 a las 23:59:59</strong>.</li>
+      <li><strong>Caso B · Presentación en día inhábil dentro de plazo (art. 31.2.b):</strong> si presentas el recurso el domingo <strong>06/12/2026 a las 19:20:00</strong>, está <strong>en plazo</strong>. El asiento conserva la fecha real (06/12 19:20:00), pero jurídicamente se entiende presentado a <strong>primera hora del miércoles 09/12/2026</strong>, con prelación sobre quien presente el lunes 07/12 a las 08:00 y sobre quien presente el miércoles 09/12 a las 09:00.</li>
+      <li><strong>Caso C · Fin de plazo (¡no prorroga!):</strong> si tu plazo vencía el viernes <strong>04/12/2026 a las 23:59:59</strong> y presentas el sábado <strong>05/12/2026 a las 00:05:00</strong>, aunque el registro te admita el envío y emita recibo, el escrito está <strong>fuera de plazo</strong> (extemporáneo).</li>
+      <li><strong>Caso D · Contraste entre sedes (art. 31.3 vs art. 30.6):</strong> si en otra sede electrónica el lunes 07/12 <em>no</em> fuese festivo (solo el 06 y el 08), el plazo ante <em>ese</em> registro vencería el <strong>lunes 07/12/2026</strong>, aunque el ciudadano resida en Oviedo, porque en el registro electrónico rige exclusivamente su calendario propio.</li>
+    </ol>
+  </div>
+
+  <!-- SVG 1: Cómputo de plazos en registro electrónico -->
+  <figure class="diagram">
+    <svg viewBox="0 0 680 186" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama de cómputo en registro electrónico según artículo 31 Ley 39/2015">
+      <defs>
+        <marker id="arr-reg" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,1 L7,4 L0,7 z" fill="#1e3a5f"/>
+        </marker>
+      </defs>
+      <!-- Cabecera -->
+      <rect x="4" y="4" width="672" height="22" rx="3" fill="#0f2942"/>
+      <text x="340" y="18" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="8.2" font-weight="700" fill="#ffffff">Cómputo en Registro Electrónico (art. 31 Ley 39/2015) · Ejemplo puente diciembre 2026 (sede Principado de Asturias)</text>
+
+      <!-- Línea de días -->
+      <!-- Vie 4 -->
+      <rect x="14" y="42" width="102" height="58" rx="3" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1.2"/>
+      <text x="65" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.6" font-weight="700" fill="#2c7a7b">VIE 04/12 (HÁBIL)</text>
+      <text x="65" y="70" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.9" fill="#1a202c">23:59:59</text>
+      <text x="65" y="83" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.7" fill="#1a202c">Cierra plazo vencido</text>
+      <text x="65" y="93" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.5" fill="#4a5568">el vie 04/12</text>
+
+      <!-- Sab 5 -->
+      <rect x="124" y="42" width="98" height="58" rx="3" fill="#fdfaf2" stroke="#b7791f" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="173" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.4" font-weight="700" fill="#8c5a11">SÁB 05/12 (INH.)</text>
+      <text x="173" y="70" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.7" fill="#1a202c">REG abierto 24 h</text>
+      <text x="173" y="82" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#8c5a11">00:05 → fuera plazo</text>
+      <text x="173" y="92" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#4a5568">si vencía el vie 04</text>
+
+      <!-- Dom 6 -->
+      <rect x="230" y="42" width="102" height="58" rx="3" fill="#fdfaf2" stroke="#b7791f" stroke-width="1.2" stroke-dasharray="3,2"/>
+      <text x="281" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.4" font-weight="700" fill="#8c5a11">DOM 06/12 (INH.)</text>
+      <text x="281" y="69" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#0f2942">① 19:20:00</text>
+      <text x="281" y="81" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.5" fill="#1a202c">Asiento real 06/12</text>
+      <text x="281" y="92" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" fill="#4a5568">(Constitución)</text>
+
+      <!-- Lun 7 -->
+      <rect x="340" y="42" width="102" height="58" rx="3" fill="#fdfaf2" stroke="#b7791f" stroke-width="1.2" stroke-dasharray="3,2"/>
+      <text x="391" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.4" font-weight="700" fill="#8c5a11">LUN 07/12 (FEST.)</text>
+      <text x="391" y="69" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#0f2942">② 08:00:00</text>
+      <text x="391" y="81" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.5" fill="#1a202c">Traslado en Asturias</text>
+      <text x="391" y="92" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" fill="#4a5568">Asiento real 07/12</text>
+
+      <!-- Mar 8 -->
+      <rect x="450" y="42" width="96" height="58" rx="3" fill="#fdfaf2" stroke="#b7791f" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="498" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.4" font-weight="700" fill="#8c5a11">MAR 08/12 (FEST.)</text>
+      <text x="498" y="70" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.7" fill="#1a202c">Inmaculada</text>
+      <text x="498" y="82" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.5" fill="#1a202c">REG abierto 24 h</text>
+      <text x="498" y="92" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" fill="#4a5568">(art. 31.2.a)</text>
+
+      <!-- Mie 9 -->
+      <rect x="554" y="42" width="112" height="58" rx="3" fill="#f5f8fc" stroke="#0f2942" stroke-width="1.4"/>
+      <text x="610" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.4" font-weight="700" fill="#0f2942">MIÉ 09/12 (HÁBIL)</text>
+      <text x="610" y="69" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#0f2942">③ 09:00:00</text>
+      <text x="610" y="81" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">1.ª hora: entran ① → ②</text>
+      <text x="610" y="92" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" fill="#2c7a7b">Cierra plazo 1 mes (06/11)</text>
+
+      <!-- Flechas de traslado de ① y ② a la primera hora del mié 9 -->
+      <path d="M281,100 L281,116 L592,116 L592,102" fill="none" stroke="#1e3a5f" stroke-width="1.1" marker-end="url(#arr-reg)"/>
+      <path d="M391,100 L391,111 L606,111 L606,102" fill="none" stroke="#2c7a7b" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#arr-reg)"/>
+
+      <!-- Reglas inferiores -->
+      <rect x="14" y="126" width="322" height="50" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.9"/>
+      <text x="24" y="140" font-family="IBM Plex Sans, sans-serif" font-size="7.4" font-weight="700" fill="#0f2942">Orden de prelación (art. 31.2.b) · Interesado</text>
+      <text x="24" y="152" font-family="IBM Plex Sans, sans-serif" font-size="7" fill="#1a202c">1.º ① (dom 06/12 19:20) → 2.º ② (lun 07/12 08:00) → 3.º ③ (mié 09/12 09:00).</text>
+      <text x="24" y="164" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#4a5568">Todo lo presentado en inhábil se reputa en 1.ª hora del 1.er día hábil siguiente,</text>
+      <text x="24" y="173" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#4a5568">salvo norma que permita expresamente recepción en día inhábil.</text>
+
+      <rect x="344" y="126" width="322" height="50" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.9"/>
+      <text x="354" y="140" font-family="IBM Plex Sans, sans-serif" font-size="7.4" font-weight="700" fill="#0f2942">Dos advertencias críticas (art. 31.2.c y 31.3)</text>
+      <text x="354" y="152" font-family="IBM Plex Sans, sans-serif" font-size="7" fill="#1a202c">• Plazos de la Administración: arrancan con fecha/hora efectiva (se comunica).</text>
+      <text x="354" y="164" font-family="IBM Plex Sans, sans-serif" font-size="7" fill="#1a202c">• Calendario único de la sede: NO aplica el art. 30.6 (inhábil cruzado).</text>
+      <text x="354" y="173" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#8c5a11">• Estar abierto 24 h NO permite presentar fuera de un plazo ya vencido.</text>
+    </svg>
+    <figcaption>Figura 1 · Diferencia entre disponibilidad técnica continua (24×7×365), regla de fin de plazo y prelación en la primera hora del primer día hábil siguiente (art. 31 Ley 39/2015).</figcaption>
+  </figure>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B · Arts. 30, 31, 32 y 33 Ley 39/2015</p>
+    <p>Para resolver cualquier supuesto de plazos sin equivocarte, aplica siempre en orden las reglas generales del <strong>artículo 30</strong> y las especialidades del <strong>artículo 31</strong>:</p>
+    <ul>
+      <li><strong>Reglas generales (art. 30):</strong> (1) <em>Horas</em>: salvo disposición contraria, son <strong>horas hábiles</strong> (todas las de un día hábil), se cuentan de hora en hora y de minuto en minuto y no superan <strong>24 horas</strong> (si no, se expresan en días). (2) <em>Días</em>: salvo ley o Derecho de la UE, son <strong>días hábiles</strong>, excluyendo <strong>sábados, domingos y festivos</strong>; si son naturales debe constar en la notificación. (3) <em>Inicio</em>: los plazos en días, meses o años arrancan el <strong>día siguiente</strong> a la notificación, publicación o silencio. (4) <em>Meses/años</em>: vencen el mismo día en el mes/año de vencimiento; si no existe equivalente (p. ej., 31 de enero → febrero), vence el <strong>último día del mes</strong>. (5) <em>Prórroga</em>: si el último día es inhábil, pasa al <strong>primer día hábil siguiente</strong>. (6) <em>Inhábil cruzado</em> (art. 30.6): si un día es hábil para el interesado e inhábil en la sede del órgano (o al revés), se considera inhábil en todo caso. (7) <em>Calendario</em> (art. 30.7): AGE y CCAA publican anualmente su calendario de inhábiles antes del inicio del año (el autonómico incluye el de sus Entidades Locales).</li>
+      <li><strong>Especialidades del registro electrónico (art. 31):</strong> rige exclusivamente la <strong>fecha y hora oficial de la sede electrónica de acceso</strong> (que prevalece sobre el reloj del equipo del usuario). Funciona <strong>todos los días del año durante 24 horas</strong> (salvo interrupciones justificadas por mantenimiento técnico, publicadas con antelación). En día inhábil, para plazos hábiles del interesado, se entiende presentado en la <strong>primera hora del primer día hábil siguiente</strong>, conservando orden efectivo y prelación frente a ese día hábil. La disponibilidad 24 h <strong>no habilita la presentación fuera de plazo</strong>: un plazo vence a las 23:59:59 de su último día. Para los plazos de la Administración, el inicio viene marcado por la fecha y hora efectiva de presentación (comunicada al presentador). Por último, el <strong>art. 31.3</strong> establece un <strong>único calendario</strong> (el publicado en la sede del registro según su ámbito territorial), <strong>excluyendo expresamente el art. 30.6</strong>.</li>
+      <li><strong>Ampliación y urgencia (arts. 32 y 33):</strong> la ampliación ordinaria (art. 32.1–3) no puede exceder de la <strong>mitad del plazo</strong>, exige acuerdo notificado <em>antes</em> del vencimiento (nunca sobre plazo ya vencido) y no perjudicar derechos de tercero; no es recurrible autónomamente. En misiones diplomáticas/consulares o trámites en el extranjero se aplica la máxima ampliación en todo caso (art. 32.2). Por <strong>incidencia técnica</strong> (art. 32.4) o <strong>ciberincidente grave</strong> (art. 32.5) la Administración puede ampliar plazos no vencidos publicando incidencia y ampliación en la sede. La <strong>tramitación de urgencia</strong> (art. 33) reduce a la <strong>mitad</strong> los plazos del procedimiento ordinario, <strong>salvo los de presentación de solicitudes y recursos</strong>.</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas frecuentes</p>
+    <p>Tres trampas de oro: (1) en el <strong>registro electrónico NO se aplica el art. 30.6</strong> (día hábil en el municipio del interesado e inhábil en la sede o viceversa); rige <em>únicamente</em> el calendario de la sede del registro (art. 31.3); (2) la <strong>urgencia (art. 33)</strong> nunca recorta a la mitad los plazos de <em>presentación de solicitudes ni de recursos</em>; (3) si el enunciado pregunta cuándo vence un plazo de 1 mes iniciado el 31 de enero de un año no bisiesto, es el 28 de febrero —y <em>después</em> se comprueba si es hábil (si cae en domingo, prorroga al lunes 1 de marzo).</p>
+  </div>
+
+  <!-- ==================== BLOQUE 3 ==================== -->
+  <h2 id="g3" class="section-heading page-break" data-toc="3. Notificaciones electrónicas y comunicaciones" data-running="3. Notificaciones electrónicas">
+    <span class="sec-num">03</span>Notificaciones electrónicas y comunicaciones
+  </h2>
+
+  <p>Registrar un escrito inicia el diálogo; <strong>notificar</strong> es la forma jurídicamente válida en que la Administración te comunica su respuesta para que puedas cumplirla o recurrirla. No es un simple aviso informal: de la fecha exacta en que se practica o se rechaza una notificación dependen los plazos para recurrir, pagar una multa o ejecutar una resolución. Por eso los <strong>artículos 40 a 46 de la Ley 39/2015</strong> y los <strong>artículos 41 a 45 del RD 203/2021</strong> regulan cada segundo con rigor casi criptográfico.</p>
+
+  <h3 id="g3-1" class="sub-heading" data-anchors="repaso1-G-10-0-1">
+    3.1 Notificación frente a publicación, plazo de envío y contenido mínimo
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Cuando una consejería resuelve <em>tu</em> solicitud individual, debe entregarte la carta a ti personalmente (<strong>notificación</strong>). En cambio, cuando publica la lista provisional de admitidos de una oposición con 8.000 aspirantes, resultaría absurdo enviar 8.000 cartas individuales: la propia convocatoria fija el diario o tablón donde se anuncia para todos a la vez (<strong>publicación</strong>). Y una mera comunicación informativa (como «te recordamos que el viernes es festivo») ni abre ni cierra plazos de recurso.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Plazo de 10 días hábiles para cursar la notificación</p>
+    <p>Una consejería del Principado de Asturias dicta una resolución sancionadora el <strong>miércoles 25/11/2026</strong>. ¿Hasta qué día tiene para <em>cursar</em> la notificación conforme al art. 40.2?</p>
+    <ol>
+      <li><strong>Naturaleza del plazo:</strong> el art. 40.2 dice «diez días» sin precisar naturales; por el art. 30.2 se entienden <strong>días hábiles</strong>, empezando el día siguiente (jueves 26/11/2026).</li>
+      <li><strong>Conteo excluyendo sábados, domingos y festivos de Asturias:</strong> #1 jue 26/11, #2 vie 27/11, (sáb 28 y dom 29 inh.), #3 lun 30/11, #4 mar 01/12, #5 mié 02/12, #6 jue 03/12, #7 vie 04/12, (sáb 05, dom 06, lun 07 traslado Constitución y mar 08 Inmaculada inh.), #8 mié 09/12, #9 jue 10/12 y #10 <strong>viernes 11/12/2026</strong>.</li>
+      <li><strong>Qué revisa el interesado en ella:</strong> comprueba que contenga el texto íntegro, si agota o no vía administrativa, qué recursos caben (administrativos y judiciales), ante qué órgano y en qué plazo.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <ul>
+      <li><strong>Contenido mínimo y plazo (art. 40.2 Ley 39/2015):</strong> toda notificación debe <strong>cursarse en el plazo de 10 días hábiles</strong> desde que se dictó el acto (no confundir con los 10 días <em>naturales</em> del rechazo electrónico del art. 43.2). Debe incluir: texto íntegro de la resolución, si pone fin o no a la vía administrativa, expresión de los recursos procedentes en vía administrativa y judicial, órgano ante el que presentarlos y plazo para interponerlos.</li>
+      <li><strong>Notificación defectuosa (art. 40.3):</strong> si contiene el texto íntegro pero omite alguno de los demás requisitos (p. ej., el pie de recurso), surte efecto solo cuando el interesado realice actuaciones que muestren conocimiento de su contenido y alcance o interponga el recurso procedente.</li>
+      <li><strong>Cumplimiento del plazo máximo de procedimiento (art. 40.4 y art. 43.3):</strong> a los solos efectos de entender cumplida la obligación de notificar dentro del plazo máximo del procedimiento (evitando silencio o caducidad), basta el texto íntegro junto con el intento debidamente acreditado; en vía electrónica, esto se cumple con la <strong>puesta a disposición</strong> en sede o DEHú.</li>
+      <li><strong>Publicación frente a notificación (art. 45):</strong> sustituye a la notificación (surtiendo sus mismos efectos y exigiendo los mismos elementos del art. 40.2) cuando la norma lo establezca, por interés público, o en todo caso: (a) destinatarios en <strong>pluralidad indeterminada</strong> (o cuando la individual sea insuficiente, como medida adicional), y (b) actos de <strong>procedimientos selectivos o de concurrencia competitiva</strong> (debiendo la convocatoria indicar el medio oficial; las publicadas en lugar distinto carecen de validez). Se realiza en el diario oficial correspondiente (sustituyendo a tablones de edictos, art. 45.4).</li>
+      <li><strong>Protección de derechos e intereses (arts. 40.5 y 46):</strong> si hay varios destinatarios se protegen datos personales; y si publicar el texto íntegro puede lesionar derechos o intereses legítimos, el art. 46 limita la publicación a una <strong>somera indicación</strong> del contenido y el lugar donde comparecer para conocerlo íntegramente.</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas frecuentes</p>
+    <p>Nunca mezcles los tres «diez días» de la Ley 39/2015: <strong>10 días hábiles</strong> para <em>cursar</em> la notificación (art. 40.2 + 30.2), <strong>10 días</strong> (hábiles) para subsanar o remitir informes preceptivos ya elaborados (art. 28.2), y <strong>10 días naturales</strong> para entender <em>rechazada</em> una notificación electrónica obligatoria o elegida (art. 43.2). Además, no confundas la <strong>publicación sustitutiva</strong> de oposiciones (art. 45) con el <strong>anuncio en el BOE</strong> por notificación infructuosa (art. 44).</p>
+  </div>
+
+  <h3 id="g3-2" class="sub-heading" data-anchors="repaso1-G-10-1-0">
+    3.2 Aviso previo, excepciones al canal electrónico y práctica en papel
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>El correo electrónico de cortesía que dice «Tiene una notificación pendiente en DEHú» funciona igual que el SMS de una empresa de paquetería que te avisa de que tu envío está en la taquilla: es comodísimo, pero <em>el correo no es el paquete</em>. Si el mensaje cae en la carpeta de spam o cambiaste de móvil sin avisar, la notificación legal sigue estando depositada en la sede oficial y el reloj continúa avanzando.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · ¿Se anula la notificación si falla el correo de aviso?</p>
+    <ol>
+      <li><strong>Situación:</strong> una empresa recibe una puesta a disposición en DEHú el lunes 09/11/2026. Por un fallo en su filtro antispam (o porque la Administración no envió el correo), el aviso nunca llega a la bandeja de entrada de la gerente.</li>
+      <li><strong>Aplicación del art. 41.6 Ley 39/2015:</strong> la falta de práctica del aviso al correo o dispositivo móvil <strong>no impide que la notificación sea plenamente válida</strong>. La empresa está obligada electrónicamente y debe consultar su buzón DEHú.</li>
+      <li><strong>Excepción en el inicio de oficio (art. 43.2 RD 203/2021):</strong> si la Administración inicia un procedimiento <em>de oficio</em> contra una empresa obligada electrónicamente pero <em>no dispone de ningún correo ni teléfono</em> para enviarle el aviso, la <strong>primera notificación</strong> debe hacerla en <strong>papel</strong>, advirtiéndole de que las sucesivas serán ya exclusivamente electrónicas.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <ul>
+      <li><strong>Preferencia electrónica y dos excepciones en que se <em>puede</em> usar papel (art. 41.1):</strong> las notificaciones son preferentemente electrónicas y obligatorias cuando el interesado debe relacionarse así. Solo se <em>podrán</em> practicar en soporte no electrónico cuando: (a) el interesado o representante comparezca espontáneamente en una OAMR y pida notificarse allí mismo, o (b) resulte necesario para la eficacia administrativa la <strong>entrega directa por un empleado público</strong>.</li>
+      <li><strong>Dos supuestos en que <em>en ningún caso</em> serán electrónicas (art. 41.2):</strong> (a) actos acompañados de elementos <strong>no susceptibles de conversión</strong> a formato electrónico, y (b) notificaciones que contengan <strong>medios de pago a favor de los obligados</strong> (como cheques).</li>
+      <li><strong>Aviso informativo (art. 41.6 Ley 39/2015 y art. 43 RD 203/2021):</strong> con independencia del canal (papel o electrónico), se envía aviso al correo/móvil comunicado voluntariamente. Su omisión no invalida la notificación; el interesado es responsable de mantener operativos sus datos de contacto y notificar las bajas. En los procedimientos iniciados a solicitud del interesado rige el canal señalado (si no es obligado), y en los de oficio la Administración puede consultar el <strong>Padrón Municipal vía INE</strong> para obtener el domicilio (art. 41.4).</li>
+      <li><strong>Reglas estrictas de la notificación en papel (art. 42 Ley 39/2015):</strong> toda notificación en papel debe ponerse <strong>también a disposición en la sede electrónica</strong> (y DEHú en ámbito estatal, art. 42.5 RD 203/2021) para acceso voluntario, ofreciendo pasarse al canal electrónico. En el domicilio puede recogerla cualquier persona <strong>mayor de 14 años</strong> que se encuentre allí y haga constar su identidad. Si nadie se hace cargo, se deja constancia y se <strong>repite una sola vez</strong> en los <strong>tres días siguientes</strong> y en hora distinta: si el primer intento fue <strong>antes de las 15:00 h</strong>, el segundo debe ser <strong>después de las 15:00 h</strong> (y viceversa), dejando al menos <strong>3 horas de margen</strong> entre ambos. Si fracasa el segundo, procede el anuncio en el BOE (art. 44).</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas frecuentes</p>
+    <p>Cuatro números fijos que los tribunales adoran alterar: en papel, edad mínima para recoger la notificación = <strong>mayor de 14 años</strong> (no 16 ni 18); número de intentos = <strong>2</strong> (el primero y una sola repetición) dentro de los <strong>3 días siguientes</strong>; corte horario = <strong>15:00 h</strong>; diferencia mínima = <strong>3 horas</strong>. Y recuerda: el aviso al móvil/correo es <em>obligatorio enviarlo</em> si hay dato comunicado, pero su falta <strong>NO invalida</strong> la notificación.</p>
+  </div>
+
+  <h3 id="g3-3" class="sub-heading" data-anchors="serie1-G-10-1 serie1-G-10-2 repaso1-G-10-0-0 repaso1-G-10-1-1 repaso1-G-10-1-2 repaso1-G-10-1-3 repaso1-G-10-1-4 tai-li-2024-p1-016 tai24a-16 tai-pi-2019-p1-004 tai-li-2016-p1-r1">
+    3.3 Comparecencia en sede, DEHú, rechazo (10 días naturales) y TEU del BOE
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Si alguien pudiera bloquear una multa o una orden de derribo simplemente con no abrir nunca su buzón electrónico, el procedimiento quedaría paralizado para siempre. Por eso la ley fija un plazo objetivo de «lectura» para quienes están obligados (o eligieron expresamente) la vía electrónica: si en <strong>10 días naturales</strong> nadie abre el sobre digital, se entiende que lo han rechazado y el expediente sigue adelante.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Notificación en DEHú cruzando un puente festivo</p>
+    <p>El miércoles <strong>02/12/2026 a las 10:30</strong>, un organismo estatal pone una sanción a disposición de una sociedad limitada en la <strong>DEHú</strong> y, simultáneamente, en su sede electrónica asociada (art. 42.5 RD 203/2021).</p>
+    <ol>
+      <li><strong>Escenario 1 (acceso anticipado):</strong> el apoderado accede con certificado cualificado en la sede el viernes <strong>04/12/2026 a las 11:00</strong>, antes de leer el aviso de correo. La notificación se entiende <strong>practicada el 04/12/2026 a las 11:00</strong>, y el estado se sincroniza automáticamente en DEHú.</li>
+      <li><strong>Escenario 2 (falta de acceso):</strong> nadie entra. Como son <strong>10 días naturales</strong> (art. 43.2), se cuentan <em>todos</em> los días desde el día siguiente —incluidos sábados, domingos y los festivos del 6, 7 y 8 de diciembre—: jue 03 (1), vie 04 (2), sáb 05 (3), dom 06 (4), lun 07 (5), mar 08 (6), mié 09 (7), jue 10 (8), vie 11 (9) y <strong>sáb 12/12/2026 (10)</strong> hasta las 23:59:59.</li>
+      <li><strong>Rechazo automático:</strong> sin acceso al finalizar el día 10, el sistema registra el <strong>rechazo automático el domingo 13/12/2026 a las 00:00:00</strong>, genera el acuse con fechas/horas y da por efectuado el trámite (art. 41.5).</li>
+      <li><strong>Nota práctica de plataforma:</strong> la normativa cuenta 10 días naturales (si se interpretase como 240 horas exactas desde las 10:30 del día 02, vencería el 12/12 a las 10:30), pero en la práctica DEHú y otros sistemas publican la fecha límite al final del décimo día natural; nunca conviene apurar las últimas horas y debe atenderse siempre al resguardo de la plataforma.</li>
+    </ol>
+  </div>
+
+  <!-- SVG 2: Flujo de notificación electrónica vs papel -->
+  <figure class="diagram">
+    <svg viewBox="0 0 680 218" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flujo comparativo de notificación electrónica en DEHú frente a notificación en papel">
+      <defs>
+        <marker id="arr-n" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,1 L7,4 L0,7 z" fill="#1e3a5f"/>
+        </marker>
+        <marker id="arr-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,1 L7,4 L0,7 z" fill="#b7791f"/>
+        </marker>
+      </defs>
+      <!-- Cabecera -->
+      <rect x="4" y="4" width="672" height="22" rx="3" fill="#0f2942"/>
+      <text x="340" y="18" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="8.2" font-weight="700" fill="#ffffff">Flujo comparado · Notificación electrónica (DEHú / Sede) frente a Notificación en papel (arts. 40–44 Ley 39/2015 y 42–45 RD 203/2021)</text>
+
+      <!-- Carril superior: Electrónica -->
+      <rect x="8" y="34" width="664" height="84" rx="4" fill="#f5f8fc" stroke="#cbd5e1" stroke-width="0.9"/>
+      <text x="18" y="48" font-family="IBM Plex Sans, sans-serif" font-size="7.5" font-weight="700" fill="#0f2942">CANAL ELECTRÓNICO (obligados art. 14.2/3 o elección expresa)</text>
+
+      <rect x="18" y="56" width="122" height="50" rx="3" fill="#ffffff" stroke="#0f2942" stroke-width="1"/>
+      <text x="79" y="70" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" font-weight="700" fill="#0f2942">1. Puesta a disposición</text>
+      <text x="79" y="81" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.5" fill="#1a202c">Sede y/o DEHú (simultánea</text>
+      <text x="79" y="90" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.5" fill="#1a202c">en AGE, art. 42.5 RD 203)</text>
+      <text x="79" y="100" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.2" fill="#2c7a7b">Cumple art. 40.4 (en plazo)</text>
+
+      <line x1="140" y1="81" x2="156" y2="81" stroke="#1e3a5f" stroke-width="1.1" marker-end="url(#arr-n)"/>
+
+      <rect x="158" y="56" width="110" height="50" rx="3" fill="#f4fafa" stroke="#2c7a7b" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="213" y="70" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" font-weight="700" fill="#2c7a7b">Aviso informativo</text>
+      <text x="213" y="81" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.5" fill="#1a202c">Email / SMS (art. 41.6)</text>
+      <text x="213" y="91" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#8c5a11">Su falta NO invalida</text>
+      <text x="213" y="100" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.2" fill="#4a5568">ni abre/frena el plazo</text>
+
+      <line x1="268" y1="81" x2="284" y2="81" stroke="#1e3a5f" stroke-width="1.1" marker-end="url(#arr-n)"/>
+
+      <rect x="286" y="56" width="136" height="50" rx="3" fill="#ffffff" stroke="#1e3a5f" stroke-width="1.1"/>
+      <text x="354" y="69" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" font-weight="700" fill="#1e3a5f">2. Ventana de 10 días nat.</text>
+      <text x="354" y="80" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.5" fill="#1a202c">Incluye sáb., dom. y festivos</text>
+      <text x="354" y="90" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">Acceso en sede o DEHú:</text>
+      <text x="354" y="99" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" fill="#2c7a7b">vale el 1.º + sincr. automática</text>
+
+      <!-- Ramas salida -->
+      <line x1="422" y1="70" x2="446" y2="70" stroke="#1e3a5f" stroke-width="1.1" marker-end="url(#arr-n)"/>
+      <line x1="422" y1="93" x2="446" y2="93" stroke="#b7791f" stroke-width="1.1" marker-end="url(#arr-a)"/>
+
+      <rect x="448" y="52" width="108" height="27" rx="3" fill="#e6f4f1" stroke="#2c7a7b" stroke-width="1"/>
+      <text x="502" y="64" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.7" font-weight="700" fill="#2c7a7b">Acceso al contenido</text>
+      <text x="502" y="73" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.2" fill="#1a202c">Practicada en fecha/hora</text>
+
+      <rect x="448" y="84" width="108" height="27" rx="3" fill="#fdfaf2" stroke="#b7791f" stroke-width="1"/>
+      <text x="502" y="96" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.6" font-weight="700" fill="#8c5a11">Rechazo expr. o 10 d. nat.</text>
+      <text x="502" y="105" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.2" fill="#1a202c">NO va al BOE (art. 41.5)</text>
+
+      <line x1="556" y1="65" x2="572" y2="76" stroke="#1e3a5f" stroke-width="1.1" marker-end="url(#arr-n)"/>
+      <line x1="556" y1="97" x2="572" y2="86" stroke="#b7791f" stroke-width="1.1" marker-end="url(#arr-a)"/>
+
+      <rect x="574" y="58" width="88" height="46" rx="3" fill="#0f2942"/>
+      <text x="618" y="74" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.8" font-weight="700" fill="#ffffff">Acuse al exp.</text>
+      <text x="618" y="85" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#e2e8f0">Trámite efectuado</text>
+      <text x="618" y="95" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#e2e8f0">Sigue procedimiento</text>
+
+      <!-- Carril inferior: Papel -->
+      <rect x="8" y="128" width="664" height="82" rx="4" fill="#fafbfd" stroke="#cbd5e1" stroke-width="0.9"/>
+      <text x="18" y="142" font-family="IBM Plex Sans, sans-serif" font-size="7.5" font-weight="700" fill="#4a5568">CANAL EN PAPEL (personas físicas no obligadas sin elección electrónica · también puesta a disposición voluntaria en sede)</text>
+
+      <rect x="18" y="150" width="128" height="50" rx="3" fill="#ffffff" stroke="#4a5568" stroke-width="1"/>
+      <text x="82" y="164" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" font-weight="700" fill="#1a202c">1.er intento en domicilio</text>
+      <text x="82" y="175" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">Recoge titular o mayor</text>
+      <text x="82" y="185" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">de 14 años identificado</text>
+      <text x="82" y="194" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.1" fill="#4a5568">(art. 42.2 Ley 39/2015)</text>
+
+      <line x1="146" y1="175" x2="164" y2="175" stroke="#b7791f" stroke-width="1.1" marker-end="url(#arr-a)"/>
+
+      <rect x="166" y="150" width="144" height="50" rx="3" fill="#ffffff" stroke="#4a5568" stroke-width="1"/>
+      <text x="238" y="164" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" font-weight="700" fill="#1a202c">2.º intento (si nadie abre)</text>
+      <text x="238" y="175" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">Dentro de 3 días siguientes</text>
+      <text x="238" y="185" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#8c5a11">Cruce franja 15:00 h</text>
+      <text x="238" y="194" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.2" fill="#4a5568">y ≥ 3 horas de diferencia</text>
+
+      <line x1="310" y1="175" x2="328" y2="175" stroke="#b7791f" stroke-width="1.1" marker-end="url(#arr-a)"/>
+
+      <rect x="330" y="150" width="136" height="50" rx="3" fill="#fdfaf2" stroke="#b7791f" stroke-width="1.1"/>
+      <text x="398" y="164" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7" font-weight="700" fill="#8c5a11">Infructuosa (art. 44)</text>
+      <text x="398" y="175" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">Desconocido, lugar ignorado</text>
+      <text x="398" y="185" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">o 2 intentos fallidos</text>
+      <text x="398" y="194" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.2" fill="#4a5568">(+ tablón opcional)</text>
+
+      <line x1="466" y1="175" x2="484" y2="175" stroke="#b7791f" stroke-width="1.1" marker-end="url(#arr-a)"/>
+
+      <rect x="486" y="150" width="176" height="50" rx="3" fill="#0f2942"/>
+      <text x="574" y="166" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.1" font-weight="700" fill="#ffffff">Anuncio en TEU del BOE</text>
+      <text x="574" y="178" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" fill="#e2e8f0">Obligatorio estatal (supletorio);</text>
+      <text x="574" y="189" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="6.3" fill="#e2e8f0">si rehúse expreso en papel → no BOE</text>
+    </svg>
+    <figcaption>Figura 2 · Comparativa operativa entre notificación electrónica (DEHú y sede sincronizadas) y notificación domiciliaria en papel hasta el anuncio en el TEU del BOE.</figcaption>
+  </figure>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <ul>
+      <li><strong>Sistemas de notificación electrónica (art. 43.1 Ley 39/2015; arts. 42, 44 y 45 RD 203/2021):</strong> se practican mediante <strong>comparecencia en la sede electrónica</strong> (acceso identificado del interesado o representante al contenido), mediante la <strong>Dirección Electrónica Habilitada única (DEHú)</strong> —alojada en el Punto de Acceso General electrónico (PAGe)— o mediante <strong>ambos sistemas</strong>. Conforme al <strong>art. 42.5 del RD 203/2021</strong>, toda notificación del ámbito estatal se pone a disposición en la DEHú (incluidas las en papel para acceso voluntario), pudiendo ofrecerse de forma complementaria en su sede. Cuando está en ambos sistemas, el estado se sincroniza automáticamente y rige la <strong>fecha y hora del primer acceso o rechazo</strong> (art. 42.1 RD 203/2021).</li>
+      <li><strong>Puesta a disposición múltiple y comparecencia voluntaria (art. 41.7 Ley 39/2015; art. 42.2 RD 203/2021):</strong> si el interesado es notificado por distintos cauces, cuenta la fecha de la <strong>primera efectivamente practicada</strong>. Incluso un ciudadano no obligado que acceda voluntariamente a la notificación en sede o DEHú (y la abra o la rechace expresamente) produce plenos efectos jurídicos.</li>
+      <li><strong>Rechazo expreso vs rechazo automático vs notificación infructuosa:</strong> el <strong>rechazo expreso</strong> (negativa explícita a recibirla, art. 41.5) y el <strong>rechazo automático por transcurso de 10 días naturales</strong> sin acceso cuando la vía es obligatoria o elegida (art. 43.2) dan por efectuado el trámite y <strong>siguen el procedimiento sin pasar por el BOE</strong>. Solo cuando el destinatario es desconocido, se ignora el lugar o no se pudo practicar (intento infructuoso), procede el anuncio obligatorio en el <strong>Tablón Edictal Único (TEU) del BOE</strong> (art. 44 Ley 39/2015), pudiendo acompañarse facultativamente de anuncios previos en boletín autonómico, provincial, tablón municipal o consular.</li>
+      <li><strong>Incidencias técnicas en DEHú, sucesión y evidencias (arts. 42.3–4, 44.4–6 y 45.2 RD 203/2021):</strong> el sistema genera un <strong>acuse de recibo</strong> electrónico con identificación del acto y destinatario, fecha/hora de puesta a disposición y fecha/hora de acceso, rechazo expreso o vencimiento de los 10 días naturales, incorporándolo al expediente. Si una incidencia técnica indisponibiliza la DEHú, el emisor puede ampliar plazos no vencidos publicando incidencia y ampliación en su sede. En supuestos de <strong>sucesión</strong> (<em>inter vivos</em> o <em>mortis causa</em>), el sucesor debe comunicarla en <strong>15 días hábiles</strong> (desde la efectividad o inscripción de defunción); si se retrasa, los defectos previos de notificación le son imputables.</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas frecuentes</p>
+    <p>Pregunta trampa de nivel máximo: una persona física <em>NO obligada</em> que <em>NO ha elegido</em> vía electrónica recibe aviso y nunca abre la copia voluntaria de su notificación en sede → <strong>NO hay rechazo automático a los 10 días naturales</strong> (el art. 43.2 solo opera si es obligatoria o expresamente elegida); habrá que notificarle en papel. Otra trampa: tras un <strong>rechazo expreso o automático</strong> en DEHú <strong>NO se publica anuncio en el BOE</strong> (el TEU es solo para la notificación infructuosa del art. 44). Y la notificación se entiende practicada al <strong>acceder al contenido</strong>, jamás al enviarse o leerse el correo/SMS de aviso.</p>
+  </div>
+
+  <!-- ==================== BLOQUE 4 ==================== -->
+  <h2 id="g4" class="section-heading page-break" data-toc="4. Documento, copia auténtica, expediente y archivo" data-running="4. Documento, exp. y archivo">
+    <span class="sec-num">04</span>Documento, copia auténtica, expediente y archivo electrónico
+  </h2>
+
+  <p>Superada la puerta de entrada (registro) y la entrega oficial (notificación), conviene mirar por dentro la «materia prima» de la Administración digital: los <strong>documentos electrónicos</strong>, cómo se convierten papeles en <strong>copias auténticas</strong> sin perder validez jurídica, cómo se cosen todos ellos en un <strong>expediente electrónico</strong> con garantías de integridad y dónde descansan durante décadas en el <strong>archivo electrónico único</strong>.</p>
+
+  <h3 id="g4-1" class="sub-heading" data-anchors="repaso1-G-10-4-0 tai-pi-2018-p1-002">
+    4.1 Documento administrativo electrónico, requisitos de validez y marca de tiempo
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Un archivo llamado <code>resolucion_final_v2.pdf</code> guardado en una carpeta de red no es todavía un documento administrativo electrónico. Falta una etiqueta estructurada que diga qué órgano lo emitió, cuándo, si es un original o una copia y en qué formato normalizado está (<strong>metadatos</strong>), una prueba fiable de cuándo existió (<strong>referencia temporal</strong>) y un sello criptográfico que garantice que nadie cambió una coma (<strong>firma electrónica</strong>).</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Empaquetar una resolución válida (art. 26 + NTI)</p>
+    <ol>
+      <li><strong>Contenido:</strong> la resolución redactada y exportada en formato <code>PDF/A</code> (admitido por la NTI de Catálogo de Estándares).</li>
+      <li><strong>Individualización e identificación:</strong> recibe un identificador normalizado único conforme al formato ENI <code>ES_&lt;ÓrganoDIR3&gt;_&lt;AAAA&gt;_&lt;ID_30chars&gt;</code>.</li>
+      <li><strong>Metadatos mínimos obligatorios (NTI Documento Electrónico):</strong> versión NTI, identificador, órgano, fecha de captura, origen (<code>1</code> = Administración; <code>0</code> = ciudadano), estado de elaboración (<code>EE01</code> = original), nombre de formato (<code>PDF</code>), tipo documental (<code>TD02</code> Resolución) y tipo de firma (p. ej., <code>PAdES</code> o <code>CSV</code>).</li>
+      <li><strong>Referencia temporal y firma:</strong> se le asocia marca de tiempo o <strong>sello electrónico cualificado de tiempo</strong> (art. 50 RD 203/2021) y la firma electrónica cualificada del titular competente (o sello de órgano/CSV si es actuación automatizada).</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>El <strong>artículo 26.2 de la Ley 39/2015</strong> (desarrollado por los <strong>arts. 46 y 50 del RD 203/2021</strong>) exige <strong>cinco requisitos acumulativos</strong> para la validez de un documento administrativo electrónico: (a) contenido archivado en soporte electrónico en formato susceptible de identificación y tratamiento diferenciado; (b) datos de identificación que permitan su individualización; (c) <strong>referencia temporal</strong> del momento de emisión; (d) <strong>metadatos mínimos</strong> exigidos; y (e) <strong>firmas electrónicas</strong> correspondientes. Según el <strong>art. 26.3</strong>, <em>no</em> requieren firma electrónica los documentos publicados con carácter meramente informativo ni los que no formen parte de un expediente, aunque siempre debe identificarse su origen.</p>
+    <p>En cuanto a la referencia temporal, el <strong>art. 50 del RD 203/2021</strong> distingue dos modalidades: la <strong>marca de tiempo</strong> (asignación electrónica de fecha y hora; regla por defecto cuando la norma no exija otra cosa) y el <strong>sello electrónico cualificado de tiempo</strong> (con intervención de un prestador cualificado incluido en la Lista de Confianza —TSL— que asegura exactitud e integridad; los sellos no cualificados se asimilan a marcas de tiempo).</p>
+    <p>Por su parte, la <strong>NTI de Documento Electrónico</strong> (Resolución de 19 de julio de 2011, <code>BOE-A-2011-13169</code>) fija tres componentes lógicos (<strong>contenido</strong>, <strong>firma electrónica</strong> en su caso y <strong>metadatos</strong>) y la lista cerrada de <strong>metadatos mínimos obligatorios</strong> (complementada a nivel de gestión documental por el esquema de referencia <strong>e-EMGDE</strong>, cuya versión 3.2 añade incluso el metadato <code>eEMGDE32</code> para reflejar intervenciones de IA):</p>
+    <table style="font-size:7.8pt;margin:4pt 0 5pt 0;">
+      <thead>
+        <tr>
+          <th style="width:27%;padding:2.6pt 5pt;">Metadato mínimo obligatorio</th>
+          <th style="width:73%;padding:2.6pt 5pt;">Valor / significado operativo en la NTI de Documento Electrónico</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="padding:2.4pt 5pt;"><strong>1. Versión NTI</strong></td><td style="padding:2.4pt 5pt;">URI que identifica la versión de la norma técnica que estructura el documento.</td></tr>
+        <tr><td style="padding:2.4pt 5pt;"><strong>2. Identificador</strong></td><td style="padding:2.4pt 5pt;">Código único normalizado (órgano DIR3 + año de captura + ID alfanumérico de hasta 30 caracteres).</td></tr>
+        <tr><td style="padding:2.4pt 5pt;"><strong>3. Órgano</strong></td><td style="padding:2.4pt 5pt;">Código DIR3 del órgano administrativo que genera o captura el documento.</td></tr>
+        <tr><td style="padding:2.4pt 5pt;"><strong>4. Fecha de captura</strong></td><td style="padding:2.4pt 5pt;">Fecha y hora de alta en el sistema de gestión documental.</td></tr>
+        <tr><td style="padding:2.4pt 5pt;"><strong>5. Origen</strong></td><td style="padding:2.4pt 5pt;"><code>0</code> si lo aporta el ciudadano; <code>1</code> si lo genera la Administración.</td></tr>
+        <tr><td style="padding:2.4pt 5pt;"><strong>6. Estado de elaboración</strong></td><td style="padding:2.4pt 5pt;"><code>EE01</code> original, <code>EE02</code> copia electrónica auténtica con cambio de formato, <code>EE03</code> copia auténtica de papel, <code>EE04</code> copia parcial auténtica, <code>EE99</code> otros.</td></tr>
+        <tr><td style="padding:2.4pt 5pt;"><strong>7. Nombre de formato</strong></td><td style="padding:2.4pt 5pt;">Formato lógico del fichero admitido en la NTI de Catálogo de Estándares (p. ej., PDF, ODF, TIFF).</td></tr>
+        <tr><td style="padding:2.4pt 5pt;"><strong>8. Tipo documental</strong></td><td style="padding:2.4pt 5pt;">Catálogo normalizado (Resolución, Acuerdo, Acta, Solicitud, Certificado, Informe, etc.).</td></tr>
+        <tr><td style="padding:2.4pt 5pt;"><strong>9. Tipo de firma</strong></td><td style="padding:2.4pt 5pt;"><code>CSV</code> o formato de firma electrónica de la NTI de Política de Firma (XAdES, CAdES, PAdES).</td></tr>
+        <tr><td style="padding:2.4pt 5pt;"><strong>10. Condicionales</strong></td><td style="padding:2.4pt 5pt;">Si tipo de firma = <code>CSV</code>: <em>Valor CSV</em> y <em>Definición de generación del CSV</em>. Si es copia (<code>EE02–EE04</code>): <em>Identificador del documento origen</em>.</td></tr>
+      </tbody>
+    </table>
+    <p class="note-small">Sus esquemas XML de intercambio (<code>documentoENI.xsd</code>, <code>metadatosDocumentoEni.xsd</code>, <code>contenidoDocumentoEni.xsd</code>, <code>firmasEni.xsd</code>) se distribuyen bajo licencia <strong>EUPL v1.2</strong>.</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas frecuentes</p>
+    <p>Error típico: <strong>NO son metadatos mínimos obligatorios</strong> de la NTI de Documento Electrónico la <em>resolución</em> (en ppp, propia de digitalización), el <em>idioma</em> ni la <em>fuente de datos</em>. Tampoco confundas <strong>marca de tiempo</strong> (por defecto) con <strong>sello electrónico cualificado de tiempo</strong> (exige prestador cualificado de la TSL).</p>
+  </div>
+
+  <h3 id="g4-2" class="sub-heading" data-anchors="repaso1-G-10-4-3 tai-li-2025-ext-p1-020">
+    4.2 Copia electrónica auténtica, copia simple y digitalización
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Si le haces una foto con el móvil a tu título universitario o imprimes un PDF firmado de tu ordenador, obtienes una <strong>copia simple</strong>: sirve para leerla, pero no demuestra por sí sola que no la hayas editado con un programa de dibujo. Una <strong>copia auténtica</strong>, en cambio, lleva el aval formal de un órgano competente (o de un sistema automatizado) que certifica la identidad de quien la expide y la fidelidad exacta al original, por lo que tiene <strong>la misma validez y eficacia que el original</strong>.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Del papel en ventanilla a la copia auténtica en papel</p>
+    <ol>
+      <li><strong>Entrada en papel → copia auténtica electrónica:</strong> Carlos entrega un certificado en papel en una OAMR. Un <em>funcionario habilitado</em> lo escanea a <strong>200 ppp</strong> (mínimo NTI de Digitalización), optimiza su legibilidad sin alterar el contenido, le asigna estado <code>EE03</code>, añade el identificador de origen, lo firma electrónicamente y devuelve el original a Carlos en el acto. Si no pudiera devolvérselo en ese momento, el organismo lo custodiaría a su disposición durante <strong>6 meses</strong> (art. 53 RD 203/2021).</li>
+      <li><strong>Documento electrónico → copia auténtica en papel:</strong> más tarde, Carlos pide una copia en papel de su resolución electrónica. Se imprime haciendo constar expresamente la <em>condición de copia</em> y un <strong>Código Seguro de Verificación (CSV)</strong>: cualquiera puede teclear ese CSV en la sede electrónica y comprobar el original custodiado en el archivo electrónico del emisor (art. 27.3.c).</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>El <strong>artículo 27 de la Ley 39/2015</strong> y los <strong>artículos 47–49 y 53 del RD 203/2021</strong> disciplinan las copias auténticas y su validez cruzada en <em>todas</em> las Administraciones Públicas (aunque las de documentos privados surten <em>únicamente efectos administrativos</em>):</p>
+    <ul>
+      <li><strong>Quién puede expedirlas (art. 27.1):</strong> órganos competentes mediante <strong>funcionario habilitado</strong> (inscrito en un registro interoperable e interconectado de funcionarios habilitados, que incluirá al menos a los de las OAMR) o mediante <strong>actuación administrativa automatizada</strong> (sello de órgano / CSV).</li>
+      <li><strong>Las cuatro reglas del art. 27.3:</strong> (a) <em>electrónica de electrónico</em> (con o sin cambio de formato): metadatos que acrediten condición de copia, visibles al consultarla; (b) <em>electrónica de papel</em>: digitalización fiel e íntegra + metadatos de copia; (c) <em>papel de electrónico</em>: condición de copia + <strong>CSV</strong> u otro sistema de verificación publicado en sede; (d) <em>papel de original en papel</em>: copia auténtica en papel del documento electrónico en poder de la Administración o puesta de manifiesto electrónica.</li>
+      <li><strong>Digitalización conforme a la NTI (Res. 19/07/2011, <code>BOE-A-2011-13168</code>):</strong> fija un nivel de resolución <strong>mínimo de 200 píxeles por pulgada (ppp)</strong> <strong>tanto en blanco y negro como en color o escala de grises</strong>. La imagen debe ser fiel al original, respetar su geometría (tamaños y proporciones), no añadir caracteres ni gráficos inexistentes, usar formatos admitidos en el Catálogo de Estándares e incorporar los metadatos mínimos obligatorios de Documento Electrónico.</li>
+      <li><strong>Plazos y excepciones (art. 27.4–6 Ley 39/2015 y art. 53 RD 203/2021):</strong> los interesados pueden pedir copias auténticas de documentos públicos administrativos emitidos; el órgano emisor las expide en el plazo de <strong>15 días hábiles</strong> desde la recepción en el registro electrónico (salvo límites de Ley 19/2013 de transparencia). Los documentos en papel o dispositivos electrónicos no devueltos en el acto se conservan a disposición del interesado durante <strong>6 meses</strong> (salvo plazo mayor o valor histórico/artístico/firma manuscrita especial). Quedan <strong>excluidos del art. 27</strong> los documentos notariales, registrales, judiciales y los diarios oficiales (regidos por su legislación específica).</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas frecuentes</p>
+    <p>No piques en la trampa de la resolución de escaneado: la NTI de Digitalización exige <strong>200 ppp en los tres modos</strong> (blanco y negro, color <em>y</em> escala de grises — ¡no 150 ppp para color ni 300 ppp como mínimo!). Y recuerda que las copias auténticas expedidas por un Ayuntamiento o una CCAA tienen <strong>plena validez</strong> ante la AGE y las demás Administraciones (art. 27.1).</p>
+  </div>
+
+  <h3 id="g4-3" class="sub-heading" data-anchors="repaso1-G-10-4-1 repaso1-G-10-4-2">
+    4.3 Expediente administrativo electrónico e índice foliado
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Un expediente en papel clásico era un legajo cosido y numerado a mano folio a folio (del 1 al 148) para que nadie pudiera arrancar ni colar una página sin dejar rastro. En digital, meter 40 PDF en un archivo <code>.zip</code> llamado <code>expediente_2026.zip</code> no ofrece esa garantía: cualquiera puede borrar el archivo 17 y volver a comprimir. El equivalente digital de coser y numerar el expediente es el <strong>índice electrónico autenticado (firmado o sellado)</strong>.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Conformación de un expediente ENI para remisión</p>
+    <ol>
+      <li><strong>Agregación ordenada:</strong> un procedimiento de contratación reúne: (Doc 01) Memoria justificativa, (Doc 02) Pliego firmado, (Doc 03) Informe jurídico preceptivo, (Doc 04) Resolución de adjudicación y (Doc 05) Acuse de notificación en DEHú. Quedan <em>fuera</em> los borradores de trabajo y correos internos de opinión entre técnicos (art. 70.4).</li>
+      <li><strong>Foliado electrónico (índice XML):</strong> al cerrarse para su remisión a un tribunal administrativo, el gestor genera el <code>indiceContenido</code> XML con el orden exacto de cada documento, su identificador único, su huella criptográfica (<em>hash</em>) y su marca temporal.</li>
+      <li><strong>Autenticación del índice:</strong> el titular del órgano firma electrónicamente el índice (o se aplica sello electrónico si el expediente se forma de manera automática, art. 51.3 RD 203/2021). Desde ese instante, si desaparece o se altera un solo byte de cualquiera de los cinco documentos, la verificación del índice delata la manipulación.</li>
+    </ol>
+  </div>
+
+  <!-- SVG 3: Anatomía de un Expediente Electrónico ENI -->
+  <figure class="diagram">
+    <svg style="width:88%;margin:0 auto;" viewBox="0 0 680 212" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anatomía de un Expediente Electrónico conforme al ENI">
+      <!-- Contenedor exterior -->
+      <rect x="6" y="6" width="668" height="200" rx="5" fill="#fafbfd" stroke="#0f2942" stroke-width="1.4"/>
+      <rect x="6" y="6" width="668" height="24" rx="4" fill="#0f2942"/>
+      <text x="340" y="21" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="8.2" font-weight="700" fill="#ffffff">Contenedor XML de intercambio · Expediente Electrónico ENI (art. 70 Ley 39/2015 · NTI Expediente Electrónico)</text>
+
+      <!-- Columna izquierda: Metadatos + Índice firmado -->
+      <rect x="18" y="42" width="234" height="72" rx="3" fill="#f5f8fc" stroke="#1e3a5f" stroke-width="1.1"/>
+      <rect x="18" y="42" width="234" height="18" rx="3" fill="#1e3a5f"/>
+      <text x="135" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.3" font-weight="700" fill="#ffffff">1. Metadatos obligatorios del expediente</text>
+      <text x="27" y="71" font-family="JetBrains Mono, monospace" font-size="6.4" fill="#1a202c">• VersionNTI · ID (ES_DIR3_AAAA_EXP_...)</text>
+      <text x="27" y="82" font-family="JetBrains Mono, monospace" font-size="6.4" fill="#1a202c">• Organo (DIR3) · FechaApertura</text>
+      <text x="27" y="93" font-family="JetBrains Mono, monospace" font-size="6.4" fill="#1a202c">• Clasificacion (SIA/cuadro) · Interesado</text>
+      <text x="27" y="104" font-family="JetBrains Mono, monospace" font-size="6.4" fill="#1a202c">• Estado: Abierto | Cerrado | Indice cerrado</text>
+
+      <rect x="18" y="122" width="234" height="72" rx="3" fill="#fdfaf2" stroke="#b7791f" stroke-width="1.2"/>
+      <rect x="18" y="122" width="234" height="18" rx="3" fill="#b7791f"/>
+      <text x="135" y="134" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.3" font-weight="700" fill="#ffffff">2. Índice electrónico foliado y autenticado</text>
+      <text x="27" y="151" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#1a202c">Lista ordenada de IDs + hash + fecha incorporación</text>
+      <text x="27" y="162" font-family="IBM Plex Sans, sans-serif" font-size="6.8" fill="#1a202c">+ referencia a carpetas / subexpedientes</text>
+      <rect x="27" y="169" width="216" height="19" rx="2" fill="#ffffff" stroke="#b7791f" stroke-width="0.9"/>
+      <text x="135" y="181" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.5" font-weight="700" fill="#8c5a11">Firma del titular / Sello electrónico / CSV</text>
+
+      <!-- Conectores de integridad -->
+      <line x1="252" y1="158" x2="274" y2="75" stroke="#b7791f" stroke-width="1" stroke-dasharray="3,2"/>
+      <line x1="252" y1="158" x2="274" y2="127" stroke="#b7791f" stroke-width="1" stroke-dasharray="3,2"/>
+      <line x1="252" y1="158" x2="274" y2="177" stroke="#b7791f" stroke-width="1" stroke-dasharray="3,2"/>
+
+      <!-- Columna derecha: Documentos electrónicos -->
+      <rect x="274" y="42" width="388" height="152" rx="3" fill="#ffffff" stroke="#2c7a7b" stroke-width="1.1"/>
+      <rect x="274" y="42" width="388" height="18" rx="3" fill="#2c7a7b"/>
+      <text x="468" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.3" font-weight="700" fill="#ffffff">3. Documentos electrónicos integrados (o referenciados en repositorio)</text>
+
+      <!-- Doc 01 -->
+      <rect x="284" y="66" width="368" height="36" rx="2" fill="#f4fafa" stroke="#2c7a7b" stroke-width="0.8"/>
+      <text x="292" y="79" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#0f2942">Doc #01 · Solicitud / Memoria</text>
+      <text x="292" y="92" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">Contenido (PDF/A)  |  Metadatos mín. (origen=0, EE01/EE03)  |  Ref. temporal  |  Firma</text>
+
+      <!-- Doc 02 -->
+      <rect x="284" y="108" width="368" height="36" rx="2" fill="#f4fafa" stroke="#2c7a7b" stroke-width="0.8"/>
+      <text x="292" y="121" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#0f2942">Doc #02 · Informe preceptivo + Resolución firmada</text>
+      <text x="292" y="134" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#1a202c">Contenido (PDF/A)  |  Metadatos mín. (origen=1, TD02)  |  Sello tiempo  |  Firma PAdES/XAdES</text>
+
+      <!-- Doc 03 -->
+      <rect x="284" y="150" width="368" height="36" rx="2" fill="#f5f8fc" stroke="#4a5568" stroke-width="0.8" stroke-dasharray="3,2"/>
+      <text x="292" y="163" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#1e3a5f">Doc #03 · Acuse DEHú  /  Subexpediente o ref. externa</text>
+      <text x="292" y="176" font-family="IBM Plex Sans, sans-serif" font-size="6.4" fill="#4a5568">Un mismo documento puede integrarse en distintos expedientes (art. 70.3 Ley 39/2015)</text>
+    </svg>
+    <figcaption>Figura 3 · Anatomía lógica de un expediente electrónico ENI: metadatos del expediente, índice electrónico foliado y firmado que sella la integridad del conjunto, y documentos electrónicos con sus metadatos, firma y referencia temporal.</figcaption>
+  </figure>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>El <strong>artículo 70 de la Ley 39/2015</strong> y los <strong>artículos 51, 52 y 63 del RD 203/2021</strong> establecen el régimen completo del expediente administrativo electrónico:</p>
+    <ul>
+      <li><strong>Concepto y contenido (art. 70.1–2):</strong> conjunto ordenado de documentos y actuaciones que sirven de antecedente y fundamento a la resolución, más las diligencias de ejecución. Tendrá formato electrónico, agregará ordenadamente documentos, pruebas, dictámenes, informes, acuerdos, notificaciones y diligencias, incluirá <strong>copia electrónica certificada de la resolución</strong> y un índice numerado cuando se remita.</li>
+      <li><strong>Remisión e índice autenticado (art. 70.3; art. 51 RD 203/2021):</strong> se remite conforme al ENI y sus NTI, <strong>completo, foliado, autentificado</strong> y acompañado de un <strong>índice igualmente autenticado</strong> (firmado por el titular del órgano o sellado electrónicamente si la formación es automática). Esa autenticación garantiza la integridad e inmutabilidad del expediente desde su firma y su recuperación futura. <strong>Un mismo documento puede formar parte de distintos expedientes electrónicos</strong> (evitando duplicaciones innecesarias).</li>
+      <li><strong>Exclusiones (art. 70.4):</strong> <em>no</em> forman parte del expediente la información auxiliar o de apoyo (contenida en aplicaciones, ficheros y bases de datos, notas, borradores, opiniones, resúmenes, comunicaciones e informes internos entre órganos) ni los juicios de valor emitidos por la Administración, <strong>salvo los informes, preceptivos y facultativos, solicitados antes de la resolución</strong> que ponga fin al procedimiento.</li>
+      <li><strong>Acceso y puesta a disposición (arts. 52 y 63 RD 203/2021):</strong> el derecho de acceso del interesado (art. 53.1.a Ley 39/2015) se satisface remitiendo una dirección electrónica o localizador en el PAGe o sede electrónica; entre Administraciones, la remisión se sustituye preferentemente por la puesta a disposición segura.</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas frecuentes</p>
+    <p>Dos trampas muy rentables: (1) los <strong>informes facultativos solicitados antes de la resolución</strong> <em>SÍ</em> forman parte del expediente (el art. 70.4 salva tanto a los preceptivos como a los facultativos previos); lo que queda fuera son notas, borradores, resúmenes y opiniones internas; (2) un mismo documento electrónico <strong>sí puede pertenecer simultáneamente a varios expedientes</strong> (no exige copiarlo físicamente como archivo aislado).</p>
+  </div>
+
+  <h3 id="g4-4" class="sub-heading" data-anchors="repaso1-G-10-3-3 repaso1-G-10-4-4">
+    4.4 Archivo electrónico único, conservación y preservación digital
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Un papel bien guardado en un archivo seco se puede leer sin ayuda dentro de cien años; un fichero informático guardado en un formato antiguo o con un certificado caducado puede resultar ilegible dentro de quince. Conservar en digital no es «grabar y olvidar en un disco»: exige vigilancia activa para migrar formatos obsoletos y renovar la evidencia de que las firmas eran válidas el día en que se estamparon.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Preservar un expediente cerrado en 2026 para leerlo en 2046</p>
+    <ol>
+      <li><strong>Ingreso al archivo electrónico único:</strong> al finalizar el procedimiento, el expediente cerrado (con su índice firmado y evidencias de notificación) se transfiere al archivo electrónico único (art. 17 Ley 39/2015 y art. 55 RD 203/2021).</li>
+      <li><strong>Firma longeva y custodia:</strong> el certificado del firmante caducará en tres años, así que se emplean <strong>formatos de firma longeva</strong> (que empaquetan sello de tiempo y estado de revocación) o, si ya no bastan, la autenticidad queda amparada por la custodia del archivo y sus metadatos (art. 22.4 RD 4/2010).</li>
+      <li><strong>Migración por obsolescencia:</strong> si en 2035 un formato deja de estar admitido en el ENI, se aplica una conversión normalizada con <strong>copia auténtica con cambio de formato</strong> (<code>EE02</code>), preservando el vínculo con el origen y bajo supervisión conjunta de seguridad, archivo y unidad productora (art. 54.5 RD 203/2021).</li>
+      <li><strong>Valoración y expurgo:</strong> ningún documento se borra por falta de espacio; solo la autoridad calificadora correspondiente (en la AGE, la CSCDA) autoriza la eliminación, salvo si hay un <strong>procedimiento judicial</strong> abierto, en cuyo caso se conserva hasta sentencia firme (art. 54.2 RD 203/2021).</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>El <strong>artículo 17 de la Ley 39/2015</strong>, el <strong>artículo 46 de la Ley 40/2015</strong>, los <strong>artículos 54–55 del RD 203/2021</strong> y los <strong>artículos 21–23 del RD 4/2010 (ENI)</strong> configuran el modelo de archivo y conservación a largo plazo:</p>
+    <ul>
+      <li><strong>Archivo electrónico único (art. 17.1 Ley 39/2015; art. 55 RD 203/2021):</strong> cada Administración mantiene un archivo electrónico único para documentos y expedientes de <strong>procedimientos finalizados</strong>, garantizando autenticidad, conservación, integridad, confidencialidad, disponibilidad, cadena de custodia y acceso. En la AGE se rige por los plazos de la <strong>Comisión Superior Calificadora de Documentos Administrativos (CSCDA)</strong>.</li>
+      <li><strong>Conservación y formatos (art. 17.2 Ley 39/2015; art. 23 RD 4/2010; art. 54 RD 203/2021):</strong> el documento se conserva preferentemente en un formato de <strong>estándar abierto</strong> que preserve contenido, firma y metadatos (comprendiendo identificación, estructura y formato; incluso en bases de datos si constan criterios para reconstruir los formularios y verificar firmas). Las migraciones se planifican en la <strong>Política de Gestión de Documentos Electrónicos</strong> (art. 21.1.a RD 4/2010).</li>
+      <li><strong>Seguridad (art. 17.3 Ley 39/2015; art. 22 RD 4/2010):</strong> los repositorios cumplen las medidas del <strong>Esquema Nacional de Seguridad (ENS, RD 311/2022)</strong> y la normativa de protección de datos (RGPD y LO 3/2018), garantizando identificación, control de accesos y trazabilidad.</li>
+      <li><strong>Patrimonio documental y eliminación:</strong> la copia electrónica auténtica tiene la consideración de patrimonio documental (Ley 16/1985 o norma autonómica). Su eliminación requiere autorización expresa conforme a normativa (en la AGE, RD 1164/2002), dejando registro de la destrucción.</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas frecuentes</p>
+    <p>El <strong>archivo electrónico único</strong> recoge los documentos de <strong>procedimientos finalizados</strong> (no los expedientes en tramitación activa, que residen en el gestor documental de cada órgano). Además, recuerda que <strong>NO</strong> se pueden borrar documentos de un expediente aunque haya vencido su plazo ordinario si existe un <strong>procedimiento judicial</strong> que pueda afectarlos hasta resolución no susceptible de recurso (art. 54.2 RD 203/2021).</p>
+  </div>
+
+  <!-- ==================== BLOQUE 5 ==================== -->
+  <h2 id="g5" class="section-heading page-break" data-toc="5. Esquema Nacional de Interoperabilidad y NTI" data-running="5. ENI y catálogo NTI">
+    <span class="sec-num">05</span>Esquema Nacional de Interoperabilidad (RD 4/2010) y NTI
+  </h2>
+
+  <p>En los bloques anteriores aparecía una condición repetida una y otra vez: los registros hablan entre sí, los expedientes se remiten con el mismo índice XML y las copias auténticas valen en toda España. Todo ese engranaje descansa sobre una norma clave: el <strong>Esquema Nacional de Interoperabilidad (ENI)</strong>, aprobado por el <strong>Real Decreto 4/2010, de 8 de enero</strong> (consolidado BOE 06/11/2024), cuyo fundamento legal actual reside en el <strong>artículo 156.1 de la Ley 40/2015</strong>.</p>
+
+  <h3 id="g5-1" class="sub-heading" data-anchors="serie1-G-10-3 repaso1-G-10-3-0 repaso1-G-10-3-1 repaso1-G-10-3-2 tai-pi-2024-p1-003 tai-li-2021-p1-021 tai-li-2019-p1-016 tai-pi-2015-p1-004">
+    5.1 Objeto, ámbito, principios específicos, dimensiones, EIF y auditoría
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Dos organismos pueden conectar sus ordenadores con un cable perfecto y aun así no entenderse: quizá no han acordado quién tiene permiso para pedir datos, o uno llama <code>fecha_alta</code> a la fecha de registro y el otro a la de resolución. La interoperabilidad no es solo «enchufar APIs»: requiere ponerse de acuerdo en las normas de juego (<strong>organizativa</strong>), en el significado exacto de cada dato (<strong>semántica</strong>), en los formatos y redes (<strong>técnica</strong>) y en que todo siga siendo legible años después (<strong>dimensión temporal</strong>).</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Diagnosticar un fallo de interoperabilidad en las tres dimensiones</p>
+    <p>Una consejería autonómica y un ayuntamiento intercambian certificados de empadronamiento para gestionar ayudas:</p>
+    <ol>
+      <li><strong>Dimensión organizativa:</strong> fijan el convenio/condiciones de acceso, qué finalidad ampara la consulta, quién responde si hay un error y qué horarios o niveles de servicio rigen (art. 8 RD 4/2010).</li>
+      <li><strong>Dimensión semántica:</strong> acuerdan qué significa exactamente el campo <code>fecha_baja</code> y qué código identifica al concejo (código INE), evitando que una integración técnicamente válida interprete mal una fecha o confunda municipios.</li>
+      <li><strong>Dimensión técnica:</strong> conectan sus sistemas mediante <strong>Red SARA</strong>, protocolo SOAP/REST definido en la NTI de intermediación y codificación UTF-8 con XML validado frente a un esquema XSD común.</li>
+      <li><strong>Dimensión temporal:</strong> conservan la respuesta y sus metadatos en formato perdurable (art. 6 y art. 21) para que pueda auditarse diez años después.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <p>El <strong>artículo 156.1 de la Ley 40/2015</strong> define el ENI como el conjunto de criterios y recomendaciones en materia de seguridad, conservación y normalización de la información, de los formatos y de las aplicaciones para la toma de decisiones tecnológicas que garanticen la interoperabilidad (frente al <strong>art. 156.2</strong>, que define el <strong>ENS</strong> —hoy <strong>RD 311/2022</strong>— como principios básicos y requisitos mínimos para la seguridad de la información).</p>
+    <ul>
+      <li><strong>Objeto, ámbito y reformas del RD 4/2010 (arts. 1–3):</strong> asegura interoperabilidad organizativa, semántica y técnica y evita la discriminación tecnológica al ciudadano. Prevalece sobre cualquier otro criterio en materia de interoperabilidad (art. 3.2). Las referencias originales a la Ley 11/2007 y a la LO 15/1999 deben leerse hoy remitidas a las Leyes 39/2015 y 40/2015, al RGPD y a la LO 3/2018. Su redacción vigente incorpora la modificación del <strong>RD 1495/2011</strong> (añadió la NTI de reutilización de recursos) y, sobre todo, la <strong>DF 2.ª del RD 203/2021</strong> (en vigor 02/04/2021), que actualizó los <strong>arts. 9, 11, 14, 16, 17, 18, la DA 1.ª y el Anexo</strong>, y <strong>suprimió el art. 19</strong> (prestadores de certificación, ya regidos por eIDAS) y las <strong>DAs 3.ª y 4.ª</strong>.</li>
+      <li><strong>Los tres principios específicos del ENI (arts. 4–7):</strong> (a) <strong>cualidad integral</strong> (art. 5): presente desde la concepción y durante <em>todo el ciclo de vida</em> —planificación, diseño, adquisición, construcción, despliegue, explotación, publicación, conservación y acceso o interconexión—; (b) <strong>carácter multidimensional</strong> (art. 6): dimensiones <strong>organizativa, semántica y técnica</strong>, «sin olvidar la <strong>dimensión temporal</strong>»; y (c) <strong>enfoque de soluciones multilaterales</strong> (art. 7): arquitecturas modulares y multiplataforma que favorecen compartir, reutilizar y colaborar (1-a-muchos frente a integraciones bilaterales).</li>
+      <li><strong>Alineación europea — EIF (COM(2017) 134 final):</strong> el Marco Europeo de Interoperabilidad contempla <strong>cuatro niveles</strong> (añadiendo expresamente la <strong>interoperabilidad jurídica</strong> a las dimensiones organizativa, semántica y técnica) y 12 principios fundamentales (subsidiariedad, apertura, transparencia, reutilización, neutralidad tecnológica y portabilidad, primacía del usuario, inclusión/accesibilidad, seguridad e intimidad, multilingüismo, simplificación administrativa, conservación y evaluación).</li>
+      <li><strong>Auditoría de cumplimiento ENI vs ENS (Guía 2016):</strong> el art. 27 RD 4/2010 exige controles propios de cumplimiento. La <em>Guía de auditoría de cumplimiento del ENI</em> agrupa sus controles en tres categorías: <strong>marco organizativo, marco operacional y medidas técnicas</strong> (mientras que el <strong>ENS</strong>, RD 311/2022, los agrupa en marco organizativo, marco operacional y <strong>medidas de protección</strong>).</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas frecuentes</p>
+    <p>Fina distinción de examen TAI/Grupo B: (1) el <strong>art. 6 del RD 4/2010</strong> enumera <strong>tres dimensiones</strong> —organizativa, semántica y técnica— más la mención a la <strong>dimensión temporal</strong> (la «seguridad» y la «operacional» NO son dimensiones del art. 6, y la «jurídica» aparece en el <strong>EIF europeo</strong>); (2) en la <em>Guía de auditoría ENI</em> el tercer bloque se llama <strong>medidas técnicas</strong>, no «medidas de protección» (término del ENS); (3) recuerda que el <strong>art. 19 del RD 4/2010</strong> está derogado desde 2021.</p>
+  </div>
+
+  <h3 id="g5-2" class="sub-heading" data-anchors="repaso1-G-10-3-4 tai-li-2025-ext-p1-r2">
+    5.2 Inventarios, activos semánticos, estándares abiertos y servicios comunes
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Imagina intentar conectar 8.000 ayuntamientos y 17 comunidades autónomas si cada uno guardase sus ficheros en un formato cerrado propietario y llamara a sus oficinas con nombres inventados. Para evitar esa torre de Babel, el ENI crea un «listín oficial» de procedimientos y oficinas (<strong>SIA y DIR3</strong>), un diccionario común de datos (<strong>CISE</strong>) y una regla clara de formatos: priorizar <strong>estándares abiertos</strong> sin peajes de licencia.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Elegir un formato de imagen/texto conforme al ENI</p>
+    <ol>
+      <li><strong>Escenario:</strong> una aplicación de registro escanea un documento y pregunta al desarrollador en qué formato guardarlo: <code>BMP</code>, <code>TIFF</code> o <code>PDF/A</code>.</li>
+      <li><strong>Consulta a la NTI de Catálogo de Estándares:</strong> en la categoría «Formatos ficheros – Imagen y/o texto» figuran <code>CSS</code>, <code>CSV</code>, <code>HTML</code>, <code>JPEG</code>, <code>MHTML</code>, <code>ODF</code>, <code>Open XML</code>, <code>PDF</code>, <code>PDF/A</code>, <code>PNG</code>, <code>RTF</code>, <code>SVG</code>, <code>TIFF</code> y <code>TXT</code>. <strong><code>BMP</code> NO figura</strong> en el catálogo.</li>
+      <li><strong>Decisión:</strong> si es un documento destinado a archivo a largo plazo, se escoge <code>PDF/A</code>; si es una imagen rasterizada de digitalización, <code>TIFF</code> o <code>PNG</code>/<code>JPEG</code> según compresión sin/con pérdida admitida.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <ul>
+      <li><strong>Inventarios administrativos (art. 9 RD 4/2010, mod. RD 203/2021):</strong> cada Administración mantiene dos inventarios conectados electrónicamente: (a) relación de procedimientos y servicios → <strong>SIA</strong> (Sistema de Información Administrativa); (b) relación de órganos y oficinas orientadas al público → <strong>DIR3</strong> (Directorio Común de Unidades Orgánicas y Oficinas), con codificación unívoca.</li>
+      <li><strong>Activos semánticos (art. 10 RD 4/2010):</strong> se publican modelos de datos de intercambio (comunes de aplicación preferente y sectoriales obligatorios) junto con sus definiciones y codificaciones en el <strong>Centro de Interoperabilidad Semántica de la Administración (CISE)</strong>, respetando la normativa estadística (Ley 12/1989).</li>
+      <li><strong>Estándares abiertos y neutralidad tecnológica (art. 11 RD 4/2010, mod. RD 203/2021):</strong> un <strong>estándar abierto</strong> es una especificación pública, disponible para uso en condiciones abiertas y sin pago de derechos de propiedad intelectual o industrial que suponga una dificultad de acceso. Las Administraciones usan estándares abiertos y, de forma complementaria, estándares de «uso generalizado por los ciudadanos». Usar <em>en exclusiva</em> un estándar no abierto solo se admite cuando no exista alternativa abierta que cubra esa funcionalidad, y solo mientras no exista. La selección atiende a especificaciones referenciables en contratación pública conforme al <strong>Reglamento (UE) 1025/2012</strong>.</li>
+      <li><strong>Infraestructuras y servicios comunes (arts. 12–15 RD 4/2010, remisión a G-9):</strong> las Administraciones enlazan sus servicios con las plataformas comunes estatales (art. 12): la <strong>Red SARA</strong> (art. 13, red de comunicaciones de las AAPP españolas), el <strong>Plan de Direccionamiento e Interconexión de Redes</strong> (art. 14, mod. RD 203/2021) y la <strong>Hora oficial</strong> (art. 15, sincronizada con el Real Instituto y Observatorio de la Armada —ROA—). Otros servicios clave como Cl@ve, @firma, VALIDe, PID o Carpeta Ciudadana se estudian en detalle en el tema <strong>G-9</strong>.</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas frecuentes</p>
+    <p>Pregunta real TAI: dentro de «Formatos ficheros – Imagen y/o texto» de la NTI de Catálogo de Estándares, <strong>NO está <code>BMP</code></strong> (sí están <code>CSS</code>, <code>JPEG</code>, <code>TIFF</code>, <code>PNG</code>, <code>SVG</code>, <code>PDF/A</code>, <code>ODF</code>, <code>Open XML</code>, etc.). Y ojo al <strong>art. 9</strong>: no confundas <strong>SIA</strong> (procedimientos y servicios) con <strong>DIR3</strong> (unidades orgánicas y oficinas).</p>
+  </div>
+
+  <h3 id="g5-3" class="sub-heading">
+    5.3 Reutilización, licencias abiertas (EUPL), CTT y política de firma
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>Si el Ayuntamiento de Gijón paga dinero público para desarrollar un módulo de cita previa, no tiene sentido que el Ayuntamiento de Avilés pague otro contrato desde cero para programar exactamente lo mismo. El ENI convierte el «desarrollar una vez y compartir entre todos» en regla legal, ofreciendo una vitrina común (el <strong>CTT</strong>) y una licencia europea lista para usar (la <strong>EUPL</strong>).</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · Publicar una aplicación pública en el CTT</p>
+    <ol>
+      <li><strong>Licenciamiento:</strong> antes de encargar el software, el pliego exige que el contratista ceda los derechos en condiciones que permitan liberarlo con licencia de fuentes abiertas, procurando la <strong>Licencia Pública de la Unión Europea (EUPL)</strong> (art. 16 RD 4/2010).</li>
+      <li><strong>Publicación en modo producto o servicio:</strong> al finalizar, el organismo publica en el <strong>CTT</strong> (o en su directorio propio conectado a él) cuatro elementos mínimos (art. 17.3): código fuente (si es modo producto de fuentes abiertas), documentación asociada, condiciones de licencia (o SLA en modo servicio) y costes asociados si existieran.</li>
+      <li><strong>Retorno de mejoras:</strong> si otra Administración descarga la app y corrige un fallo o añade una funcionalidad, procurará devolver esa mejora al repositorio original (art. 17.4).</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B</p>
+    <ul>
+      <li><strong>Licencias de fuentes abiertas (art. 16 RD 4/2010, mod. RD 203/2021):</strong> buscan aprovechar y reutilizar recursos públicos garantizando que los programas/datos puedan ejecutarse para cualquier propósito, estudiarse, modificarse y redistribuirse. Se procura aplicar la <strong>EUPL</strong> (<em>European Union Public Licence</em>), sin perjuicio de otras licencias equivalentes (GPL, Apache, MIT, etc.). Los pliegos de contratos de desarrollo deben prever estas condiciones de licenciamiento.</li>
+      <li><strong>Centro de Transferencia de Tecnología (CTT) (art. 17 RD 4/2010; art. 158 Ley 40/2015; art. 64 RD 203/2021):</strong> es el Directorio general estatal de aplicaciones para su libre reutilización (en modo producto o en modo servicio). Los directorios propios de otras Administraciones deben poder consultarse también a través del CTT, interconectándose además con los portales europeos equivalentes (<em>Interoperable Europe Portal / Joinup</em>).</li>
+      <li><strong>Política de firma y sello electrónicos y validación (arts. 18 y 20 RD 4/2010, mod. RD 203/2021):</strong> la AGE define la política marco de firma electrónica y certificados (obligatoria para organismos estatales salvo excepción justificada y autorizada por la SGAD; potestativa para otras AAPP, que pueden aprobar políticas propias interoperables comunicándolas junto con sus ficheros de implementación). Los perfiles comunes de certificados garantizan reconocimiento mutuo sin restricciones, y las plataformas de validación (como <strong>@firma</strong>, art. 20) permiten validar firmas según la política indicada. Recuerda que la <strong>DF 2.ª del RD 203/2021 suprimió el art. 19</strong> (aspectos de certificación ya armonizados por el Reglamento eIDAS).</li>
+    </ul>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas frecuentes</p>
+    <p>Cuidado con el detalle de la <strong>reutilización (art. 17.3)</strong>: las aplicaciones se publican en <strong>modo producto</strong> (entregando código fuente si es de fuentes abiertas y licencia) <em>o</em> en <strong>modo servicio</strong> (entregando <em>nivel de servicio / SLA</em>). Además, no confundas el <strong>CTT</strong> (software y soluciones reutilizables), el <strong>CISE</strong> (activos semánticos y modelos de datos) y <strong>datos.gob.es</strong> (datos abiertos RISP).</p>
+  </div>
+
+  <h3 id="g5-4" class="sub-heading" data-anchors="tai-li-2025-p1-017 tai-li-2019-p1-018 tai-li-2021-p1-022">
+    5.4 Catálogo íntegro de las Normas Técnicas de Interoperabilidad (NTI)
+  </h3>
+
+  <div class="box intuicion">
+    <p class="box-label">Intuición y problema real</p>
+    <p>El RD 4/2010 fija la «filosofía» y las reglas generales de interoperabilidad, pero un programador no puede escribir un archivo XML leyendo solo principios abstractos. Para bajar a la realidad de los formatos, los metadatos, los píxeles por pulgada y los esquemas XSD existen las <strong>Normas Técnicas de Interoperabilidad (NTI)</strong>: especificaciones concretas de obligado cumplimiento aprobadas por Resolución y publicadas en el BOE.</p>
+  </div>
+
+  <div class="box ejemplo">
+    <p class="box-label">Ejemplo guiado paso a paso · ¿Qué NTI aplico en cada fase de un proyecto?</p>
+    <ol>
+      <li><strong>Al recibir una solicitud de otro municipio:</strong> <em>Modelo de datos de intercambio registral</em> (SICRES) y <em>Conexión a Red SARA</em>.</li>
+      <li><strong>Al escanear el papel en la OAMR y crear copia auténtica:</strong> <em>Digitalización de documentos</em> (200 ppp), <em>Documento electrónico</em> (metadatos XML) y <em>Copiado auténtico y conversión</em>.</li>
+      <li><strong>Al consultar renta/identidad sin pedir papeles:</strong> <em>Protocolos de intermediación de datos</em> (SCSP) y <em>Relación de modelos de datos</em>.</li>
+      <li><strong>Al cerrar, firmar y archivar el expediente:</strong> <em>Expediente electrónico</em> (índice), <em>Política de firma y sello</em> y <em>Política de gestión de documentos electrónicos</em> (e-EMGDE).</li>
+      <li><strong>Al publicar datos abiertos del proyecto:</strong> <em>Reutilización de recursos de información</em> (RISP/DCAT) y <em>Catálogo de estándares</em>.</li>
+    </ol>
+  </div>
+
+  <div class="box tecnica">
+    <p class="box-label">Profundización técnica · Grupo B · Las 12 NTI aprobadas (BOE) y ampliaciones DA 1.ª</p>
+    <p>Con arreglo a la <strong>disposición adicional primera del RD 4/2010</strong>, el ministerio competente aprueba las NTI a propuesta de la Comisión Sectorial de Administración Electrónica (y con intervención del CCN en ciberseguridad y criptografía). A continuación se recoge el <strong>catálogo íntegro de las 12 NTI actualmente aprobadas mediante Resolución publicada en el BOE</strong> (verificadas en el Portal de Administración Electrónica):</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:4%">#</th>
+          <th style="width:28%">NTI aprobada (DA 1.ª RD 4/2010)</th>
+          <th style="width:21%">Resolución / BOE</th>
+          <th style="width:47%">Objeto operativo y dato clave de examen</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td><strong>Catálogo de estándares</strong> (a)</td><td>Res. 03/10/2012 (BOE 31/10/2012, <code>BOE-A-2012-13501</code>)</td><td>Estándares abiertos y complementarios admitidos (formatos imagen/texto: PDF, PDF/A, ODF, Open XML, TIFF, JPEG, PNG, SVG, CSS, HTML, CSV, TXT, RTF, MHTML; <strong>sin BMP</strong>).</td></tr>
+        <tr><td>2</td><td><strong>Documento electrónico</strong> (b)</td><td>Res. 19/07/2011 (BOE 30/07/2011, <code>BOE-A-2011-13169</code>)</td><td>Componentes (contenido, firma, metadatos), <strong>metadatos mínimos obligatorios</strong> y esquemas XSD bajo EUPL v1.2.</td></tr>
+        <tr><td>3</td><td><strong>Digitalización de documentos</strong> (c)</td><td>Res. 19/07/2011 (BOE 30/07/2011, <code>BOE-A-2011-13168</code>)</td><td>Conversión de papel a imagen fiel; resolución mínima <strong>200 ppp</strong> en B/N, color y escala de grises.</td></tr>
+        <tr><td>4</td><td><strong>Expediente electrónico</strong> (d)</td><td>Res. 19/07/2011 (BOE 30/07/2011, <code>BOE-A-2011-13170</code>)</td><td>Estructura/formato XML del expediente, metadatos obligatorios, <strong>índice electrónico</strong> autenticado y servicios de remisión/puesta a disposición.</td></tr>
+        <tr><td>5</td><td><strong>Política de firma y sello electrónicos y de certificados de la Administración</strong> (e)</td><td>Res. 27/10/2016 (BOE 03/11/2016, <code>BOE-A-2016-10146</code>)</td><td>Reglas de generación/validación de firma y sello, certificados cualificados (eIDAS) y firmas longevas. <em>Derogó la Res. 19/07/2011</em> (<code>BOE-A-2011-13171</code>).</td></tr>
+        <tr><td>6</td><td><strong>Protocolos de intermediación de datos</strong> (f)</td><td>Res. 28/06/2012 (BOE 26/07/2012)</td><td>Arquitectura SOAP/XML de la Plataforma de Intermediación (<strong>SCSP</strong> — Sustitución de Certificados en Soporte Papel).</td></tr>
+        <tr><td>7</td><td><strong>Relación de modelos de datos</strong> (g)</td><td>Res. 28/06/2012 (BOE 26/07/2012)</td><td>Modelos comunes de datos publicados en el CISE, codificación <strong>DIR3</strong> y referencias estadísticas.</td></tr>
+        <tr><td>8</td><td><strong>Política de gestión de documentos electrónicos</strong> (h)</td><td>Res. 28/06/2012 (BOE 26/07/2012)</td><td>Directrices de ciclo de vida, archivo y conservación; se apoya en el esquema de referencia <strong>e-EMGDE</strong> (v3.2 con metadato IA).</td></tr>
+        <tr><td>9</td><td><strong>Requisitos de conexión a la Red de comunicaciones de las AAPP españolas</strong> (i)</td><td>Res. 19/07/2011 (BOE 30/07/2011)</td><td>Condiciones técnicas, de direccionamiento y seguridad para conectarse a <strong>Red SARA</strong>.</td></tr>
+        <tr><td>10</td><td><strong>Procedimientos de copiado auténtico y conversión entre documentos electrónicos</strong> (j)</td><td>Res. 19/07/2011 (BOE 30/07/2011, <code>BOE-A-2011-13172</code>)</td><td>Reglas para emitir copias auténticas (con o sin cambio de formato) y migraciones preservando integridad.</td></tr>
+        <tr><td>11</td><td><strong>Modelo de datos para el intercambio de asientos entre las entidades registrales</strong> (k)</td><td>Res. 19/07/2011 (BOE 30/07/2011, <code>BOE-A-2011-13174</code>) · Act. 22/07/2021</td><td>Esquema XML de intercambio registral en SIR: <strong>SICRES 3.0</strong> y su actualización <strong>SICRES 4.0</strong> (Res. SEDIA 22/07/2021).</td></tr>
+        <tr><td>12</td><td><strong>Reutilización de recursos de información</strong> (l, añadida por RD 1495/2011)</td><td>Res. 19/02/2013 (BOE 04/03/2013, <code>BOE-A-2013-2380</code>)</td><td>Catálogos de datos abiertos RISP (Ley 37/2007), metadatos <strong>DCAT</strong>/<code>foaf</code> y formatos reutilizables (portal datos.gob.es).</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Mandato ampliado en la DA 1.ª.1 del RD 4/2010 (modificada por DF 2.ª del RD 203/2021):</strong> además de las 12 NTI anteriores ya aprobadas, la redacción vigente del Real Decreto prevé el desarrollo progresivo de nuevas NTI de obligado cumplimiento en estas materias (sin resolución aprobatoria publicada todavía en el listado de referencia de 12 NTI): <strong>m)</strong> inventario y codificación de objetos administrativos; <strong>n)</strong> transferencia e ingreso de documentos y expedientes en archivo electrónico; <strong>o)</strong> preservación de documentos electrónicos; <strong>p)</strong> tratamiento y preservación de bases de datos; <strong>q)</strong> Plan de Direccionamiento e interconexión de redes en la Administración; <strong>r)</strong> reutilización de activos en modo producto y en modo servicio; <strong>t)</strong> modelo de datos y condiciones de interoperabilidad de los registros electrónicos de apoderamientos; <strong>u)</strong> Sistema de Referencia de documentos y repositorios de confianza; y <strong>v)</strong> Política de firma electrónica y de certificados en el ámbito estatal. En la redacción previa también se preveía la <em>Declaración de conformidad con el ENI</em> (vinculada al art. 28 RD 4/2010).</p>
+  </div>
+
+  <div class="box examen">
+    <p class="box-label">Ojo examen · Trampas frecuentes</p>
+    <p>Los tribunales TAI suelen preguntar «¿Cuál de las siguientes NO es una NTI?» mezclando NTI reales (incluidas las previstas por la reforma de 2021, como <em>Plan de Direccionamiento</em>, <em>Reutilización de activos en modo producto y servicio</em> o <em>Sistema de Referencia de documentos y repositorios de confianza</em>) con <strong>inventos falsos</strong> como «Plan de seguridad para gestión de ciberataques» (eso corresponde al ENS), «Protocolo de gestión de recursos de la Administración» o «Política de reutilización de formatos utilizados por gestores documentales». Memoriza las 12 aprobadas y las incorporadas por el RD 203/2021.</p>
+  </div>
+
+  <!-- ==================== BLOQUE 6 · CHULETA FINAL ==================== -->
+  <h2 id="g6" class="section-heading page-break" data-toc="6. Hoja de referencia rápida (chuleta)" data-running="6. Hoja de referencia rápida">
+    <span class="sec-num">06</span>Hoja de referencia rápida (chuleta de examen)
+  </h2>
+
+  <div class="chuleta">
+    <div class="chuleta-box">
+      <h4>1 · Tabla maestra de plazos y cifras clave (Ley 39/2015 y RD 203/2021)</h4>
+      <table>
+        <thead>
+          <tr><th style="width:22%">Plazo / cifra</th><th style="width:45%">Supuesto exacto</th><th style="width:33%">Artículo / matiz trampa</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>24 h × 365 días</strong></td><td>Disponibilidad ordinaria del Registro Electrónico General (REG)</td><td>Art. 31.2.a · No prorroga plazos vencidos</td></tr>
+          <tr><td><strong>1.ª hora 1.er día hábil</strong></td><td>Efecto de presentar en día inhábil (plazos hábiles del interesado)</td><td>Art. 31.2.b · Prelación según hora real</td></tr>
+          <tr><td><strong>≤ 24 horas</strong></td><td>Duración máxima de plazos expresados en horas (siempre hábiles)</td><td>Art. 30.1 · De hora en hora y minuto a minuto</td></tr>
+          <tr><td><strong>10 días hábiles</strong></td><td>Plazo ordinario para <em>cursar</em> una notificación · Remisión informe preceptivo ya elaborado</td><td>Art. 40.2 (+ art. 30.2) · Art. 28.2</td></tr>
+          <tr><td><strong>10 días naturales</strong></td><td><strong>Rechazo automático</strong> de notificación electrónica (obligatoria o elegida) sin acceso</td><td>Art. 43.2 · Cuenta sáb., dom. y festivos · No BOE</td></tr>
+          <tr><td><strong>Mitad del plazo</strong></td><td>Ampliación ordinaria (art. 32, antes vencimiento) · Reducción de urgencia (art. 33)</td><td>Urgencia excluye <em>solicitudes y recursos</em></td></tr>
+          <tr><td><strong>&gt; 14 años</strong></td><td>Edad mínima para recoger notificación en papel en domicilio (identificándose)</td><td>Art. 42.2 Ley 39/2015</td></tr>
+          <tr><td><strong>2 intentos / 3 d. / 3 h</strong></td><td>Papel: repetir 1 vez en 3 días sig.; cruce 15:00 h; ≥ 3 h de diferencia</td><td>Art. 42.2 · Si fracasan → anuncio TEU (BOE)</td></tr>
+          <tr><td><strong>15 días hábiles</strong></td><td>Expedición de copias auténticas solicitadas · Comunicar sucesión (<em>inter vivos/mortis causa</em>)</td><td>Art. 27.4 Ley 39/2015 · Art. 42.4 RD 203/2021</td></tr>
+          <tr><td><strong>6 meses</strong></td><td>Conservación de papel/dispositivo no devuelto en el acto tras digitalizar</td><td>Art. 53 RD 203/2021</td></tr>
+          <tr><td><strong>200 ppp</strong></td><td>Resolución mínima de digitalización (B/N, color y escala de grises)</td><td>NTI Digitalización (Res. 19/07/2011)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="chuleta-box">
+      <h4>2 · Comparativa rápida: notificación electrónica vs papel vs publicación vs TEU</h4>
+      <table>
+        <thead>
+          <tr><th style="width:20%">Criterio</th><th style="width:26%">Electrónica (DEHú / Sede)</th><th style="width:28%">Papel (domicilio)</th><th style="width:26%">Publicación / Anuncio TEU</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>A quién aplica</strong></td><td>Obligados (art. 14.2/3) o elección expresa (excep. art. 41.2)</td><td>Personas físicas no obligadas (o 1.ª oficio sin contacto, art. 43.2 RD 203)</td><td><strong>Art. 45:</strong> pluralidad / oposiciones · <strong>Art. 44:</strong> infructuosa</td></tr>
+          <tr><td><strong>Cuándo surte efecto</strong></td><td>Al <strong>acceder al contenido</strong> (o rechazo expreso / 10 días naturales)</td><td>Entrega a titular o &gt;14 años (también disponible en sede)</td><td>Publicación en diario oficial / anuncio obligatorio en <strong>TEU (BOE)</strong></td></tr>
+          <tr><td><strong>Aviso email/SMS</strong></td><td>Meramente informativo; su falta <strong>NO invalida</strong> (art. 41.6)</td><td>También se envía aviso si consta dato comunicado</td><td>No aplica aviso individual en desconocidos</td></tr>
+          <tr><td><strong>Si rechaza / falla</strong></td><td>Rechazo expr. o 10 d. nat.: trámite efectuado, <strong>sin BOE</strong></td><td>Rehúse expr.: sigue · 2 fallos (3 d./15 h/3 h): <strong>TEU BOE</strong></td><td>Art. 46: somera indicación si lesiona derechos</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="chuleta-grid">
+      <div class="chuleta-col">
+        <div class="chuleta-box">
+          <h4>3 · Sujetos obligados, registro y archivo</h4>
+          <ul>
+            <li><strong>Obligados art. 14.2 (5):</strong> personas jurídicas · entidades sin personalidad · colegiados en su ejercicio (incl. notarios/registradores) · representantes de obligados · empleados públicos por razón de su condición (+ art. 14.3, p. ej. DA 1.ª RD 203/2021 oposiciones AGE).</li>
+            <li><strong><em>Once-only</em> (art. 28):</strong> no aportar datos ya obrantes; oposición válida <em>salvo</em> sanción/inspección.</li>
+            <li><strong>Lugares registro (art. 16.4):</strong> REG/registros art. 2.1 · Correos · oficinas consulares · OAMR · otros. <strong>Art. 31.3:</strong> calendario único de la sede (NO aplica art. 30.6).</li>
+            <li><strong>Interconexión:</strong> <code>SIR</code> + <code>SICRES 3.0/4.0</code> + <code>DIR3</code> + <code>ORVE/GEISER</code> (repositorio si supera tamaño).</li>
+            <li><strong>Validez doc. (art. 26.2):</strong> soporte/formato + individualización + ref. temporal + metadatos + firma (excep. informativos 26.3).</li>
+            <li><strong>Expediente (art. 70):</strong> índice foliado y firmado/sellado; excluye notas/borradores <em>salvo informes preceptivos y facultativos previos</em>. <strong>Archivo único (art. 17):</strong> finalizados.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="chuleta-col">
+        <div class="chuleta-box">
+          <h4>4 · ENI (RD 4/2010, mod. RD 203/2021)</h4>
+          <ul>
+            <li><strong>3 principios (arts. 4–7):</strong> cualidad integral (ciclo de vida) · multidimensional · soluciones multilaterales.</li>
+            <li><strong>Dimensiones (art. 6):</strong> organizativa, semántica y técnica (+ <strong>temporal</strong>). <strong>EIF (2017):</strong> añade <em>jurídica</em>.</li>
+            <li><strong>Auditoría ENI (2016):</strong> org. + operacional + <strong>medidas técnicas</strong> (ENS: <em>medidas de protección</em>).</li>
+            <li><strong>Inventarios/reutilización:</strong> <code>SIA</code> (procedimientos) · <code>DIR3</code> (órganos) · <code>CISE</code> (semántica) · <code>CTT</code> (apps) · licencia <code>EUPL</code>.</li>
+            <li><strong>Estándares:</strong> abiertos (sin coste PI/I); imagen/texto <em>sin <code>BMP</code></em>. Art. 19 y DAs 3–4 <strong>suprimidos</strong> por RD 203/2021.</li>
+            <li><strong>Metadatos mín. doc. (10):</strong> Versión NTI · ID (<code>ES_DIR3_AAAA_ID</code>) · Órgano · Fecha captura · Origen (<code>0/1</code>) · Estado (<code>EE01–04/99</code>) · Formato · Tipo doc. · Tipo firma (<code>CSV</code>/XAdES/CAdES/PAdES) · Condicionales (CSV / ID origen). <em>NO obligatorios:</em> resolución, idioma ni fuente. <strong>e-EMGDE v3.2</strong> añade <code>eEMGDE32</code> (IA).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="chuleta-box">
+      <h4>5 · Tabla íntegra de las 12 NTI aprobadas (BOE) y mandato ampliado DA 1.ª RD 4/2010</h4>
+      <table style="font-size:7.1pt;margin:2pt 0 3pt 0;">
+        <thead>
+          <tr><th style="width:4%">#</th><th style="width:36%">NTI (DA 1.ª RD 4/2010)</th><th style="width:20%">Resolución / BOE</th><th style="width:40%">Clave rápida de examen</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td><strong>Catálogo de estándares</strong> (a)</td><td>03/10/2012 · BOE 31/10</td><td>Formatos imagen/texto admitidos (<strong>sin BMP</strong>)</td></tr>
+          <tr><td>2</td><td><strong>Documento electrónico</strong> (b)</td><td>19/07/2011 · BOE 30/07</td><td>10 metadatos mín. · XSD bajo EUPL v1.2</td></tr>
+          <tr><td>3</td><td><strong>Digitalización de documentos</strong> (c)</td><td>19/07/2011 · BOE 30/07</td><td>Mínimo <strong>200 ppp</strong> en B/N, color y grises</td></tr>
+          <tr><td>4</td><td><strong>Expediente electrónico</strong> (d)</td><td>19/07/2011 · BOE 30/07</td><td>XML · índice foliado autenticado y remisión</td></tr>
+          <tr><td>5</td><td><strong>Política de firma y sello electrónicos</strong> (e)</td><td>27/10/2016 · BOE 03/11</td><td>eIDAS y firmas longevas (derogó Res. 2011)</td></tr>
+          <tr><td>6</td><td><strong>Protocolos de intermediación de datos</strong> (f)</td><td>28/06/2012 · BOE 26/07</td><td>SOAP/XML · Plataforma PID / <strong>SCSP</strong></td></tr>
+          <tr><td>7</td><td><strong>Relación de modelos de datos</strong> (g)</td><td>28/06/2012 · BOE 26/07</td><td>Modelos comunes CISE · DIR3 · estadística</td></tr>
+          <tr><td>8</td><td><strong>Política de gestión de doc. electrónicos</strong> (h)</td><td>28/06/2012 · BOE 26/07</td><td>Ciclo de vida y conservación · <strong>e-EMGDE</strong></td></tr>
+          <tr><td>9</td><td><strong>Requisitos de conexión a Red SARA</strong> (i)</td><td>19/07/2011 · BOE 30/07</td><td>Interconexión segura de redes de AAPP</td></tr>
+          <tr><td>10</td><td><strong>Copiado auténtico y conversión</strong> (j)</td><td>19/07/2011 · BOE 30/07</td><td>Copias con/sin cambio formato y migración</td></tr>
+          <tr><td>11</td><td><strong>Intercambio asientos registrales</strong> (k)</td><td>19/07/2011 · Act. 22/07/2021</td><td><strong>SICRES 3.0 → SICRES 4.0</strong> (en SIR)</td></tr>
+          <tr><td>12</td><td><strong>Reutilización de recursos de info.</strong> (l)</td><td>19/02/2013 · BOE 04/03</td><td>RISP (Ley 37/2007) · DCAT · datos.gob.es</td></tr>
+        </tbody>
+      </table>
+      <p class="note-small" style="margin:0;font-size:7pt;"><strong>DA 1.ª ampliada por DF 2.ª RD 203/2021 (desarrollo progresivo):</strong> (m) inventario/codificación de objetos · (n) transferencia e ingreso en archivo · (o) preservación de doc. · (p) preservación de BBDD · (q) Plan de Direccionamiento · (r) reutilización producto/servicio · (t) registros de apoderamientos (REA) · (u) Sistema de Referencia de doc. y repositorios · (v) Política firma AGE. <em>No existen:</em> «plan seguridad ciberataques» (ENS), «protocolo gestión recursos» ni «reutilización formatos gestores documentales».</p>
+    </div>
+  </div>
+
+</body>
+</html>
