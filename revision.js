@@ -174,116 +174,96 @@ window.studyReview = {
   ],
   "G-4": [
     [
-      "Ley 39/2015 y personas interesadas",
-      1
-    ],
-    [
-      "Iniciación y ordenación",
+      "1. Disposiciones generales (Título Preliminar)",
       2
     ],
     [
-      "Instrucción y participación",
-      3
+      "2. Los interesados en el procedimiento (Título I)",
+      4
     ],
     [
-      "Terminación, simplificación y ejecución",
-      5
-    ],
-    [
-      "Revisión de oficio y recursos",
-      6
-    ],
-    [
-      "Itinerario de un expediente",
-      7
-    ],
-    [
-      "Identificación y firma en el procedimiento",
-      8
-    ],
-    [
-      "Ejemplo resuelto · Elección y cómputo del recurso",
+      "3. Inicio, ordenación e instrucción (Título IV)",
       9
     ],
     [
-      "Ley 39/2015 · Procedimiento administrativo común",
-      10
+      "4. Terminación, simplificación y ejecución (Título IV)",
+      18
+    ],
+    [
+      "5. Revisión de oficio y recursos (Título V)",
+      25
+    ],
+    [
+      "6. Entrenamiento práctico y test Grupo B",
+      32
+    ],
+    [
+      "7. Soluciones detalladas y verificadas",
+      35
+    ],
+    [
+      "8. Hoja de referencia rápida (chuleta)",
+      37
     ]
   ],
   "G-5": [
     [
-      "Régimen jurídico del Principado",
-      1
+      "1. Principios, administración digital, órganos y competencias",
+      2
     ],
     [
-      "Ciudadanía y tramitación digital",
-      1
+      "2. Actos administrativos, fin de vía, revisión y recursos",
+      12
     ],
     [
-      "Colaboración y competencia",
-      3
+      "3. Elaboración de disposiciones generales (Cap. V)",
+      18
     ],
     [
-      "Delegación y actos administrativos",
-      4
+      "4. Convenios, simplificación, sanciones, responsabilidad y contratos",
+      23
     ],
     [
-      "Revisión y potestades administrativas",
-      5
+      "5. Supuesto práctico y test de entrenamiento (Grupo B)",
+      30
     ],
     [
-      "Dónde interviene la especialidad asturiana",
-      6
+      "6. Soluciones justificadas",
+      33
     ],
     [
-      "Cruce entre la regla autonómica y la común",
-      6
-    ],
-    [
-      "Ejemplo resuelto · Aplicación de las especialidades asturianas",
-      7
-    ],
-    [
-      "Ley 2/1995 · Régimen jurídico del Principado",
-      8
+      "7. Hoja de referencia rápida (chuleta de examen)",
+      35
     ]
   ],
   "G-6": [
     [
-      "Empleo público en Asturias",
-      1
-    ],
-    [
-      "Derechos y desarrollo profesional",
+      "1. Objeto y ámbito de aplicación (art. 2)",
       2
     ],
     [
-      "Negociación, representación y jornada",
-      3
-    ],
-    [
-      "Conducta e incompatibilidades",
-      4
-    ],
-    [
-      "Régimen disciplinario",
+      "2. Clases de empleados públicos (Título II)",
       5
     ],
     [
-      "La relación de servicio a lo largo del tiempo",
-      6
+      "3. Derechos y deberes (Título VIII)",
+      12
     ],
     [
-      "Naturaleza de la relación y fase del expediente",
-      6
+      "4. Régimen disciplinario (Título IX)",
+      24
     ],
     [
-      "Ejemplo resuelto · Incidencia con datos reservados",
-      7
+      "5. Supuesto práctico y test de entrenamiento",
+      33
     ],
     [
-      "Ley 2/2023 · Empleo público",
-      8
+      "6. Soluciones justificadas",
+      36
+    ],
+    [
+      "7. Hoja de referencia rápida (chuleta)",
+      38
     ]
   ],
   "G-7": [
@@ -1484,7 +1464,7 @@ window.studyReview = {
   pages: {
   "tai24a-1": 13,
   "tai24a-2": 18,
-  "tai24a-10": 15,
+  "tai24a-10": 7,
   "tai24a-16": 2,
   "tai24a-17": 17,
   "tai24a-20": 2,
@@ -1500,8 +1480,8 @@ window.studyReview = {
   "tai24a-75": 7,
   "G-2-0": 14,
   "G-3-0": 8,
-  "G-5-0": 1,
-  "G-6-0": 1,
+  "G-5-0": 2,
+  "G-6-0": 6,
   "G-7-0": 3,
   "G-8-0": 9,
   "G-8-1": 3,
@@ -1573,18 +1553,18 @@ window.studyReview = {
   "serie1-G-3-2": 4,
   "serie1-G-3-3": 4,
   "serie1-G-3-4": 21,
-  "serie1-G-4-1": 2,
-  "serie1-G-4-2": 6,
-  "serie1-G-4-3": 7,
-  "serie1-G-4-4": 3,
-  "serie1-G-5-1": 4,
-  "serie1-G-5-2": 4,
-  "serie1-G-5-3": 5,
-  "serie1-G-5-4": 4,
-  "serie1-G-6-1": 1,
-  "serie1-G-6-2": 1,
-  "serie1-G-6-3": 4,
-  "serie1-G-6-4": 5,
+  "serie1-G-4-1": 9,
+  "serie1-G-4-2": 29,
+  "serie1-G-4-3": 29,
+  "serie1-G-4-4": 16,
+  "serie1-G-5-1": 8,
+  "serie1-G-5-2": 8,
+  "serie1-G-5-3": 8,
+  "serie1-G-5-4": 8,
+  "serie1-G-6-1": 9,
+  "serie1-G-6-2": 8,
+  "serie1-G-6-3": 22,
+  "serie1-G-6-4": 28,
   "serie1-G-7-1": 1,
   "serie1-G-7-2": 1,
   "serie1-G-7-3": 4,
@@ -1674,7 +1654,7 @@ window.studyReview = {
   "tai-2025-libre-extraordinario-61": 9,
   "tai-2025-libre-extraordinario-64": 9,
   "tai-2025-libre-extraordinario-66": 8,
-  "repaso1-G-5-1-4": 2,
+  "repaso1-G-5-1-4": 8,
   "repaso1-III-5-0-0": 4,
   "repaso1-III-5-0-1": 4,
   "repaso1-III-5-0-2": 4,
@@ -1834,83 +1814,83 @@ window.studyReview = {
   "repaso1-G-3-4-2": 13,
   "repaso1-G-3-4-3": 13,
   "repaso1-G-3-4-4": 6,
-  "tai-li-2024-p1-010": 8,
-  "tai-pi-2021-p1-006": 8,
-  "tai-pi-2019-p1-001": 9,
-  "repaso1-G-4-0-0": 2,
-  "repaso1-G-4-0-1": 2,
-  "repaso1-G-4-0-2": 2,
-  "repaso1-G-4-0-3": 2,
-  "repaso1-G-4-0-4": 2,
-  "repaso1-G-4-1-0": 3,
-  "repaso1-G-4-1-1": 3,
-  "repaso1-G-4-1-2": 3,
-  "repaso1-G-4-1-3": 3,
-  "repaso1-G-4-1-4": 3,
-  "repaso1-G-4-2-0": 4,
-  "repaso1-G-4-2-1": 4,
-  "repaso1-G-4-2-2": 4,
-  "repaso1-G-4-2-3": 4,
-  "repaso1-G-4-2-4": 4,
-  "repaso1-G-4-3-0": 6,
-  "repaso1-G-4-3-1": 6,
-  "repaso1-G-4-3-2": 6,
-  "repaso1-G-4-3-3": 6,
-  "repaso1-G-4-3-4": 6,
-  "repaso1-G-4-4-0": 7,
-  "repaso1-G-4-4-1": 7,
-  "repaso1-G-4-4-2": 7,
-  "repaso1-G-4-4-3": 7,
-  "repaso1-G-4-4-4": 7,
-  "repaso1-G-5-0-0": 1,
-  "repaso1-G-5-0-1": 1,
-  "repaso1-G-5-0-2": 1,
-  "repaso1-G-5-0-3": 1,
-  "repaso1-G-5-0-4": 1,
-  "repaso1-G-5-1-0": 2,
-  "repaso1-G-5-1-1": 2,
-  "repaso1-G-5-1-2": 2,
-  "repaso1-G-5-1-3": 2,
-  "repaso1-G-5-2-0": 3,
-  "repaso1-G-5-2-1": 3,
-  "repaso1-G-5-2-2": 3,
-  "repaso1-G-5-2-3": 3,
-  "repaso1-G-5-2-4": 3,
-  "repaso1-G-5-3-0": 4,
-  "repaso1-G-5-3-1": 4,
-  "repaso1-G-5-3-2": 4,
-  "repaso1-G-5-3-3": 4,
-  "repaso1-G-5-3-4": 4,
-  "repaso1-G-5-4-0": 5,
-  "repaso1-G-5-4-1": 5,
-  "repaso1-G-5-4-2": 5,
-  "repaso1-G-5-4-3": 5,
-  "repaso1-G-5-4-4": 5,
-  "repaso1-G-6-0-0": 2,
-  "repaso1-G-6-0-1": 2,
-  "repaso1-G-6-0-2": 2,
-  "repaso1-G-6-0-3": 2,
-  "repaso1-G-6-0-4": 2,
-  "repaso1-G-6-1-0": 3,
-  "repaso1-G-6-1-1": 3,
-  "repaso1-G-6-1-2": 3,
-  "repaso1-G-6-1-3": 3,
-  "repaso1-G-6-1-4": 3,
-  "repaso1-G-6-2-0": 4,
-  "repaso1-G-6-2-1": 4,
-  "repaso1-G-6-2-2": 4,
-  "repaso1-G-6-2-3": 4,
-  "repaso1-G-6-2-4": 4,
-  "repaso1-G-6-3-0": 4,
-  "repaso1-G-6-3-1": 4,
-  "repaso1-G-6-3-2": 4,
-  "repaso1-G-6-3-3": 4,
-  "repaso1-G-6-3-4": 4,
-  "repaso1-G-6-4-0": 5,
-  "repaso1-G-6-4-1": 5,
-  "repaso1-G-6-4-2": 5,
-  "repaso1-G-6-4-3": 5,
-  "repaso1-G-6-4-4": 5,
+  "tai-li-2024-p1-010": 7,
+  "tai-pi-2021-p1-006": 7,
+  "tai-pi-2019-p1-001": 7,
+  "repaso1-G-4-0-0": 4,
+  "repaso1-G-4-0-1": 4,
+  "repaso1-G-4-0-2": 6,
+  "repaso1-G-4-0-3": 6,
+  "repaso1-G-4-0-4": 4,
+  "repaso1-G-4-1-0": 11,
+  "repaso1-G-4-1-1": 11,
+  "repaso1-G-4-1-2": 11,
+  "repaso1-G-4-1-3": 11,
+  "repaso1-G-4-1-4": 13,
+  "repaso1-G-4-2-0": 16,
+  "repaso1-G-4-2-1": 16,
+  "repaso1-G-4-2-2": 16,
+  "repaso1-G-4-2-3": 16,
+  "repaso1-G-4-2-4": 15,
+  "repaso1-G-4-3-0": 20,
+  "repaso1-G-4-3-1": 20,
+  "repaso1-G-4-3-2": 20,
+  "repaso1-G-4-3-3": 18,
+  "repaso1-G-4-3-4": 18,
+  "repaso1-G-4-4-0": 29,
+  "repaso1-G-4-4-1": 29,
+  "repaso1-G-4-4-2": 29,
+  "repaso1-G-4-4-3": 25,
+  "repaso1-G-4-4-4": 25,
+  "repaso1-G-5-0-0": 2,
+  "repaso1-G-5-0-1": 2,
+  "repaso1-G-5-0-2": 2,
+  "repaso1-G-5-0-3": 2,
+  "repaso1-G-5-0-4": 4,
+  "repaso1-G-5-1-0": 4,
+  "repaso1-G-5-1-1": 4,
+  "repaso1-G-5-1-2": 4,
+  "repaso1-G-5-1-3": 4,
+  "repaso1-G-5-2-0": 8,
+  "repaso1-G-5-2-1": 10,
+  "repaso1-G-5-2-2": 10,
+  "repaso1-G-5-2-3": 10,
+  "repaso1-G-5-2-4": 10,
+  "repaso1-G-5-3-0": 8,
+  "repaso1-G-5-3-1": 8,
+  "repaso1-G-5-3-2": 8,
+  "repaso1-G-5-3-3": 8,
+  "repaso1-G-5-3-4": 8,
+  "repaso1-G-5-4-0": 8,
+  "repaso1-G-5-4-1": 8,
+  "repaso1-G-5-4-2": 8,
+  "repaso1-G-5-4-3": 8,
+  "repaso1-G-5-4-4": 8,
+  "repaso1-G-6-0-0": 5,
+  "repaso1-G-6-0-1": 6,
+  "repaso1-G-6-0-2": 8,
+  "repaso1-G-6-0-3": 8,
+  "repaso1-G-6-0-4": 9,
+  "repaso1-G-6-1-0": 12,
+  "repaso1-G-6-1-1": 12,
+  "repaso1-G-6-1-2": 12,
+  "repaso1-G-6-1-3": 12,
+  "repaso1-G-6-1-4": 12,
+  "repaso1-G-6-2-0": 17,
+  "repaso1-G-6-2-1": 17,
+  "repaso1-G-6-2-2": 17,
+  "repaso1-G-6-2-3": 17,
+  "repaso1-G-6-2-4": 17,
+  "repaso1-G-6-3-0": 22,
+  "repaso1-G-6-3-1": 22,
+  "repaso1-G-6-3-2": 22,
+  "repaso1-G-6-3-3": 22,
+  "repaso1-G-6-3-4": 22,
+  "repaso1-G-6-4-0": 24,
+  "repaso1-G-6-4-1": 24,
+  "repaso1-G-6-4-2": 24,
+  "repaso1-G-6-4-3": 24,
+  "repaso1-G-6-4-4": 28,
   "repaso1-G-7-0-0": 2,
   "repaso1-G-7-0-1": 2,
   "repaso1-G-7-0-2": 2,
